@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Tidebar">
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2FAFA"/><stop offset="1" stop-color="#D5EEF0"/></linearGradient>
+    <linearGradient id="ekran" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6EA"/><stop offset="1" stop-color="#8AD0D8"/></linearGradient>
+    <clipPath id="cerceve"><rect width="1280" height="360" rx="28"/></clipPath>
+    <clipPath id="ekrank"><rect x="808" y="52" width="400" height="240" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#cerceve)">
+    <rect width="1280" height="360" fill="url(#zemin)"/>
+    <path d="M0 300 C160 250 320 262 500 298 S860 346 1040 306 S1220 280 1280 290 V360 H0 Z" fill="#A9DDE2" opacity=".55"/>
+    <path d="M0 330 C180 292 340 304 520 330 S900 362 1080 334 S1240 316 1280 322 V360 H0 Z" fill="#7CCBD3" opacity=".6"/>
+  </g>
+  <g transform="translate(84 92) scale(.6)"><defs>
+    <linearGradient id="bdeniz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E4A6B"/><stop offset="1" stop-color="#062338"/></linearGradient>
+    <linearGradient id="bsu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0EA5C6"/></linearGradient>
+    <clipPath id="bk"><rect width="256" height="256" rx="60"/></clipPath>
+  </defs>
+  <g clip-path="url(#bk)">
+    <rect width="256" height="256" fill="url(#bdeniz)"/>
+    <rect x="70" y="42" width="116" height="38" rx="19" fill="#FDF3DC"/>
+    <path d="M0 150 C42 112 86 112 128 142 S214 176 256 136 V256 H0 Z" fill="url(#bsu)" opacity=".45"/>
+    <path d="M0 186 C42 150 86 150 128 178 S214 210 256 172 V256 H0 Z" fill="url(#bsu)"/>
+  </g></g>
+  <text x="268" y="176" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-3" fill="#07263A">Tidebar</text>
+  <text x="272" y="220" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="25" fill="#3B6373">Masaüstün gelgit gibi açılıp kapansın.</text>
+  <text x="272" y="251" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" fill="#3B6373" opacity=".85">A desktop that flows like the tide.</text>
+  <g clip-path="url(#ekrank)">
+    <rect x="808" y="52" width="400" height="240" fill="url(#ekran)"/>
+    <rect x="796" y="104" width="62" height="116" rx="14" fill="#FFFFFF" opacity=".6"/>
+    <rect x="1158" y="104" width="62" height="116" rx="14" fill="#FFFFFF" opacity=".6"/>
+    <rect x="858" y="246" width="300" height="37" rx="14" fill="#FFFFFF" opacity=".6"/>
+    <rect x="869" y="252" width="24" height="24" rx="6.7" fill="#0EA5C6"/><rect x="901" y="248" width="28" height="28" rx="7.8" fill="#5EEAD4"/><rect x="937" y="238" width="38" height="38" rx="10.6" fill="#FBBF77"/><rect x="983" y="226" width="50" height="50" rx="14.0" fill="#FDF3DC"/><rect x="1041" y="238" width="38" height="38" rx="10.6" fill="#F98B7B"/><rect x="1087" y="248" width="28" height="28" rx="7.8" fill="#5EEAD4"/><rect x="1123" y="252" width="24" height="24" rx="6.7" fill="#0EA5C6"/>
+    <rect x="938" y="62" width="140" height="32" rx="16" fill="#07263A"/>
+    <circle cx="956" cy="78" r="8" fill="#5EEAD4"/>
+    <g fill="#FBBF77"><rect x="1040" y="74" width="4" height="8" rx="2"/><rect x="1047" y="70" width="4" height="16" rx="2"/><rect x="1054" y="73" width="4" height="10" rx="2"/><rect x="1061" y="68" width="4" height="20" rx="2"/></g>
+  </g>
+  <rect x="808" y="52" width="400" height="240" rx="18" fill="none" stroke="#07263A" stroke-opacity=".16" stroke-width="2"/>
+</svg>

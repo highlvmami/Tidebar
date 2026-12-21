@@ -1,0 +1,276 @@
+# Özellikler
+
+Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **çıkarıldı** (sorun çıkarma ihtimali yüzünden 22 Aralık 2026'da kapsamdan alındı, hiç denenmedi).
+
+## Aşama 1: İskelet
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+| R01 | GitHub reposu, MIT lisansı, README, CHANGELOG | yapıldı | 1.1 |
+| R02 | GitHub Actions ile derleme, test ve sürüm paketi | bekliyor | Derleme ve test 1.1, sürüm paketi 1.6 |
+| H05 | Acil çıkış (Ctrl+Alt+Shift+Q) ve bekçi süreç | bekliyor | 1.2 |
+| H01 | Modül aç/kapat | bekliyor | 1.2 |
+| H03 | Windows ile başlama | bekliyor | 1.2 |
+| P05 | Üst üste iki çökmede güvenli mod | bekliyor | 1.2 |
+| P01 | 60/120/144 Hz'e uyan animasyon motoru | bekliyor | 1.3 |
+| P02 | Kare süresini gösteren gizli geliştirici ekranı | bekliyor | 1.3 |
+| G01 | Cam/bulanık efekt | bekliyor | 1.3, Windows 10'da düz yarı saydam görünüm |
+| G05 | Yumuşak animasyonlar | bekliyor | 1.3 |
+| P07 | Farklı DPI'lı monitörlerde keskin görüntü | bekliyor | 1.3 |
+| H04 | Çoklu monitör | bekliyor | 1.3 |
+|  | Boş dinamik ada ve sekme yapısı | bekliyor | 1.4 |
+| H02 | Sekmeleri sürükleyip sıralama | bekliyor | 1.4 |
+| B08 | Tam ekran ve oyunda gizlenme | bekliyor | 1.4 |
+| P10 | Ekran okuyucu, yüksek kontrast, hareketi azalt desteği | bekliyor | 1.4 |
+| C01 | Dock: yaklaşınca dalga efektiyle büyüme | bekliyor | 1.5 |
+| C02 | Dock: otomatik gizlenme | bekliyor | 1.5 |
+| C03 | Dock: sabit ve açık uygulamalar | bekliyor | 1.5 |
+| P03 | Modül başına CPU/RAM bütçesi | bekliyor | 1.5 |
+| P04 | Çöken modülün tek başına yeniden başlaması | bekliyor | 1.5 |
+| P06 | Pilde animasyon ve bulanıklığın azalması | bekliyor | 1.5 |
+| P08 | Yerel API ve komut satırı | bekliyor | 1.6, varsayılan kapalı |
+| P09 | Ayar geçmişi ve eski hâle dönme | bekliyor | 1.6 |
+| R03 | Otomatik güncelleme | bekliyor | 1.6 |
+| R04 | Uygulama içi sürüm notları | bekliyor | 1.6 |
+
+## Aşama 2: Dinamik ada
+
+
+### Sekmeler
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+|  | Müzik: kapak, kontroller, ilerleme çubuğu | bekliyor |  |
+|  | Senkronlu şarkı sözleri | bekliyor | Kaynağın koşulları eklemeden önce sorulacak |
+|  | Ses: genel ve uygulama bazlı mikser | bekliyor |  |
+|  | Ses: çıkış cihazı seçimi | çıkarıldı | Belgelenmemiş Windows arayüzü |
+|  | Parlaklık | bekliyor |  |
+|  | Gece ışığı | çıkarıldı | Açık bir Windows API'si yok |
+|  | Wi-Fi ve Bluetooth | bekliyor |  |
+|  | Uçak modu | çıkarıldı | Açık bir Windows API'si yok |
+|  | Pil, güç modu, kulaklık/mouse şarjı | bekliyor |  |
+|  | CPU, RAM, GPU, internet hızı | bekliyor |  |
+|  | Sıcaklık | çıkarıldı | Çekirdek sürücüsü istiyor, hile korumalı oyunlarla çakışabilir |
+|  | Takvim ve yaklaşan etkinlikler | bekliyor |  |
+|  | Pomodoro, sayaç, kronometre, alarm | bekliyor |  |
+|  | Hızlı not ve yapılacaklar | bekliyor |  |
+|  | Pano geçmişi | bekliyor |  |
+|  | Dosya rafı (sürükle bırak) | bekliyor |  |
+|  | Hava durumu | bekliyor |  |
+|  | Kamera aynası | bekliyor | Varsayılan kapalı |
+|  | Hesap makinesi ve birim çevirici | bekliyor |  |
+|  | Ders/sınav geri sayımı | bekliyor |  |
+|  | Anlık çeviri | bekliyor |  |
+|  | QR kod oluşturucu | bekliyor |  |
+|  | Telefondan dosya aktarımı (yerel ağ) | bekliyor | Varsayılan kapalı |
+|  | Telefon bildirimleri | çıkarıldı | Telefonda ayrı uygulama gerektiriyor |
+|  | Maç skoru, döviz, kripto | bekliyor | Kaynağın koşulları eklemeden önce sorulacak |
+
+### Canlı davranışlar
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+|  | Bildirimde genişleme | bekliyor | İmzalı paket kimliği istiyor, Aşama 2 başında karar |
+|  | Ses/parlaklık tuşunda gösterge | bekliyor |  |
+|  | Şarj ve kulaklık animasyonu | bekliyor |  |
+|  | İndirme ilerlemesi | bekliyor | Toplam boyut bilinmiyorsa inen boyut gösterilir |
+|  | Gezgin'in kopyalama ilerlemesi | çıkarıldı | Dışarıdan okunamıyor |
+|  | Mikrofon/kamera kullanım uyarısı | bekliyor |  |
+|  | Müziğe göre dalga ve renk | bekliyor |  |
+|  | İki iş varsa adanın ikiye bölünmesi | bekliyor |  |
+|  | Kopyalanan şeye göre öneri | bekliyor |  |
+|  | Toplantıda mikrofon susturma | bekliyor |  |
+|  | Mola ve su hatırlatma | bekliyor |  |
+
+### Ada fiziği ve görünümü
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+| A21 | Sekme değişince sıvı şekil geçişi | bekliyor |  |
+| A22 | Bölünürken damla gibi kopan bağ | bekliyor |  |
+| A23 | Boyuta göre değişen squircle köşeler | bekliyor |  |
+| A24 | Adanın yaklaşan imlece eğilmesi | bekliyor |  |
+| A25 | Dört boy: nokta, hap, kart, tam panel | bekliyor |  |
+| A26 | Tekerlekle sekme, basılı tutunca büyüme, yana fırlatma | bekliyor | Bildirim atma kısmı bildirim erişimine bağlı |
+| A27 | Pil yüzdesi kadar dolan ışık halkası | bekliyor |  |
+| A28 | Boştayken %1'lik nefes alma | bekliyor | Sürekli çizim yapmadan |
+| A29 | Adayı koparıp istenen yere yapıştırma | bekliyor |  |
+| A30 | Dönen rakamlar | bekliyor |  |
+
+### Ek canlı durumlar
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+| B12 | Derleme durumu | bekliyor |  |
+| B13 | GitHub Actions takibi | bekliyor |  |
+| B14 | Claude Code haberleri | bekliyor | P08'e bağlı |
+| B15 | Bağlantı kopunca süre sayacı | bekliyor |  |
+| B16 | USB doluluk çubuğu ve güvenli çıkarma | bekliyor |  |
+| B17 | Caps Lock ve klavye dili göstergesi | bekliyor |  |
+| B18 | RAM'i en çok kullanan uygulama uyarısı | bekliyor |  |
+| B19 | Bildirimleri gruplama | bekliyor | Bildirim erişimine bağlı |
+| B19 | Adadan bildirime yanıt | çıkarıldı | Başka uygulamanın yanıt kutusu güvenilir şekilde kullanılamıyor |
+
+## Aşama 3: Dock ve paneller
+
+
+### Dock
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+|  | Pencere önizlemesi | bekliyor |  |
+|  | Uygulama klasörleri | bekliyor |  |
+|  | İndirilenler yığını | bekliyor |  |
+|  | Çöp kutusu | bekliyor |  |
+|  | Bildirim sayısı | bekliyor | Bildirim erişimine bağlı |
+|  | Açılışta zıplama animasyonu | bekliyor |  |
+|  | Mini müzik kontrolü | bekliyor |  |
+|  | İkona dosya sürükleyip açma | bekliyor |  |
+|  | Sağ tıkta son dosyalar | bekliyor |  |
+|  | DestZoo entegrasyonu | bekliyor | Başlamadan proje klasörü istenecek |
+| C13 | Büyüme eğrisi ayarı | bekliyor |  |
+| C14 | Cam yansıma ve gerçek zamanlı gölge | bekliyor |  |
+| C15 | Doldukça şişen çöp kutusu | bekliyor |  |
+| C16 | Atılan ikonun duman olması | bekliyor |  |
+| C17 | Saate göre uygulama dizilimi | bekliyor |  |
+| C18 | CPU kullanımına göre kızaran hâle | bekliyor |  |
+| C19 | İkon paketi sistemi | bekliyor |  |
+| C20 | Tozlanan ve ağ bağlayan ikonlar | bekliyor |  |
+
+### Sol panel
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+|  | Uygulama çekmecesi, favori klasörler, son dosyalar | bekliyor |  |
+|  | Ders, Kod, Oyun çalışma alanları | bekliyor |  |
+|  | Sanal masaüstü geçişi | çıkarıldı | Belgelenmemiş arayüz, Windows güncellemesiyle bozulabilir |
+|  | Proje başlatıcı | bekliyor |  |
+|  | Git durumu ve son commitler | bekliyor |  |
+|  | Ders programı ve sınav geri sayımı | bekliyor |  |
+
+### Sağ panel
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+|  | Bildirim merkezi | bekliyor | İmzalı paket kimliği istiyor, Aşama 2 başında karar |
+|  | Hızlı ayarlar | bekliyor |  |
+|  | Boyutlandırılan widget alanı | bekliyor |  |
+|  | Yapay zekâ sohbet paneli | bekliyor |  |
+|  | Yapışkan notlar | bekliyor |  |
+|  | Alışkanlık takibi | bekliyor |  |
+|  | Günün İngilizce kelimeleri | bekliyor |  |
+|  | Ekran görüntüsü | bekliyor | Varsayılan kapalı |
+|  | Ekran kaydı | bekliyor | Varsayılan kapalı |
+|  | Renk seçici | bekliyor | Varsayılan kapalı |
+|  | OCR | bekliyor | Varsayılan kapalı |
+
+### Panel ekleri
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+| D08 | Lastik direnci ve yaylanma | bekliyor |  |
+| D09 | Boşluk tuşuyla hızlı dosya önizleme | bekliyor |  |
+| D10 | Kod parçacığı deposu | bekliyor |  |
+| D11 | Ders bazlı klasör | bekliyor |  |
+| E09 | Sesli not ve yazıya dökme | bekliyor | Varsayılan kapalı |
+| E10 | Panodaki metni yapay zekâyla işleme | bekliyor |  |
+| E11 | Ekrandan alan seçip yapay zekâya sorma | bekliyor | Varsayılan kapalı |
+| E12 | Ortam sesleri | bekliyor |  |
+
+## Aşama 4: Masaüstü ve görünüm
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+|  | Spotlight tarzı arama (Alt+Space) | bekliyor |  |
+|  | Masaüstü ikonlarını gizleme ve gruplama kutuları | bekliyor |  |
+|  | Canlı duvar kâğıdı | çıkarıldı | Masaüstü arkasına yerleşmenin belgeli yolu yok |
+|  | Köşe kısayolları | bekliyor |  |
+|  | Pencere ızgarası | bekliyor |  |
+|  | Özel Alt+Tab | çıkarıldı | Global klavye dinleyicisi gerekiyor |
+|  | Odak modu | bekliyor |  |
+|  | Özel bekleme ekranı | bekliyor |  |
+|  | Koyu/açık tema (saate göre) | bekliyor |  |
+|  | Duvar kâğıdından renk | bekliyor |  |
+|  | Minimal/neon/pixel/retro temalar | bekliyor |  |
+|  | Düşük kaynak/oyun modu | bekliyor |  |
+|  | Ayar yedekleme | bekliyor |  |
+
+### Masaüstü dünyası
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+| F09 | Hava durumunu yansıtan duvar kâğıdı | çıkarıldı | Canlı duvar kâğıdına bağlı |
+| F10 | Güneş konumuna göre ışık ve gölge | çıkarıldı | Canlı duvar kâğıdına bağlı |
+| F11 | Fareyle parallax | çıkarıldı | Canlı duvar kâğıdına bağlı |
+| F12 | Müziğe tepki veren duvar kâğıdı | çıkarıldı | Canlı duvar kâğıdına bağlı |
+| F13 | Pencere kapanma efektleri | çıkarıldı | Kapanan pencerenin görüntüsü kalmıyor, sürekli yakalama pahalı |
+| F14 | Sallanan pencerenin diğerlerini küçültmesi | bekliyor |  |
+| F15 | Pencereyi küçük canlı kutuya çevirme | bekliyor |  |
+| F16 | Pencere düzenini kaydedip kurma | bekliyor |  |
+| F17 | Pencereleri kenarda istifleme | bekliyor |  |
+
+### Görsel detaylar
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+| G06 | İnce film greni | bekliyor |  |
+| G07 | İmlecin altında ışık lekesi | bekliyor |  |
+| G08 | Cam kenarında ışık kırılması | bekliyor |  |
+| G09 | Açık pencerenin rengine boyanma | bekliyor |  |
+| G10 | Tıklanan noktadan yayılan dalga | bekliyor |  |
+| G11 | Saate göre uzayan gölgeler | bekliyor |  |
+| G12 | CRT modu | bekliyor |  |
+| G13 | Mevsim ve özel gün temaları | bekliyor |  |
+| G14 | Canlı önizlemeli tema stüdyosu | bekliyor |  |
+| G15 | İmleç paketleri ve imleç izi | bekliyor |  |
+
+### Ses
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+| M01 | Etkileşimlere özel minik sesler | bekliyor |  |
+| M02 | Konuma göre soldan/sağdan gelen ses | bekliyor |  |
+| M03 | Mekanik klavye sesi | çıkarıldı | Global klavye dinleyicisi, hile korumasıyla çakışabilir |
+| M04 | Gece otomatik kısılma | bekliyor |  |
+| M05 | Özel açılış ve kapanış melodisi | bekliyor |  |
+
+## Aşama 5: Akıllı özellikler ve istatistik
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+|  | Komut paleti | bekliyor |  |
+|  | Türkçe sesli komut | bekliyor | Varsayılan kapalı |
+|  | Saate veya Wi-Fi'ye göre otomatik profil | bekliyor |  |
+|  | Otomasyon kuralları | bekliyor |  |
+|  | İndirilenler klasörünü düzenleme | bekliyor | Önizleme ve geri alma ile |
+|  | Ekran süresi, uygulama kullanımı, odak puanı, haftalık özet | bekliyor | Yalnızca bilgisayarda |
+| N01 | İpucu harfleriyle faresiz kullanım | bekliyor |  |
+| N02 | Fare hareketi çizerek komut | çıkarıldı | Global fare dinleyicisi, hile korumasıyla çakışabilir |
+| N03 | Touchpad'de üç/dört parmak hareketleri | çıkarıldı | Windows'un kendi hareketleriyle çakışıyor |
+| N04 | Kamerayla el hareketi algılama | çıkarıldı | Sürekli kamera ve yüksek CPU |
+| N05 | Telefonu uzaktan kumanda yapma | bekliyor | Varsayılan kapalı |
+| N06 | Metin kısaltmaları | çıkarıldı | Global klavye dinleyicisi, hile korumasıyla çakışabilir |
+| O01 | Panik tuşu | bekliyor |  |
+| O02 | Ekran paylaşırken bildirim ve notları gizleme | bekliyor |  |
+| O03 | Pano geçmişine parola düşmesini engelleme | bekliyor |  |
+| O04 | Telefon uzaklaşınca kilitleme | çıkarıldı | Bluetooth sinyali mesafeyi güvenilir vermiyor |
+| O05 | İnternete bağlanan uygulamalar listesi | bekliyor |  |
+
+## Aşama 6: Eğlence ve geliştirici
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+|  | Adada mini oyunlar (yılan, 2048) | bekliyor |  |
+|  | Seri ve rozet sistemi | bekliyor |  |
+|  | Ses efektleri paketi | bekliyor |  |
+|  | Easter egg'ler | bekliyor |  |
+|  | Eklenti sistemi | bekliyor |  |
+|  | Tema içe/dışa aktarma | bekliyor |  |
+|  | İlk açılış kurulum sihirbazı | bekliyor |  |
+|  | Port ve çalışan sunucu görüntüleyici | bekliyor |  |
+| K05 | Adanın ruh hâli | bekliyor |  |
+| K06 | İhmal edilince küsen ada | bekliyor |  |
+| K07 | Farenin kat ettiği mesafe | bekliyor |  |
+| K08 | Konami koduyla ters dönen arayüz | bekliyor |  |
+| K09 | Yer çekimi modu | bekliyor | Gerçek dosyalara ve ikon konumlarına dokunmadan |
+| K10 | Aylık bilgisayar karnesi | bekliyor |  |
