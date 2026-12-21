@@ -1,0 +1,12 @@
+<Window x:Class="Tidebar.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tidebar" Width="420" Height="200"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Background="#071A2B" Foreground="#E6F4F1" FontFamily="Segoe UI">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock x:Name="Baslik" FontSize="26" FontWeight="SemiBold" HorizontalAlignment="Center" />
+        <TextBlock Text="Proje iskeleti çalışıyor. Ada ve dock sonraki adımlarda gelecek."
+                   Margin="0,10,0,0" FontSize="13" Opacity="0.8" />
+    </StackPanel>
+</Window>

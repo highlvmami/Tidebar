@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tidebar.App/Tidebar.App.csproj" />
+    <Project Path="src/Tidebar.Core/Tidebar.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tidebar.Core.Tests/Tidebar.Core.Tests.csproj" />
+  </Folder>
+</Solution>
