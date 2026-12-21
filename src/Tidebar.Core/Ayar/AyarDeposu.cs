@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 
 namespace Tidebar.Core.Ayar;
 
@@ -10,6 +11,7 @@ public sealed class AyarDeposu
     private static readonly JsonSerializerOptions Secenekler = new()
     {
         WriteIndented = true,
+        Converters = { new JsonStringEnumConverter() },
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 

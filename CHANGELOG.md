@@ -10,3 +10,8 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Bekçi süreç: Tidebar çökerse veya donarsa görev çubuğunu geri getirir, Tidebar'ı yeniden açar.
 - Güvenli mod: Tidebar üst üste iki kez çökerse modüller kapalı açılır.
 - Ayarlar penceresi: modülleri tek tek açıp kapatma, Windows ile başlatma ve görev çubuğunu gizleme.
+- Dinamik ada: ekranın üstünde saati gösterir, üstüne gelince saat, hızlı işlemler ve hakkında sekmeleri açılır. Sekmeleri sürükleyip sıralayabilirsin.
+- Cam efekti: arka plan bulanıklaşır. Pilde, yüksek kontrastta veya Windows saydamlığı kapalıyken düz görünüme geçer.
+- Tam ekran bir uygulama açılınca Tidebar gizlenir. Hile korumalı bir oyun açılınca riskli modüller kapanır, oyun bitince geri açılır.
+- Hareketi azalt ve bütün ekranlarda göster ayarları.
+- Hata veren modül tek başına yeniden başlar, çok CPU kullanan modül uyutulur.

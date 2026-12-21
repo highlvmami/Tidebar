@@ -1,0 +1,45 @@
+using System.Windows.Threading;
+using Tidebar.Core;
+using Tidebar.Core.Ayar;
+using Tidebar.Native;
+
+namespace Tidebar.App.Ortam;
+
+/// <summary>Modüllerin ortak kullandığı hizmetler.</summary>
+public sealed class Baglam : IDisposable
+{
+    private readonly DispatcherTimer _tik;
+
+    public Baglam(AyarDeposu ayarlar, BekciBaglantisi bekci, Action ayarlariAc)
+    {
+        Ayarlar = ayarlar;
+        Bekci = bekci;
+        AyarlariAc = ayarlariAc;
+        Gorunum = new Gorunum(ayarlar);
+        Izleyici = new OrtamIzleyici(() => Oyunlar.Liste(ayarlar.Simdiki.EkOyunlar));
+        _tik = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => Izleyici.Tik(), Dispatcher.CurrentDispatcher);
+    }
+
+    public AyarDeposu Ayarlar { get; }
+    public BekciBaglantisi Bekci { get; }
+    public Action AyarlariAc { get; }
+    public Gorunum Gorunum { get; }
+    public OrtamIzleyici Izleyici { get; }
+
+    /// <summary>Adada gösterilecek kısa ileti. Ada kapalıysa kimse dinlemez.</summary>
+    public event Action<string>? AdaIletisi;
+
+    /// <returns>İleti gösterildiyse true.</returns>
+    public bool AdadaGoster(string metin)
+    {
+        AdaIletisi?.Invoke(metin);
+        return AdaIletisi is not null;
+    }
+
+    public void Dispose()
+    {
+        _tik.Stop();
+        Izleyici.Dispose();
+        Gorunum.Dispose();
+    }
+}

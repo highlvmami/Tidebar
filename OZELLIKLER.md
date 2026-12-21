@@ -13,21 +13,21 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | H03 | Windows ile başlama | yapıldı | 1.2. Oturum açılışında henüz denenmedi |
 | P05 | Üst üste iki çökmede güvenli mod | yapıldı | 1.2. İkinci çökmede güvenli mod, dördüncüde yeniden başlatma durur |
 | P01 | 60/120/144 Hz'e uyan animasyon motoru | yapıldı | 1.3. 60 Hz'de denendi; 120/144 Hz yalnızca hesap testiyle doğrulandı, ekranda denenmedi |
-| P02 | Kare süresini gösteren gizli geliştirici ekranı | bekliyor | 1.3 |
+| P02 | Kare süresini gösteren gizli geliştirici ekranı | yapıldı | 1.3. Ayarlarda sürüm yazısına beş kez tıklayınca açılır |
 | G01 | Cam/bulanık efekt | yapıldı | 1.3. Windows 11'de denendi. Windows 10'da düz yarı saydam görünüm, denenmedi |
 | G05 | Yumuşak animasyonlar | yapıldı | 1.3 |
-| P07 | Farklı DPI'lı monitörlerde keskin görüntü | bekliyor | 1.3 |
-| H04 | Çoklu monitör | bekliyor | 1.3 |
+| P07 | Farklı DPI'lı monitörlerde keskin görüntü | yapıldı | 1.3. Tek ekranda denendi, farklı ölçekli iki ekranda denenmedi |
+| H04 | Çoklu monitör | yapıldı | 1.3. Tek ekranda denendi, ikinci ekranla denenmedi |
 |  | Boş dinamik ada ve sekme yapısı | bekliyor | 1.4 |
-| H02 | Sekmeleri sürükleyip sıralama | bekliyor | 1.4 |
-| B08 | Tam ekran ve oyunda gizlenme | bekliyor | 1.4 |
-| P10 | Ekran okuyucu, yüksek kontrast, hareketi azalt desteği | bekliyor | 1.4 |
+| H02 | Sekmeleri sürükleyip sıralama | yapıldı | 1.4 |
+| B08 | Tam ekran ve oyunda gizlenme | yapıldı | 1.4. Tam ekran pencere ve sahte oyun süreciyle denendi, gerçek Vanguard ile denenmedi |
+| P10 | Ekran okuyucu, yüksek kontrast, hareketi azalt desteği | yapıldı | 1.4. Ekran okuyucu adları, yüksek kontrast ve hareketi azalt yazıldı; gerçek ekran okuyucuyla denenmedi |
 | C01 | Dock: yaklaşınca dalga efektiyle büyüme | bekliyor | 1.5 |
 | C02 | Dock: otomatik gizlenme | bekliyor | 1.5 |
 | C03 | Dock: sabit ve açık uygulamalar | bekliyor | 1.5 |
-| P03 | Modül başına CPU/RAM bütçesi | bekliyor | 1.5 |
-| P04 | Çöken modülün tek başına yeniden başlaması | bekliyor | 1.5 |
-| P06 | Pilde animasyon ve bulanıklığın azalması | bekliyor | 1.5 |
+| P03 | Modül başına CPU/RAM bütçesi | yapıldı | 1.5. CPU bütçesi var, aşan modül uyutulur. Modüller aynı süreçte olduğu için RAM modül başına ölçülemiyor |
+| P04 | Çöken modülün tek başına yeniden başlaması | yapıldı | 1.5 |
+| P06 | Pilde animasyon ve bulanıklığın azalması | yapıldı | 1.5. Pilde 30 kare ve düz cam. Fişten çekilerek denenmedi |
 | P08 | Yerel API ve komut satırı | bekliyor | 1.6, varsayılan kapalı |
 | P09 | Ayar geçmişi ve eski hâle dönme | bekliyor | 1.6 |
 | R03 | Otomatik güncelleme | bekliyor | 1.6 |

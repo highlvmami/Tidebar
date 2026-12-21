@@ -2,7 +2,7 @@ using Tidebar.Core.Ayar;
 
 namespace Tidebar.Core.Modul;
 
-public enum ModulDurumu { Kapali, Calisiyor, OyunIcinDurdu, GuvenliModdaKapali, Hatali }
+public enum ModulDurumu { Kapali, Calisiyor, OyunIcinDurdu, GuvenliModdaKapali, Uyutuldu, Hatali }
 
 /// <summary>Modülleri ayarlara, oyun durumuna ve güvenli moda göre açıp kapatır. Tek iş parçacığından çağrılır.</summary>
 public sealed class ModulYoneticisi : IDisposable
@@ -11,8 +11,10 @@ public sealed class ModulYoneticisi : IDisposable
     private readonly Action<string> _gunluk;
     private readonly Dictionary<string, IModul> _calisan = [];
     private readonly Dictionary<string, string> _hatalar = [];
+    private readonly Dictionary<string, List<long>> _cokmeler = [];
+    private readonly Dictionary<string, (long Uyanma, int Sayi)> _uyuyan = [];
     private bool _oyunVar;
-    private bool _kapandi;
+    private bool _kapandi, _uygulaniyor, _turGerekli;
 
     public ModulYoneticisi(
         IReadOnlyList<ModulTanimi> tanimlar, AyarDeposu ayarlar, bool guvenliMod, Action<string>? gunluk = null)
@@ -28,6 +30,40 @@ public sealed class ModulYoneticisi : IDisposable
     public bool GuvenliMod { get; }
     public event Action? DurumDegisti;
 
+    private static readonly long CokmePenceresi = (long)TimeSpan.FromMinutes(5).TotalMilliseconds;
+    private static readonly long UykuSuresi = (long)TimeSpan.FromMinutes(1).TotalMilliseconds;
+    private const int EnFazlaCokme = 3, EnFazlaUyku = 3;
+
+    /// <summary>Milisaniye sayacı. Testler değiştirir.</summary>
+    public Func<long> Simdi { get; init; } = () => Environment.TickCount64;
+
+    /// <summary>Çalışırken hata veren modülü tek başına yeniden başlatır. 5 dakikada üçüncü çökmede kapalı bırakır.</summary>
+    /// <returns>Modül çalışıyorduysa true; değilse hatanın sahibi bu modül değildir.</returns>
+    public bool Coktu(string kimlik, Exception hata)
+    {
+        if (!_calisan.ContainsKey(kimlik)) return false;
+        _gunluk($"{kimlik} çöktü: {hata}");
+        var kayit = _cokmeler.TryGetValue(kimlik, out var k) ? k : _cokmeler[kimlik] = [];
+        kayit.RemoveAll(z => Simdi() - z > CokmePenceresi);
+        kayit.Add(Simdi());
+        Durdur(kimlik);
+        if (kayit.Count >= EnFazlaCokme) _hatalar[kimlik] = $"Üst üste {EnFazlaCokme} kez çöktü. {hata.Message}";
+        Uygula();
+        return true;
+    }
+
+    /// <summary>Bütçesini aşan modülü bir dakika uyutur. Üçüncü kez aşan, kullanıcı yeniden açana kadar kapalı kalır.</summary>
+    public void Uyut(string kimlik)
+    {
+        if (!_calisan.ContainsKey(kimlik)) return;
+        var sayi = _uyuyan.GetValueOrDefault(kimlik).Sayi + 1;
+        _gunluk($"{kimlik} CPU bütçesini aştı, uyutuldu ({sayi}).");
+        _uyuyan[kimlik] = (sayi >= EnFazlaUyku ? long.MaxValue : Simdi() + UykuSuresi, sayi);
+        Uygula();
+    }
+
+    private bool Uyuyor(string kimlik) => _uyuyan.TryGetValue(kimlik, out var u) && Simdi() < u.Uyanma;
+
     public bool OyunVar
     {
         get => _oyunVar;
@@ -40,6 +76,8 @@ public sealed class ModulYoneticisi : IDisposable
     public void AcKapat(ModulTanimi t, bool acik)
     {
         _hatalar.Remove(t.Kimlik);
+        _cokmeler.Remove(t.Kimlik);
+        _uyuyan.Remove(t.Kimlik);
         _ayarlar.Degistir(a => a.Moduller[t.Kimlik] = acik);
     }
 
@@ -50,20 +88,33 @@ public sealed class ModulYoneticisi : IDisposable
         : !AcikMi(t) ? ModulDurumu.Kapali
         : GuvenliEngel(t) ? ModulDurumu.GuvenliModdaKapali
         : OyunEngeli(t) ? ModulDurumu.OyunIcinDurdu
+        : Uyuyor(t.Kimlik) ? ModulDurumu.Uyutuldu
         : _hatalar.ContainsKey(t.Kimlik) ? ModulDurumu.Hatali
         : ModulDurumu.Kapali;
 
     public void Uygula()
     {
-        if (_kapandi) return;
+        // Modül açılırken ayar kaydederse bu yöntem iç içe çağrılır; aynı modül iki kez başlamasın diye tur sona bırakılır.
+        _turGerekli = true;
+        if (_uygulaniyor) return;
+        _uygulaniyor = true;
+        try
+        {
+            while (_turGerekli && !_kapandi) { _turGerekli = false; Tur(); }
+        }
+        finally { _uygulaniyor = false; }
+        if (!_kapandi) DurumDegisti?.Invoke();
+    }
+
+    private void Tur()
+    {
         foreach (var t in Tanimlar)
         {
-            var istenen = AcikMi(t) && !GuvenliEngel(t) && !OyunEngeli(t) && !_hatalar.ContainsKey(t.Kimlik);
+            var istenen = AcikMi(t) && !GuvenliEngel(t) && !OyunEngeli(t) && !Uyuyor(t.Kimlik) && !_hatalar.ContainsKey(t.Kimlik);
             var calisiyor = _calisan.ContainsKey(t.Kimlik);
             if (istenen && !calisiyor) Baslat(t);
             else if (!istenen && calisiyor) Durdur(t.Kimlik);
         }
-        DurumDegisti?.Invoke();
     }
 
     public void Dispose()

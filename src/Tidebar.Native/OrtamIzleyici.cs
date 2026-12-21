@@ -1,0 +1,133 @@
+using System.Runtime.InteropServices;
+
+namespace Tidebar.Native;
+
+/// <summary>
+/// Öndeki pencereyi izler: tam ekran mı, hile korumalı bir oyun açık mı. Oyunun sürecine erişmez,
+/// yalnızca Windows'un verdiği süreç adları listesine bakar.
+/// </summary>
+public sealed unsafe partial class OrtamIzleyici : IDisposable
+{
+    private const uint EVENT_SYSTEM_FOREGROUND = 3;
+    private const int SurecTaramaTiki = 3;
+    private static OrtamIzleyici? s_tek;
+
+    private readonly Func<IReadOnlySet<string>> _oyunlar;
+    private readonly nint _kanca;
+    private int _tik;
+
+    /// <summary>Oluşturan iş parçacığının ileti döngüsü olmalıdır.</summary>
+    public OrtamIzleyici(Func<IReadOnlySet<string>> oyunlar)
+    {
+        _oyunlar = oyunlar;
+        s_tek = this;
+        _kanca = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, 0, &OnPencereDegisti, 0, 0, 0);
+    }
+
+    /// <summary>Üstünde tam ekran pencere olan monitör, yoksa 0.</summary>
+    public nint TamEkran { get; private set; }
+
+    public bool OyunVar { get; private set; }
+
+    public event Action? Degisti;
+
+    /// <summary>Öndeki pencere değişti veya 2 saniyelik denetim yapıldı.</summary>
+    public event Action? Tiklandi;
+
+    /// <summary>2 saniyede bir çağrılır: aynı pencerenin sonradan tam ekran olmasını ve oyunun açılıp kapanmasını yakalar.</summary>
+    public void Tik()
+    {
+        Bak(surecleriTara: _tik++ % SurecTaramaTiki == 0);
+        Tiklandi?.Invoke();
+    }
+
+    public void Dispose()
+    {
+        UnhookWinEvent(_kanca);
+        if (s_tek == this) s_tek = null;
+    }
+
+    private void Bak(bool surecleriTara)
+    {
+        var tamEkran = TamEkranMonitoru();
+        var oyun = surecleriTara ? OyunCalisiyor(_oyunlar()) : OyunVar;
+        if (tamEkran == TamEkran && oyun == OyunVar) return;
+        (TamEkran, OyunVar) = (tamEkran, oyun);
+        Degisti?.Invoke();
+    }
+
+    [UnmanagedCallersOnly]
+    private static void OnPencereDegisti(nint kanca, uint olay, nint pencere, int nesne, int cocuk, uint ip, uint zaman)
+    {
+        if (s_tek is not { } ben) return;
+        ben.Bak(surecleriTara: true);
+        ben.Tiklandi?.Invoke();
+    }
+
+    private static nint TamEkranMonitoru()
+    {
+        var p = GetForegroundWindow();
+        if (p == 0 || p == GetShellWindow() || IsZoomed(p) && !Kenarliksiz(p)) return 0;
+        GetWindowThreadProcessId(p, out var pid);
+        if (pid == Environment.ProcessId) return 0;
+        var ad = stackalloc char[64];
+        var sinif = new string(ad, 0, GetClassNameW(p, ad, 64));
+        if (sinif is "WorkerW" or "Progman" or "XamlExplorerHostIslandWindow" or "Windows.UI.Core.CoreWindow") return 0;
+        if (!GetWindowRect(p, out var r)) return 0;
+        var monitor = Ekran.PencereninEkrani(p);
+        foreach (var e in Ekran.Hepsi())
+            if (e.Tutamac == monitor && r.Sol <= e.Alan.Sol && r.Ust <= e.Alan.Ust && r.Sag >= e.Alan.Sag && r.Alt >= e.Alan.Alt)
+                return monitor;
+        return 0;
+    }
+
+    private static bool Kenarliksiz(nint p) => (GetWindowLongPtrW(p, -16) & 0x00C00000) == 0;
+
+    /// <summary>Süreç listesinin anlık görüntüsünden yalnızca adlara bakar, hiçbir süreci açmaz.</summary>
+    public static bool OyunCalisiyor(IReadOnlySet<string> adlar) => SurecBul((_, ad) => adlar.Contains(ad)) is not null;
+
+    public static string? SurecAdi(uint aranan) => SurecBul((pid, _) => pid == aranan);
+
+    private static string? SurecBul(Func<uint, string, bool> kosul)
+    {
+        var goruntu = CreateToolhelp32Snapshot(2, 0);
+        if (goruntu == -1) return null;
+        try
+        {
+            var g = new PROCESSENTRY32W { dwSize = (uint)sizeof(PROCESSENTRY32W) };
+            for (var devam = Process32FirstW(goruntu, &g); devam != 0; devam = Process32NextW(goruntu, &g))
+            {
+                var ad = Path.GetFileNameWithoutExtension(new string(g.szExeFile));
+                if (kosul(g.th32ProcessID, ad)) return ad;
+            }
+            return null;
+        }
+        finally { CloseHandle(goruntu); }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PROCESSENTRY32W
+    {
+        public uint dwSize, cntUsage, th32ProcessID;
+        public nint th32DefaultHeapID;
+        public uint th32ModuleID, cntThreads, th32ParentProcessID;
+        public int pcPriClassBase;
+        public uint dwFlags;
+        public fixed char szExeFile[260];
+    }
+
+    [LibraryImport("user32.dll")] private static partial nint GetForegroundWindow();
+    [LibraryImport("user32.dll")] private static partial nint GetShellWindow();
+    [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool IsZoomed(nint p);
+    [LibraryImport("user32.dll")] private static partial nint GetWindowLongPtrW(nint p, int dizin);
+    [LibraryImport("user32.dll")] private static partial uint GetWindowThreadProcessId(nint p, out uint pid);
+    [LibraryImport("user32.dll")] private static partial int GetClassNameW(nint p, char* ad, int boy);
+    [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool GetWindowRect(nint p, out Dikdortgen r);
+    [LibraryImport("user32.dll")]
+    private static partial nint SetWinEventHook(uint ilk, uint son, nint modul, delegate* unmanaged<nint, uint, nint, int, int, uint, uint, void> islem, uint pid, uint tid, uint bayrak);
+    [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool UnhookWinEvent(nint kanca);
+    [LibraryImport("kernel32.dll")] private static partial nint CreateToolhelp32Snapshot(uint bayrak, uint pid);
+    [LibraryImport("kernel32.dll")] private static partial int Process32FirstW(nint goruntu, PROCESSENTRY32W* g);
+    [LibraryImport("kernel32.dll")] private static partial int Process32NextW(nint goruntu, PROCESSENTRY32W* g);
+    [LibraryImport("kernel32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool CloseHandle(nint t);
+}

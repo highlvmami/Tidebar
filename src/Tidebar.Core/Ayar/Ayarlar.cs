@@ -1,5 +1,13 @@
 namespace Tidebar.Core.Ayar;
 
+public enum DockGizlenme
+{
+    /// <summary>Öndeki pencere dock'un üstüne gelince gizlenir.</summary>
+    Akilli,
+    HerZaman,
+    Kapali,
+}
+
 public sealed class Ayarlar
 {
     public const int GuncelSema = 1;
@@ -8,4 +16,20 @@ public sealed class Ayarlar
 
     /// <summary>Modül kimliği → açık mı. Listede olmayan modül kendi varsayılanını kullanır.</summary>
     public Dictionary<string, bool> Moduller { get; set; } = [];
+
+    /// <summary>Ada ve dock bütün ekranlarda mı görünsün, yoksa yalnızca ana ekranda mı.</summary>
+    public bool TumEkranlar { get; set; }
+
+    /// <summary>Windows'un kendi ayarına ek olarak hareketleri kapatır.</summary>
+    public bool HareketAzalt { get; set; }
+
+    /// <summary>Kullanıcının eklediği hile korumalı oyunların süreç adları.</summary>
+    public List<string> EkOyunlar { get; set; } = [];
+
+    public DockGizlenme DockGizlenme { get; set; }
+
+    /// <summary>null: henüz kurulmadı, ilk açılışta görev çubuğundaki sabitlerden doldurulur.</summary>
+    public List<SabitUygulama>? DockSabitleri { get; set; }
+
+    public List<string> AdaSekmeSirasi { get; set; } = [];
 }

@@ -29,7 +29,7 @@
     </Window.Resources>
     <DockPanel Margin="24,20">
         <Grid DockPanel.Dock="Bottom" Margin="0,14,0,0">
-            <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" VerticalAlignment="Center" HorizontalAlignment="Left" MouseLeftButtonDown="Surum_Tiklandi" />
             <Button Content="Tidebar'ı kapat" Style="{StaticResource Dugme}" HorizontalAlignment="Right" Click="Kapat_Click" />
         </Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -54,6 +54,45 @@
                         <TextBlock Text="Acil çıkış: Ctrl+Alt+Shift+Q" />
                         <TextBlock Text="Tidebar'ı hemen kapatır ve görev çubuğunu geri getirir. Arayüz donsa bile çalışır." Style="{StaticResource Alt}" />
                     </StackPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <DockPanel>
+                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding TumEkranlar}" AutomationProperties.Name="Bütün ekranlarda göster" />
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Bütün ekranlarda göster" />
+                            <TextBlock Text="Kapalıyken ada ve dock yalnızca ana ekranda durur." Style="{StaticResource Alt}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <DockPanel>
+                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding HareketAzalt}" AutomationProperties.Name="Hareketi azalt" />
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Hareketi azalt" />
+                            <TextBlock Text="Animasyonları kapatır. Windows'ta animasyonlar kapalıysa zaten uygulanır." Style="{StaticResource Alt}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
+                        <TextBlock Text="Oyun koruması" />
+                        <TextBlock Text="Valorant, CS2, Fortnite gibi hile korumalı bir oyun açılınca riskli modüller kapanır. Listede olmayan oyunların adını virgülle ayırarak yaz (örnek: oyun.exe)." Style="{StaticResource Alt}" />
+                        <TextBox Text="{Binding EkOyunlar, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Ek oyunlar" Margin="0,10,0,0" Padding="8,6"
+                                 Background="{StaticResource Zemin}" Foreground="{StaticResource Metin}" CaretBrush="{StaticResource Metin}" BorderBrush="{StaticResource Kenar}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <DockPanel>
+                        <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding DockGizlenme}" Width="170" VerticalAlignment="Center" AutomationProperties.Name="Dock ne zaman gizlensin">
+                            <ComboBoxItem Content="Üstüne pencere gelince" />
+                            <ComboBoxItem Content="Her zaman" />
+                            <ComboBoxItem Content="Hiçbir zaman" />
+                        </ComboBox>
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Dock ne zaman gizlensin" />
+                            <TextBlock Text="Gizliyken imleci ekranın alt kenarına götürünce geri gelir." Style="{StaticResource Alt}" />
+                        </StackPanel>
+                    </DockPanel>
                 </Border>
                 <TextBlock Text="Modüller" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
                 <ItemsControl ItemsSource="{Binding Moduller}" Focusable="False">

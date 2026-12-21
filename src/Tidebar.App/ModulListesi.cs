@@ -1,14 +1,18 @@
 using Tidebar.App.Moduller;
+using Tidebar.App.Ortam;
 using Tidebar.Core.Modul;
 
 namespace Tidebar.App;
 
 internal static class ModulListesi
 {
-    public static IReadOnlyList<ModulTanimi> Olustur(BekciBaglantisi bekci) =>
+    public static IReadOnlyList<ModulTanimi> Olustur(Baglam baglam) =>
     [
+        new("ada", "Dinamik ada",
+            "Ekranın üstünde duran hap. Üstüne gelince sekmeli karta dönüşür.",
+            VarsayilanAcik: true, ModulEtiketi.Yok, () => new AdaModulu(baglam)),
         new("gorev-cubugu", "Görev çubuğunu gizle",
             "Windows görev çubuğunu gizler. Tidebar kapanınca kendiliğinden geri gelir.",
-            VarsayilanAcik: false, ModulEtiketi.Yok, () => new GorevCubuguModulu(bekci)),
+            VarsayilanAcik: false, ModulEtiketi.OyundaKapan, () => new GorevCubuguModulu(baglam.Bekci)),
     ];
 }

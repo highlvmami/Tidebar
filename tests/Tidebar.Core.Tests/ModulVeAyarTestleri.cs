@@ -59,6 +59,61 @@ public sealed class ModulVeAyarTestleri : IDisposable
     }
 
     [Fact]
+    public void Acilirken_ayar_kaydeden_modul_iki_kez_baslamaz()
+    {
+        var depo = new AyarDeposu(AyarYolu);
+        var sayi = 0;
+        var t = new ModulTanimi("a", "a", "", true, ModulEtiketi.Yok, () => new KaydedenModul(() => { sayi++; depo.Degistir(a => a.EkOyunlar.Add("x")); }));
+        using var y = new ModulYoneticisi([t], depo, false);
+        y.Uygula();
+        Assert.Equal(1, sayi);
+        Assert.Equal(ModulDurumu.Calisiyor, y.Durum(t));
+    }
+
+    private sealed class KaydedenModul(Action baslat) : IModul
+    {
+        public void Baslat() => baslat();
+        public void Durdur() { }
+    }
+
+    [Fact]
+    public void Coken_modul_tek_basina_yeniden_baslar_ucuncude_kapali_kalir()
+    {
+        var m = new SahteModul();
+        var saglam = new SahteModul();
+        var t = Tanim("a", m);
+        using var y = new ModulYoneticisi([t, Tanim("b", saglam)], new AyarDeposu(AyarYolu), false);
+        y.Uygula();
+        y.Coktu("a", new InvalidOperationException());
+        y.Coktu("a", new InvalidOperationException());
+        Assert.Equal(3, m.Baslama);
+        y.Coktu("a", new InvalidOperationException());
+        Assert.Equal(ModulDurumu.Hatali, y.Durum(t));
+        Assert.Equal(1, saglam.Baslama);
+        Assert.False(y.Coktu("a", new InvalidOperationException()));
+    }
+
+    [Fact]
+    public void Butceyi_asan_modul_uyutulur_sure_dolunca_uyanir()
+    {
+        var olcer = new ModulOlcer();
+        olcer.Ekle("a", 7000);
+        olcer.Ekle("b", 100);
+        Assert.Equal(["a"], olcer.DonemiKapat(TimeSpan.FromSeconds(30)));
+
+        long simdi = 0;
+        var m = new SahteModul();
+        var t = Tanim("a", m);
+        using var y = new ModulYoneticisi([t], new AyarDeposu(AyarYolu), false) { Simdi = () => simdi };
+        y.Uygula();
+        y.Uyut("a");
+        Assert.Equal(ModulDurumu.Uyutuldu, y.Durum(t));
+        simdi = 61_000;
+        y.Uygula();
+        Assert.Equal(ModulDurumu.Calisiyor, y.Durum(t));
+    }
+
+    [Fact]
     public void Guvenli_modda_moduller_calismaz()
     {
         var m = new SahteModul();

@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Tidebar.Core\Tidebar.Core.csproj" />
     <ProjectReference Include="..\Tidebar.Native\Tidebar.Native.csproj" />
+    <ProjectReference Include="..\Tidebar.Render\Tidebar.Render.csproj" />
     <!-- Kod için değil: bekçinin çalıştırılabilir dosyası uygulamanın yanına kopyalansın. -->
     <ProjectReference Include="..\Tidebar.Bekci\Tidebar.Bekci.csproj" />
   </ItemGroup>
