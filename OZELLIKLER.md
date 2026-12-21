@@ -12,10 +12,10 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | H01 | Modül aç/kapat | yapıldı | 1.2 |
 | H03 | Windows ile başlama | yapıldı | 1.2. Oturum açılışında henüz denenmedi |
 | P05 | Üst üste iki çökmede güvenli mod | yapıldı | 1.2. İkinci çökmede güvenli mod, dördüncüde yeniden başlatma durur |
-| P01 | 60/120/144 Hz'e uyan animasyon motoru | bekliyor | 1.3 |
+| P01 | 60/120/144 Hz'e uyan animasyon motoru | yapıldı | 1.3. 60 Hz'de denendi; 120/144 Hz yalnızca hesap testiyle doğrulandı, ekranda denenmedi |
 | P02 | Kare süresini gösteren gizli geliştirici ekranı | bekliyor | 1.3 |
-| G01 | Cam/bulanık efekt | bekliyor | 1.3, Windows 10'da düz yarı saydam görünüm |
-| G05 | Yumuşak animasyonlar | bekliyor | 1.3 |
+| G01 | Cam/bulanık efekt | yapıldı | 1.3. Windows 11'de denendi. Windows 10'da düz yarı saydam görünüm, denenmedi |
+| G05 | Yumuşak animasyonlar | yapıldı | 1.3 |
 | P07 | Farklı DPI'lı monitörlerde keskin görüntü | bekliyor | 1.3 |
 | H04 | Çoklu monitör | bekliyor | 1.3 |
 |  | Boş dinamik ada ve sekme yapısı | bekliyor | 1.4 |

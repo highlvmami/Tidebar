@@ -4,6 +4,7 @@
     <Project Path="src/Tidebar.Bekci/Tidebar.Bekci.csproj" />
     <Project Path="src/Tidebar.Core/Tidebar.Core.csproj" />
     <Project Path="src/Tidebar.Native/Tidebar.Native.csproj" />
+    <Project Path="src/Tidebar.Render/Tidebar.Render.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Tidebar.Core.Tests/Tidebar.Core.Tests.csproj" />
