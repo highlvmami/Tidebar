@@ -15,7 +15,7 @@
 
 **Tidebar**, Windows için bir masaüstü arayüzü: üstte dinamik ada, altta imleç yaklaşınca büyüyen dock, solda ve sağda açılır paneller. Windows'un kabuğunu değiştirmez, üstünde ayrı bir katman olarak çalışır.
 
-> Proje daha yolun başında. Şu an yalnızca iskelet var: ada, dock ve paneller henüz yazılmadı, indirilecek bir sürüm de yok. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
+> Proje daha yolun başında. Şu an ayarlar penceresi, görev çubuğunu gizleme ve acil çıkış çalışıyor. Ada, dock ve paneller henüz yazılmadı, indirilecek bir sürüm de yok. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
 
 ## Planlananlar
 
@@ -47,11 +47,13 @@ dotnet run --project src/Tidebar.App
 
 ## Kısayollar ve acil çıkış
 
-| Kısayol | İş | Durum |
-|---|---|---|
-| `Ctrl+Alt+Shift+Q` | Acil çıkış: Tidebar'ı kapatır, görev çubuğunu geri getirir | Sıradaki adım |
+| Kısayol | İş |
+|---|---|
+| `Ctrl+Alt+Shift+Q` | Acil çıkış: Tidebar'ı kapatır, görev çubuğunu geri getirir |
 
-Tidebar şu an görev çubuğuna dokunmuyor. Gizleme özelliği, acil çıkış ve ayrı bir bekçi süreç hazır olmadan eklenmeyecek.
+Acil çıkışı arayüzden ayrı bir bekçi süreç dinler, bu yüzden arayüz donsa bile çalışır. Tidebar çökerse bekçi görev çubuğunu kendiliğinden geri getirir. Kısayolu başka bir uygulama almışsa Tidebar görev çubuğunu hiç gizlemez.
+
+Tidebar açıkken bir kez daha çalıştırırsan ayarlar penceresi açılır.
 
 ## Gizlilik
 

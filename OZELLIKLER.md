@@ -8,10 +8,10 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |---|---|---|---|
 | R01 | GitHub reposu, MIT lisansı, README, CHANGELOG | yapıldı | 1.1 |
 | R02 | GitHub Actions ile derleme, test ve sürüm paketi | bekliyor | Derleme ve test 1.1, sürüm paketi 1.6 |
-| H05 | Acil çıkış (Ctrl+Alt+Shift+Q) ve bekçi süreç | bekliyor | 1.2 |
-| H01 | Modül aç/kapat | bekliyor | 1.2 |
-| H03 | Windows ile başlama | bekliyor | 1.2 |
-| P05 | Üst üste iki çökmede güvenli mod | bekliyor | 1.2 |
+| H05 | Acil çıkış (Ctrl+Alt+Shift+Q) ve bekçi süreç | yapıldı | 1.2. Çökme, donma ve bekçinin kapanması gerçek görev çubuğunda denendi |
+| H01 | Modül aç/kapat | yapıldı | 1.2 |
+| H03 | Windows ile başlama | yapıldı | 1.2. Oturum açılışında henüz denenmedi |
+| P05 | Üst üste iki çökmede güvenli mod | yapıldı | 1.2. İkinci çökmede güvenli mod, dördüncüde yeniden başlatma durur |
 | P01 | 60/120/144 Hz'e uyan animasyon motoru | bekliyor | 1.3 |
 | P02 | Kare süresini gösteren gizli geliştirici ekranı | bekliyor | 1.3 |
 | G01 | Cam/bulanık efekt | bekliyor | 1.3, Windows 10'da düz yarı saydam görünüm |

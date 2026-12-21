@@ -6,4 +6,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
-- Projenin ilk iskeleti: açılan küçük bir pencere uygulamanın adını ve sürümünü gösterir. Ada, dock ve paneller henüz yok.
+- Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.
+- Bekçi süreç: Tidebar çökerse veya donarsa görev çubuğunu geri getirir, Tidebar'ı yeniden açar.
+- Güvenli mod: Tidebar üst üste iki kez çökerse modüller kapalı açılır.
+- Ayarlar penceresi: modülleri tek tek açıp kapatma, Windows ile başlatma ve görev çubuğunu gizleme.

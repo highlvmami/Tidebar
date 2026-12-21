@@ -1,0 +1,80 @@
+<Window x:Class="Tidebar.App.Pencereler.AyarPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tidebar ayarları" Width="560" Height="620" MinWidth="460" MinHeight="420"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Zemin}" Foreground="{StaticResource Metin}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Gorunurluk" />
+        <Style x:Key="KartStili" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Kart}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18,14" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="Alt" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource SolukMetin}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,3,0,0" />
+        </Style>
+        <Style x:Key="DurumYazisi" TargetType="TextBlock" BasedOn="{StaticResource Alt}">
+            <Setter Property="Foreground" Value="{StaticResource Uyari}" />
+            <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="24,20">
+        <Grid DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" VerticalAlignment="Center" />
+            <Button Content="Tidebar'ı kapat" Style="{StaticResource Dugme}" HorizontalAlignment="Right" Click="Kapat_Click" />
+        </Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource KartStili}" BorderBrush="{StaticResource Uyari}" BorderThickness="1"
+                        Visibility="{Binding GuvenliMod, Mode=OneWay, Converter={StaticResource Gorunurluk}}">
+                    <TextBlock TextWrapping="Wrap" Text="Tidebar üst üste çöktüğü için güvenli modda açıldı. Son açtığın modülü kapatıp Tidebar'ı yeniden başlat." />
+                </Border>
+                <TextBlock Text="Genel" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <Border Style="{StaticResource KartStili}">
+                    <DockPanel>
+                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding WindowsIleBasla}"
+                                  AutomationProperties.Name="Windows ile başlat" />
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Windows ile başlat" />
+                            <TextBlock Text="Oturum açınca Tidebar kendiliğinden gelir." Style="{StaticResource Alt}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
+                        <TextBlock Text="Acil çıkış: Ctrl+Alt+Shift+Q" />
+                        <TextBlock Text="Tidebar'ı hemen kapatır ve görev çubuğunu geri getirir. Arayüz donsa bile çalışır." Style="{StaticResource Alt}" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="Modüller" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
+                <ItemsControl ItemsSource="{Binding Moduller}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource KartStili}">
+                                <DockPanel>
+                                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding Acik}"
+                                              AutomationProperties.Name="{Binding Ad, Mode=OneWay}"
+                                              AutomationProperties.HelpText="{Binding Aciklama, Mode=OneWay}" />
+                                    <StackPanel Margin="0,0,16,0">
+                                        <TextBlock Text="{Binding Ad, Mode=OneWay}" />
+                                        <TextBlock Text="{Binding Aciklama, Mode=OneWay}" Style="{StaticResource Alt}" />
+                                        <TextBlock Text="{Binding Durum, Mode=OneWay}" Style="{StaticResource DurumYazisi}" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
