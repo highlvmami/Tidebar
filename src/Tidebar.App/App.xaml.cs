@@ -3,6 +3,7 @@ using System.Windows.Threading;
 using Tidebar.App.Ortam;
 using Tidebar.App.Pencereler;
 using Tidebar.Core;
+using Tidebar.Core.Api;
 using Tidebar.Core.Ayar;
 using Tidebar.Core.Bekci;
 using Tidebar.Core.Modul;
@@ -22,6 +23,8 @@ public partial class App : Application
     private static readonly TimeSpan ButceDonemi = TimeSpan.FromSeconds(30);
     private readonly ModulOlcer _olcer = new();
     private DispatcherTimer? _butce;
+    private readonly EslesmeDefteri _defter = new(Yollar.Varsayilan.ApiEslesmeleri);
+    private ApiSunucusu? _api;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -50,6 +53,9 @@ public partial class App : Application
         _baglam.Izleyici.Degisti += () => _moduller.OyunVar = _baglam.Izleyici.OyunVar;
         _baglam.Izleyici.Tik();
 
+        _api = new ApiSunucusu(_defter, _gunluk, istek => Dispatcher.InvokeAsync(() => ApiCalistir(istek)).Task) { Acik = depo.Simdiki.YerelApi };
+        depo.Degisti += () => _api.Acik = depo.Simdiki.YerelApi;
+
         DispatcherUnhandledException += HataYakala;
         AnimasyonMotoru.SureOlculdu += _olcer.Ekle;
         _butce = new DispatcherTimer(ButceDonemi, DispatcherPriority.Background, (_, _) => ButceyiDenetle(), Dispatcher);
@@ -61,10 +67,30 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _api?.Dispose();
         _moduller?.Dispose();
         _baglam?.Dispose();
         _bekci?.Dispose();
         base.OnExit(e);
+    }
+
+    private ApiYaniti ApiCalistir(ApiIstegi istek)
+    {
+        switch (istek.Komut)
+        {
+            case ApiProtokolu.Ada:
+                var metin = ApiProtokolu.Temizle(istek.Metin ?? "");
+                if (metin.Length == 0) return new(false, "Gösterilecek metin yok.");
+                return _baglam!.AdadaGoster(metin) ? new(true, "") : new(false, "Ada kapalı.");
+            case ApiProtokolu.Durum:
+                var calisan = _moduller!.Tanimlar.Where(t => _moduller.Durum(t) == ModulDurumu.Calisiyor).Select(t => t.Ad);
+                return new(true, $"Tidebar {UygulamaBilgisi.Surum}, çalışan modüller: {string.Join(", ", calisan)}");
+            case ApiProtokolu.AyarlariAc:
+                AyarlariGoster();
+                return new(true, "");
+            default:
+                return new(false, "Bilinmeyen komut.");
+        }
     }
 
     /// <summary>Hatanın geldiği modülü bulup yalnızca onu yeniden başlatır. Sahibi belli değilse uygulama çöker, bekçi devralır.</summary>
@@ -85,7 +111,7 @@ public partial class App : Application
     {
         if (_ayarPenceresi is null)
         {
-            _ayarPenceresi = new AyarPenceresi(new AyarModeli(_moduller!, _baglam!));
+            _ayarPenceresi = new AyarPenceresi(new AyarModeli(_moduller!, _baglam!, _defter));
             _ayarPenceresi.Closed += (_, _) => _ayarPenceresi = null;
             _ayarPenceresi.Show();
         }

@@ -11,7 +11,8 @@
     <ProjectReference Include="..\Tidebar.Core\Tidebar.Core.csproj" />
     <ProjectReference Include="..\Tidebar.Native\Tidebar.Native.csproj" />
     <ProjectReference Include="..\Tidebar.Render\Tidebar.Render.csproj" />
-    <!-- Kod için değil: bekçinin çalıştırılabilir dosyası uygulamanın yanına kopyalansın. -->
+    <!-- Kod için değil: bekçi ve komut satırı aracı uygulamanın yanına kopyalansın. -->
     <ProjectReference Include="..\Tidebar.Bekci\Tidebar.Bekci.csproj" />
+    <ProjectReference Include="..\Tidebar.Cli\Tidebar.Cli.csproj" />
   </ItemGroup>
 </Project>

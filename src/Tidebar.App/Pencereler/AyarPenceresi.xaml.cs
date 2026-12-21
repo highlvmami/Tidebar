@@ -26,5 +26,17 @@ public partial class AyarPenceresi : Window
         if (e.ClickCount == 5) KareEkrani.AcKapat();
     }
 
+    private AyarModeli Model => (AyarModeli)DataContext;
+
+    private void KodUret_Click(object sender, RoutedEventArgs e) => Model.KodUret();
+
+    private void EslesmeleriKaldir_Click(object sender, RoutedEventArgs e) => Model.EslesmeleriKaldir();
+
+    private void GecmiseDon_Click(object sender, RoutedEventArgs e)
+    {
+        if (Model.SeciliGecmis is not null && !Model.GecmiseDon())
+            MessageBox.Show(this, "Bu kayıt okunamadı, ayarların değişmedi.", "Tidebar", MessageBoxButton.OK, MessageBoxImage.Warning);
+    }
+
     private void Kapat_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
 }

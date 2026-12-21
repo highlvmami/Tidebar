@@ -16,3 +16,5 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Hareketi azalt ve bütün ekranlarda göster ayarları.
 - Hata veren modül tek başına yeniden başlar, çok CPU kullanan modül uyutulur.
 - Dock: sabit ve açık uygulamalar altta durur, imleç yaklaşınca ikonlar büyür, üstüne pencere gelince gizlenir. Sağ tıkla uygulama sabitleyebilir, pencerelerini kapatabilirsin.
+- Komut satırı: ayarlardan yerel API'yi açıp bir kez eşleştirince `tidebar ada "merhaba"` adada ileti gösterir. Varsayılan olarak kapalıdır.
+- Ayar geçmişi: ayarları son 20 hâlinden birine döndürebilirsin.

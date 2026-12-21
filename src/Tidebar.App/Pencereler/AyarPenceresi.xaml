@@ -113,6 +113,36 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <TextBlock Text="Gelişmiş" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding YerelApi}" AutomationProperties.Name="Yerel API ve komut satırı" />
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="Yerel API ve komut satırı" />
+                                <TextBlock Text="Bu bilgisayardaki araçlar tidebar komutuyla adaya ileti gönderebilir. Ağa açılmaz, her araç bir kez eşleştirilir." Style="{StaticResource Alt}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <StackPanel Visibility="{Binding YerelApi, Mode=OneWay, Converter={StaticResource Gorunurluk}}">
+                            <TextBlock Text="{Binding EslesmeSayisi, Mode=OneWay}" Style="{StaticResource Alt}" />
+                            <TextBlock Text="{Binding EslesmeYazisi, Mode=OneWay}" Style="{StaticResource DurumYazisi}" />
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button Content="Eşleştirme kodu al" Style="{StaticResource Dugme}" Click="KodUret_Click" Margin="0,0,8,0" />
+                                <Button Content="Eşleşmeleri kaldır" Style="{StaticResource Dugme}" Click="EslesmeleriKaldir_Click" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
+                        <TextBlock Text="Ayar geçmişi" />
+                        <TextBlock Text="Son 20 ayar değişikliği saklanır. Bir zamanı seçersen ayarlar o andaki hâline döner, bunu da geri alabilirsin." Style="{StaticResource Alt}" />
+                        <DockPanel Margin="0,10,0,0">
+                            <Button DockPanel.Dock="Right" Content="Bu hâle dön" Style="{StaticResource Dugme}" Click="GecmiseDon_Click" Margin="8,0,0,0" />
+                            <ComboBox ItemsSource="{Binding Gecmis, Mode=OneWay}" SelectedItem="{Binding SeciliGecmis}" ItemStringFormat="d MMMM yyyy HH:mm:ss" Language="tr-TR" VerticalContentAlignment="Center" AutomationProperties.Name="Ayar geçmişi" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </ScrollViewer>
     </DockPanel>

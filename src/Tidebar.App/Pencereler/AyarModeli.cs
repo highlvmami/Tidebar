@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Tidebar.App.Ortam;
 using Tidebar.Core;
+using Tidebar.Core.Api;
 using Tidebar.Core.Ayar;
 using Tidebar.Core.Modul;
 using Tidebar.Native;
@@ -42,12 +43,16 @@ public sealed class AyarModeli : Bildiren, IDisposable
     private readonly ModulYoneticisi _yonetici;
     private readonly AyarDeposu _depo;
 
-    public AyarModeli(ModulYoneticisi yonetici, Baglam baglam)
+    private readonly EslesmeDefteri _defter;
+
+    public AyarModeli(ModulYoneticisi yonetici, Baglam baglam, EslesmeDefteri defter)
     {
+        _defter = defter;
         _depo = baglam.Ayarlar;
         _yonetici = yonetici;
         Moduller = [.. yonetici.Tanimlar.Select(t => new ModulSatiri(yonetici, t))];
         yonetici.DurumDegisti += Yenile;
+        _depo.Degisti += AyarDegisti;
     }
 
     public IReadOnlyList<ModulSatiri> Moduller { get; }
@@ -88,7 +93,47 @@ public sealed class AyarModeli : Bildiren, IDisposable
         }
     }
 
-    public void Dispose() => _yonetici.DurumDegisti -= Yenile;
+    public bool YerelApi
+    {
+        get => _depo.Simdiki.YerelApi;
+        set
+        {
+            _depo.Degistir(a => a.YerelApi = value);
+            if (!value) EslesmeYazisi = "";
+            Bildir("");
+        }
+    }
+
+    public string EslesmeYazisi { get; private set; } = "";
+
+    public string EslesmeSayisi => _defter.Sayi == 0 ? "Eşleşmiş araç yok." : $"{_defter.Sayi} eşleşme var.";
+
+    public void KodUret()
+    {
+        EslesmeYazisi = $"Beş dakika içinde çalıştır:  tidebar eslestir {_defter.KodUret()}";
+        Bildir("");
+    }
+
+    public void EslesmeleriKaldir()
+    {
+        _defter.HepsiniKaldir();
+        EslesmeYazisi = "";
+        Bildir("");
+    }
+
+    public IReadOnlyList<DateTime> Gecmis => _depo.Gecmis();
+
+    public DateTime? SeciliGecmis { get; set; }
+
+    public bool GecmiseDon() => SeciliGecmis is { } z && _depo.GeriDon(z);
+
+    public void Dispose()
+    {
+        _yonetici.DurumDegisti -= Yenile;
+        _depo.Degisti -= AyarDegisti;
+    }
+
+    private void AyarDegisti() => Bildir("");
 
     private void Yenile() { foreach (var m in Moduller) m.Yenile(); }
 }

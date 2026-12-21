@@ -18,11 +18,16 @@ public sealed class AyarDeposu
     /// <summary>n. öğe, n+1 numaralı şemayı n+2'ye taşır.</summary>
     private static readonly Action<JsonObject>[] Tasimalar = [];
 
-    private readonly string _yol;
+    private const int EnFazlaGecmis = 20;
+    private const string GecmisBicimi = "yyyyMMdd-HHmmss-fff";
 
-    public AyarDeposu(string yol)
+    private readonly string _yol;
+    private readonly string _gecmis;
+
+    public AyarDeposu(string yol, string? gecmis = null)
     {
         _yol = yol;
+        _gecmis = gecmis ?? Path.Combine(Path.GetDirectoryName(yol)!, "gecmis");
         Simdiki = Yukle();
     }
 
@@ -35,9 +40,44 @@ public sealed class AyarDeposu
 
     public void Degistir(Action<Ayarlar> degisiklik)
     {
+        var eski = Metin();
         degisiklik(Simdiki);
-        Dosya.AtomikYaz(_yol, JsonSerializer.Serialize(Simdiki, Secenekler));
+        var yeni = Metin();
+        if (yeni != eski && File.Exists(_yol)) GecmiseEkle(eski);
+        Dosya.AtomikYaz(_yol, yeni);
         Degisti?.Invoke();
+    }
+
+    /// <summary>Eski ayar hâlleri, yeniden eskiye.</summary>
+    public IReadOnlyList<DateTime> Gecmis() =>
+        !Directory.Exists(_gecmis) ? [] :
+        [.. Directory.EnumerateFiles(_gecmis, "*.json")
+            .Select(d => DateTime.TryParseExact(Path.GetFileNameWithoutExtension(d), GecmisBicimi, null, default, out var z) ? z : default)
+            .Where(z => z != default).OrderDescending()];
+
+    /// <summary>Eski bir hâle döner. Şimdiki hâl de geçmişe eklenir, yani bu işlem de geri alınabilir.</summary>
+    public bool GeriDon(DateTime zaman)
+    {
+        Ayarlar? eski;
+        try { eski = Coz(File.ReadAllText(GecmisDosyasi(zaman))); }
+        catch (Exception h) when (CozmeHatasi(h) || h is IOException) { return false; }
+        GecmiseEkle(Metin());
+        Simdiki = eski;
+        Dosya.AtomikYaz(_yol, Metin());
+        Degisti?.Invoke();
+        return true;
+    }
+
+    private string Metin() => JsonSerializer.Serialize(Simdiki, Secenekler);
+
+    private string GecmisDosyasi(DateTime zaman) => Path.Combine(_gecmis, zaman.ToString(GecmisBicimi) + ".json");
+
+    private void GecmiseEkle(string metin)
+    {
+        var zaman = DateTime.Now;
+        while (File.Exists(GecmisDosyasi(zaman))) zaman = zaman.AddMilliseconds(1);
+        Dosya.AtomikYaz(GecmisDosyasi(zaman), metin);
+        foreach (var fazla in Gecmis().Skip(EnFazlaGecmis)) File.Delete(GecmisDosyasi(fazla));
     }
 
     private Ayarlar Yukle()
@@ -45,21 +85,27 @@ public sealed class AyarDeposu
         if (!File.Exists(_yol)) return new Ayarlar();
         try
         {
-            var kok = JsonNode.Parse(File.ReadAllText(_yol)) as JsonObject
-                ?? throw new JsonException("Ayar dosyası bir nesne değil.");
-            var sema = kok[nameof(Ayarlar.SemaSurumu)]?.GetValue<int>() ?? 1;
-            for (; sema < Ayarlar.GuncelSema; sema++)
-            {
-                Tasimalar[sema - 1](kok);
-                kok[nameof(Ayarlar.SemaSurumu)] = sema + 1;
-            }
-            return kok.Deserialize<Ayarlar>(Secenekler) ?? new Ayarlar();
+            return Coz(File.ReadAllText(_yol));
         }
-        catch (Exception h) when (h is JsonException or InvalidOperationException or FormatException)
+        catch (Exception h) when (CozmeHatasi(h))
         {
             BozukYedek = $"{_yol}.bozuk-{DateTime.Now:yyyyMMdd-HHmmss}";
             File.Copy(_yol, BozukYedek, overwrite: true);
             return new Ayarlar();
         }
+    }
+
+    private static bool CozmeHatasi(Exception h) => h is JsonException or InvalidOperationException or FormatException;
+
+    private static Ayarlar Coz(string metin)
+    {
+        var kok = JsonNode.Parse(metin) as JsonObject ?? throw new JsonException("Ayar dosyası bir nesne değil.");
+        var sema = kok[nameof(Ayarlar.SemaSurumu)]?.GetValue<int>() ?? 1;
+        for (; sema < Ayarlar.GuncelSema; sema++)
+        {
+            Tasimalar[sema - 1](kok);
+            kok[nameof(Ayarlar.SemaSurumu)] = sema + 1;
+        }
+        return kok.Deserialize<Ayarlar>(Secenekler) ?? new Ayarlar();
     }
 }

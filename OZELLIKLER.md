@@ -28,8 +28,8 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | P03 | Modül başına CPU/RAM bütçesi | yapıldı | 1.5. CPU bütçesi var, aşan modül uyutulur. Modüller aynı süreçte olduğu için RAM modül başına ölçülemiyor |
 | P04 | Çöken modülün tek başına yeniden başlaması | yapıldı | 1.5 |
 | P06 | Pilde animasyon ve bulanıklığın azalması | yapıldı | 1.5. Pilde 30 kare ve düz cam. Fişten çekilerek denenmedi |
-| P08 | Yerel API ve komut satırı | bekliyor | 1.6, varsayılan kapalı |
-| P09 | Ayar geçmişi ve eski hâle dönme | bekliyor | 1.6 |
+| P08 | Yerel API ve komut satırı | yapıldı | 1.6. Varsayılan kapalı, kodla eşleştirme ister, ağa açılmaz |
+| P09 | Ayar geçmişi ve eski hâle dönme | yapıldı | 1.6. Son 20 değişiklik saklanır |
 | R03 | Otomatik güncelleme | bekliyor | 1.6 |
 | R04 | Uygulama içi sürüm notları | bekliyor | 1.6 |
 

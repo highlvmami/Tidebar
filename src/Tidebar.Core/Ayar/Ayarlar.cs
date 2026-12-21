@@ -26,6 +26,9 @@ public sealed class Ayarlar
     /// <summary>Kullanıcının eklediği hile korumalı oyunların süreç adları.</summary>
     public List<string> EkOyunlar { get; set; } = [];
 
+    /// <summary>Komut satırı ve başka uygulamalar Tidebar'a ileti gönderebilsin mi.</summary>
+    public bool YerelApi { get; set; }
+
     public DockGizlenme DockGizlenme { get; set; }
 
     /// <summary>null: henüz kurulmadı, ilk açılışta görev çubuğundaki sabitlerden doldurulur.</summary>

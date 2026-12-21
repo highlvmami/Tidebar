@@ -9,6 +9,10 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TidebarVeri"));
 
     public string AyarDosyasi => Path.Combine(ayarKoku, "ayarlar.json");
+    public string AyarGecmisi => Path.Combine(ayarKoku, "gecmis");
+    public string ApiEslesmeleri => Path.Combine(yerelKok, "api-eslesmeleri.json");
+    /// <summary>Komut satırı aracının anahtarı, DPAPI ile şifreli.</summary>
+    public string KomutAnahtari => Path.Combine(yerelKok, "komut-anahtari.bin");
     public string GorevCubuguDurumu => Path.Combine(yerelKok, "gorev-cubugu.json");
     public string CokmeDosyasi => Path.Combine(yerelKok, "cokme.json");
     public string GunlukDosyasi(string surec) => Path.Combine(yerelKok, $"{surec}.log");
