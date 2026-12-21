@@ -31,6 +31,15 @@ public class YayVeListeTestleri
         Assert.Equal(["c", "a", "b", "d"], Siralama.Uygula(["a", "b", "c", "d"], ["c", "silinmis", "a"], s => s));
 
     [Fact]
+    public void Dock_dalgasi_imlecte_en_buyuk_uzakta_normal()
+    {
+        Assert.Equal(76, DockYerlesimi.Boyut(0, 46, 76, 150));
+        Assert.Equal(46, DockYerlesimi.Boyut(-150, 46, 76, 150));
+        Assert.InRange(DockYerlesimi.Boyut(75, 46, 76, 150), 60.9, 61.1);
+        Assert.Equal([75, 95], DockYerlesimi.SolKenarlar([10, 30], 10, 100));
+    }
+
+    [Fact]
     public void Acik_oyun_surec_listesinden_taninir()
     {
         var ben = System.Diagnostics.Process.GetCurrentProcess().ProcessName;

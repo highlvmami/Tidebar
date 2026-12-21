@@ -22,9 +22,9 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | H02 | Sekmeleri sürükleyip sıralama | yapıldı | 1.4 |
 | B08 | Tam ekran ve oyunda gizlenme | yapıldı | 1.4. Tam ekran pencere ve sahte oyun süreciyle denendi, gerçek Vanguard ile denenmedi |
 | P10 | Ekran okuyucu, yüksek kontrast, hareketi azalt desteği | yapıldı | 1.4. Ekran okuyucu adları, yüksek kontrast ve hareketi azalt yazıldı; gerçek ekran okuyucuyla denenmedi |
-| C01 | Dock: yaklaşınca dalga efektiyle büyüme | bekliyor | 1.5 |
-| C02 | Dock: otomatik gizlenme | bekliyor | 1.5 |
-| C03 | Dock: sabit ve açık uygulamalar | bekliyor | 1.5 |
+| C01 | Dock: yaklaşınca dalga efektiyle büyüme | yapıldı | 1.5 |
+| C02 | Dock: otomatik gizlenme | yapıldı | 1.5. Üstüne pencere gelince, her zaman veya hiç |
+| C03 | Dock: sabit ve açık uygulamalar | yapıldı | 1.5. İlk açılışta görev çubuğundaki sabitler alınır; Mağaza uygulamalarının sabitleri okunamıyor, açıkken sağ tıkla sabitlenir |
 | P03 | Modül başına CPU/RAM bütçesi | yapıldı | 1.5. CPU bütçesi var, aşan modül uyutulur. Modüller aynı süreçte olduğu için RAM modül başına ölçülemiyor |
 | P04 | Çöken modülün tek başına yeniden başlaması | yapıldı | 1.5 |
 | P06 | Pilde animasyon ve bulanıklığın azalması | yapıldı | 1.5. Pilde 30 kare ve düz cam. Fişten çekilerek denenmedi |

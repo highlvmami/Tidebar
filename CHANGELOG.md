@@ -15,3 +15,4 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Tam ekran bir uygulama açılınca Tidebar gizlenir. Hile korumalı bir oyun açılınca riskli modüller kapanır, oyun bitince geri açılır.
 - Hareketi azalt ve bütün ekranlarda göster ayarları.
 - Hata veren modül tek başına yeniden başlar, çok CPU kullanan modül uyutulur.
+- Dock: sabit ve açık uygulamalar altta durur, imleç yaklaşınca ikonlar büyür, üstüne pencere gelince gizlenir. Sağ tıkla uygulama sabitleyebilir, pencerelerini kapatabilirsin.
