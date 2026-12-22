@@ -22,7 +22,8 @@ internal sealed class PanelModeli : Bildiren
     private bool _okunuyor;
     private bool _okundu;
 
-    public PanelModeli(GeminiHizmeti gemini) => _gemini = gemini;
+    private readonly Action? _komutuEslestir;
+    public PanelModeli(GeminiHizmeti gemini, Action? komutuEslestir) => (_gemini, _komutuEslestir) = (gemini, komutuEslestir);
 
     public static ClaudeBagi BagOlustur() =>
         new(Path.Combine(ClaudeKlasoru, "settings.json"), Path.Combine(AppContext.BaseDirectory, "tidebar.exe"));
@@ -103,8 +104,30 @@ internal sealed class PanelModeli : Bildiren
         return sonuc;
     }
 
+    public string HaberNotu { get; private set; } = "";
+    public string HaberDugmesi { get; private set; } = "";
+    public bool HaberKurulabilir { get; private set; }
+
+    /// <summary>Claude Code haberlerini açar veya kapatır.</summary>
+    public void ClaudeHaber()
+    {
+        try
+        {
+            if (_bag.HaberVar() == true) _bag.HaberKaldir();
+            else if (_bag.HaberKur()) _komutuEslestir?.Invoke();
+            LimitleriOku();
+        }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException or InvalidOperationException) { HaberNotu = "Claude Code ayar dosyasına yazılamadı."; }
+        Bildir("");
+    }
+
     private void LimitleriOku()
     {
+        var haber = _bag.HaberVar();
+        HaberKurulabilir = _claude.Var && haber is not null;
+        HaberDugmesi = haber == true ? "Haberleri kapat" : "Bitince haber ver";
+        HaberNotu = !HaberKurulabilir ? "" : haber == true ? "Claude Code işini bitirince veya onay bekleyince adada görünür."
+            : "Claude Code bitince veya onay bekleyince adada haber verebilir. Ayar dosyasına iki kanca ekler ve Tidebar'ın yerel API'sini açar, önce yedek alır.";
         var kayit = ClaudeLimitleri.Oku(Yollar.Varsayilan.ClaudeLimitleri);
         var l = kayit?.Guncel(DateTime.Now);
         BesSaat = l?.BesSaat;

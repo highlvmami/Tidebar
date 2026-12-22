@@ -18,7 +18,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | G05 | Yumuşak animasyonlar | yapıldı | 1.3 |
 | P07 | Farklı DPI'lı monitörlerde keskin görüntü | yapıldı | 1.3. Tek ekranda denendi, farklı ölçekli iki ekranda denenmedi |
 | H04 | Çoklu monitör | yapıldı | 1.3. Tek ekranda denendi, ikinci ekranla denenmedi |
-|  | Boş dinamik ada ve sekme yapısı | bekliyor | 1.4 |
+|  | Boş dinamik ada ve sekme yapısı | yapıldı | 1.4 |
 | H02 | Sekmeleri sürükleyip sıralama | yapıldı | 1.4 |
 | B08 | Tam ekran ve oyunda gizlenme | yapıldı | 1.4. Tam ekran pencere ve sahte oyun süreciyle denendi, gerçek Vanguard ile denenmedi |
 | P10 | Ekran okuyucu, yüksek kontrast, hareketi azalt desteği | yapıldı | 1.4. Ekran okuyucu adları, yüksek kontrast ve hareketi azalt yazıldı; gerçek ekran okuyucuyla denenmedi |
@@ -89,21 +89,21 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | A21 | Sekme değişince sıvı şekil geçişi | yapıldı | Kart esner, içerik kayarak gelir |
 | A22 | Bölünürken damla gibi kopan bağ | bekliyor |  |
 | A23 | Boyuta göre değişen squircle köşeler | bekliyor |  |
-| A24 | Adanın yaklaşan imlece eğilmesi | bekliyor |  |
+| A24 | Adanın yaklaşan imlece eğilmesi | yapıldı | İmleç yakındayken 3 piksele kadar |
 | A25 | Dört boy: nokta, hap, kart, tam panel | bekliyor |  |
 | A26 | Tekerlekle sekme, basılı tutunca büyüme, yana fırlatma | bekliyor | Tekerlekle sekme hazır. Bildirim atma kısmı bildirim erişimine bağlı |
 | A27 | Pil yüzdesi kadar dolan ışık halkası | yapıldı | Pil yüzdesi kadar dolan çizgi |
-| A28 | Boştayken %1'lik nefes alma | bekliyor | Sürekli çizim yapmadan |
-| A29 | Adayı koparıp istenen yere yapıştırma | bekliyor |  |
+| A28 | Boştayken %1'lik nefes alma | yapıldı | Dakikada bir, üç saniyelik tek nefes |
+| A29 | Adayı koparıp istenen yere yapıştırma | yapıldı | Açık kart sürüklenir, üst ortaya yaklaşınca yerine yapışır. Tek ekranla denendi |
 | A30 | Dönen rakamlar | yapıldı | Saat ve sayaç |
 
 ### Ek canlı durumlar
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-| B12 | Derleme durumu | bekliyor |  |
+| B12 | Derleme durumu | yapıldı | tidebar calistir komutuyla. Başarıda yeşil, hatada kırmızı ve titreme |
 | B13 | GitHub Actions takibi | bekliyor |  |
-| B14 | Claude Code haberleri | bekliyor | P08'e bağlı |
+| B14 | Claude Code haberleri | yapıldı | Yapay zekâ panelindeki düğmeyle açılır. Gerçek Claude Code oturumuyla denenmedi |
 | B15 | Bağlantı kopunca süre sayacı | yapıldı | Gerçek kopmayla denenmedi |
 | B16 | USB doluluk çubuğu ve güvenli çıkarma | yapıldı | Yalnızca USB bellekler. Gerçek bellekle denenmedi |
 | B17 | Caps Lock ve klavye dili göstergesi | yapıldı | Tuş dinlenmez, durum sorulur. Klavye dili değişimi denenmedi |

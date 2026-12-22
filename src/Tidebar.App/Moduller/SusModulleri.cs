@@ -41,6 +41,13 @@ internal sealed class PilHalkasiModulu(Baglam baglam) : IModul
         PowerManager.PowerSupplyStatus != PowerSupplyStatus.NotPresent);
 }
 
+/// <summary>Adanın imlece eğilmesi ve nefesi.</summary>
+internal sealed class AdaHareketModulu(Baglam baglam) : IModul
+{
+    public void Baslat() => baglam.AdaCanliYaz(true);
+    public void Durdur() => baglam.AdaCanliYaz(false);
+}
+
 /// <summary>Müzik çalarken adada oynayan çubuklar, kapağın rengiyle. Çalan bir şey yokken hiç uyanmaz.</summary>
 internal sealed class DalgaModulu(Baglam baglam) : IModul
 {

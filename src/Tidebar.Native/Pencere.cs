@@ -21,6 +21,10 @@ public static partial class Pencere
         SetWindowLongPtrW(p, GWL_EXSTYLE, izin ? b & ~(nint)WS_EX_NOACTIVATE : b | WS_EX_NOACTIVATE);
     }
 
+    /// <summary>İmlecin yeri, fiziksel piksel.</summary>
+    public static (int X, int Y) Imlec() => GetCursorPos(out var n) != 0 ? ((int)(n & 0xFFFFFFFF), (int)(n >> 32)) : (0, 0);
+    [LibraryImport("user32.dll")] private static partial int GetCursorPos(out long n);
+
     public static nint Ondeki() => GetForegroundWindow();
     public static void OneGetir(nint p) => SetForegroundWindow(p);
 

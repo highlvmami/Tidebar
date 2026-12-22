@@ -67,6 +67,16 @@ public abstract class KatmanPenceresi : Window
         }
     }
 
+    /// <summary>Pencereyi ve camı <see cref="Yer"/> değişince taşır.</summary>
+    protected void Tasi()
+    {
+        var p = new WindowInteropHelper(this).Handle;
+        if (p == 0) return;
+        var y = Yer;
+        Pencere.EnUsteYerlestir(p, y.Sol, y.Ust, y.Genislik, y.Yukseklik);
+        _cam?.Yerlestir(y.Sol, y.Ust, y.Genislik, y.Yukseklik);
+    }
+
     /// <summary>Gövdenin yerini ve köşesini ayarlar. Cam da aynı karede aynı şekle geçer.</summary>
     protected void SekilAyarla(double x, double y, double genislik, double yukseklik, double kose)
     {

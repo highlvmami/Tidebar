@@ -70,6 +70,9 @@
                     <TextBlock Text="{Binding LimitNotu}" Style="{StaticResource Alt}" />
                     <Button Content="Claude Code'a bağla" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeBagla"
                             Visibility="{Binding Baglanabilir, Converter={StaticResource Gorunur}}" />
+                    <TextBlock Text="{Binding HaberNotu}" Style="{StaticResource Alt}" />
+                    <Button Content="{Binding HaberDugmesi}" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeHaber"
+                            Visibility="{Binding HaberKurulabilir, Converter={StaticResource Gorunur}}" />
                 </StackPanel>
             </Border>
 

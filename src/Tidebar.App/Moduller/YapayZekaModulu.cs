@@ -13,7 +13,7 @@ internal sealed class YapayZekaModulu(Baglam baglam) : IModul
 
     public void Baslat()
     {
-        _model = new PanelModeli(baglam.Gemini);
+        _model = new PanelModeli(baglam.Gemini, () => baglam.KomutuEslestir?.Invoke());
         _kulplar = new EkranPencereleri<KulpPenceresi>(baglam, e => new KulpPenceresi(e, baglam, AcKapat));
         _kulplar.Baslat();
     }

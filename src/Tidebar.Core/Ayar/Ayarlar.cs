@@ -53,5 +53,11 @@ public sealed class Ayarlar
     /// <summary>Hava durumunun gösterileceği şehir. Seçilmediyse internete istek gitmez.</summary>
     public HavaKonumu? HavaKonumu { get; set; }
 
+    /// <summary>Adanın ortasının ekran enine oranı, 0-1. null: üst ortada.</summary>
+    public double? AdaYatay { get; set; }
+
+    /// <summary>Adanın ekranın üstünden uzaklığı, ekran boyuna oranı.</summary>
+    public double AdaDikey { get; set; }
+
     public List<string> AdaSekmeSirasi { get; set; } = [];
 }

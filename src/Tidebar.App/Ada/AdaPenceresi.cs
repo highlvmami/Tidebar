@@ -17,6 +17,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
 {
     private const double CubukEni = 110, Pay = 24, UstBosluk = 8;
     private static readonly Size Hap = new(132, 34), Kart = new(440, 232);
+    private static readonly System.Windows.Media.Brush Yesil = System.Windows.Media.Brushes.LightGreen, Kirmizi = System.Windows.Media.Brushes.Salmon;
     private static readonly TimeSpan IletiSuresi = TimeSpan.FromSeconds(5), GostergeSuresi = TimeSpan.FromSeconds(1.8);
 
     private readonly Baglam _baglam;
@@ -44,6 +45,13 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private nint _oncekiPencere;
     private bool _yaziliyor;
     private Action? _eylem;
+    private const double Yakinlik = 170, Egilme = 3, NefesSuresi = 3;
+    private readonly Yay _x = new(0, sertlik: 300, sonum: 14, esik: 0.02), _y = new(0, sertlik: 300, sonum: 20, esik: 0.02);
+    private readonly DispatcherTimer _imlec = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(120) };
+    private double _nefes = NefesSuresi;
+    private (int X, int Y)? _basildi;
+    private (int Orta, int Ust) _basilanYer;
+    private (int Orta, int Ust)? _suruklenen;
 
     public AdaPenceresi(Ekran ekran, Baglam baglam, IReadOnlyList<AdaSekmesi> sekmeler) : base(ekran, baglam.Gorunum)
     {
@@ -121,6 +129,15 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         };
         _gecikme.Tick += (_, _) => GecikmeBitti();
         _iletiSonu.Tick += (_, _) => IletiyiKaldir();
+        Govde.MouseLeftButtonDown += (_, e) => SurukleBasla(e);
+        Govde.MouseMove += (_, _) => Suruklendi();
+        Govde.MouseLeftButtonUp += (_, _) => Govde.ReleaseMouseCapture();
+        Govde.LostMouseCapture += (_, _) => { if (!Govde.IsMouseCaptured) SurukleBitti(); };
+        _imlec.Tick += (_, _) => ImleceBak();
+        CanliYaz();
+        baglam.AdaCanliDegisti += CanliYaz;
+        baglam.Ayarlar.Degisti += Tasi;
+        Saat.Dakika += NefesAl;
         Saat.Dakika += SaatiYaz;
         baglam.HapDegisti += SaatiYaz;
         baglam.PilDegisti += PiliYaz;
@@ -136,9 +153,93 @@ internal sealed class AdaPenceresi : KatmanPenceresi
             var o = Ekran.Olcek;
             var en = (int)Math.Ceiling((Kart.Width + 2 * Pay) * o);
             var boy = (int)Math.Ceiling((Kart.Height + UstBosluk + Pay) * o);
-            var sol = Ekran.Alan.Sol + (Ekran.Alan.Genislik - en) / 2;
-            return new Dikdortgen(sol, Ekran.Alan.Ust, sol + en, Ekran.Alan.Ust + boy);
+            var (orta, ust) = _suruklenen ?? Konum(Ekran, _baglam.Ayarlar.Simdiki);
+            var sol = orta - en / 2;
+            return new Dikdortgen(sol, ust, sol + en, ust + boy);
         }
+    }
+
+    /// <summary>Adanın ortası ve üst kenarı, fiziksel piksel. Açık kart ekrandan taşmayacak yere çekilir.</summary>
+    internal static (int Orta, int Ust) Konum(Ekran e, Tidebar.Core.Ayar.Ayarlar a) =>
+        a.AdaYatay is not { } x ? (e.Alan.Sol + e.Alan.Genislik / 2, e.Alan.Ust)
+            : Sigdir(e, e.Alan.Sol + (int)(e.Alan.Genislik * x), e.Alan.Ust + (int)(e.Alan.Yukseklik * a.AdaDikey));
+
+    private static (int Orta, int Ust) Sigdir(Ekran e, int orta, int ust)
+    {
+        var yarim = (int)((Kart.Width / 2 + 8) * e.Olcek);
+        return (Math.Clamp(orta, e.Alan.Sol + yarim, e.Alan.Sag - yarim), Math.Clamp(ust, e.Alan.Ust, e.Alan.Alt - (int)((Kart.Height + UstBosluk + 8) * e.Olcek)));
+    }
+
+    private void SurukleBasla(MouseButtonEventArgs e)
+    {
+        _basildi = Pencere.Imlec();
+        _basilanYer = Konum(Ekran, _baglam.Ayarlar.Simdiki);
+        Govde.CaptureMouse();
+        e.Handled = true;
+    }
+
+    private void Suruklendi()
+    {
+        if (_basildi is not { } b) return;
+        var n = Pencere.Imlec();
+        var (dx, dy) = (n.X - b.X, n.Y - b.Y);
+        // Kapalı adadaki ileti yana fırlatılınca kalkar.
+        if (!_buyuk)
+        {
+            if (_iletiSatiri.Visibility == Visibility.Visible && Math.Abs(dx) > 30 * Ekran.Olcek) { _basildi = null; Govde.ReleaseMouseCapture(); _x.Durt(Math.Sign(dx) * 500); IletiyiKaldir(); }
+            return;
+        }
+        if (_suruklenen is null && Math.Abs(dx) + Math.Abs(dy) < 14 * Ekran.Olcek) return;
+        _suruklenen = Sigdir(Ekran, _basilanYer.Orta + dx, _basilanYer.Ust + dy);
+        // Üst ortaya yaklaşınca kendi yerine yapışır.
+        var ev = (Orta: Ekran.Alan.Sol + Ekran.Alan.Genislik / 2, Ekran.Alan.Ust);
+        if (Math.Abs(_suruklenen.Value.Orta - ev.Orta) < 40 * Ekran.Olcek && _suruklenen.Value.Ust - ev.Ust < 40 * Ekran.Olcek) _suruklenen = ev;
+        Tasi();
+    }
+
+    private void SurukleBitti()
+    {
+        _basildi = null;
+        if (_suruklenen is not { } s) return;
+        _suruklenen = null;
+        var evde = s == (Ekran.Alan.Sol + Ekran.Alan.Genislik / 2, Ekran.Alan.Ust);
+        _baglam.Ayarlar.Degistir(a =>
+        {
+            a.AdaYatay = evde ? null : (double)(s.Orta - Ekran.Alan.Sol) / Ekran.Alan.Genislik;
+            a.AdaDikey = evde ? 0 : (double)(s.Ust - Ekran.Alan.Ust) / Ekran.Alan.Yukseklik;
+        });
+        Tasi();
+    }
+
+    private void CanliYaz()
+    {
+        _imlec.IsEnabled = _baglam.AdaCanli;
+        ImleceBak();
+    }
+
+    /// <summary>Yaklaşan imlece birkaç piksel eğilir. İmleç uzaktayken yalnızca yerine bakılır, çizim yapılmaz.</summary>
+    private void ImleceBak()
+    {
+        var (hx, hy) = (0.0, 0.0);
+        if (_baglam.AdaCanli && !_buyuk && !Gizli && !AnimasyonMotoru.HareketAzalt)
+        {
+            var (orta, ust) = Konum(Ekran, _baglam.Ayarlar.Simdiki);
+            var n = Pencere.Imlec();
+            var (dx, dy) = ((n.X - orta) / Ekran.Olcek, (n.Y - ust) / Ekran.Olcek - UstBosluk - Hap.Height / 2);
+            var uzak = Math.Sqrt(dx * dx + dy * dy);
+            if (uzak is > 1 and < Yakinlik) (hx, hy) = (dx / uzak * Egilme * (1 - uzak / Yakinlik), dy / uzak * Egilme * (1 - uzak / Yakinlik));
+        }
+        if (Math.Abs(_x.Hedef - hx) < 0.15 && Math.Abs(_y.Hedef - hy) < 0.15) return;
+        (_x.Hedef, _y.Hedef) = (hx, hy);
+        AnimasyonMotoru.Baslat(_kare, "ada");
+    }
+
+    /// <summary>Dakikada bir, üç saniyelik tek nefes. Arada hiçbir şey çizilmez.</summary>
+    private void NefesAl()
+    {
+        if (!_baglam.AdaCanli || _buyuk || Gizli || AnimasyonMotoru.HareketAzalt || _iletiSatiri.Visibility == Visibility.Visible) return;
+        _nefes = 0;
+        AnimasyonMotoru.Baslat(_kare, "ada");
     }
 
     /// <summary>Kısa bir iletiyi adada gösterir.</summary>
@@ -146,6 +247,9 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     {
         _ileti.Text = ileti.Metin;
         _eylem = ileti.Eylem;
+        _iletiSimgesi.ClearValue(TextBlock.ForegroundProperty);
+        if (ileti.Basarili is { } iyi) _iletiSimgesi.Foreground = iyi ? Yesil : Kirmizi;
+        if (ileti.Basarili == false && !AnimasyonMotoru.HareketAzalt) _x.Durt(700);
         Govde.Cursor = _eylem is null || _buyuk ? null : Cursors.Hand;
         if (_eylem is not null && !_buyuk) _gecikme.Stop();
         _iletiSimgesi.Text = ileti.Simge ?? "";
@@ -168,6 +272,10 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     protected override void OnClosed(EventArgs e)
     {
         Saat.Dakika -= SaatiYaz;
+        Saat.Dakika -= NefesAl;
+        _baglam.Ayarlar.Degisti -= Tasi;
+        _baglam.AdaCanliDegisti -= CanliYaz;
+        _imlec.Stop();
         _baglam.HapDegisti -= SaatiYaz;
         _baglam.PilDegisti -= PiliYaz;
         _baglam.Dalga -= DalgayiYaz;
@@ -334,7 +442,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _acik.Hedef = _buyuk ? 1 : 0;
         if (AnimasyonMotoru.HareketAzalt)
         {
-            foreach (var y in (Yay[])[_en, _boy, _kose, _acik]) y.Atla(y.Hedef);
+            foreach (var y in (Yay[])[_en, _boy, _kose, _acik, _x, _y]) y.Atla(y.Hedef);
             Yerles();
         }
         else AnimasyonMotoru.Baslat(_kare, "ada");
@@ -346,8 +454,11 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _boy.Ilerle(saniye);
         _kose.Ilerle(saniye);
         _acik.Ilerle(saniye);
+        _x.Ilerle(saniye);
+        _y.Ilerle(saniye);
+        _nefes = Math.Min(NefesSuresi, _nefes + saniye);
         Yerles();
-        return !(_en.Durdu && _boy.Durdu && _kose.Durdu && _acik.Durdu);
+        return !(_en.Durdu && _boy.Durdu && _kose.Durdu && _acik.Durdu && _x.Durdu && _y.Durdu && _nefes >= NefesSuresi);
     }
 
     private void Yerles()
@@ -357,6 +468,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _kartIcerik.Opacity = Math.Max(0, a * 1.6 - 0.6);
         _kartIcerik.Visibility = a > 0.02 ? Visibility.Visible : Visibility.Collapsed;
         var kose = Math.Min(_kose.Deger, Math.Min(_en.Deger, _boy.Deger) / 2);
-        SekilAyarla(Pay + (Kart.Width - _en.Deger) / 2, UstBosluk, _en.Deger, _boy.Deger, kose);
+        var n = 1 + 0.01 * Math.Sin(Math.PI * _nefes / NefesSuresi);
+        var (en, boy) = (_en.Deger * n, _boy.Deger * n);
+        SekilAyarla(Pay + (Kart.Width - en) / 2 + _x.Deger, Math.Max(0, UstBosluk + _y.Deger), en, boy, kose);
     }
 }

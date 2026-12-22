@@ -16,6 +16,7 @@ if (args.Length == 0 || args[0] is "-h" or "--help" or "yardim")
 
           tidebar eslestir <kod>   Tidebar ayarlarındaki kodla bu bilgisayarı eşleştirir
           tidebar ada "merhaba"    Adada kısa bir ileti gösterir
+          tidebar calistir <komut> Komutu çalıştırır, bitince adada başarı veya hata gösterir
           tidebar durum            Sürümü ve çalışan modülleri yazar
           tidebar ayarlar          Ayarlar penceresini açar
           tidebar gemini "soru"    Gemini'ye sorar, yanıtı yazar. Sonuna - eklersen standart girdiyi de gönderir
@@ -27,6 +28,8 @@ if (args.Length == 0 || args[0] is "-h" or "--help" or "yardim")
 
 var komut = args[0].ToLowerInvariant();
 if (komut == ClaudeBagi.Komut) return DurumSatiri();
+if (komut == ClaudeBagi.HaberKomutu) return await ClaudeHaber();
+if (komut == "calistir") return await Calistir(args[1..]);
 if (komut is not (ApiProtokolu.Eslestir or ApiProtokolu.Ada or ApiProtokolu.Durum or ApiProtokolu.AyarlariAc or ApiProtokolu.Gemini))
     return Hata($"Bilinmeyen komut: {args[0]}. Komutlar için: tidebar yardim");
 var gemini = komut == ApiProtokolu.Gemini;
@@ -85,6 +88,46 @@ static int DurumSatiri()
     catch (Exception h) when (h is IOException or UnauthorizedAccessException) { }
     Console.WriteLine(l.Ozet());
     return 0;
+}
+
+// Kanca Claude Code'u hiçbir durumda bekletmez veya durdurmaz: Tidebar kapalıysa sessizce çıkar.
+async Task<int> ClaudeHaber()
+{
+    if (Console.IsInputRedirected && ClaudeBagi.HaberMetni(Console.In.ReadToEnd()) is { } m) await Gonder(ApiProtokolu.Ada, m);
+    return 0;
+}
+
+async Task<int> Calistir(string[] parca)
+{
+    if (parca.Length == 0) return Hata("Çalıştırılacak komutu yaz, örneğin: tidebar calistir dotnet build");
+    var bas = DateTime.UtcNow;
+    int kod;
+    try
+    {
+        // npm gibi .cmd dosyaları da çalışsın diye komut kabuktan geçer.
+        var bilgi = new System.Diagnostics.ProcessStartInfo("cmd.exe") { UseShellExecute = false };
+        foreach (var p in (string[])["/d", "/c", .. parca]) bilgi.ArgumentList.Add(p);
+        using var surec = System.Diagnostics.Process.Start(bilgi)!;
+        await surec.WaitForExitAsync();
+        kod = surec.ExitCode;
+    }
+    catch (System.ComponentModel.Win32Exception h) { return Hata(h.Message); }
+    var ad = string.Join(' ', parca.Take(2));
+    await Gonder(kod == 0 ? ApiProtokolu.Basarili : ApiProtokolu.Basarisiz, kod == 0 ? $"{ad} tamam, {Indirme.Sure(DateTime.UtcNow - bas)}" : $"{ad} hata verdi ({kod})");
+    return kod;
+}
+
+async Task Gonder(string k, string m)
+{
+    try
+    {
+        using var sure = new CancellationTokenSource(TimeSpan.FromSeconds(4));
+        await using var kanal = new NamedPipeClientStream(".", ApiProtokolu.KanalAdi, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        await kanal.ConnectAsync(1000, sure.Token);
+        await ApiProtokolu.SatirYaz(kanal, ApiProtokolu.Yaz(new ApiIstegi(k, ApiProtokolu.Temizle(m), AnahtarOku())), sure.Token);
+        await ApiProtokolu.SatirOku(kanal, sure.Token);
+    }
+    catch (Exception h) when (h is TimeoutException or IOException or OperationCanceledException or UnauthorizedAccessException) { }
 }
 
 static int Hata(string ileti)

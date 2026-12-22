@@ -13,7 +13,7 @@ public sealed record ApiYaniti(bool Tamam, string Ileti);
 /// <summary>Yerel API: aynı kullanıcıya açık adlandırılmış kanalda tek satır istek, tek satır yanıt. Ağa açılmaz.</summary>
 public static class ApiProtokolu
 {
-    public const string Eslestir = "eslestir", Ada = "ada", Durum = "durum", AyarlariAc = "ayarlar", Gemini = "gemini";
+    public const string Eslestir = "eslestir", Ada = "ada", Durum = "durum", AyarlariAc = "ayarlar", Gemini = "gemini", Basarili = "basarili", Basarisiz = "basarisiz";
     public const int EnUzunSatir = 256 * 1024, EnUzunMetin = 200;
 
     public static readonly string KanalAdi = $"Tidebar.Api.{Environment.UserName}.{System.Diagnostics.Process.GetCurrentProcess().SessionId}{Yollar.OrnekEki}";

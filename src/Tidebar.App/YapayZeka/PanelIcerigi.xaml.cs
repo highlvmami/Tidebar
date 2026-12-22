@@ -19,6 +19,7 @@ internal sealed partial class PanelIcerigi : UserControl
     }
 
     private void ClaudeBagla(object s, RoutedEventArgs e) => _model.ClaudeBagla();
+    private void ClaudeHaber(object s, RoutedEventArgs e) => _model.ClaudeHaber();
 
     private void AnahtarKaydet(object s, RoutedEventArgs e)
     {

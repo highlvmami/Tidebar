@@ -37,6 +37,18 @@ public sealed class Baglam : IDisposable
     public Notlar Notlar => _notlar ??= new Notlar(Yollar.Varsayilan.Notlar);
     private Notlar? _notlar;
 
+    /// <summary>Komut satırı aracını eşleştirip yerel API'yi açar.</summary>
+    public Action? KomutuEslestir { get; set; }
+
+    /// <summary>Ada imlece eğilsin ve ara sıra nefes alsın mı.</summary>
+    public bool AdaCanli { get; private set; }
+    public event Action? AdaCanliDegisti;
+    public void AdaCanliYaz(bool acik)
+    {
+        AdaCanli = acik;
+        AdaCanliDegisti?.Invoke();
+    }
+
     /// <summary>Tidebar'ın başlat menüsünü açar veya kapatır. Modül kapalıysa null.</summary>
     public Action<Ekran>? BaslatMenusu { get; set; }
 

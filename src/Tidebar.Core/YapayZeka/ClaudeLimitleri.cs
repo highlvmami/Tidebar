@@ -72,9 +72,7 @@ public sealed class ClaudeBagi(string ayarDosyasi, string aracYolu)
         if (Durum() != ClaudeBagDurumu.Yok) return false;
         if (File.Exists(ayarDosyasi)) File.Copy(ayarDosyasi, ayarDosyasi + ".tidebar-yedek", overwrite: true);
         var ayar = Oku();
-        // Claude Code komutu Git Bash veya PowerShell'de çalıştırır; düz eğik çizgi ikisinde de geçer.
-        var yol = aracYolu.Replace('\\', '/');
-        ayar["statusLine"] = new JsonObject { ["type"] = "command", ["command"] = $"{(yol.Contains(' ') ? $"\"{yol}\"" : yol)} {Komut}" };
+        ayar["statusLine"] = new JsonObject { ["type"] = "command", ["command"] = KomutSatiri(Komut) };
         Dosya.AtomikYaz(ayarDosyasi, ayar.ToJsonString(Bicim));
         return true;
     }
@@ -86,6 +84,77 @@ public sealed class ClaudeBagi(string ayarDosyasi, string aracYolu)
         ayar.Remove("statusLine");
         Dosya.AtomikYaz(ayarDosyasi, ayar.ToJsonString(Bicim));
     }
+
+    /// <summary>Claude Code bu komutu işini bitirince ve onay beklerken çalıştırır.</summary>
+    public const string HaberKomutu = "claude-haber";
+    private static readonly (string Olay, string? Suzgec)[] Haberler = [("Stop", null), ("Notification", "permission_prompt")];
+
+    /// <returns>Ayar dosyası okunamadıysa null.</returns>
+    public bool? HaberVar()
+    {
+        try { return Haberler.All(h => Oku()["hooks"]?[h.Olay] is JsonArray a && a.Any(BizimHaber)); }
+        catch (Exception h) when (h is JsonException or IOException or UnauthorizedAccessException or InvalidOperationException) { return null; }
+    }
+
+    /// <summary>Var olan kancaların yanına ekler, hiçbirine dokunmaz.</summary>
+    public bool HaberKur()
+    {
+        if (HaberVar() != false) return false;
+        if (File.Exists(ayarDosyasi)) File.Copy(ayarDosyasi, ayarDosyasi + ".tidebar-yedek", overwrite: true);
+        var ayar = Oku();
+        if (ayar["hooks"] is null) ayar["hooks"] = new JsonObject();
+        var kancalar = ayar["hooks"]!.AsObject();
+        foreach (var (olay, suzgec) in Haberler)
+        {
+            if (kancalar[olay] is null) kancalar[olay] = new JsonArray();
+            var liste = kancalar[olay]!.AsArray();
+            if (liste.Any(BizimHaber)) continue;
+            var kanca = new JsonObject { ["hooks"] = new JsonArray(new JsonObject { ["type"] = "command", ["command"] = KomutSatiri(HaberKomutu), ["timeout"] = 10 }) };
+            if (suzgec is not null) kanca["matcher"] = suzgec;
+            liste.Add((JsonNode)kanca);
+        }
+        Dosya.AtomikYaz(ayarDosyasi, ayar.ToJsonString(Bicim));
+        return true;
+    }
+
+    public void HaberKaldir()
+    {
+        if (HaberVar() is null) return;
+        var ayar = Oku();
+        if (ayar["hooks"] is not JsonObject kancalar) return;
+        foreach (var (olay, _) in Haberler)
+        {
+            if (kancalar[olay] is not JsonArray liste) continue;
+            foreach (var k in liste.Where(BizimHaber).ToList()) liste.Remove(k);
+            if (liste.Count == 0) kancalar.Remove(olay);
+        }
+        if (kancalar.Count == 0) ayar.Remove("hooks");
+        Dosya.AtomikYaz(ayarDosyasi, ayar.ToJsonString(Bicim));
+    }
+
+    /// <summary>Kancanın gönderdiği JSON'dan adada gösterilecek yazı. Konuşmanın içeriği alınmaz.</summary>
+    public static string? HaberMetni(string json)
+    {
+        try
+        {
+            var n = JsonNode.Parse(json.TrimStart('\uFEFF')); // PowerShell başa bayt sırası işareti koyabilir.
+            var klasor = Path.GetFileName(((string?)n?["cwd"] ?? "").TrimEnd('/', '\\'));
+            var ek = klasor.Length == 0 ? "" : $" ({klasor})";
+            return ((string?)n?["hook_event_name"], (string?)n?["notification_type"]) switch
+            {
+                ("Stop", _) => "Claude Code bitirdi" + ek,
+                ("Notification", "permission_prompt") => "Claude Code onay bekliyor" + ek,
+                _ => null,
+            };
+        }
+        catch (Exception h) when (h is JsonException or InvalidOperationException) { return null; }
+    }
+
+    // Claude Code komutu Git Bash veya PowerShell'de çalıştırır; düz eğik çizgi ikisinde de geçer.
+    private string KomutSatiri(string komut) => $"{(aracYolu.Contains(' ') ? $"\"{aracYolu.Replace('\\', '/')}\"" : aracYolu.Replace('\\', '/'))} {komut}";
+
+    private static bool BizimHaber(JsonNode? kanca) => kanca is JsonObject o && o["hooks"] is JsonArray a
+        && a.Any(k => k is JsonObject ko && (string?)ko["command"] is { } c && c.Contains("tidebar", StringComparison.OrdinalIgnoreCase) && c.EndsWith(" " + HaberKomutu, StringComparison.Ordinal));
 
     private JsonObject Oku() => File.Exists(ayarDosyasi) ? JsonNode.Parse(File.ReadAllText(ayarDosyasi))!.AsObject() : [];
 

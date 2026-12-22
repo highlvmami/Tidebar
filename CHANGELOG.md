@@ -34,6 +34,11 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Adanın kenarı pil yüzdesi kadar parlar, pil azalınca rengi değişir.
 - Saat ve sayaç rakamları dönerek değişir, sekme değişince kart hafifçe esner. "Hareketi azalt" açıkken ikisi de durur.
 - Açık adada tekerlek komşu sekmeye geçirir.
+- Açık adayı tutup ekranın istediğin yerine taşıyabilirsin. Üst ortaya yaklaşınca kendi yerine yapışır.
+- Ada yaklaşan imlece hafifçe eğilir ve dakikada bir nefes alır. "Canlı ada" ayarıyla kapanır.
+- `tidebar calistir <komut>`: komut bitince adada başarı veya hata görünür, hatada ada titrer.
+- Claude Code işini bitirince veya onay bekleyince adada haber. Yapay zekâ panelinden açılır, konuşmanın içeriği okunmaz.
+- Adadaki iletiyi yana fırlatarak kapatma.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.

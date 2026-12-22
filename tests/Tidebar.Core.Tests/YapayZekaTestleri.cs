@@ -114,6 +114,26 @@ public sealed class YapayZekaTestleri : IDisposable
             Assert.False(b.RootElement.TryGetProperty("statusLine", out _));
         }
 
+        const string onceki = "{\"hooks\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"benim.sh\"}]}]}}";
+        File.WriteAllText(ayar, onceki);
+        Assert.False(bag.HaberVar());
+        Assert.True(bag.HaberKur());
+        Assert.False(bag.HaberKur());
+        Assert.True(bag.HaberVar());
+        using (var b = JsonDocument.Parse(File.ReadAllText(ayar)))
+        {
+            var k = b.RootElement.GetProperty("hooks");
+            Assert.Equal(2, k.GetProperty("Stop").GetArrayLength());
+            Assert.Equal("permission_prompt", k.GetProperty("Notification")[0].GetProperty("matcher").GetString());
+            Assert.Equal("C:/Uygulama/tidebar.exe claude-haber", k.GetProperty("Stop")[1].GetProperty("hooks")[0].GetProperty("command").GetString());
+        }
+        bag.HaberKaldir();
+        using (var b = JsonDocument.Parse(File.ReadAllText(ayar))) Assert.Equal(onceki, JsonSerializer.Serialize(b.RootElement));
+        Assert.Equal("Claude Code bitirdi (x)", ClaudeBagi.HaberMetni("""{"hook_event_name":"Stop","cwd":"C:\\a\\x","last_assistant_message":"gizli"}"""));
+        Assert.Equal("Claude Code onay bekliyor", ClaudeBagi.HaberMetni("""{"hook_event_name":"Notification","notification_type":"permission_prompt"}"""));
+        Assert.Equal("Claude Code bitirdi", ClaudeBagi.HaberMetni("\uFEFF{\"hook_event_name\":\"Stop\"}"));
+        Assert.Null(ClaudeBagi.HaberMetni("[]"));
+
         File.WriteAllText(ayar, "{\"statusLine\":{\"type\":\"command\",\"command\":\"benim.sh\"}}");
         Assert.False(bag.Bagla());
         bag.Kaldir();

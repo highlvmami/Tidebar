@@ -30,6 +30,7 @@ internal sealed class AdaBalonu : KatmanPenceresi
         Govde.Child = _yazi;
         Govde.MouseLeftButtonUp += (_, _) => _eylem?.Invoke();
         baglam.HapDegisti += Yenile;
+        baglam.Ayarlar.Degisti += Tasi;
         Yerles();
         Yenile();
     }
@@ -39,14 +40,16 @@ internal sealed class AdaBalonu : KatmanPenceresi
         get
         {
             var o = Ekran.Olcek;
-            var sol = Ekran.Alan.Sol + Ekran.Alan.Genislik / 2 + (int)((AdaYarisi - Yukseklik) * o);
-            return new Dikdortgen(sol, Ekran.Alan.Ust, sol + (int)Math.Ceiling((EnGenis + Yukseklik + Ara + Pay) * o), Ekran.Alan.Ust + (int)Math.Ceiling((Yukseklik + UstBosluk + Pay) * o));
+            var (orta, ust) = AdaPenceresi.Konum(Ekran, _baglam.Ayarlar.Simdiki);
+            var sol = orta + (int)((AdaYarisi - Yukseklik) * o);
+            return new Dikdortgen(sol, ust, sol + (int)Math.Ceiling((EnGenis + Yukseklik + Ara + Pay) * o), ust + (int)Math.Ceiling((Yukseklik + UstBosluk + Pay) * o));
         }
     }
 
     protected override void OnClosed(EventArgs e)
     {
         _baglam.HapDegisti -= Yenile;
+        _baglam.Ayarlar.Degisti -= Tasi;
         base.OnClosed(e);
     }
 
