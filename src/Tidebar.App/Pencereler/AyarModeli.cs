@@ -97,6 +97,14 @@ public sealed class AyarModeli : Bildiren, IDisposable
         }
     }
 
+    public double DockEnBuyuk { get => _depo.Simdiki.DockEnBuyuk; set { _depo.Degistir(a => a.DockEnBuyuk = (int)value); Bildir(); } }
+    public double DockYaricap { get => _depo.Simdiki.DockYaricap; set { _depo.Degistir(a => a.DockYaricap = (int)value); Bildir(); } }
+    public double DockSertlik { get => _depo.Simdiki.DockSertlik; set { _depo.Degistir(a => a.DockSertlik = (int)value); Bildir(); } }
+    public double DockSonum { get => _depo.Simdiki.DockSonum; set { _depo.Degistir(a => a.DockSonum = (int)value); Bildir(); } }
+    public string IkonPaketi { get => _depo.Simdiki.IkonPaketi is { Length: > 0 } p ? p : Paketsiz; set { _depo.Degistir(a => a.IkonPaketi = value is null or Paketsiz ? "" : value); Bildir(); } }
+    private const string Paketsiz = "Windows ikonları";
+    public IReadOnlyList<string> IkonPaketleri => [Paketsiz, .. System.IO.Directory.Exists(Tidebar.Core.Yollar.Varsayilan.IkonPaketleri) ? new System.IO.DirectoryInfo(Tidebar.Core.Yollar.Varsayilan.IkonPaketleri).EnumerateDirectories().Select(d => d.Name) : []];
+
     public string GithubDeposu
     {
         get => _depo.Simdiki.GithubDeposu;

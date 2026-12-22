@@ -118,24 +118,24 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-|  | Pencere önizlemesi | bekliyor |  |
-|  | Uygulama klasörleri | bekliyor |  |
-|  | İndirilenler yığını | bekliyor |  |
-|  | Çöp kutusu | bekliyor |  |
+|  | Pencere önizlemesi | yapıldı | Canlı küçük görüntü, tıklayınca açar, çarpıyla kapatır |
+|  | Uygulama klasörleri | yapıldı | Sağ tık menüsünden klasöre taşınır |
+|  | İndirilenler yığını | yapıldı | Son on dosya |
+|  | Çöp kutusu | yapıldı | Boşaltırken Windows'un onay penceresi çıkar |
 |  | Bildirim sayısı | bekliyor | Bildirim erişimine bağlı |
-|  | Açılışta zıplama animasyonu | bekliyor |  |
-|  | Mini müzik kontrolü | bekliyor |  |
-|  | İkona dosya sürükleyip açma | bekliyor |  |
-|  | Sağ tıkta son dosyalar | bekliyor |  |
+|  | Açılışta zıplama animasyonu | yapıldı |  |
+|  | Mini müzik kontrolü | yapıldı |  |
+|  | İkona dosya sürükleyip açma | yapıldı | Mağaza uygulamalarında yok, adada söylenir |
+|  | Sağ tıkta son dosyalar | yapıldı | Windows'un kendi son dosyalar listesinden |
 |  | DestZoo entegrasyonu | bekliyor | Başlamadan proje klasörü istenecek |
-| C13 | Büyüme eğrisi ayarı | bekliyor |  |
-| C14 | Cam yansıma ve gerçek zamanlı gölge | bekliyor |  |
-| C15 | Doldukça şişen çöp kutusu | bekliyor |  |
-| C16 | Atılan ikonun duman olması | bekliyor |  |
-| C17 | Saate göre uygulama dizilimi | bekliyor |  |
-| C18 | CPU kullanımına göre kızaran hâle | bekliyor |  |
-| C19 | İkon paketi sistemi | bekliyor |  |
-| C20 | Tozlanan ve ağ bağlayan ikonlar | bekliyor |  |
+| C13 | Büyüme eğrisi ayarı | yapıldı | En büyük ikon, etki alanı, sertlik ve sönüm ayarları |
+| C14 | Cam yansıma ve gerçek zamanlı gölge | yapıldı |  |
+| C15 | Doldukça şişen çöp kutusu | yapıldı | Boşaltınca kâğıt sesi, ses uygulamada hesaplanır |
+| C16 | Atılan ikonun duman olması | yapıldı |  |
+| C17 | Saate göre uygulama dizilimi | yapıldı | Varsayılan kapalı, yalnızca bilgisayarda sayılır |
+| C18 | CPU kullanımına göre kızaran hâle | yapıldı | Varsayılan kapalı |
+| C19 | İkon paketi sistemi | yapıldı | Ayar klasöründeki paketler, resimler program adıyla |
+| C20 | Tozlanan ve ağ bağlayan ikonlar | yapıldı | 14 gün açılmayan ikon |
 
 ### Sol panel
 

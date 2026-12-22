@@ -47,6 +47,17 @@ public sealed class Ayarlar
     /// <summary>null: henüz kurulmadı, ilk açılışta görev çubuğundaki sabitlerden doldurulur.</summary>
     public List<SabitUygulama>? DockSabitleri { get; set; }
 
+    public List<DockKlasoru> DockKlasorleri { get; set; } = [];
+
+    /// <summary>Büyüme eğrisi: en büyük ikon, etki yarıçapı (piksel), yay sertliği ve sönümü.</summary>
+    public int DockEnBuyuk { get; set; } = 76;
+    public int DockYaricap { get; set; } = 150;
+    public int DockSertlik { get; set; } = 420;
+    public int DockSonum { get; set; } = 36;
+
+    /// <summary>Ayar klasöründeki ikon paketinin adı. Boşsa Windows'un ikonları.</summary>
+    public string IkonPaketi { get; set; } = "";
+
     /// <summary>Başlat menüsünün üstünde duran uygulamalar.</summary>
     public List<SabitUygulama> BaslatSabitleri { get; set; } = [];
 

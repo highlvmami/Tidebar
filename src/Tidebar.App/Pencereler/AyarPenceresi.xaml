@@ -96,6 +96,26 @@
                 </Border>
                 <Border Style="{StaticResource KartStili}">
                     <StackPanel>
+                        <TextBlock Text="Dock'un büyümesi" />
+                        <TextBlock Text="Kaydırırken dock'ta dene. Sönüm azaldıkça ikonlar daha çok yaylanır." Style="{StaticResource Alt}" />
+                        <DockPanel Margin="0,6,0,0"><TextBlock Text="En büyük ikon" Width="120" VerticalAlignment="Center" /><Slider Minimum="46" Maximum="100" Value="{Binding DockEnBuyuk, Delay=120}" AutomationProperties.Name="Dock En büyük ikon" /></DockPanel>
+                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Etki alanı" Width="120" VerticalAlignment="Center" /><Slider Minimum="60" Maximum="400" Value="{Binding DockYaricap, Delay=120}" AutomationProperties.Name="Dock Etki alanı" /></DockPanel>
+                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Yay sertliği" Width="120" VerticalAlignment="Center" /><Slider Minimum="80" Maximum="900" Value="{Binding DockSertlik, Delay=120}" AutomationProperties.Name="Dock Yay sertliği" /></DockPanel>
+                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Sönüm" Width="120" VerticalAlignment="Center" /><Slider Minimum="8" Maximum="80" Value="{Binding DockSonum, Delay=120}" AutomationProperties.Name="Dock Sönüm" /></DockPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
+                        <TextBlock Text="İkon paketi" />
+                        <TextBlock Text="Klasörün içine bir paket klasörü aç, resimlere programın adını ver (örnek: chrome.png)." Style="{StaticResource Alt}" />
+                        <DockPanel Margin="0,10,0,0">
+                            <Button DockPanel.Dock="Right" Content="Klasörü aç" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="IkonKlasoru" />
+                            <ComboBox ItemsSource="{Binding IkonPaketleri, Mode=OneWay}" SelectedItem="{Binding IkonPaketi}" AutomationProperties.Name="İkon paketi" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
                         <TextBlock Text="GitHub Actions takibi" />
                         <TextBlock Text="Herkese açık deponu sahip/depo biçiminde yaz. Çalışma bitince adada haber verir. Boş bırakırsan GitHub'a bağlanmaz. Gizli depolar izlenemez." Style="{StaticResource Alt}" />
                         <TextBox Text="{Binding GithubDeposu, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="İzlenecek GitHub deposu" Margin="0,10,0,0" Padding="8,6"

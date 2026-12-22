@@ -49,6 +49,15 @@ public sealed class Baglam : IDisposable
         AdaCanliDegisti?.Invoke();
     }
 
+    private readonly HashSet<string> _bayraklar = [];
+    /// <summary>Basit aç/kapat seçenekleri. Kimliği modülün kimliğidir.</summary>
+    public bool Bayrak(string kimlik) => _bayraklar.Contains(kimlik);
+    public event Action? BayrakDegisti;
+    public void BayrakYaz(string kimlik, bool acik)
+    {
+        if (acik ? _bayraklar.Add(kimlik) : _bayraklar.Remove(kimlik)) BayrakDegisti?.Invoke();
+    }
+
     /// <summary>İş yokken ada noktaya küçülsün mü.</summary>
     public bool AdaNokta { get; private set; }
     public void AdaNoktaYaz(bool acik)

@@ -43,6 +43,9 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - "Noktaya küçülme" ayarı: iş yokken ada küçük bir noktaya dönüşür, imleç yaklaşınca geri büyür.
 - İkinci iş adadan damla gibi uzayıp koparak ayrılır.
 - GitHub Actions takibi: ayarlara herkese açık bir depo yazınca çalışma sürerken adada görünür, bitince sonucu bildirir.
+- Dock'ta pencere önizlemesi, uygulama klasörleri, indirilenler, çöp kutusu, müzik düğmesi ve sağ tıkta son dosyalar.
+- Dock'un büyüme eğrisi, ikon paketi, gölge ve yansıma ayarları. İkona dosya bırakınca o uygulamada açılır.
+- Uzun süre açılmayan ikonlar tozlanır, dock'tan kaldırılan ikon duman olur, çöp kutusu doldukça büyür.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.

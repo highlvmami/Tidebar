@@ -60,6 +60,17 @@ public sealed unsafe partial class AcikPencereler : IDisposable
         return sonuc;
     }
 
+    /// <summary>Pencerenin sürecinin şimdiye kadar harcadığı işlemci süresi. Yalnızca listelenen pencereler için çağrılır; oyunlar listede yoktur.</summary>
+    public static TimeSpan? IslemciSuresi(nint pencere)
+    {
+        GetWindowThreadProcessId(pencere, out var pid);
+        var s = OpenProcess(0x1000, false, pid);
+        if (s == 0) return null;
+        try { return GetProcessTimes(s, out _, out _, out var c, out var k) ? TimeSpan.FromTicks(c + k) : null; }
+        finally { CloseHandle(s); }
+    }
+    [LibraryImport("kernel32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool GetProcessTimes(nint s, out long a, out long b, out long cekirdek, out long kullanici);
+
     public static nint Ondeki() => GetForegroundWindow();
 
     public static void OneGetir(nint p)

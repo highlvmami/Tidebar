@@ -287,4 +287,55 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style TargetType="ContextMenu">
+        <Setter Property="Foreground" Value="{StaticResource Metin}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <Border Background="{StaticResource Zemin}" BorderBrush="{StaticResource Kenar}" BorderThickness="1" CornerRadius="10" Padding="4" Margin="0,0,0,4">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" /></ScrollViewer>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Separator"><Border Height="1" Margin="8,4" Background="{StaticResource Kenar}" /></ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{StaticResource Metin}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="Govde" Background="#01FFFFFF" CornerRadius="7" Padding="8,6">
+                        <Grid MinWidth="130">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <ContentPresenter x:Name="Resim" ContentSource="Icon" Width="16" Height="16" Margin="0,0,9,0" VerticalAlignment="Center" />
+                            <ContentPresenter Grid.Column="1" ContentSource="Header" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Ok" Grid.Column="2" Text="&#xE76C;" Style="{StaticResource Simge}" FontSize="10" Margin="14,0,0,0" Visibility="Collapsed" />
+                            <Popup x:Name="PART_Popup" Placement="Right" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}" AllowsTransparency="True" Focusable="False" HorizontalOffset="4" VerticalOffset="-6">
+                                <Border Background="{StaticResource Zemin}" BorderBrush="{StaticResource Kenar}" BorderThickness="1" CornerRadius="10" Padding="4">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Icon" Value="{x:Null}"><Setter TargetName="Resim" Property="Visibility" Value="Collapsed" /></Trigger>
+                        <Trigger Property="HasItems" Value="True"><Setter TargetName="Ok" Property="Visibility" Value="Visible" /></Trigger>
+                        <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Govde" Property="Background" Value="#2EFFFFFF" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Govde" Property="Opacity" Value="0.45" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

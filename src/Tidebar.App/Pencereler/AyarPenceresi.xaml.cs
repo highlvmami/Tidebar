@@ -48,4 +48,11 @@ public partial class AyarPenceresi : Window
     }
 
     private void Kapat_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
+
+    private void IkonKlasoru(object s, RoutedEventArgs e)
+    {
+        var k = Tidebar.Core.Yollar.Varsayilan.IkonPaketleri;
+        System.IO.Directory.CreateDirectory(k);
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe") { ArgumentList = { k } })?.Dispose();
+    }
 }

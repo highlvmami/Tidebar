@@ -31,6 +31,13 @@ public static partial class Pencere
     public static void EnUsteYerlestir(nint p, int x, int y, int genislik, int yukseklik) =>
         SetWindowPos(p, HWND_TOPMOST, x, y, genislik, yukseklik, SWP_NOACTIVATE);
 
+    /// <summary>Windows 11'de köşeleri yuvarlar, eskisinde etkisizdir.</summary>
+    public static void YuvarlakKose(nint p)
+    {
+        var tur = 2;
+        _ = DwmSetWindowAttribute(p, 33, ref tur, sizeof(int));
+    }
+
     /// <summary>Başlık çubuğunu koyu yapar. Desteklenmeyen Windows sürümünde etkisizdir.</summary>
     public static void KoyuBaslik(nint p)
     {

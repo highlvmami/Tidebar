@@ -27,7 +27,8 @@ internal sealed class DockDugmesi : Button
         SetBinding(ForegroundProperty, new System.Windows.Data.Binding(nameof(Foreground)) { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(Window), 1) });
         Cursor = Cursors.Hand;
         _nokta.SetBinding(Shape.FillProperty, new System.Windows.Data.Binding(nameof(Foreground)) { Source = this });
-        Content = new Grid { Background = Brushes.Transparent, Children = { gorsel, _nokta } };
+        Content = new Grid { Background = Brushes.Transparent, Children = { _hale, gorsel, _nokta } };
+        RenderTransform = _zipla;
         AdAyarla(ad);
     }
 
@@ -38,6 +39,42 @@ internal sealed class DockDugmesi : Button
 
     /// <summary>Noktanın kapladığı alt boşluk; ikon bunun üstünde durur.</summary>
     public const double AltPay = 9;
+
+    private TextBlock? _simge;
+    private FrameworkElement? _golge, _yansima, _toz;
+    private readonly Ellipse _hale = new() { IsHitTestVisible = false, Opacity = 0, Margin = new Thickness(-5, -5, -5, AltPay - 5), Fill = new RadialGradientBrush([new(Color.FromArgb(230, 255, 70, 50), 0.35), new(Color.FromArgb(0, 255, 70, 50), 1)]) };
+    private readonly TranslateTransform _zipla = new();
+
+    /// <summary>Simgeli düğmede yazıyı ve büyüklüğü değiştirir (çöp kutusu doldukça şişer).</summary>
+    public void SimgeYaz(string simge, string ad, double sisme = 1)
+    {
+        if (_simge is not null) { _simge.Text = simge; _simge.FontSize = 22 * sisme; }
+        AdAyarla(ad);
+    }
+
+    public void Sus(bool golge, bool toz, double yuk)
+    {
+        if (_golge is not null) _golge.Visibility = _yansima!.Visibility = golge ? Visibility.Visible : Visibility.Collapsed;
+        if (_toz is not null) _toz.Visibility = toz ? Visibility.Visible : Visibility.Collapsed;
+        _hale.Opacity = yuk < 0.08 ? 0 : Math.Min(0.9, yuk * 1.4);
+    }
+
+    /// <summary>Uygulama açılırken birkaç kez zıplar.</summary>
+    public void Zipla()
+    {
+        var a = new System.Windows.Media.Animation.DoubleAnimation(0, -20, TimeSpan.FromMilliseconds(260))
+        {
+            AutoReverse = true, RepeatBehavior = new(3), EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
+        };
+        _zipla.BeginAnimation(TranslateTransform.YProperty, a);
+    }
+
+    public static DockDugmesi Klasor(string kimlik, string ad, IEnumerable<ImageSource?> ikonlar, double boyut)
+    {
+        var izgara = new System.Windows.Controls.Primitives.UniformGrid { Rows = 2, Columns = 2, Margin = new Thickness(5) };
+        foreach (var i in ikonlar.Take(4)) izgara.Children.Add(new Image { Source = i, Margin = new Thickness(1.5) });
+        return new DockDugmesi(kimlik, ad, boyut, new Border { Child = izgara, CornerRadius = new CornerRadius(11), Background = new SolidColorBrush(Color.FromArgb(60, 255, 255, 255)), Margin = new Thickness(2, 2, 2, AltPay) });
+    }
 
     /// <param name="simge">Windows simge yazı tipindeki karakter. null ise dört noktalı Başlat simgesi çizilir.</param>
     public static DockDugmesi Simgeli(string kimlik, string ad, string? simge, double boyut)
@@ -54,23 +91,28 @@ internal sealed class DockDugmesi : Button
             Text = simge, FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 22,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
         };
-        return new DockDugmesi(kimlik, ad, boyut, new Viewbox { Child = new Grid { Width = 46, Height = 46, Children = { yazi } }, Margin = new Thickness(0, 0, 0, AltPay) });
+        return new DockDugmesi(kimlik, ad, boyut, new Viewbox { Child = new Grid { Width = 46, Height = 46, Children = { yazi } }, Margin = new Thickness(0, 0, 0, AltPay) }) { _simge = yazi };
     }
 
     public static DockDugmesi Uygulama(DockOgesi oge, double boyut)
     {
         UIElement gorsel;
+        FrameworkElement? golge = null, yansima = null, toz = null;
         if (IkonDeposu.Al(oge.Yol) is { } ikon)
         {
             var resim = new Image { Source = ikon, Margin = new Thickness(2, 2, 2, AltPay) };
             RenderOptions.SetBitmapScalingMode(resim, BitmapScalingMode.HighQuality);
-            gorsel = resim;
+            golge = new Ellipse { Height = 9, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(3, 0, 3, AltPay - 5), Visibility = Visibility.Collapsed, Fill = new RadialGradientBrush([new(Color.FromArgb(150, 0, 0, 0), 0), new(Color.FromArgb(0, 0, 0, 0), 1)]) };
+            yansima = new Rectangle { Height = AltPay - 1, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(2, 0, 2, 0), Opacity = 0.28, Visibility = Visibility.Collapsed, Fill = new ImageBrush(ikon) { Viewbox = new Rect(0, 0.8, 1, 0.2), RelativeTransform = new ScaleTransform(1, -1, 0.5, 0.5) } };
+            toz = TozOlustur(ikon);
+            gorsel = new Grid { Children = { golge, resim, yansima, toz } };
         }
         else
         {
             gorsel = new Viewbox { Margin = new Thickness(6, 6, 6, AltPay), Child = new TextBlock { Text = oge.Ad[..1].ToUpper(), FontWeight = FontWeights.Bold } };
         }
         var d = new DockDugmesi(oge.Yol, oge.Ad, boyut, gorsel);
+        (d._golge, d._yansima, d._toz) = (golge, yansima, toz);
         d.Guncelle(oge, onde: false);
         return d;
     }
@@ -84,6 +126,25 @@ internal sealed class DockDugmesi : Button
         AdAyarla(oge.Ad);
         AutomationProperties.SetItemStatus(this, acik == 0 ? "kapalı" : acik == 1 ? "açık" : $"{acik} pencere açık");
     }
+
+    /// <summary>İkonun biçiminde gri bir tabaka ve köşede örümcek ağı.</summary>
+    private static Grid TozOlustur(ImageSource ikon) => new()
+    {
+        Margin = new Thickness(2, 2, 2, AltPay), Visibility = Visibility.Collapsed, IsHitTestVisible = false,
+        Children =
+        {
+            new Rectangle { Fill = new SolidColorBrush(Color.FromArgb(120, 150, 140, 125)), OpacityMask = new ImageBrush(ikon) },
+            new Viewbox
+            {
+                HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top,
+                Child = new Path
+                {
+                    Data = Geometry.Parse("M40,0 L8,3 M40,0 L16,20 M40,0 L37,32 M30,1 Q29,7 32,8 Q33,12 39,10 M22,2 Q20,12 26,13 Q28,20 38,19 M13,3 Q11,17 20,17 Q25,28 37,27"),
+                    Stroke = new SolidColorBrush(Color.FromArgb(210, 235, 235, 235)), StrokeThickness = 1, Width = 40, Height = 46,
+                },
+            },
+        },
+    };
 
     private void AdAyarla(string ad)
     {
