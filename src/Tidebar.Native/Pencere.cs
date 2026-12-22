@@ -14,6 +14,16 @@ public static partial class Pencere
     public static void KatmanYap(nint p, bool odaklanir = false) =>
         SetWindowLongPtrW(p, GWL_EXSTYLE, GetWindowLongPtrW(p, GWL_EXSTYLE) | WS_EX_TOOLWINDOW | (odaklanir ? 0 : WS_EX_NOACTIVATE));
 
+    /// <summary>Tıklanınca öne geçmeyen pencereye yazı yazarken geçici olarak izin verir.</summary>
+    public static void OdakIzni(nint p, bool izin)
+    {
+        var b = GetWindowLongPtrW(p, GWL_EXSTYLE);
+        SetWindowLongPtrW(p, GWL_EXSTYLE, izin ? b & ~(nint)WS_EX_NOACTIVATE : b | WS_EX_NOACTIVATE);
+    }
+
+    public static nint Ondeki() => GetForegroundWindow();
+    public static void OneGetir(nint p) => SetForegroundWindow(p);
+
     public static void EnUsteYerlestir(nint p, int x, int y, int genislik, int yukseklik) =>
         SetWindowPos(p, HWND_TOPMOST, x, y, genislik, yukseklik, SWP_NOACTIVATE);
 
@@ -24,6 +34,8 @@ public static partial class Pencere
         _ = DwmSetWindowAttribute(p, 20, ref acik, sizeof(int));
     }
 
+    [LibraryImport("user32.dll")] private static partial nint GetForegroundWindow();
+    [LibraryImport("user32.dll")] private static partial int SetForegroundWindow(nint p);
     [LibraryImport("user32.dll")] private static partial nint GetWindowLongPtrW(nint p, int dizin);
     [LibraryImport("user32.dll")] private static partial nint SetWindowLongPtrW(nint p, int dizin, nint deger);
     [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)]

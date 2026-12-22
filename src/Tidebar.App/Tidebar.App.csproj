@@ -22,6 +22,7 @@
     <ProjectReference Include="..\Tidebar.Cli\Tidebar.Cli.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.10.0" />
     <PackageReference Include="Velopack" Version="1.2.161" />
     <EmbeddedResource Include="..\..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
   </ItemGroup>

@@ -1,7 +1,9 @@
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using Tidebar.App.Ortam;
 using Tidebar.Core;
@@ -30,6 +32,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private readonly DispatcherTimer _iletiSonu = new() { Interval = IletiSuresi };
     private readonly Func<double, bool> _kare;
     private bool _buyuk;
+    private nint _oncekiPencere;
 
     public AdaPenceresi(Ekran ekran, Baglam baglam, IReadOnlyList<AdaSekmesi> sekmeler) : base(ekran, baglam.Gorunum)
     {
@@ -78,6 +81,10 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         Govde.Child = new Grid { Children = { _hapIcerik, _kartIcerik } };
         Govde.MouseEnter += (_, _) => Planla(true, 110);
         Govde.MouseLeave += (_, _) => Planla(false, 320);
+        Govde.PreviewMouseLeftButtonDown += (_, e) => { if (YaziKutusu(e.OriginalSource as DependencyObject)) KlavyeyiAl(); };
+        PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && IsActive) { e.Handled = true; KlavyeyiBirak(); } };
+        Deactivated += (_, _) => KlavyeBirakildi();
+        if (sekmeler.FirstOrDefault(s => s.DosyaAl is not null) is { } raf) DosyaBirakmayiAc(cubuk, raf);
         _gecikme.Tick += (_, _) => GecikmeBitti();
         _iletiSonu.Tick += (_, _) => IletiyiKaldir();
         Saat.Dakika += SaatiYaz;
@@ -135,6 +142,61 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _sekmeIcerigi.Content = icerik;
     }
 
+    // Ada tıklanınca öndeki pencerenin odağını almaz; yalnızca yazı kutusuna tıklanınca klavyeyi ister.
+    private static bool YaziKutusu(DependencyObject? o)
+    {
+        for (; o is System.Windows.Media.Visual; o = System.Windows.Media.VisualTreeHelper.GetParent(o))
+            if (o is TextBoxBase) return true;
+        return false;
+    }
+
+    private void KlavyeyiAl()
+    {
+        if (IsActive) return;
+        _oncekiPencere = Pencere.Ondeki();
+        Pencere.OdakIzni(new WindowInteropHelper(this).Handle, true);
+        Activate();
+    }
+
+    private void KlavyeyiBirak()
+    {
+        Keyboard.ClearFocus();
+        Pencere.OneGetir(_oncekiPencere);
+        KlavyeBirakildi();
+    }
+
+    private void KlavyeBirakildi()
+    {
+        Pencere.OdakIzni(new WindowInteropHelper(this).Handle, false);
+        if (!Govde.IsMouseOver) Planla(false, 320);
+    }
+
+    private void DosyaBirakmayiAc(SekmeCubugu cubuk, AdaSekmesi raf)
+    {
+        Govde.AllowDrop = true;
+        void Bak(DragEventArgs e)
+        {
+            e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy & e.AllowedEffects : DragDropEffects.None;
+            // Yalnızca bağlantı veren kaynaklar da olur: rafa dosyanın kendisi değil yolu girer.
+            if (e.Effects == DragDropEffects.None && e.Data.GetDataPresent(DataFormats.FileDrop)) e.Effects = DragDropEffects.Link & e.AllowedEffects;
+            e.Handled = true;
+        }
+        Govde.PreviewDragEnter += (_, e) =>
+        {
+            Bak(e);
+            if (e.Effects == DragDropEffects.None) return;
+            cubuk.Sec(raf);
+            Planla(true, 60);
+        };
+        Govde.PreviewDragOver += (_, e) => Bak(e);
+        Govde.DragLeave += (_, _) => Planla(false, 500);
+        Govde.PreviewDrop += (_, e) =>
+        {
+            Bak(e);
+            if (e.Effects != DragDropEffects.None && e.Data.GetData(DataFormats.FileDrop) is string[] yollar) raf.DosyaAl!(yollar);
+        };
+    }
+
     private void Planla(bool buyuk, int ms)
     {
         _gecikme.Stop();
@@ -148,7 +210,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     {
         _gecikme.Stop();
         // Sekme sürüklenirken imleç dışarı taşabilir; bırakılana kadar açık kal.
-        if (_gecikme.Tag is false && Mouse.LeftButton == MouseButtonState.Pressed) { _gecikme.Start(); return; }
+        // Yazı yazarken veya sağ tık menüsü açıkken de kapanma.
+        if (_gecikme.Tag is false && (Mouse.LeftButton == MouseButtonState.Pressed || Mouse.Captured is not null || IsActive)) { _gecikme.Start(); return; }
         _buyuk = _gecikme.Tag is true;
         Hedefle();
     }

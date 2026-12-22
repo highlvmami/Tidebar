@@ -5,6 +5,7 @@ Uygulamayla birlikte dağıtılan kütüphaneler:
 | Kütüphane | Lisans | Neden |
 |---|---|---|
 | [Velopack](https://github.com/velopack/velopack) | MIT, Copyright (c) Velopack Ltd. ve katkıda bulunanlar | Kurulum ve güncelleme |
+| [QRCoder](https://github.com/Shane32/QRCoder) | MIT, Copyright (c) 2013-2025 Raffael Herrmann, Copyright (c) 2024-2025 Shane Krueger | QR kod sekmesi |
 | Microsoft.Windows.SDK.NET, WinRT.Runtime | [Windows SDK lisansı](https://aka.ms/WinSDKLicenseURL) | .NET'in Windows arayüzlerine (cam efekti) erişmek için derlemeye eklediği Microsoft dosyaları |
 
 Üçüncü taraf ikon, ses veya yazı tipi dağıtılmaz. Arayüzdeki simgeler Windows'ta yüklü olan yazı tipinden gelir.

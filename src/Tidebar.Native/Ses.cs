@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 namespace Tidebar.Native;
 
 /// <summary>Varsayılan ses çıkışının düzeyi. Aygıt her çağrıda yeniden bulunur, çünkü kulaklık takılınca değişir.</summary>
-public static class Ses
+public static partial class Ses
 {
     /// <returns>Ses çıkışı yoksa null.</returns>
     public static (double Duzey, bool Sessiz)? Oku() => Kullan(s =>
@@ -28,22 +28,28 @@ public static class Ses
         return true;
     });
 
-    private static T? Kullan<T>(Func<IAudioEndpointVolume, T> isle) where T : struct
+    private static T? Kullan<T>(Func<IAudioEndpointVolume, T> isle) where T : struct => AygitKullan<T>(aygit =>
     {
-        object? sayici = null, aygit = null, ses = null;
+        var iid = typeof(IAudioEndpointVolume).GUID;
+        if (aygit.Activate(ref iid, 1, 0, out var ses) != 0) return null;
+        try { return isle((IAudioEndpointVolume)ses); }
+        finally { Marshal.ReleaseComObject(ses); }
+    });
+
+    private static T? AygitKullan<T>(Func<IMMDevice, T?> isle) where T : struct
+    {
+        object? sayici = null, aygit = null;
         try
         {
             sayici = new MMDeviceEnumerator();
             if (((IMMDeviceEnumerator)sayici).GetDefaultAudioEndpoint(0, 1, out var a) != 0) return null;
             aygit = a;
-            var iid = typeof(IAudioEndpointVolume).GUID;
-            if (a.Activate(ref iid, 1, 0, out ses) != 0) return null;
-            return isle((IAudioEndpointVolume)ses);
+            return isle(a);
         }
         catch (COMException) { return null; } // Aygıt tam o anda çıkarılmış olabilir.
         finally
         {
-            foreach (var n in new[] { ses, aygit, sayici })
+            foreach (var n in new[] { aygit, sayici })
                 if (n is not null) Marshal.ReleaseComObject(n);
         }
     }

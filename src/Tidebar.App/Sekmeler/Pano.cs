@@ -1,0 +1,74 @@
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using Tidebar.Core;
+using Tidebar.Native;
+
+namespace Tidebar.App.Sekmeler;
+
+/// <summary>Panoya yazma. Pano başka bir uygulamada kilitliyken hata vermez.</summary>
+internal static class Pano
+{
+    public static bool Yaz(string metin) => Dene(() => Clipboard.SetDataObject(metin, copy: true));
+    public static bool Yaz(BitmapSource resim) => Dene(() => Clipboard.SetImage(resim));
+
+    private static bool Dene(Action i)
+    {
+        try { i(); return true; }
+        catch (ExternalException) { return false; }
+    }
+}
+
+/// <summary>Kopyalanan metinleri Windows'un bildirimiyle izler; klavyeyi dinlemez, sürekli bakmaz.</summary>
+internal sealed class PanoIzleyici : IDisposable
+{
+    private readonly HwndSource _pencere;
+    private readonly DispatcherTimer _gecikme = new() { Interval = TimeSpan.FromMilliseconds(120) };
+    private int _deneme;
+
+    public PanoIzleyici()
+    {
+        _pencere = new HwndSource(new HwndSourceParameters("Tidebar pano") { ParentWindow = PanoBildirimi.YalnizcaIletiPenceresi });
+        _pencere.AddHook(Ileti);
+        // Kopyalayan uygulama panoyu hâlâ tutuyor olabilir; biraz beklenir, olmazsa birkaç kez denenir.
+        _gecikme.Tick += (_, _) => { if (Oku() || ++_deneme >= 5) _gecikme.Stop(); };
+        PanoBildirimi.Baslat(_pencere.Handle);
+    }
+
+    public PanoGecmisi Gecmis { get; } = new();
+
+    public void Dispose()
+    {
+        _gecikme.Stop();
+        PanoBildirimi.Durdur(_pencere.Handle);
+        _pencere.Dispose();
+    }
+
+    private nint Ileti(nint p, int ileti, nint w, nint l, ref bool islendi)
+    {
+        if (ileti != PanoBildirimi.Ileti) return 0;
+        _deneme = 0;
+        _gecikme.Stop();
+        _gecikme.Start();
+        return 0;
+    }
+
+    private bool Oku()
+    {
+        try
+        {
+            if (Clipboard.GetDataObject() is not { } v) return true;
+            if (!Gizli(v) && v.GetDataPresent(DataFormats.UnicodeText)) Gecmis.Ekle(v.GetData(DataFormats.UnicodeText) as string);
+            return true;
+        }
+        catch (Exception h) when (h is ExternalException or OutOfMemoryException) { return false; }
+    }
+
+    /// <summary>Parola yöneticileri kopyaladıkları metni bu işaretlerle geçmişe kapatır.</summary>
+    private static bool Gizli(IDataObject v) =>
+        v.GetDataPresent("ExcludeClipboardContentFromMonitorProcessing")
+        || v.GetDataPresent("CanIncludeInClipboardHistory") && v.GetData("CanIncludeInClipboardHistory") is MemoryStream m && m.ReadByte() == 0;
+}

@@ -1,0 +1,14 @@
+<UserControl x:Class="Tidebar.App.Sekmeler.QrIcerik" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="20,14,20,6">
+        <Border DockPanel.Dock="Right" Width="150" Height="150" CornerRadius="10" Background="White" Margin="14,0,0,0" VerticalAlignment="Center">
+            <Image x:Name="Resim" Margin="4" RenderOptions.BitmapScalingMode="NearestNeighbor" AutomationProperties.Name="QR kod" />
+        </Border>
+        <DockPanel>
+            <Button x:Name="Kopyala" DockPanel.Dock="Bottom" Content="Resmi kopyala" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="KopyalaTikla" />
+            <TextBlock x:Name="Durum" DockPanel.Dock="Bottom" FontSize="12" Opacity="0.85" Margin="2,6,0,0" TextWrapping="Wrap" />
+            <TextBox x:Name="Yazi" Style="{StaticResource Kutu}" TextWrapping="Wrap" MaxLength="1000" VerticalScrollBarVisibility="Auto" TextChanged="YaziDegisti" AutomationProperties.Name="QR koda çevrilecek metin veya bağlantı" />
+        </DockPanel>
+    </DockPanel>
+</UserControl>

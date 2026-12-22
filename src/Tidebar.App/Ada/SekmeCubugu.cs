@@ -45,6 +45,7 @@ internal sealed class SekmeCubugu : StackPanel
     public event Action<IReadOnlyList<string>>? SiraDegisti;
 
     public void Sec(int dizin) => _dugmeler[dizin].Dugme.IsChecked = true;
+    public void Sec(AdaSekmesi s) => _dugmeler.First(d => d.Sekme == s).Dugme.IsChecked = true;
 
     private void Basildi(object s, MouseButtonEventArgs e)
     {
