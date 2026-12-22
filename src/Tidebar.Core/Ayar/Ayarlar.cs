@@ -39,6 +39,9 @@ public sealed class Ayarlar
     /// <summary>Komut satırı ve başka uygulamalar Tidebar'a ileti gönderebilsin mi.</summary>
     public bool YerelApi { get; set; }
 
+    /// <summary>Eşleşmiş araçlar (örneğin Claude Code) komut satırından Gemini'ye iş verebilsin mi.</summary>
+    public bool KomuttanGemini { get; set; }
+
     public DockGizlenme DockGizlenme { get; set; }
 
     /// <summary>null: henüz kurulmadı, ilk açılışta görev çubuğundaki sabitlerden doldurulur.</summary>

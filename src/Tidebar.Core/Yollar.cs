@@ -20,6 +20,10 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     public string ApiEslesmeleri => Path.Combine(yerelKok, "api-eslesmeleri.json");
     /// <summary>Komut satırı aracının anahtarı, DPAPI ile şifreli.</summary>
     public string KomutAnahtari => Path.Combine(yerelKok, "komut-anahtari.bin");
+    /// <summary>Gemini API anahtarı, DPAPI ile şifreli.</summary>
+    public string GeminiAnahtari => Path.Combine(yerelKok, "gemini-anahtari.bin");
+    public string YapayZekaGunlugu => Path.Combine(yerelKok, "yapay-zeka-gunlugu.json");
+    public string ClaudeLimitleri => Path.Combine(yerelKok, "claude-limitleri.json");
     public string GorevCubuguDurumu => Path.Combine(yerelKok, "gorev-cubugu.json");
     public string GuncellemeDurumu => Path.Combine(yerelKok, "guncelleme.json");
     /// <summary>Yeni sürüm açılamazsa geri kurulacak paket.</summary>

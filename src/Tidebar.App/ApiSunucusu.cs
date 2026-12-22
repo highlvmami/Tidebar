@@ -10,6 +10,8 @@ namespace Tidebar.App;
 public sealed class ApiSunucusu(EslesmeDefteri defter, Gunluk gunluk, Func<ApiIstegi, Task<ApiYaniti>> calistir) : IDisposable
 {
     private static readonly TimeSpan IstekSuresi = TimeSpan.FromSeconds(5);
+    /// <summary>Gemini yanıtı uzun sürebilir; okuma süresinden ayrı tutulur.</summary>
+    private static readonly TimeSpan YanitSuresi = TimeSpan.FromSeconds(75);
     private CancellationTokenSource? _iptal;
 
     public bool Acik
@@ -45,6 +47,7 @@ public sealed class ApiSunucusu(EslesmeDefteri defter, Gunluk gunluk, Func<ApiIs
                 using var sure = CancellationTokenSource.CreateLinkedTokenSource(iptal);
                 sure.CancelAfter(IstekSuresi);
                 var satir = await ApiProtokolu.SatirOku(kanal, sure.Token);
+                sure.CancelAfter(YanitSuresi);
                 var yanit = satir is null || ApiProtokolu.Oku<ApiIstegi>(satir) is not { Komut: not null } istek
                     ? new ApiYaniti(false, "İstek anlaşılamadı.")
                     : await Yanitla(istek);

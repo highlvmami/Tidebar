@@ -108,6 +108,12 @@ public sealed class AyarModeli : Bildiren, IDisposable
         }
     }
 
+    public bool KomuttanGemini
+    {
+        get => _depo.Simdiki.KomuttanGemini;
+        set => _depo.Degistir(a => a.KomuttanGemini = value);
+    }
+
     public string EslesmeYazisi { get; private set; } = "";
 
     public string EslesmeSayisi => _defter.Sayi == 0 ? "Eşleşmiş araç yok." : $"{_defter.Sayi} eşleşme var.";

@@ -76,13 +76,25 @@ Yerel API varsayılan olarak kapalıdır. Ayarlar > Gelişmiş bölümünden aç
 tidebar eslestir 123456
 tidebar ada "Derleme bitti"
 tidebar durum
+tidebar gemini "Bu cümleyi kısalt: ..."
+type notlar.txt | tidebar gemini "Özetle" -
 ```
+
+`tidebar gemini` ayrıca aynı bölümdeki **Araçlar Gemini'ye iş verebilsin** ayarını ve panelde kayıtlı bir Gemini anahtarını ister.
 
 `tidebar.exe` uygulamanın klasöründedir. Bağlantı yalnızca bu bilgisayardaki aynı kullanıcıya açıktır, ağa açılmaz. Anahtar Windows'un DPAPI şifrelemesiyle saklanır.
 
+## Claude ve Gemini paneli
+
+Sağ kenarın üstündeki ince kulpa tıklayınca açılır.
+
+- **Claude:** Claude Code'un bu bilgisayardaki oturum kayıtlarından bugünkü token sayılarını ve oturum başlıklarını okur, hiçbir yere göndermez. **Claude Code'a bağla** düğmesi `~/.claude/settings.json` dosyasına bir durum satırı ekler; böylece 5 saatlik ve haftalık limitten kalan görünür. Önce yedek alınır, var olan durum satırına dokunulmaz.
+- **Gemini:** [Google AI Studio](https://aistudio.google.com/app/apikey)'dan aldığın kendi API anahtarınla çalışır. Gemini üyeliğinin kotası buradan okunamaz ve kullanılmaz; panel yalnızca Tidebar üzerinden yapılan istekleri sayar.
+- **Günlük:** işin türünü, zamanını ve token sayısını tutar. Gönderdiğin metin ve gelen yanıt kaydedilmez.
+
 ## Gizlilik
 
-Tidebar veri toplamaz. İnternete yalnızca güncelleme denetimi için bağlanır: GitHub'dan bu reponun sürüm listesini ve paketlerini ister. GitHub bu isteklerde her site gibi IP adresini görür. Otomatik güncellemeyi ayarlardan kapatabilirsin.
+Tidebar veri toplamaz. İnternete güncelleme denetimi ve senin başlattığın Gemini işleri için bağlanır. Gemini'ye yalnızca kutuya yazdığın veya komutla verdiğin metin gider; ücretsiz katmanda Google bu metni ürünlerini geliştirmek için kullanabilir. API anahtarı Windows'un DPAPI şifrelemesiyle saklanır. Güncelleme için GitHub'dan bu reponun sürüm listesini ve paketlerini ister. GitHub bu isteklerde her site gibi IP adresini görür. Otomatik güncellemeyi ayarlardan kapatabilirsin.
 
 ## Lisans
 

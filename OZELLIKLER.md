@@ -155,6 +155,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |  | Bildirim merkezi | bekliyor | İmzalı paket kimliği istiyor, Aşama 2 başında karar |
 |  | Hızlı ayarlar | bekliyor |  |
 |  | Boyutlandırılan widget alanı | bekliyor |  |
+|  | Claude ve Gemini paneli | yapıldı | Sonradan eklendi. Claude tokenları, limitten kalan, Gemini işleri, ortak günlük. Gemini geçerli anahtarla ve limitler gerçek Claude Code verisiyle denenmedi |
 |  | Yapay zekâ sohbet paneli | bekliyor |  |
 |  | Yapışkan notlar | bekliyor |  |
 |  | Alışkanlık takibi | bekliyor |  |

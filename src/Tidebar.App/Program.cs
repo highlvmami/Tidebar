@@ -22,6 +22,8 @@ internal static class Program
             {
                 CalisaniKapat();
                 BaslangicKaydi.Acik = false;
+                try { YapayZeka.PanelModeli.BagOlustur().Kaldir(); }
+                catch (Exception h) when (h is IOException or UnauthorizedAccessException) { }
             })
             .Run();
 

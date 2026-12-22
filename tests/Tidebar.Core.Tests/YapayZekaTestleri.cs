@@ -1,0 +1,111 @@
+using System.Text.Json;
+using Tidebar.Core.YapayZeka;
+
+namespace Tidebar.Core.Tests;
+
+public sealed class YapayZekaTestleri : IDisposable
+{
+    private readonly string _kok = Directory.CreateTempSubdirectory("tidebar-yz").FullName;
+    private static readonly DateTime Simdi = new(2026, 12, 22, 15, 0, 0, DateTimeKind.Local);
+
+    public void Dispose() => Directory.Delete(_kok, recursive: true);
+
+    private string Yol(string ad) => Path.Combine(_kok, ad);
+
+    [Fact]
+    public void Gemini_istegi_saklamayi_kapatir_ve_yonergeyi_ayri_gonderir()
+    {
+        using var b = JsonDocument.Parse(GeminiProtokolu.Istek(GeminiProtokolu.Isler[1], "uzun \"metin\""));
+        Assert.False(b.RootElement.GetProperty("store").GetBoolean());
+        Assert.Equal("uzun \"metin\"", b.RootElement.GetProperty("input").GetString());
+        Assert.True(b.RootElement.TryGetProperty("system_instruction", out _));
+        Assert.DoesNotContain("system_instruction", GeminiProtokolu.Istek(GeminiProtokolu.Sor, "x"));
+    }
+
+    [Fact]
+    public void Gemini_yaniti_metin_ve_token_verir()
+    {
+        const string yanit = """
+            {"status":"completed","steps":[{"type":"thought","content":[{"type":"text","text":"gizli"}]},
+             {"type":"model_output","content":[{"type":"text","text":"Mer"},{"type":"text","text":"haba"}]}],
+             "usage":{"total_input_tokens":7,"total_output_tokens":23,"total_thought_tokens":49}}
+            """;
+        Assert.Equal(new GeminiSonucu("Merhaba", 7, 72), GeminiProtokolu.Oku(yanit));
+        Assert.Null(GeminiProtokolu.Oku("{\"steps\":[]}"));
+        Assert.Null(GeminiProtokolu.Oku("<html>"));
+    }
+
+    [Fact]
+    public void Is_gunlugu_saklanir_ve_gunu_toplar()
+    {
+        var g = new IsGunlugu(Yol("g.json"));
+        g.Ekle(new(Simdi.AddDays(-1), "Sor", "panel", 5, 5));
+        g.Ekle(new(Simdi, "Özetle", "komut", 10, 20));
+        g.Ekle(new(Simdi, "Özetle", "panel", 0, 0, "Kota doldu"));
+        Assert.Equal((2, 30L), new IsGunlugu(Yol("g.json")).Gun(Simdi));
+    }
+
+    private static string Yanit(string kimlik, DateTime zaman, int girdi, int cikti, int onbellek = 0) =>
+        $$$"""{"type":"assistant","timestamp":"{{{zaman.ToUniversalTime():O}}}","message":{"id":"{{{kimlik}}}","usage":{"input_tokens":{{{girdi}}},"cache_creation_input_tokens":100,"cache_read_input_tokens":{{{onbellek}}},"output_tokens":{{{cikti}}} } } }""" + "\n";
+
+    [Fact]
+    public void Claude_ayni_yaniti_bir_kez_sayar_ve_kaldigi_yerden_okur()
+    {
+        Directory.CreateDirectory(Yol("p/alt"));
+        var dosya = Yol("p/alt/o.jsonl");
+        File.WriteAllText(dosya, Yanit("dun", Simdi.AddDays(-1), 999, 999) + "{bozuk \"usage\"\n"
+            + "{\"type\":\"ai-title\",\"aiTitle\":\"Başlık\"}\n" + Yanit("a", Simdi, 1, 10) + Yanit("a", Simdi, 1, 50, 7));
+        File.SetLastWriteTime(dosya, Simdi);
+        var k = new ClaudeKullanimi(_kok);
+        Assert.Equal(new ClaudeOturumu("Başlık", Simdi, 151, 7), Assert.Single(k.Bugun(Simdi)));
+
+        var yeni = Yanit("b", Simdi.AddMinutes(1), 2, 8);
+        File.AppendAllText(dosya, yeni[..40]);
+        File.SetLastWriteTime(dosya, Simdi);
+        Assert.Equal(151, k.Bugun(Simdi)[0].Token);
+        File.AppendAllText(dosya, yeni[40..]);
+        File.SetLastWriteTime(dosya, Simdi);
+        Assert.Equal(261, k.Bugun(Simdi)[0].Token);
+    }
+
+    [Fact]
+    public void Claude_limitleri_okunur_suresi_gecen_gosterilmez()
+    {
+        var sonra = new DateTimeOffset(Simdi.AddHours(1)).ToUnixTimeSeconds();
+        var once = new DateTimeOffset(Simdi.AddHours(-1)).ToUnixTimeSeconds();
+        var l = ClaudeLimitleri.DurumSatirindan($$$"""{"model":{},"rate_limits":{"five_hour":{"used_percentage":23.5,"resets_at":{{{once}}}},"seven_day":{"used_percentage":41,"resets_at":{{{sonra}}} } } }""", Simdi)!;
+        l.Yaz(Yol("l.json"));
+        var g = ClaudeLimitleri.Oku(Yol("l.json"))!.Guncel(Simdi);
+        Assert.Null(g.BesSaat);
+        Assert.Equal("hafta %41", g.Ozet());
+        Assert.Null(ClaudeLimitleri.DurumSatirindan("{}", Simdi));
+        Assert.Null(ClaudeLimitleri.DurumSatirindan("bozuk", Simdi));
+    }
+
+    [Fact]
+    public void Claude_bagi_diger_ayarlari_korur_baska_satiri_ezmez()
+    {
+        var ayar = Yol("settings.json");
+        File.WriteAllText(ayar, "{\"theme\":\"koyu\",\"hooks\":{\"a\":[1]}}");
+        var bag = new ClaudeBagi(ayar, @"C:\Uygulama\tidebar.exe");
+        Assert.Equal(ClaudeBagDurumu.Yok, bag.Durum());
+        Assert.True(bag.Bagla());
+        Assert.Equal(ClaudeBagDurumu.Bagli, bag.Durum());
+        Assert.Contains("C:/Uygulama/tidebar.exe claude-durum", File.ReadAllText(ayar));
+        bag.Kaldir();
+        using (var b = JsonDocument.Parse(File.ReadAllText(ayar)))
+        {
+            Assert.Equal("koyu", b.RootElement.GetProperty("theme").GetString());
+            Assert.Equal(1, b.RootElement.GetProperty("hooks").GetProperty("a")[0].GetInt32());
+            Assert.False(b.RootElement.TryGetProperty("statusLine", out _));
+        }
+
+        File.WriteAllText(ayar, "{\"statusLine\":{\"type\":\"command\",\"command\":\"benim.sh\"}}");
+        Assert.False(bag.Bagla());
+        bag.Kaldir();
+        Assert.Contains("benim.sh", File.ReadAllText(ayar));
+        File.WriteAllText(ayar, "bozuk");
+        Assert.False(bag.Bagla());
+        Assert.Equal("bozuk", File.ReadAllText(ayar));
+    }
+}

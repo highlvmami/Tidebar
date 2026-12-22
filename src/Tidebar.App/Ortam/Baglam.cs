@@ -1,6 +1,8 @@
 using System.Windows.Threading;
+using Tidebar.App.YapayZeka;
 using Tidebar.Core;
 using Tidebar.Core.Ayar;
+using Tidebar.Core.YapayZeka;
 using Tidebar.Native;
 
 namespace Tidebar.App.Ortam;
@@ -25,6 +27,7 @@ public sealed class Baglam : IDisposable
     public Action AyarlariAc { get; }
     public Gorunum Gorunum { get; }
     public OrtamIzleyici Izleyici { get; }
+    public GeminiHizmeti Gemini { get; } = new(Yollar.Varsayilan.GeminiAnahtari, new IsGunlugu(Yollar.Varsayilan.YapayZekaGunlugu));
 
     /// <summary>Tidebar'ın başlat menüsünü açar veya kapatır. Modül kapalıysa null.</summary>
     public Action<Ekran>? BaslatMenusu { get; set; }
@@ -42,6 +45,7 @@ public sealed class Baglam : IDisposable
     public void Dispose()
     {
         _tik.Stop();
+        Gemini.Dispose();
         Izleyici.Dispose();
         Gorunum.Dispose();
     }

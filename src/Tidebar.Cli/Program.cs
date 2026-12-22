@@ -2,9 +2,11 @@ using System.IO.Pipes;
 using System.Text;
 using Tidebar.Core;
 using Tidebar.Core.Api;
+using Tidebar.Core.YapayZeka;
 using Tidebar.Native;
 
 Console.OutputEncoding = Encoding.UTF8;
+if (Console.IsInputRedirected) Console.InputEncoding = Encoding.UTF8;
 var anahtarYolu = Yollar.Varsayilan.KomutAnahtari;
 
 if (args.Length == 0 || args[0] is "-h" or "--help" or "yardim")
@@ -16,6 +18,7 @@ if (args.Length == 0 || args[0] is "-h" or "--help" or "yardim")
           tidebar ada "merhaba"    Adada kısa bir ileti gösterir
           tidebar durum            Sürümü ve çalışan modülleri yazar
           tidebar ayarlar          Ayarlar penceresini açar
+          tidebar gemini "soru"    Gemini'ye sorar, yanıtı yazar. Sonuna - eklersen standart girdiyi de gönderir
 
         Yerel API varsayılan olarak kapalıdır, Tidebar ayarlarından açılır.
         """);
@@ -23,20 +26,25 @@ if (args.Length == 0 || args[0] is "-h" or "--help" or "yardim")
 }
 
 var komut = args[0].ToLowerInvariant();
-if (komut is not (ApiProtokolu.Eslestir or ApiProtokolu.Ada or ApiProtokolu.Durum or ApiProtokolu.AyarlariAc))
+if (komut == ClaudeBagi.Komut) return DurumSatiri();
+if (komut is not (ApiProtokolu.Eslestir or ApiProtokolu.Ada or ApiProtokolu.Durum or ApiProtokolu.AyarlariAc or ApiProtokolu.Gemini))
     return Hata($"Bilinmeyen komut: {args[0]}. Komutlar için: tidebar yardim");
-var metin = string.Join(' ', args.Skip(1));
-if (komut is ApiProtokolu.Eslestir or ApiProtokolu.Ada && metin.Length == 0) return Hata("Eksik bilgi. Komutlar için: tidebar yardim");
+var gemini = komut == ApiProtokolu.Gemini;
+var girdiden = gemini && args is [_, .., "-"];
+var metin = string.Join(' ', args.Skip(1).SkipLast(girdiden ? 1 : 0));
+if (girdiden) metin += "\n\n" + Console.In.ReadToEnd();
+if (metin.Length > GeminiProtokolu.EnUzunMetin) return Hata($"Metin çok uzun, en fazla {GeminiProtokolu.EnUzunMetin} karakter gönderilebilir.");
+if (komut is ApiProtokolu.Eslestir or ApiProtokolu.Ada or ApiProtokolu.Gemini && metin.Trim().Length == 0) return Hata("Eksik bilgi. Komutlar için: tidebar yardim");
 
 var gonderilecek = komut == ApiProtokolu.Eslestir ? "" : AnahtarOku();
 ApiYaniti? yanit;
 try
 {
-    using var sure = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+    using var sure = new CancellationTokenSource(TimeSpan.FromSeconds(gemini ? 150 : 8));
     await using var kanal = new NamedPipeClientStream(".", ApiProtokolu.KanalAdi, PipeDirection.InOut,
         PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
-    await kanal.ConnectAsync(2000, sure.Token);
-    var istek = new ApiIstegi(komut, ApiProtokolu.Temizle(metin), gonderilecek);
+    await kanal.ConnectAsync(gemini ? 70_000 : 2000, sure.Token);
+    var istek = new ApiIstegi(komut, gemini ? metin : ApiProtokolu.Temizle(metin), gonderilecek);
     await ApiProtokolu.SatirYaz(kanal, ApiProtokolu.Yaz(istek), sure.Token);
     var satir = await ApiProtokolu.SatirOku(kanal, sure.Token);
     yanit = satir is null ? null : ApiProtokolu.Oku<ApiYaniti>(satir);
@@ -66,6 +74,17 @@ void AnahtarYaz(string anahtar)
 {
     Directory.CreateDirectory(Path.GetDirectoryName(anahtarYolu)!);
     File.WriteAllBytes(anahtarYolu, Dpapi.Sifrele(Encoding.UTF8.GetBytes(anahtar)));
+}
+
+// Claude Code durum satırını çizerken bu komutu çalıştırır: yalnızca limitler saklanır, kısa özet yazılır.
+static int DurumSatiri()
+{
+    if (!Console.IsInputRedirected) return Hata("Bu komutu Claude Code kendisi çalıştırır.");
+    if (ClaudeLimitleri.DurumSatirindan(Console.In.ReadToEnd(), DateTime.Now) is not { } l) return 0;
+    try { l.Yaz(Yollar.Varsayilan.ClaudeLimitleri); }
+    catch (Exception h) when (h is IOException or UnauthorizedAccessException) { }
+    Console.WriteLine(l.Ozet());
+    return 0;
 }
 
 static int Hata(string ileti)

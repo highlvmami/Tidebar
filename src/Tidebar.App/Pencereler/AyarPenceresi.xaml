@@ -156,6 +156,13 @@
                                 <Button Content="Eşleştirme kodu al" Style="{StaticResource Dugme}" Click="KodUret_Click" Margin="0,0,8,0" />
                                 <Button Content="Eşleşmeleri kaldır" Style="{StaticResource Dugme}" Click="EslesmeleriKaldir_Click" />
                             </WrapPanel>
+                            <DockPanel Margin="0,14,0,0">
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding KomuttanGemini}" AutomationProperties.Name="Araçlar Gemini'ye iş verebilsin" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Araçlar Gemini'ye iş verebilsin" />
+                                    <TextBlock Text="Eşleşmiş araçlar, örneğin Claude Code, tidebar gemini komutuyla basit işleri Gemini'ye gönderir. Gönderilen metni o araç seçer, her iş günlükte görünür." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
                         </StackPanel>
                     </StackPanel>
                 </Border>

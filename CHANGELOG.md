@@ -22,3 +22,5 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Yeni sürüm açılamazsa Tidebar kendiliğinden önceki sürüme ve ayarlarına döner.
 - Yenilikler penceresi ve ayarlardan açılan sürüm geçmişi.
 - Başlat menüsü: dock'taki Başlat düğmesi veya `Windows+Alt+Boşluk` ile açılır. Uygulama arayabilir, sık kullandıklarını sabitleyebilir, bilgisayarı kilitleyebilir, uyutabilir, yeniden başlatabilir veya kapatabilirsin. Windows tuşu Windows'un kendi menüsünü açmaya devam eder.
+- Claude ve Gemini paneli: sağ kenarın üstündeki ince kulptan açılır. Claude Code'un bugünkü token kullanımını, istersen üyelik limitinden ne kadar kaldığını gösterir. Kendi API anahtarını eklersen Gemini'ye özetletme, düzelttirme ve çevirtme gibi işler verebilirsin. İkisinin işleri tek günlükte görünür.
+- `tidebar gemini` komutu: ayarlardan açarsan eşleşmiş araçlar basit işleri Gemini'ye verebilir. Varsayılan olarak kapalıdır.

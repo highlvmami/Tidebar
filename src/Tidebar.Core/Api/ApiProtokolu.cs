@@ -13,8 +13,8 @@ public sealed record ApiYaniti(bool Tamam, string Ileti);
 /// <summary>Yerel API: aynı kullanıcıya açık adlandırılmış kanalda tek satır istek, tek satır yanıt. Ağa açılmaz.</summary>
 public static class ApiProtokolu
 {
-    public const string Eslestir = "eslestir", Ada = "ada", Durum = "durum", AyarlariAc = "ayarlar";
-    public const int EnUzunSatir = 4096, EnUzunMetin = 200;
+    public const string Eslestir = "eslestir", Ada = "ada", Durum = "durum", AyarlariAc = "ayarlar", Gemini = "gemini";
+    public const int EnUzunSatir = 256 * 1024, EnUzunMetin = 200;
 
     public static readonly string KanalAdi = $"Tidebar.Api.{Environment.UserName}.{System.Diagnostics.Process.GetCurrentProcess().SessionId}";
 
@@ -31,17 +31,21 @@ public static class ApiProtokolu
     /// <summary>Satırı sınırlı uzunlukta okur; sınır aşılırsa veya kanal kapanırsa null.</summary>
     public static async Task<string?> SatirOku(Stream kanal, CancellationToken iptal)
     {
-        var tampon = new byte[EnUzunSatir];
+        var tampon = new byte[4096];
         var dolu = 0;
-        while (dolu < tampon.Length)
+        while (true)
         {
+            if (dolu == tampon.Length)
+            {
+                if (dolu >= EnUzunSatir) return null;
+                Array.Resize(ref tampon, dolu * 2);
+            }
             var okunan = await kanal.ReadAsync(tampon.AsMemory(dolu), iptal);
             if (okunan == 0) return null;
             var son = Array.IndexOf(tampon, (byte)'\n', dolu, okunan);
             dolu += okunan;
             if (son >= 0) return Encoding.UTF8.GetString(tampon, 0, son);
         }
-        return null;
     }
 
     public static Task SatirYaz(Stream kanal, string satir, CancellationToken iptal) =>

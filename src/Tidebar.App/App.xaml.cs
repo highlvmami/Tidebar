@@ -9,6 +9,7 @@ using Tidebar.Core.Ayar;
 using Tidebar.Core.Bekci;
 using Tidebar.Core.Guncelleme;
 using Tidebar.Core.Modul;
+using Tidebar.Core.YapayZeka;
 using Tidebar.Render;
 
 namespace Tidebar.App;
@@ -64,7 +65,7 @@ public partial class App : Application
         _guncelleyici = new Guncelleyici(_baglam, _gunluk, Shutdown) { PencereAcik = () => _ayarPenceresi is not null };
         if (_guncelleyici.Acilis()) return;
 
-        _api = new ApiSunucusu(_defter, _gunluk, istek => Dispatcher.InvokeAsync(() => ApiCalistir(istek)).Task) { Acik = depo.Simdiki.YerelApi };
+        _api = new ApiSunucusu(_defter, _gunluk, istek => Dispatcher.InvokeAsync(() => ApiCalistir(istek)).Task.Unwrap()) { Acik = depo.Simdiki.YerelApi };
         depo.Degisti += () => _api.Acik = depo.Simdiki.YerelApi;
 
         DispatcherUnhandledException += HataYakala;
@@ -101,7 +102,15 @@ public partial class App : Application
         base.OnExit(e);
     }
 
-    private ApiYaniti ApiCalistir(ApiIstegi istek)
+    private async Task<ApiYaniti> ApiCalistir(ApiIstegi istek)
+    {
+        if (istek.Komut != ApiProtokolu.Gemini) return HemenCalistir(istek);
+        if (!_baglam!.Ayarlar.Simdiki.KomuttanGemini) return new(false, "Komut satırından Gemini kapalı. Tidebar ayarlarında Gelişmiş bölümünden aç.");
+        var (tamam, metin) = await _baglam.Gemini.Calistir(GeminiProtokolu.Sor, istek.Metin ?? "", "komut");
+        return new(tamam, metin);
+    }
+
+    private ApiYaniti HemenCalistir(ApiIstegi istek)
     {
         switch (istek.Komut)
         {
@@ -124,7 +133,7 @@ public partial class App : Application
     private void HataYakala(object s, DispatcherUnhandledExceptionEventArgs e)
     {
         var iz = e.Exception.ToString();
-        foreach (var (alan, kimlik) in ((string, string)[])[("Tidebar.App.Ada.", "ada"), ("Tidebar.App.DockAlani.", "dock"), ("Tidebar.App.BaslatMenusu.", "baslat")])
+        foreach (var (alan, kimlik) in ((string, string)[])[("Tidebar.App.Ada.", "ada"), ("Tidebar.App.DockAlani.", "dock"), ("Tidebar.App.BaslatMenusu.", "baslat"), ("Tidebar.App.YapayZeka.", "yapay-zeka")])
             if (iz.Contains(alan) && _moduller!.Coktu(kimlik, e.Exception)) { e.Handled = true; return; }
     }
 
