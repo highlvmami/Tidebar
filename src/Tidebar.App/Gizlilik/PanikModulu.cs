@@ -63,23 +63,6 @@ internal sealed class PanikModulu(Baglam baglam) : IModul
 /// <summary>Tidebar'ın pencerelerini ekran görüntüsü, kayıt ve paylaşımdan Windows'un kendi ayarıyla çıkarır.</summary>
 internal sealed class GorunmezModulu : IModul
 {
-    private static bool s_acik;
-    private static bool s_kuruldu;
-
-    public void Baslat()
-    {
-        s_acik = true;
-        if (!s_kuruldu)
-        {
-            s_kuruldu = true;
-            EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler((_, _) => { if (s_acik) Native.Masaustu.YakalamadanGizle(true); }));
-        }
-        Native.Masaustu.YakalamadanGizle(true);
-    }
-
-    public void Durdur()
-    {
-        s_acik = false;
-        Native.Masaustu.YakalamadanGizle(false);
-    }
+    public void Baslat() => Native.Masaustu.YakalamadanGizle(true);
+    public void Durdur() => Native.Masaustu.YakalamadanGizle(false);
 }

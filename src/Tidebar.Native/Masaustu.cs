@@ -73,7 +73,31 @@ public static unsafe partial class Masaustu
     public static void GecirgenYap(nint p) => SetWindowLongPtrW(p, -20, GetWindowLongPtrW(p, -20) | 0x80000 | 0x20 | 0x80 | 0x8000000);
 
     /// <summary>Bu sürecin bütün pencerelerini ekran yakalamalarından çıkarır veya geri koyar.</summary>
-    public static void YakalamadanGizle(bool gizle) => EnumWindows(&Gizle, gizle ? 0x11 : 0);
+    public static void YakalamadanGizle(bool gizle)
+    {
+        if (gizle && s_gorunen == 0)
+        {
+            // Menü, açılır liste ve cam katmanı gibi sonradan görünenler de kaçmasın. Yalnızca bu süreç dinlenir.
+            s_gorunen = SetWinEventHook(0x8002, 0x8002, 0, &Gorundu, (uint)Environment.ProcessId, 0, 0);
+        }
+        else if (!gizle && s_gorunen != 0)
+        {
+            _ = UnhookWinEvent(s_gorunen);
+            s_gorunen = 0;
+        }
+        EnumWindows(&Gizle, gizle ? 0x11 : 0);
+    }
+
+    private static nint s_gorunen;
+
+    [UnmanagedCallersOnly]
+    private static void Gorundu(nint kanca, uint olay, nint p, int nesne, int cocuk, uint is_, uint an)
+    {
+        if (nesne == 0 && s_gorunen != 0) SetWindowDisplayAffinity(p, 0x11);
+    }
+
+    [LibraryImport("user32.dll")] private static partial nint SetWinEventHook(uint ilk, uint son, nint modul, delegate* unmanaged<nint, uint, nint, int, int, uint, uint, void> f, uint surec, uint is_, uint bayrak);
+    [LibraryImport("user32.dll")] private static partial int UnhookWinEvent(nint kanca);
 
     [UnmanagedCallersOnly]
     private static int Gizle(nint p, nint deger)
