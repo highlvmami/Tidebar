@@ -270,6 +270,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private void Hedefle()
     {
         var hapEni = _iletiSatiri.Visibility == Visibility.Visible ? Math.Max(Hap.Width, _iletiSatiri.DesiredSize.Width + 36) : Hap.Width;
+        _baglam.AdaSade = !_buyuk && _iletiSatiri.Visibility != Visibility.Visible;
         _en.Hedef = _buyuk ? Kart.Width : hapEni;
         _boy.Hedef = _buyuk ? Kart.Height : Hap.Height;
         _kose.Hedef = _buyuk ? 30 : Hap.Height / 2;

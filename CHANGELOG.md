@@ -25,6 +25,11 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Kopyalayınca öneri: bağlantı kopyalayınca açmayı, işlem kopyalayınca sonucunu tek tıkla önerir.
 - İndirme takibi: inen dosyanın boyutu saatin yerinde görünür, bitince haber verir.
 - İnternet kopunca adada geçen süre sayılır.
+- Aynı anda iki iş varsa ada ikiye bölünür: örneğin pomodoro adada, indirme yanındaki küçük hapta durur.
+- Görüşmede mikrofon düğmesi: bir uygulama mikrofonu kullanırken adanın yanında çıkar, tıklayınca susturur.
+- Caps Lock ve klavye dili değişince kısa gösterge. Bastığın tuşlar dinlenmez.
+- USB bellek takılınca boş yeri görünür, takılıyken adada güvenle çıkarma sekmesi olur.
+- Bellek dolmaya yaklaşınca en çok kullanan uygulamayı söyler.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.

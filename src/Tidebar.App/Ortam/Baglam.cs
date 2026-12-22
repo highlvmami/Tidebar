@@ -8,6 +8,9 @@ using Tidebar.Native;
 
 namespace Tidebar.App.Ortam;
 
+/// <summary>Adada süren iş. Eylem verilirse tıklanabilir.</summary>
+public sealed record HapIsi(string Kimlik, string Yazi, Action? Eylem);
+
 /// <summary>Modüllerin ortak kullandığı hizmetler.</summary>
 public sealed class Baglam : IDisposable
 {
@@ -41,9 +44,10 @@ public sealed class Baglam : IDisposable
     public Action<Ekran>? HizliAyarlar { get; set; }
 
     private readonly List<AdaSekmesi> _sekmeler = [];
-    private readonly SortedDictionary<string, string> _hap = new(Comparer<string>.Create((a, b) => HapSirasi(a) != HapSirasi(b) ? HapSirasi(a) - HapSirasi(b) : string.CompareOrdinal(a, b)));
-    private static int HapSirasi(string kimlik) => Array.IndexOf(HapOnceligi, kimlik) is >= 0 and var i ? i : HapOnceligi.Length;
+    // Birden çok iş sürüyorsa bu sıradaki ilk iş adanın kendisinde görünür.
     private static readonly string[] HapOnceligi = ["sayac", "baglanti", "indirme"];
+    private readonly List<HapIsi> _hap = [];
+    private bool _adaSade = true;
 
     /// <summary>Modüllerin adaya eklediği sekmeler.</summary>
     public IReadOnlyList<AdaSekmesi> Sekmeler => _sekmeler;
@@ -52,14 +56,33 @@ public sealed class Baglam : IDisposable
     public void SekmeCikar(AdaSekmesi s) { if (_sekmeler.Remove(s)) SekmelerDegisti?.Invoke(); }
 
     /// <summary>Kapalı adada saatin yerine geçen yazı, örneğin kalan süre. Yoksa null.</summary>
-    public string? HapYazisi => _hap.Count == 0 ? null : _hap.First().Value;
+    public string? HapYazisi => BirinciHap?.Yazi;
 
-    /// <summary>Süren bir işin yazısını koyar veya null ile kaldırır. Birden çok iş varsa öncelikli olan görünür.</summary>
-    public void HapYaz(string kimlik, string? yazi)
+    /// <summary>Tıklanabilen iş hep ikinci hapta durur, çünkü adanın kendisi üstüne gelince büyür.</summary>
+    public HapIsi? IkinciHap => _hap.FirstOrDefault(i => i.Eylem is not null) ?? _hap.FirstOrDefault(i => i != BirinciHap);
+    private HapIsi? BirinciHap => _hap.FirstOrDefault(i => i.Eylem is null);
+
+    /// <summary>Ada boştaki boyunda mı. Büyükken veya ileti gösterirken ikinci hapın yeri yoktur.</summary>
+    public bool AdaSade
     {
-        if (_hap.GetValueOrDefault(kimlik) == yazi) return;
-        if (yazi is null) _hap.Remove(kimlik); else _hap[kimlik] = yazi;
+        get => _adaSade;
+        set { if (_adaSade == value) return; _adaSade = value; HapDegisti?.Invoke(); }
+    }
+
+    /// <summary>Süren bir işin yazısını koyar veya null ile kaldırır.</summary>
+    public void HapYaz(string kimlik, string? yazi, Action? eylem = null)
+    {
+        var n = _hap.FindIndex(i => i.Kimlik == kimlik);
+        if ((n < 0 ? null : _hap[n].Yazi) == yazi) return;
+        if (n >= 0) _hap.RemoveAt(n);
+        if (yazi is not null)
+        {
+            var sira = Sira(kimlik);
+            var yer = _hap.FindIndex(i => Sira(i.Kimlik) > sira);
+            _hap.Insert(yer < 0 ? _hap.Count : yer, new HapIsi(kimlik, yazi, eylem));
+        }
         HapDegisti?.Invoke();
+        static int Sira(string k) => Array.IndexOf(HapOnceligi, k) is >= 0 and var i ? i : HapOnceligi.Length;
     }
     public event Action? HapDegisti;
 

@@ -100,6 +100,13 @@ public sealed unsafe partial class SistemOlcer : IDisposable
     }
 
     [LibraryImport("kernel32.dll")] private static partial int GetSystemTimes(out long bosta, out long cekirdek, out long kullanici);
+    /// <returns>Kullanılan belleğin 0-1 arası oranı.</returns>
+    public static double BellekOrani()
+    {
+        var b = new MEMORYSTATUSEX { dwLength = (uint)sizeof(MEMORYSTATUSEX) };
+        return GlobalMemoryStatusEx(&b) != 0 ? b.dwMemoryLoad / 100.0 : 0;
+    }
+
     [LibraryImport("kernel32.dll")] private static partial int GlobalMemoryStatusEx(MEMORYSTATUSEX* b);
     [LibraryImport("pdh.dll")] private static partial uint PdhOpenQueryW(nint kaynak, nint veri, out nint sorgu);
     [LibraryImport("pdh.dll", StringMarshalling = StringMarshalling.Utf16)] private static partial uint PdhAddEnglishCounterW(nint sorgu, string yol, nint veri, out nint sayac);

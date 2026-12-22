@@ -77,9 +77,9 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |  | Gezgin'in kopyalama ilerlemesi | çıkarıldı | Dışarıdan okunamıyor |
 |  | Mikrofon/kamera kullanım uyarısı | yapıldı | Windows'un gizlilik kaydından. Gerçek kamerayla denenmedi |
 |  | Müziğe göre dalga ve renk | bekliyor |  |
-|  | İki iş varsa adanın ikiye bölünmesi | bekliyor |  |
+|  | İki iş varsa adanın ikiye bölünmesi | yapıldı | İkinci iş adanın yanında ayrı hapta |
 |  | Kopyalanan şeye göre öneri | yapıldı | Bağlantı ve işlem. Metin bilgisayardan çıkmaz |
-|  | Toplantıda mikrofon susturma | bekliyor |  |
+|  | Toplantıda mikrofon susturma | yapıldı | Mikrofonu bütün uygulamalar için susturur. Gerçek görüşmede denenmedi |
 |  | Mola ve su hatırlatma | yapıldı | Varsayılan kapalı. Süreleri dolana kadar beklenerek denenmedi |
 
 ### Ada fiziği ve görünümü
@@ -105,9 +105,9 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | B13 | GitHub Actions takibi | bekliyor |  |
 | B14 | Claude Code haberleri | bekliyor | P08'e bağlı |
 | B15 | Bağlantı kopunca süre sayacı | yapıldı | Gerçek kopmayla denenmedi |
-| B16 | USB doluluk çubuğu ve güvenli çıkarma | bekliyor |  |
-| B17 | Caps Lock ve klavye dili göstergesi | bekliyor |  |
-| B18 | RAM'i en çok kullanan uygulama uyarısı | bekliyor |  |
+| B16 | USB doluluk çubuğu ve güvenli çıkarma | yapıldı | Yalnızca USB bellekler. Gerçek bellekle denenmedi |
+| B17 | Caps Lock ve klavye dili göstergesi | yapıldı | Tuş dinlenmez, durum sorulur. Klavye dili değişimi denenmedi |
+| B18 | RAM'i en çok kullanan uygulama uyarısı | yapıldı | Bellek %92 üstünde bir dakika kalınca. Gerçek dolulukla denenmedi |
 | B19 | Bildirimleri gruplama | bekliyor | Bildirim erişimine bağlı |
 | B19 | Adadan bildirime yanıt | çıkarıldı | Başka uygulamanın yanıt kutusu güvenilir şekilde kullanılamıyor |
 

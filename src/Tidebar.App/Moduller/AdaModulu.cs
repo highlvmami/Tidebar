@@ -9,11 +9,15 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
     private readonly EkranPencereleri<AdaPenceresi> _adalar =
         new(baglam, ekran => new AdaPenceresi(ekran, baglam, TemelSekmeler.Olustur(baglam)));
 
+    private readonly EkranPencereleri<AdaBalonu> _balonlar = new(baglam, ekran => new AdaBalonu(ekran, baglam));
+
     private bool _bekleyen;
     private bool _durdu;
 
     public void Baslat()
     {
+        // Balon önce açılır ki adanın altından çıksın.
+        _balonlar.Baslat();
         _adalar.Baslat();
         baglam.SekmelerDegisti += SekmelerDegisti;
         baglam.AdaIletisi += Goster;
@@ -25,6 +29,7 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
         baglam.SekmelerDegisti -= SekmelerDegisti;
         baglam.AdaIletisi -= Goster;
         _adalar.Dispose();
+        _balonlar.Dispose();
     }
 
     /// <summary>Açılışta birçok modül art arda sekme ekler; hepsi için ada bir kez kurulur.</summary>
@@ -35,7 +40,9 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
         System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
         {
             _bekleyen = false;
-            if (!_durdu) _adalar.Kur();
+            if (_durdu) return;
+            baglam.AdaSade = true;
+            _adalar.Kur();
         });
     }
 
