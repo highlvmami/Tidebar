@@ -127,7 +127,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |  | Mini müzik kontrolü | yapıldı |  |
 |  | İkona dosya sürükleyip açma | yapıldı | Mağaza uygulamalarında yok, adada söylenir |
 |  | Sağ tıkta son dosyalar | yapıldı | Windows'un kendi son dosyalar listesinden |
-|  | DestZoo entegrasyonu | bekliyor | Başlamadan proje klasörü istenecek |
+|  | DestZoo entegrasyonu | çıkarıldı | Kullanıcı kararıyla atlandı |
 | C13 | Büyüme eğrisi ayarı | yapıldı | En büyük ikon, etki alanı, sertlik ve sönüm ayarları |
 | C14 | Cam yansıma ve gerçek zamanlı gölge | yapıldı |  |
 | C15 | Doldukça şişen çöp kutusu | yapıldı | Boşaltınca kâğıt sesi, ses uygulamada hesaplanır |
