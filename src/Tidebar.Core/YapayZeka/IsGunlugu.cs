@@ -20,7 +20,9 @@ public sealed class IsGunlugu(string dosya)
     {
         _kayitlar.Add(k);
         if (_kayitlar.Count > EnFazla) _kayitlar.RemoveRange(0, _kayitlar.Count - EnFazla);
-        Dosya.AtomikYaz(dosya, JsonSerializer.Serialize(_kayitlar));
+        // Günlük yazılamadı diye gelen yanıt kaybolmasın.
+        try { Dosya.AtomikYaz(dosya, JsonSerializer.Serialize(_kayitlar)); }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { }
         Degisti?.Invoke();
     }
 

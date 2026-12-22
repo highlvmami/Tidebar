@@ -69,6 +69,20 @@ public sealed class YapayZekaTestleri : IDisposable
     }
 
     [Fact]
+    public void Claude_gun_donunce_sifirdan_sayar()
+    {
+        var dosya = Yol("o.jsonl");
+        File.WriteAllText(dosya, Yanit("a", Simdi, 1, 10));
+        File.SetLastWriteTime(dosya, Simdi);
+        var k = new ClaudeKullanimi(_kok);
+        Assert.Equal(111, k.Bugun(Simdi)[0].Token);
+        var yarin = Simdi.AddDays(1);
+        File.AppendAllText(dosya, Yanit("b", yarin, 1, 1));
+        File.SetLastWriteTime(dosya, yarin);
+        Assert.Equal(102, k.Bugun(yarin)[0].Token);
+    }
+
+    [Fact]
     public void Claude_limitleri_okunur_suresi_gecen_gosterilmez()
     {
         var sonra = new DateTimeOffset(Simdi.AddHours(1)).ToUnixTimeSeconds();

@@ -16,10 +16,18 @@ public sealed class GeminiHizmeti(string anahtarDosyasi, IsGunlugu gunluk) : IDi
 
     public bool AnahtarVar => File.Exists(anahtarDosyasi);
 
-    public void AnahtarYaz(string anahtar)
+    /// <returns>Yapıştırılan metin anahtara benzemiyorsa veya yazılamadıysa false.</returns>
+    public bool AnahtarYaz(string anahtar)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(anahtarDosyasi)!);
-        File.WriteAllBytes(anahtarDosyasi, Dpapi.Sifrele(Encoding.UTF8.GetBytes(anahtar.Trim())));
+        anahtar = anahtar.Trim();
+        if (anahtar.Length < 8 || !anahtar.All(c => c is > ' ' and <= '~')) return false;
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(anahtarDosyasi)!);
+            File.WriteAllBytes(anahtarDosyasi, Dpapi.Sifrele(Encoding.UTF8.GetBytes(anahtar)));
+            return true;
+        }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { return false; }
     }
 
     public void AnahtarSil() => File.Delete(anahtarDosyasi);
@@ -31,7 +39,7 @@ public sealed class GeminiHizmeti(string anahtarDosyasi, IsGunlugu gunluk) : IDi
         if (metin.Length == 0) return (false, "Gönderilecek metin yok.");
         if (metin.Length > GeminiProtokolu.EnUzunMetin) return (false, $"Metin çok uzun, en fazla {GeminiProtokolu.EnUzunMetin:N0} karakter gönderilebilir.");
         if (!AnahtarVar) return (false, "Önce Gemini anahtarını ekle.");
-        if (Dpapi.Coz(File.ReadAllBytes(anahtarDosyasi)) is not { } acik) return (false, "Gemini anahtarı okunamadı, silip yeniden ekle.");
+        if (AnahtarOku() is not { } acik) return (false, "Gemini anahtarı okunamadı, silip yeniden ekle.");
 
         GeminiSonucu? sonuc = null;
         var hata = "";
@@ -42,16 +50,22 @@ public sealed class GeminiHizmeti(string anahtarDosyasi, IsGunlugu gunluk) : IDi
                 Content = new StringContent(GeminiProtokolu.Istek(i, metin), Encoding.UTF8, "application/json"),
             };
             // Adres satırına yazılmaz; orada kayıtlara düşebilir.
-            istek.Headers.TryAddWithoutValidation("x-goog-api-key", Encoding.UTF8.GetString(acik));
+            istek.Headers.TryAddWithoutValidation("x-goog-api-key", acik);
             using var yanit = await _istemci.SendAsync(istek);
             if (!yanit.IsSuccessStatusCode) hata = GeminiProtokolu.HataMetni((int)yanit.StatusCode);
             else if ((sonuc = GeminiProtokolu.Oku(await yanit.Content.ReadAsStringAsync())) is null) hata = "Gemini boş yanıt verdi.";
         }
-        catch (HttpRequestException) { hata = "Gemini'ye bağlanılamadı. İnternet bağlantını kontrol et."; }
+        catch (Exception h) when (h is HttpRequestException or IOException) { hata = "Gemini'ye bağlanılamadı. İnternet bağlantını kontrol et."; }
         catch (TaskCanceledException) { hata = "Gemini zamanında yanıt vermedi."; }
 
         gunluk.Ekle(new IsKaydi(DateTime.Now, i.Ad, nereden, sonuc?.Girdi ?? 0, sonuc?.Cikti ?? 0, hata));
         return sonuc is null ? (false, hata) : (true, sonuc.Metin);
+    }
+
+    private string? AnahtarOku()
+    {
+        try { return Dpapi.Coz(File.ReadAllBytes(anahtarDosyasi)) is { } acik ? Encoding.UTF8.GetString(acik) : null; }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { return null; }
     }
 
     public void Dispose() => _istemci.Dispose();

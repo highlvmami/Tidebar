@@ -41,7 +41,7 @@ internal sealed class RadyoDugmesi(RadioKind tur, string ad) : Bildiren
             if (await Radio.RequestAccessAsync() != RadioAccessStatus.Allowed || await _radyo.SetStateAsync(yeni) != RadioAccessStatus.Allowed)
                 _hata = "Windows izin vermedi";
         }
-        catch (COMException) { _hata = "Değiştirilemedi"; }
+        catch (Exception h) when (h is COMException or UnauthorizedAccessException or InvalidOperationException) { _hata = "Değiştirilemedi"; }
     }
 }
 
@@ -143,7 +143,7 @@ internal sealed class HizliModel : Bildiren
             var profil = NetworkInformation.GetInternetConnectionProfile();
             if (profil is { IsWlanConnectionProfile: true }) ag = profil.ProfileName;
         }
-        catch (COMException) { hepsi = []; }
+        catch (Exception h) when (h is COMException or UnauthorizedAccessException or InvalidOperationException) { hepsi = []; }
         Wifi.Guncelle(hepsi, ag);
         Bluetooth.Guncelle(hepsi, null);
     }

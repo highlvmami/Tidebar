@@ -122,7 +122,7 @@ internal sealed class UygulamaDeposu : IDisposable
         {
             // Bozuk bir kısayol bütün listeyi veya uygulamayı düşürmesin.
             try { i(); }
-            catch (System.Runtime.InteropServices.COMException h) { Debug.WriteLine(h); }
+            catch (Exception h) { Debug.WriteLine(h); }
         });
     }
 }

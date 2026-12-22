@@ -43,7 +43,7 @@ try
     using var sure = new CancellationTokenSource(TimeSpan.FromSeconds(gemini ? 150 : 8));
     await using var kanal = new NamedPipeClientStream(".", ApiProtokolu.KanalAdi, PipeDirection.InOut,
         PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
-    await kanal.ConnectAsync(gemini ? 70_000 : 2000, sure.Token);
+    await kanal.ConnectAsync(gemini ? 5000 : 2000, sure.Token);
     var istek = new ApiIstegi(komut, gemini ? metin : ApiProtokolu.Temizle(metin), gonderilecek);
     await ApiProtokolu.SatirYaz(kanal, ApiProtokolu.Yaz(istek), sure.Token);
     var satir = await ApiProtokolu.SatirOku(kanal, sure.Token);

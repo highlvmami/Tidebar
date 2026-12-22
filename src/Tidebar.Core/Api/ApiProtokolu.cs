@@ -16,7 +16,7 @@ public static class ApiProtokolu
     public const string Eslestir = "eslestir", Ada = "ada", Durum = "durum", AyarlariAc = "ayarlar", Gemini = "gemini";
     public const int EnUzunSatir = 256 * 1024, EnUzunMetin = 200;
 
-    public static readonly string KanalAdi = $"Tidebar.Api.{Environment.UserName}.{System.Diagnostics.Process.GetCurrentProcess().SessionId}";
+    public static readonly string KanalAdi = $"Tidebar.Api.{Environment.UserName}.{System.Diagnostics.Process.GetCurrentProcess().SessionId}{Yollar.OrnekEki}";
 
     private static readonly JsonSerializerOptions Secenekler = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 

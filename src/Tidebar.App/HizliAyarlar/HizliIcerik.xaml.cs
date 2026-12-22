@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -33,7 +34,9 @@ internal sealed partial class HizliIcerik : UserControl
     {
         var adres = (string)((Button)s).Tag;
         _kapan();
-        Process.Start(new ProcessStartInfo(adres) { UseShellExecute = true })?.Dispose();
+        try { Process.Start(new ProcessStartInfo(adres) { UseShellExecute = true })?.Dispose(); }
+        // Bu Windows sürümünde o sayfa yoksa genel ayarlar açılır.
+        catch (Win32Exception) { Kabuk.WindowsTusu('I'); }
     }
 
     private void WindowsTikla(object s, RoutedEventArgs e)

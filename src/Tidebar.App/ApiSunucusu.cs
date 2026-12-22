@@ -12,6 +12,8 @@ public sealed class ApiSunucusu(EslesmeDefteri defter, Gunluk gunluk, Func<ApiIs
     private static readonly TimeSpan IstekSuresi = TimeSpan.FromSeconds(5);
     /// <summary>Gemini yanıtı uzun sürebilir; okuma süresinden ayrı tutulur.</summary>
     private static readonly TimeSpan YanitSuresi = TimeSpan.FromSeconds(75);
+    /// <summary>Uzun süren bir Gemini işi diğer komutları bekletmesin.</summary>
+    private const int Dinleyici = 3;
     private CancellationTokenSource? _iptal;
 
     public bool Acik
@@ -23,7 +25,8 @@ public sealed class ApiSunucusu(EslesmeDefteri defter, Gunluk gunluk, Func<ApiIs
             if (value)
             {
                 _iptal = new CancellationTokenSource();
-                _ = Task.Run(() => Dinle(_iptal.Token));
+                var iptal = _iptal.Token;
+                for (var i = 0; i < Dinleyici; i++) _ = Task.Run(() => Dinle(iptal));
             }
             else
             {
@@ -41,7 +44,7 @@ public sealed class ApiSunucusu(EslesmeDefteri defter, Gunluk gunluk, Func<ApiIs
         {
             try
             {
-                await using var kanal = new NamedPipeServerStream(ApiProtokolu.KanalAdi, PipeDirection.InOut, 1,
+                await using var kanal = new NamedPipeServerStream(ApiProtokolu.KanalAdi, PipeDirection.InOut, NamedPipeServerStream.MaxAllowedServerInstances,
                     PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
                 await kanal.WaitForConnectionAsync(iptal);
                 using var sure = CancellationTokenSource.CreateLinkedTokenSource(iptal);
@@ -55,7 +58,8 @@ public sealed class ApiSunucusu(EslesmeDefteri defter, Gunluk gunluk, Func<ApiIs
                 kanal.WaitForPipeDrain();
             }
             catch (OperationCanceledException) { }
-            catch (Exception h) when (h is IOException or UnauthorizedAccessException)
+            // Tek bir bozuk istek dinlemeyi bitirmesin.
+            catch (Exception h)
             {
                 gunluk.Yaz($"Yerel API: {h.Message}");
                 try { await Task.Delay(1000, iptal); } catch (OperationCanceledException) { }

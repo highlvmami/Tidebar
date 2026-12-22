@@ -84,7 +84,7 @@
                     <TextBlock Text="{Binding GeminiBugun, Mode=OneWay}" Style="{StaticResource Alt}" />
 
                     <StackPanel Visibility="{Binding AnahtarYok, Mode=OneWay, Converter={StaticResource Gorunur}}">
-                        <TextBlock Style="{StaticResource Alt}" Text="Google AI Studio'dan aldığın ücretsiz API anahtarını yapıştır. Anahtar bu bilgisayarda şifreli saklanır." />
+                        <TextBlock Style="{StaticResource Alt}" Text="{Binding AnahtarNotu}" />
                         <PasswordBox x:Name="Anahtar" Style="{StaticResource Kutu}" Margin="0,8,0,0" AutomationProperties.Name="Gemini API anahtarı" />
                         <WrapPanel>
                             <Button Content="Kaydet" Style="{StaticResource Kucuk}" Click="AnahtarKaydet" />

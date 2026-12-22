@@ -74,16 +74,25 @@ internal sealed class PanelModeli : Bildiren
         finally { _okunuyor = false; }
     }
 
-    public void AnahtarYaz(string anahtar) { _gemini.AnahtarYaz(anahtar); Bildir(""); }
+    public string AnahtarNotu { get; private set; } = "Google AI Studio'dan aldığın ücretsiz API anahtarını yapıştır. Anahtar bu bilgisayarda şifreli saklanır.";
+
+    public void AnahtarYaz(string anahtar)
+    {
+        if (!_gemini.AnahtarYaz(anahtar)) AnahtarNotu = "Bu metin anahtara benzemiyor veya kaydedilemedi. Anahtarı baştan sona kopyalayıp yeniden yapıştır.";
+        Bildir("");
+    }
 
     public void AnahtarSil() { _gemini.AnahtarSil(); Bildir(""); }
 
-    public bool ClaudeBagla()
+    public void ClaudeBagla()
     {
-        var oldu = _bag.Bagla();
-        LimitleriOku();
+        try
+        {
+            _bag.Bagla();
+            LimitleriOku();
+        }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { LimitNotu = "Claude Code ayar dosyasına yazılamadı, bir şey değişmedi."; }
         Bildir("");
-        return oldu;
     }
 
     public async Task<(bool Tamam, string Metin)> Calistir(GeminiIsi i, string metin)

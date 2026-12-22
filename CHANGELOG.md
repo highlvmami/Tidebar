@@ -25,3 +25,5 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Claude ve Gemini paneli: sağ kenarın üstündeki ince kulptan açılır. Claude Code'un bugünkü token kullanımını, istersen üyelik limitinden ne kadar kaldığını gösterir. Kendi API anahtarını eklersen Gemini'ye özetletme, düzelttirme ve çevirtme gibi işler verebilirsin. İkisinin işleri tek günlükte görünür.
 - `tidebar gemini` komutu: ayarlardan açarsan eşleşmiş araçlar basit işleri Gemini'ye verebilir. Varsayılan olarak kapalıdır.
 - Hızlı ayarlar: dock'taki düğmeyle açılır. Ses ve parlaklığı ayarlayabilir, Wi-Fi ve Bluetooth'u açıp kapatabilir, pil yüzdesini görebilirsin. Modülü kapatırsan düğme Windows'un kendi panelini açar.
+- Paketlerdeki kod önceden derlenir, Tidebar ve panelleri ilk açılışta daha az bekletir.
+- Uzun süren bir Gemini işi artık diğer `tidebar` komutlarını bekletmez.

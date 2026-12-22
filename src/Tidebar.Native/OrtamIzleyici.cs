@@ -14,7 +14,9 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
 
     private readonly Func<IReadOnlySet<string>> _oyunlar;
     private readonly nint _kanca;
+    private readonly SynchronizationContext? _dongu = SynchronizationContext.Current;
     private int _tik;
+    private bool _bekleyen;
 
     /// <summary>Oluşturan iş parçacığının ileti döngüsü olmalıdır.</summary>
     public OrtamIzleyici(Func<IReadOnlySet<string>> oyunlar)
@@ -59,9 +61,17 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
     [UnmanagedCallersOnly]
     private static void OnPencereDegisti(nint kanca, uint olay, nint pencere, int nesne, int cocuk, uint ip, uint zaman)
     {
-        if (s_tek is not { } ben) return;
-        ben.Bak(surecleriTara: true);
-        ben.Tiklandi?.Invoke();
+        if (s_tek is not { _bekleyen: false, _dongu: { } dongu } ben) return;
+        // Buradan hata sızarsa Windows süreci anında kapatır. Asıl iş ileti döngüsünde yapılır, hatayı orada modül koruması yakalar.
+        ben._bekleyen = true;
+        dongu.Post(static o =>
+        {
+            var b = (OrtamIzleyici)o!;
+            b._bekleyen = false;
+            if (s_tek != b) return;
+            b.Bak(surecleriTara: true);
+            b.Tiklandi?.Invoke();
+        }, ben);
     }
 
     private static nint TamEkranMonitoru()

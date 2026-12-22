@@ -20,6 +20,7 @@ public sealed class ClaudeKullanimi(string projeler)
         public readonly Dictionary<string, (DateTime Zaman, long Token, long Onbellek)> Yanitlar = [];
     }
 
+    private DateTime _gun;
     private readonly Dictionary<string, Durum> _dosyalar = new(StringComparer.OrdinalIgnoreCase);
 
     public bool Var => Directory.Exists(projeler);
@@ -28,8 +29,14 @@ public sealed class ClaudeKullanimi(string projeler)
     public IReadOnlyList<ClaudeOturumu> Bugun(DateTime simdi)
     {
         if (!Var) return [];
+        // Tidebar günlerce açık kalabilir; dünün yanıtları bellekte birikmesin.
+        if (_gun != simdi.Date)
+        {
+            _gun = simdi.Date;
+            foreach (var d in _dosyalar.Values) d.Yanitlar.Clear();
+        }
         var sonuc = new List<ClaudeOturumu>();
-        foreach (var yol in Directory.EnumerateFiles(projeler, "*.jsonl", SearchOption.AllDirectories))
+        foreach (var yol in Directory.EnumerateFiles(projeler, "*.jsonl", new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true }))
         {
             if (File.GetLastWriteTime(yol) < simdi.Date) continue;
             if (!_dosyalar.TryGetValue(yol, out var d)) _dosyalar[yol] = d = new Durum();
