@@ -11,19 +11,23 @@ public sealed unsafe partial class AcikPencereler : IDisposable
     private const uint EVENT_SYSTEM_FOREGROUND = 3, EVENT_SYSTEM_MINIMIZESTART = 0x16, EVENT_SYSTEM_MINIMIZEEND = 0x17,
         EVENT_OBJECT_CREATE = 0x8000, EVENT_OBJECT_HIDE = 0x8003, EVENT_OBJECT_CLOAKED = 0x8017, EVENT_OBJECT_UNCLOAKED = 0x8018;
 
-    private static AcikPencereler? s_tek;
-    private readonly List<nint> _kancalar = [];
+    // Birden çok dinleyici olabilir; Windows kancası bir kez kurulur ve olay hepsine iletilir.
+    private static readonly List<AcikPencereler> s_dinleyenler = [];
+    private static readonly List<nint> s_kancalar = [];
     private readonly Dictionary<uint, string?> _yollar = [];
     private readonly Func<IReadOnlySet<string>> _oyunlar;
 
     /// <summary>Oluşturan iş parçacığının ileti döngüsü olmalıdır.</summary>
-    public AcikPencereler(Func<IReadOnlySet<string>> oyunlar)
+    /// <param name="dinle">Yalnızca bir kez listelemek için false.</param>
+    public AcikPencereler(Func<IReadOnlySet<string>> oyunlar, bool dinle = true)
     {
         _oyunlar = oyunlar;
-        s_tek = this;
+        if (!dinle) return;
+        s_dinleyenler.Add(this);
+        if (s_kancalar.Count > 0) return;
         foreach (var (ilk, son) in ((uint, uint)[])[(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND), (EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MINIMIZEEND),
                      (EVENT_OBJECT_CREATE, EVENT_OBJECT_HIDE), (EVENT_OBJECT_CLOAKED, EVENT_OBJECT_UNCLOAKED)])
-            _kancalar.Add(SetWinEventHook(ilk, son, 0, &OlayGeldi, 0, 0, 2 /* kendi sürecimiz hariç */));
+            s_kancalar.Add(SetWinEventHook(ilk, son, 0, &OlayGeldi, 0, 0, 2 /* kendi sürecimiz hariç */));
     }
 
     /// <summary>Sık gelebilir; dinleyen taraf biriktirip işlemelidir.</summary>
@@ -31,8 +35,9 @@ public sealed unsafe partial class AcikPencereler : IDisposable
 
     public void Dispose()
     {
-        foreach (var k in _kancalar) UnhookWinEvent(k);
-        if (s_tek == this) s_tek = null;
+        if (!s_dinleyenler.Remove(this) || s_dinleyenler.Count > 0) return;
+        foreach (var k in s_kancalar) UnhookWinEvent(k);
+        s_kancalar.Clear();
     }
 
     public List<AcikPencere> Listele()
@@ -95,7 +100,9 @@ public sealed unsafe partial class AcikPencereler : IDisposable
     private static void OlayGeldi(nint kanca, uint olay, nint pencere, int nesne, int cocuk, uint ip, uint zaman)
     {
         if (nesne != 0 || cocuk != 0 || pencere == 0) return;
-        if (GetAncestor(pencere, 2) == pencere || olay == EVENT_OBJECT_CREATE + 1) s_tek?.Degisti?.Invoke();
+        if (GetAncestor(pencere, 2) == pencere || olay == EVENT_OBJECT_CREATE + 1) {
+            foreach (var d in s_dinleyenler.ToArray()) d.Degisti?.Invoke();
+        }
     }
 
     [UnmanagedCallersOnly]

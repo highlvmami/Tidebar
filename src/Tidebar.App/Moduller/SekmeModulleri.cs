@@ -58,7 +58,7 @@ internal sealed class PanoModulu(Baglam baglam) : IModul
 
     public void Baslat()
     {
-        _izleyici = new PanoIzleyici();
+        _izleyici = new PanoIzleyici { ParolaAtla = () => baglam.Bayrak("pano-parola") };
         _sekme = new AdaSekmesi("pano", "Pano geçmişi", "\uE77F", () => new PanoIcerik(_izleyici.Gecmis));
         baglam.SekmeEkle(_sekme);
     }

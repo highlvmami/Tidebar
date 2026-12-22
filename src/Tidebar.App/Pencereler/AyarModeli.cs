@@ -70,13 +70,14 @@ public sealed class AyarModeli : Bildiren, IDisposable
     public IReadOnlyList<string> SaatListesi { get; } = [.. Enumerable.Range(0, 24).Select(s => $"{s:00}.00")];
     public IReadOnlyList<string> Temalar => [.. Core.Tema.Hazir.Select(t => t.Ad), .. _depo.Simdiki.OzelTemalar.Select(t => t.Ad)];
     public string Tema { get => _depo.Simdiki.Tema; set { if (value is not null) _depo.Degistir(a => a.Tema = value); } }
+    public string PanikDosyasi { get => _depo.Simdiki.PanikDosyasi; set { _depo.Degistir(a => a.PanikDosyasi = value?.Trim() ?? ""); Bildir(); } }
     public int GeceBas { get => _depo.Simdiki.GeceBas; set { if (value >= 0) _depo.Degistir(a => a.GeceBas = value); } }
     public int GeceBit { get => _depo.Simdiki.GeceBit; set { if (value >= 0) _depo.Degistir(a => a.GeceBit = value); } }
     public int IzgaraDuzeni { get => _depo.Simdiki.IzgaraDuzeni; set { if (value >= 0) _depo.Degistir(a => a.IzgaraDuzeni = value); } }
     public int ImlecPaketi { get => _depo.Simdiki.ImlecPaketi; set { if (value >= 0) _depo.Degistir(a => a.ImlecPaketi = value); } }
     public string BeklemeDakika { get => _depo.Simdiki.BeklemeDakika.ToString(); set { if (int.TryParse(value, out var d) && d is >= 1 and <= 120) _depo.Degistir(a => a.BeklemeDakika = d); Bildir(); } }
 
-    public sealed record KomutSecenegi(string Kimlik, string Ad);
+    public sealed record KomutSecenegi(string Kimlik, string Ad) { public override string ToString() => Ad; }
     /// <summary>Pencere açıkken modül listesi değişse de seçim kaybolmasın diye bir kez okunur.</summary>
     public IReadOnlyList<KomutSecenegi> KoseKomutlari => _koseKomutlari ??= [new("", KomutYok), .. Baglam.Komutlar.Select(k => new KomutSecenegi(k.Kimlik, k.Ad)), .. KayipKomutlar()];
     private IReadOnlyList<KomutSecenegi>? _koseKomutlari;

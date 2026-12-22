@@ -209,5 +209,6 @@ internal static class ModulListesi
             "Windows görev çubuğunu gizler. Tidebar kapanınca kendiliğinden geri gelir.",
             VarsayilanAcik: false, ModulEtiketi.OyundaKapan, () => new GorevCubuguModulu(baglam.Bekci)),
         .. Masaustu.MasaustuModulleri.Liste(baglam),
+        .. Komut.OzelKomutlar.Moduller(baglam),
     ];
 }

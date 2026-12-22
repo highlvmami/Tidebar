@@ -72,6 +72,9 @@ public static partial class Kabuk
         keybd_event(Win, 0, Birak, 0);
     }
 
+    /// <summary>Klavyedeki çal, sonraki gibi medya tuşlarını veya kumandadan gelen ok tuşlarını gönderir.</summary>
+    public static void MedyaTusu(byte tus) { keybd_event(tus, 0, 0, 0); keybd_event(tus, 0, 2, 0); }
+
     [LibraryImport("gdi32.dll")] [return: MarshalAs(UnmanagedType.Bool)] public static partial bool DeleteObject(nint nesne);
     [LibraryImport("user32.dll")] private static partial void keybd_event(byte tus, byte tarama, uint bayrak, nint ek);
 

@@ -40,6 +40,9 @@ internal sealed class PanoIzleyici : IDisposable
 
     public PanoGecmisi Gecmis { get; } = new();
 
+    /// <summary>Parolaya benzeyen metin geçmişe alınmasın mı.</summary>
+    public Func<bool> ParolaAtla { get; init; } = () => false;
+
     public void Dispose()
     {
         _gecikme.Stop();
@@ -64,7 +67,7 @@ internal sealed class PanoIzleyici : IDisposable
             if (Clipboard.GetDataObject() is not { } v) return false;
             if (Gizli(v) || !v.GetDataPresent(DataFormats.UnicodeText)) return true;
             if (v.GetData(DataFormats.UnicodeText) is not string metin) return false;
-            Gecmis.Ekle(metin);
+            if (!ParolaAtla() || !PanoGecmisi.ParolayaBenzer(metin)) Gecmis.Ekle(metin);
             return true;
         }
         catch (Exception h) when (h is ExternalException or OutOfMemoryException) { return false; }

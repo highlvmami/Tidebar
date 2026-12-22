@@ -6,6 +6,7 @@ using System.Windows.Threading;
 using Tidebar.App.Ada;
 using Tidebar.App.Ortam;
 using Tidebar.Core;
+using Tidebar.Native;
 
 namespace Tidebar.App.Sekmeler;
 
@@ -38,9 +39,9 @@ internal sealed class TelefonHizmeti : IDisposable
 #else
         if (YerelAdres() is not { } ip) return "Yerel ağ bulunamadı. Bilgisayarı Wi-Fi'a bağla.";
 #endif
-        try { _aktarim = new TelefonAktarimi(Klasor, ip); }
-        catch (SocketException) { return "Bağlantı açılamadı, yeniden dene."; }
         var dagitici = Dispatcher.CurrentDispatcher;
+        try { _aktarim = new TelefonAktarimi(Klasor, ip, _baglam.Bayrak("telefon-kumanda") ? k => dagitici.BeginInvoke(() => Kumanda(k)) : null); }
+        catch (SocketException) { return "Bağlantı açılamadı, yeniden dene."; }
         _aktarim.Geldi += yol => dagitici.BeginInvoke(() =>
         {
             SonDosya = yol;
@@ -51,6 +52,25 @@ internal sealed class TelefonHizmeti : IDisposable
         _kapan.Start();
         Degisti?.Invoke();
         return null;
+    }
+
+    private void Kumanda(string komut)
+    {
+        // Modül kapatıldıysa açık kalan sayfa da çalışmaz.
+        if (_aktarim is null || !_baglam.Bayrak("telefon-kumanda")) return;
+        _kapan.Stop();
+        _kapan.Start();
+        const byte Sol = 0x25, Sag = 0x27;
+        switch (komut)
+        {
+            case "cal": Kabuk.MedyaTusu(0xB3); break;
+            case "sonraki": Kabuk.MedyaTusu(0xB0); break;
+            case "onceki": Kabuk.MedyaTusu(0xB1); break;
+            case "sesartir" or "sesazalt" when Ses.Oku() is { } s: Ses.DuzeyYaz(Math.Clamp(s.Duzey + (komut == "sesartir" ? 0.05 : -0.05), 0, 1)); break;
+            case "geri": Kabuk.MedyaTusu(Sol); break;
+            case "ileri": Kabuk.MedyaTusu(Sag); break;
+            case "kilitle": Guc.Kilitle(); break;
+        }
     }
 
     public void Kapat()

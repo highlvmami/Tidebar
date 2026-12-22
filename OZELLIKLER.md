@@ -240,23 +240,23 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-|  | Komut paleti | bekliyor |  |
-|  | Türkçe sesli komut | bekliyor | Varsayılan kapalı |
-|  | Saate veya Wi-Fi'ye göre otomatik profil | bekliyor |  |
-|  | Otomasyon kuralları | bekliyor |  |
-|  | İndirilenler klasörünü düzenleme | bekliyor | Önizleme ve geri alma ile |
-|  | Ekran süresi, uygulama kullanımı, odak puanı, haftalık özet | bekliyor | Yalnızca bilgisayarda |
-| N01 | İpucu harfleriyle faresiz kullanım | bekliyor |  |
+|  | Komut paleti | yapıldı | Windows+Alt+A. "parlaklığı 40 yap", "sesi 30 yap", "ders modunu aç" gibi yazılanı anlar |
+|  | Türkçe sesli komut | yapılamıyor | Windows'ta internetsiz Türkçe tanıma yok. Yerine arama kutusundaki mikrofon düğmesi Windows'un sesle yazmasını açar |
+|  | Saate veya Wi-Fi'ye göre otomatik profil | yapıldı | Kurallar ve profiller penceresi |
+|  | Otomasyon kuralları | yapıldı | Saat, Wi-Fi, kulaklık, uygulama, şarj ve pil |
+|  | İndirilenler klasörünü düzenleme | yapıldı | Önizleme, onay ve geri alma ile |
+|  | Ekran süresi, uygulama kullanımı, odak puanı, haftalık özet | yapıldı | Varsayılan kapalı, yalnızca bilgisayarda, tek düğmeyle silinir |
+| N01 | İpucu harfleriyle faresiz kullanım | yapıldı | Windows+Alt+F |
 | N02 | Fare hareketi çizerek komut | çıkarıldı | Global fare dinleyicisi, hile korumasıyla çakışabilir |
 | N03 | Touchpad'de üç/dört parmak hareketleri | çıkarıldı | Windows'un kendi hareketleriyle çakışıyor |
 | N04 | Kamerayla el hareketi algılama | çıkarıldı | Sürekli kamera ve yüksek CPU |
-| N05 | Telefonu uzaktan kumanda yapma | bekliyor | Varsayılan kapalı |
+| N05 | Telefonu uzaktan kumanda yapma | yapıldı | Varsayılan kapalı. Telefondan dosya alma bağlantısının tek kullanımlık adresiyle çalışır |
 | N06 | Metin kısaltmaları | çıkarıldı | Global klavye dinleyicisi, hile korumasıyla çakışabilir |
-| O01 | Panik tuşu | bekliyor |  |
-| O02 | Ekran paylaşırken bildirim ve notları gizleme | bekliyor |  |
-| O03 | Pano geçmişine parola düşmesini engelleme | bekliyor |  |
+| O01 | Panik tuşu | yapıldı | Windows+Alt+X, ikinci basış geri getirir |
+| O02 | Ekran paylaşırken bildirim ve notları gizleme | yapıldı | Varsayılan kapalı. Tidebar'ın kendi pencerelerini gizler, başka uygulamaların bildirimine karışmaz |
+| O03 | Pano geçmişine parola düşmesini engelleme | yapıldı | Parolaya benzeyen metin pano geçmişine alınmaz |
 | O04 | Telefon uzaklaşınca kilitleme | çıkarıldı | Bluetooth sinyali mesafeyi güvenilir vermiyor |
-| O05 | İnternete bağlanan uygulamalar listesi | bekliyor |  |
+| O05 | İnternete bağlanan uygulamalar listesi | yapıldı | Açık TCP bağlantıları, trafiğin içine bakmaz |
 
 ## Aşama 6: Eğlence ve geliştirici
 

@@ -21,6 +21,16 @@ public sealed class PanoGecmisi
     public void Sil(string metin) { if (_ogeler.Remove(metin)) Degisti?.Invoke(); }
     public void Temizle() { _ogeler.Clear(); Degisti?.Invoke(); }
 
+    /// <summary>Boşluksuz, karışık türde karakterli kısa metin parola olabilir. Adres, yol ve e-posta sayılmaz.</summary>
+    public static bool ParolayaBenzer(string metin)
+    {
+        var m = metin.Trim();
+        if (m.Length is < 8 or > 64 || m.Any(char.IsWhiteSpace) || m.Contains("://") || m.Contains('\\') || m.Contains('/')) return false;
+        if (System.Text.RegularExpressions.Regex.IsMatch(m, @"^[\w.+-]+@[\w-]+(\.[\w-]+)+$") || Guid.TryParse(m, out _)) return false;
+        var tur = (m.Any(char.IsLower) ? 1 : 0) + (m.Any(char.IsUpper) ? 1 : 0) + (m.Any(char.IsDigit) ? 1 : 0) + (m.Any(c => !char.IsLetterOrDigit(c)) ? 1 : 0);
+        return tur == 4 || tur == 3 && m.Any(char.IsDigit) && !System.Text.RegularExpressions.Regex.IsMatch(m, @"^[\p{L}_][\p{L}\d_.()-]*$");
+    }
+
     /// <summary>Listede tek satırda görünecek kısaltma.</summary>
     public static string Ozet(string metin)
     {

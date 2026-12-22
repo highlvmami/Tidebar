@@ -55,6 +55,15 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Odak modu, bekleme ekranı, köşe kısayolları, masaüstü kutuları ve ikon gizleme.
 - Cam ayrıntıları: ışık lekesi, kenar kırılması, tıklama dalgası, saate göre gölge, gren ve CRT çizgileri. Her biri ayrı kapatılır.
 - Etkileşim sesleri, açılış melodisi, gece kısılma. Ayarları tek dosyaya yedekleme.
+Arama kutusu yazdığını komut olarak da anlıyor: "parlaklığı 40 yap", "sesi 30 yap", "ders modunu aç".
+Kurallar ve profiller: saat gelince, bir Wi-Fi'ye bağlanınca, kulaklık takılınca, uygulama açılınca veya pil azalınca seçtiğin komutlar çalışır.
+İndirilenler klasörünü türlere göre düzenleme: önce ne olacağını gösterir, sonra tek düğmeyle geri alınır.
+Ekran süresi, odak puanı ve haftalık özet. Kapalı gelir, kayıtlar yalnızca bu bilgisayarda durur.
+Windows+Alt+F ile düğmelerde harfler çıkar, harfi yazınca basılır.
+Windows+Alt+X panik tuşu: pencereleri küçültür, sesi kapatır, seçtiğin dosyayı açar. Yeniden basınca hepsi geri gelir.
+Telefondan kumanda: müzik, ses, slayt ve kilit düğmeleri. Kapalı gelir.
+Ekran paylaşımında Tidebar'ı gizleme ve parolaya benzeyen metni pano geçmişine almama.
+İnternete bağlı uygulamalar listesi.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.

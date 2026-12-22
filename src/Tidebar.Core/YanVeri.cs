@@ -52,6 +52,8 @@ public sealed class YanVeri
     public List<string> ProjeKokleri { get; set; } = [];
     public List<CalismaAlani> Alanlar { get; set; } = [new("Ders", []), new("Kod", []), new("Oyun", [])];
     public List<Ders> Dersler { get; set; } = [];
+    public List<Kural> Kurallar { get; set; } = [];
+    public List<Profil> Profiller { get; set; } = [];
     public List<PencereKaydi> Duzenler { get; set; } = [];
     public List<KodParcacigi> Parcaciklar { get; set; } = [];
     public List<Aliskanlik> Aliskanliklar { get; set; } = [];

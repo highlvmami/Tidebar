@@ -56,7 +56,7 @@ internal sealed class IzgaraModulu(Baglam baglam) : IModul
 
     internal static List<AcikPencere> Pencereler(Baglam b)
     {
-        using var l = new AcikPencereler(() => Oyunlar.Liste(b.Ayarlar.Simdiki.EkOyunlar));
+        using var l = new AcikPencereler(() => Oyunlar.Liste(b.Ayarlar.Simdiki.EkOyunlar), dinle: false);
         return l.Listele();
     }
 

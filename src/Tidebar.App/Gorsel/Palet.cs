@@ -122,7 +122,7 @@ internal sealed class TemaHizmeti : IDisposable
     {
         if (!_baglam.Bayrak("tema-pencere") || AcikPencereler.Ondeki() is var p && p == _onde) return;
         _onde = p;
-        using var l = new AcikPencereler(() => Oyunlar.Liste(_baglam.Ayarlar.Simdiki.EkOyunlar));
+        using var l = new AcikPencereler(() => Oyunlar.Liste(_baglam.Ayarlar.Simdiki.EkOyunlar), dinle: false);
         if (l.Listele().Find(x => x.Tutamac == p) is not { } acik) return;
         _pencereRengi = IkonDeposu.Al(acik.Yol) is BitmapSource b ? Renk(b) : null;
         Yenile();

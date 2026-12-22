@@ -64,6 +64,9 @@ public sealed class Ayarlar
     /// <summary>0 temanın rengi, 1 siyah, 2 büyük beyaz.</summary>
     public int ImlecPaketi { get; set; }
 
+    /// <summary>Panik tuşuna basınca açılacak dosya veya adres.</summary>
+    public string PanikDosyasi { get; set; } = "";
+
     public int BeklemeDakika { get; set; } = 10;
 
     public List<DockKlasoru> DockKlasorleri { get; set; } = [];

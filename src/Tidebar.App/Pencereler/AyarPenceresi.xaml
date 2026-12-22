@@ -185,6 +185,16 @@
                 </Border>
                 <Border Style="{StaticResource KartStili}">
                     <StackPanel>
+                        <TextBlock Text="Panik tuşu" />
+                        <TextBlock Text="Windows+Alt+X basılınca açılacak dosya veya adres, örneğin ders notun. Boş bırakırsan yalnızca pencereler gizlenir." Style="{StaticResource Alt}" />
+                        <DockPanel Margin="0,10,0,0">
+                            <Button DockPanel.Dock="Right" Content="Dosya seç" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="PanikSec_Click" />
+                            <TextBox Text="{Binding PanikDosyasi, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Panik tuşunun açacağı dosya" Padding="8,6" Background="{StaticResource Zemin}" Foreground="{StaticResource Metin}" CaretBrush="{StaticResource Metin}" BorderBrush="{StaticResource Kenar}" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
                         <TextBlock Text="Köşe kısayolları" />
                         <TextBlock Text="Köşe kısayolları modülü açıkken imleç köşede kısa süre durunca çalışır." Style="{StaticResource Alt}" />
                         <DockPanel Margin="0,6,0,0"><TextBlock Text="Sol üst" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose0}" AutomationProperties.Name="Sol üst köşe" /></DockPanel>

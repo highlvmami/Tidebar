@@ -49,6 +49,12 @@ public partial class AyarPenceresi : Window
 
     private void Studyo_Click(object s, RoutedEventArgs e) => Gorsel.TemaStudyosu.Goster(Model.Baglam);
 
+    private void PanikSec_Click(object s, RoutedEventArgs e)
+    {
+        var d = new Microsoft.Win32.OpenFileDialog { Title = "Panik tuşunun açacağı dosya" };
+        if (d.ShowDialog(this) == true) Model.PanikDosyasi = d.FileName;
+    }
+
     private void Yedekle_Click(object s, RoutedEventArgs e)
     {
         var d = new Microsoft.Win32.SaveFileDialog { FileName = $"Tidebar yedeği {DateTime.Now:yyyy-MM-dd}.tidebar", Filter = "Tidebar yedeği|*.tidebar" };

@@ -23,9 +23,14 @@ public sealed class TelefonAktarimi : IDisposable
     private readonly CancellationTokenSource _dur = new();
     private readonly SemaphoreSlim _sira = new(AyniAnda);
 
+    private readonly Action<string>? _kumanda;
+    public static readonly IReadOnlySet<string> KumandaKomutlari = new HashSet<string> { "cal", "onceki", "sonraki", "sesartir", "sesazalt", "geri", "ileri", "kilitle" };
+
     /// <param name="adres">Dinlenecek tek adres; bütün ağ kartları açılmaz.</param>
-    public TelefonAktarimi(string klasor, IPAddress adres)
+    /// <param name="kumanda">Verilirse sayfada kumanda düğmeleri çıkar. Yalnızca <see cref="KumandaKomutlari"/> gelir, başka iş parçacığından çağrılır.</param>
+    public TelefonAktarimi(string klasor, IPAddress adres, Action<string>? kumanda = null)
     {
+        _kumanda = kumanda;
         _klasor = klasor;
         _dinleyici = new TcpListener(adres, 0);
         _dinleyici.Start(AyniAnda);
@@ -103,7 +108,8 @@ public sealed class TelefonAktarimi : IDisposable
         var yol = ilk[1].Split('?', 2);
         var parca = yol[0].Split('/'); // "", anahtar, "" veya "yukle"
         if (parca.Length != 3 || !CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(parca[1]), Encoding.ASCII.GetBytes(_anahtar))) return Yanit(404, "Bulunamadı");
-        if (ilk[0] == "GET" && parca[2].Length == 0) return Yanit(200, Sayfa, "text/html");
+        if (ilk[0] == "GET" && parca[2].Length == 0) return Yanit(200, _kumanda is null ? Sayfa : Sayfa.Replace("<!--kumanda-->", KumandaSayfasi), "text/html");
+        if (ilk[0] == "POST" && _kumanda is not null && KumandaKomutlari.Contains(parca[2])) { _kumanda(parca[2]); return Yanit(200, "Tamam"); }
         if (ilk[0] != "POST" || parca[2] != "yukle") return Yanit(404, "Bulunamadı");
 
         var boyYazisi = satirlar.Skip(1).Select(s => s.Split(':', 2)).FirstOrDefault(s => s.Length == 2 && s[0].Trim().Equals("Content-Length", StringComparison.OrdinalIgnoreCase))?[1].Trim();
@@ -189,10 +195,15 @@ public sealed class TelefonAktarimi : IDisposable
         return [.. b, .. g];
     }
 
+    private const string KumandaSayfasi = """
+        <h2>Kumanda</h2><style>button{font:inherit;font-weight:600;background:#112b3d;color:#eaf6f5;border:1px solid #3a6078;border-radius:14px;padding:16px 8px;width:46%;margin:1%}button:active{background:#5eead4;color:#0a1f2e}</style>
+        <div onclick="if(event.target.id)fetch(event.target.id,{method:'POST'})"><button id="onceki">Önceki</button><button id="sonraki">Sonraki</button><button id="cal" style="width:94%">Çal veya duraklat</button><button id="sesazalt">Ses azalt</button><button id="sesartir">Ses artır</button><button id="geri">Slayt geri</button><button id="ileri">Slayt ileri</button><button id="kilitle" style="width:94%">Bilgisayarı kilitle</button></div>
+        """;
+
     private const string Sayfa = """
         <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tidebar'a gönder</title>
         <style>body{font:17px system-ui;background:#0a1f2e;color:#eaf6f5;margin:0;padding:32px 20px;text-align:center}label{display:block;background:#5eead4;color:#0a1f2e;font-weight:600;padding:18px;border-radius:16px;margin:24px 0}input{position:absolute;opacity:0}p{margin:10px 0;word-break:break-word}</style>
-        <h1>Tidebar</h1><p>Bilgisayara göndermek istediğin dosyaları seç.</p><label>Dosya seç<input id="d" type="file" multiple></label><div id="l"></div>
+        <h1>Tidebar</h1><p>Bilgisayara göndermek istediğin dosyaları seç.</p><label>Dosya seç<input id="d" type="file" multiple></label><div id="l"></div><!--kumanda-->
         <script>
         d.onchange=async()=>{for(const f of d.files){const p=document.createElement("p");l.append(p);p.textContent=f.name+": gönderiliyor";
         await new Promise(b=>{const x=new XMLHttpRequest();x.open("POST","yukle?ad="+encodeURIComponent(f.name));

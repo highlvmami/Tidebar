@@ -52,7 +52,7 @@ internal sealed class OneriModulu(Baglam baglam) : IModul
 
     public void Baslat()
     {
-        _izleyici = new PanoIzleyici();
+        _izleyici = new PanoIzleyici { ParolaAtla = () => baglam.Bayrak("pano-parola") };
         _izleyici.Gecmis.Degisti += Bak;
     }
 

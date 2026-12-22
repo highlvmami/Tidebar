@@ -151,7 +151,7 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
     /// <summary>Şu an penceresi olan uygulamalar.</summary>
     private List<SabitUygulama> AcikUygulamalar()
     {
-        using var p = new Native.AcikPencereler(() => Oyunlar.Liste(baglam.Ayarlar.Simdiki.EkOyunlar));
+        using var p = new Native.AcikPencereler(() => Oyunlar.Liste(baglam.Ayarlar.Simdiki.EkOyunlar), dinle: false);
         return [.. p.Listele().Select(x => x.Yol).Where(y => File.Exists(y)).Distinct(StringComparer.OrdinalIgnoreCase)
             .Select(y => new SabitUygulama(FileVersionInfo.GetVersionInfo(y).FileDescription is { Length: > 0 } a ? a : Path.GetFileNameWithoutExtension(y), y))];
     }

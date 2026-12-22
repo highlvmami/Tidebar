@@ -26,6 +26,7 @@ public sealed class Baglam : IDisposable
         BayrakDegisti += Gorunum.BayraklarDegisti;
         Izleyici = new OrtamIzleyici(() => Oyunlar.Liste(ayarlar.Simdiki.EkOyunlar));
         KomutKaynaklari.Add(() => Komut.TemelKomutlar.Liste(this));
+        KomutKaynaklari.Add(() => Komut.OzelKomutlar.Liste(this));
         Tema = new Gorsel.TemaHizmeti(this);
         _tik = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => Izleyici.Tik(), Dispatcher.CurrentDispatcher);
     }
@@ -58,6 +59,10 @@ public sealed class Baglam : IDisposable
     public Depo<YanVeri> Yan => _yan ??= new Depo<YanVeri>(Yollar.Varsayilan.YanVeri);
     private Depo<YanVeri>? _yan;
 
+    /// <summary>Ekran süresi kayıtları. Yalnızca bu bilgisayarda durur.</summary>
+    public Depo<SureVerisi> Sure => _sure ??= new Depo<SureVerisi>(Yollar.Varsayilan.EkranSuresi);
+    private Depo<SureVerisi>? _sure;
+
     public EkranArac.EkranAraclari EkranAraclari => _ekranAraclari ??= new EkranArac.EkranAraclari(this);
     private EkranArac.EkranAraclari? _ekranAraclari;
 
@@ -66,7 +71,7 @@ public sealed class Baglam : IDisposable
     internal IEnumerable<Komut.Komut> Komutlar => KomutKaynaklari.ToList().SelectMany(k => k());
     public bool KomutCalistir(string kimlik)
     {
-        if (Komutlar.FirstOrDefault(k => k.Kimlik == kimlik) is not { } k) return false;
+        if (Komutlar.FirstOrDefault(k => k.Kimlik == kimlik) is not { } k) return Komut.OzelKomutlar.Calistir(this, kimlik);
         k.Yap();
         return true;
     }

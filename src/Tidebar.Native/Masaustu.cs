@@ -72,6 +72,21 @@ public static unsafe partial class Masaustu
     /// <summary>Tıklamalar pencerenin altına geçer.</summary>
     public static void GecirgenYap(nint p) => SetWindowLongPtrW(p, -20, GetWindowLongPtrW(p, -20) | 0x80000 | 0x20 | 0x80 | 0x8000000);
 
+    /// <summary>Bu sürecin bütün pencerelerini ekran yakalamalarından çıkarır veya geri koyar.</summary>
+    public static void YakalamadanGizle(bool gizle) => EnumWindows(&Gizle, gizle ? 0x11 : 0);
+
+    [UnmanagedCallersOnly]
+    private static int Gizle(nint p, nint deger)
+    {
+        _ = GetWindowThreadProcessId(p, out var pid);
+        if (pid == Environment.ProcessId) SetWindowDisplayAffinity(p, (uint)deger);
+        return 1;
+    }
+
+    [LibraryImport("user32.dll")] private static partial int EnumWindows(delegate* unmanaged<nint, nint, int> f, nint v);
+    [LibraryImport("user32.dll")] private static partial uint GetWindowThreadProcessId(nint p, out uint pid);
+    [LibraryImport("user32.dll")] private static partial int SetWindowDisplayAffinity(nint p, uint d);
+
     /// <summary>Tek bir tuşun o anki durumu, örneğin sürüklerken Shift.</summary>
     public static bool TusBasili(int tus) => (GetAsyncKeyState(tus) & 0x8000) != 0;
 
