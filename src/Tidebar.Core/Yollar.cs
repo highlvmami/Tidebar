@@ -3,10 +3,17 @@ namespace Tidebar.Core;
 /// <summary>Uygulamanın yazdığı dosyaların yerleri. Testler kökü değiştirebilir.</summary>
 public sealed class Yollar(string ayarKoku, string yerelKok)
 {
+    /// <summary>Deneme kopyası (-p:DenemeKopyasi=true) kurulu Tidebar'ın ayarlarına ve süreçlerine karışmaz.</summary>
+#if DENEME_KOPYASI
+    public const string OrnekEki = "Deneme";
+#else
+    public const string OrnekEki = "";
+#endif
+
     public static Yollar Varsayilan { get; } = new(
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Tidebar"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Tidebar" + OrnekEki),
         // Velopack uygulamayı %LocalAppData%\Tidebar altına kurar; kaldırınca silinmesin diye ayrı klasör.
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TidebarVeri"));
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TidebarVeri" + OrnekEki));
 
     public string AyarDosyasi => Path.Combine(ayarKoku, "ayarlar.json");
     public string AyarGecmisi => Path.Combine(ayarKoku, "gecmis");

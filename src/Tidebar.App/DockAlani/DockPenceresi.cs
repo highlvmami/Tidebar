@@ -97,7 +97,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var onde = AcikPencereler.Ondeki();
         var eski = _dugmeler.ToDictionary(d => d.Kimlik, StringComparer.OrdinalIgnoreCase);
         _dugmeler.Clear();
-        _dugmeler.Add(Bul(BaslatKimligi, () => Simge(BaslatKimligi, "Başlat", null, () => Kabuk.WindowsTusu())));
+        _dugmeler.Add(Bul(BaslatKimligi, () => Simge(BaslatKimligi, "Başlat", null, BaslatAc)));
         foreach (var o in _liste.Ogeler)
         {
             var d = Bul(o.Yol, () => UygulamaDugmesi(o));
@@ -118,6 +118,12 @@ internal sealed class DockPenceresi : KatmanPenceresi
             _tuval.Children.Add(yeni);
             return yeni;
         }
+    }
+
+    private void BaslatAc()
+    {
+        if (_baglam.BaslatMenusu is { } ac) ac(Ekran);
+        else Kabuk.WindowsTusu();
     }
 
     private static DockDugmesi Simge(string kimlik, string ad, string? simge, Action tikla)

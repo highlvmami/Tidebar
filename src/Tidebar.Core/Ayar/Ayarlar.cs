@@ -44,5 +44,8 @@ public sealed class Ayarlar
     /// <summary>null: henüz kurulmadı, ilk açılışta görev çubuğundaki sabitlerden doldurulur.</summary>
     public List<SabitUygulama>? DockSabitleri { get; set; }
 
+    /// <summary>Başlat menüsünün üstünde duran uygulamalar.</summary>
+    public List<SabitUygulama> BaslatSabitleri { get; set; } = [];
+
     public List<string> AdaSekmeSirasi { get; set; } = [];
 }

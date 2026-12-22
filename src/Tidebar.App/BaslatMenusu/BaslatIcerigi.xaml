@@ -1,0 +1,170 @@
+<UserControl x:Class="Tidebar.App.BaslatMenusu.BaslatIcerigi" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:y="clr-namespace:Tidebar.App.BaslatMenusu">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Gorunur" />
+        <SolidColorBrush x:Key="Ustunde" Color="#22FFFFFF" />
+        <FontFamily x:Key="Simgeler">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+        <Style x:Key="Duz" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource OdakCizgisi}" />
+            <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="G" Background="#01000000" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="G" Property="Background" Value="{StaticResource Ustunde}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Simgeli" TargetType="Button" BasedOn="{StaticResource Duz}">
+            <Setter Property="FontFamily" Value="{StaticResource Simgeler}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+        </Style>
+
+        <DataTemplate x:Key="Ikon">
+            <Grid>
+                <Border Background="#22FFFFFF" CornerRadius="6" Visibility="{Binding IkonYok, Converter={StaticResource Gorunur}}">
+                    <TextBlock Text="{Binding BasHarf}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                </Border>
+                <Image Source="{Binding Ikon}" RenderOptions.BitmapScalingMode="HighQuality" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type y:HarfBasligi}">
+            <TextBlock Text="{Binding Ad}" Margin="12,12,0,4" FontSize="12" FontWeight="SemiBold" Opacity="0.7" />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type y:Uygulama}">
+            <StackPanel Orientation="Horizontal" Margin="10,6">
+                <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Ikon}" Width="28" Height="28" Focusable="False" />
+                <TextBlock Text="{Binding Ad}" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="14" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <DockPanel Margin="20">
+        <Border DockPanel.Dock="Top" Background="#26FFFFFF" CornerRadius="12" Padding="14,0" Height="44">
+            <DockPanel>
+                <TextBlock Text="&#xE721;" FontFamily="{StaticResource Simgeler}" FontSize="16" VerticalAlignment="Center" Opacity="0.8" />
+                <Grid Margin="12,0,0,0">
+                    <TextBlock Text="Uygulama ara" FontSize="15" VerticalAlignment="Center" Opacity="0.7" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=Arama}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBox x:Name="Arama" AutomationProperties.Name="Uygulama ara" FontSize="15"
+                             Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
+                             CaretBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
+                             TextChanged="AramaDegisti" PreviewKeyDown="AramaTusu">
+                        <TextBox.Template>
+                            <ControlTemplate TargetType="TextBox">
+                                <Border Background="#01000000">
+                                    <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </TextBox.Template>
+                    </TextBox>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" LastChildFill="False">
+            <Button Style="{StaticResource Duz}" Content="Belgeler" Click="Belgeler" />
+            <Button Style="{StaticResource Duz}" Content="İndirilenler" Click="Indirilenler" />
+            <Button Style="{StaticResource Duz}" Content="Windows ayarları" Click="WindowsAyarlari" />
+            <StackPanel x:Name="GucDugmeleri" DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Style="{StaticResource Simgeli}" Content="&#xE72E;" ToolTip="Kilitle" Click="Kilitle" />
+                <Button Style="{StaticResource Simgeli}" Content="&#xE708;" ToolTip="Uyku" Click="Uyku" />
+                <Button Style="{StaticResource Simgeli}" Content="&#xE777;" ToolTip="Yeniden başlat" Click="YenidenBaslat" />
+                <Button Style="{StaticResource Simgeli}" Content="&#xE7E8;" ToolTip="Bilgisayarı kapat" Click="Kapat" />
+            </StackPanel>
+            <StackPanel x:Name="Onay" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+                <TextBlock x:Name="OnayYazisi" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <Button Style="{StaticResource Duz}" Content="Evet" FontWeight="SemiBold" Click="OnayVerildi" />
+                <Button x:Name="OnayVazgec" Style="{StaticResource Duz}" Content="Vazgeç" Click="OnayIptal" />
+            </StackPanel>
+        </DockPanel>
+
+        <StackPanel x:Name="SabitAlani" DockPanel.Dock="Top" Margin="0,16,0,0">
+            <TextBlock Text="Sabitlenenler" FontSize="13" FontWeight="SemiBold" Opacity="0.8" Margin="12,0,0,6" />
+            <ItemsControl x:Name="Sabitler" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="6" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource Duz}" Padding="6,10" Click="SabitTiklandi" MouseRightButtonUp="SagTik" AutomationProperties.Name="{Binding Ad}">
+                            <StackPanel Width="80">
+                                <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Ikon}" Width="36" Height="36" Focusable="False" />
+                                <TextBlock Text="{Binding Ad}" FontSize="12" Margin="0,8,0,0" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <TextBlock x:Name="ListeBasligi" DockPanel.Dock="Top" FontSize="13" FontWeight="SemiBold" Opacity="0.8" Margin="12,16,0,4" />
+        <Grid>
+            <ListBox x:Name="Liste" AutomationProperties.Name="Uygulamalar" Background="Transparent" BorderThickness="0" Focusable="False"
+                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Focusable" Value="False" />
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Ad}" />
+                        <EventSetter Event="PreviewMouseLeftButtonUp" Handler="SatirTiklandi" />
+                        <EventSetter Event="MouseRightButtonUp" Handler="SagTik" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="G" Background="#01000000" CornerRadius="10" Margin="0,0,8,0">
+                                        <ContentPresenter />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="G" Property="Background" Value="{StaticResource Ustunde}" />
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="G" Property="Background" Value="#335EEAD4" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding BaslikMi}" Value="True">
+                                <Setter Property="IsHitTestVisible" Value="False" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+            <StackPanel x:Name="Bulunamadi" VerticalAlignment="Center" Visibility="Collapsed">
+                <TextBlock x:Name="BulunamadiYazisi" HorizontalAlignment="Center" FontSize="14" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                <Button Style="{StaticResource Duz}" Content="Dosyalarda ara" HorizontalAlignment="Center" Margin="0,8,0,0" Click="DosyalardaAra" />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -26,6 +26,9 @@ public sealed class Baglam : IDisposable
     public Gorunum Gorunum { get; }
     public OrtamIzleyici Izleyici { get; }
 
+    /// <summary>Tidebar'ın başlat menüsünü açar veya kapatır. Modül kapalıysa null.</summary>
+    public Action<Ekran>? BaslatMenusu { get; set; }
+
     /// <summary>Adada gösterilecek kısa ileti. Ada kapalıysa kimse dinlemez.</summary>
     public event Action<string>? AdaIletisi;
 

@@ -10,4 +10,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
+  <!-- Kurulu Tidebar çalışırken yanında denemek için: dotnet publish -p:DenemeKopyasi=true -->
+  <PropertyGroup Condition="'$(DenemeKopyasi)' == 'true'">
+    <DefineConstants>$(DefineConstants);DENEME_KOPYASI</DefineConstants>
+  </PropertyGroup>
 </Project>

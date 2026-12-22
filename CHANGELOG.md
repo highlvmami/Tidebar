@@ -21,3 +21,4 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Otomatik güncelleme: yeni sürüm arka planda iner, bilgisayar boştayken veya sonraki açılışta kurulur. Oyun, tam ekran, ekran kaydı ve görüşme sırasında kurulmaz. İstersen kapatabilir, sürüm atlayabilir veya beta sürümlerini alabilirsin.
 - Yeni sürüm açılamazsa Tidebar kendiliğinden önceki sürüme ve ayarlarına döner.
 - Yenilikler penceresi ve ayarlardan açılan sürüm geçmişi.
+- Başlat menüsü: dock'taki Başlat düğmesi veya `Windows+Alt+Boşluk` ile açılır. Uygulama arayabilir, sık kullandıklarını sabitleyebilir, bilgisayarı kilitleyebilir, uyutabilir, yeniden başlatabilir veya kapatabilirsin. Windows tuşu Windows'un kendi menüsünü açmaya devam eder.

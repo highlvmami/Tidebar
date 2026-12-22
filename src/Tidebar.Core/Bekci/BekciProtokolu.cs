@@ -18,7 +18,7 @@ public static class BekciProtokolu
     /// <summary>Bu kadar nabız kaçarsa arayüz donmuş sayılır.</summary>
     public const int EnFazlaKacanNabiz = 4;
 
-    private static readonly string Ek = $"{Environment.UserName}.{System.Diagnostics.Process.GetCurrentProcess().SessionId}";
+    private static readonly string Ek = $"{Environment.UserName}.{System.Diagnostics.Process.GetCurrentProcess().SessionId}{Yollar.OrnekEki}";
     public static readonly string KanalAdi = $"Tidebar.Bekci.{Ek}";
     public static readonly string BekciKilidi = $@"Local\Tidebar.Bekci.{Ek}";
     public static readonly string UygulamaKilidi = $@"Local\Tidebar.App.{Ek}";

@@ -50,6 +50,9 @@ public abstract class KatmanPenceresi : Window
     /// <summary>Pencerenin ekrandaki yeri, fiziksel piksel.</summary>
     protected abstract Dikdortgen Yer { get; }
 
+    /// <summary>Klavye odağı alan pencerelerde true.</summary>
+    protected virtual bool Odaklanir => false;
+
     protected Border Govde { get; }
 
     public bool Gizli
@@ -83,7 +86,7 @@ public abstract class KatmanPenceresi : Window
     {
         base.OnSourceInitialized(e);
         var p = new WindowInteropHelper(this).Handle;
-        Pencere.KatmanYap(p);
+        Pencere.KatmanYap(p, Odaklanir);
         var y = Yer;
         // İki kez: ilki pencereyi doğru monitöre taşır, DPI değişimi boyutu bozarsa ikincisi düzeltir.
         Pencere.EnUsteYerlestir(p, y.Sol, y.Ust, y.Genislik, y.Yukseklik);

@@ -181,7 +181,8 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-|  | Spotlight tarzı arama (Alt+Space) | bekliyor |  |
+|  | Başlat menüsü | yapıldı | Sonradan eklendi. Uyku, yeniden başlatma ve kapatma gerçekten çalıştırılmadı |
+|  | Spotlight tarzı arama (Alt+Space) | bekliyor | Uygulama araması Başlat menüsünde var |
 |  | Masaüstü ikonlarını gizleme ve gruplama kutuları | bekliyor |  |
 |  | Canlı duvar kâğıdı | çıkarıldı | Masaüstü arkasına yerleşmenin belgeli yolu yok |
 |  | Köşe kısayolları | bekliyor |  |

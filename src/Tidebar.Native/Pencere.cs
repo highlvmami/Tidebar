@@ -10,9 +10,9 @@ public static partial class Pencere
     private const uint SWP_NOACTIVATE = 0x10;
     private static readonly nint HWND_TOPMOST = -1;
 
-    /// <summary>Pencere odağı çalmaz, Alt+Tab listesinde görünmez.</summary>
-    public static void KatmanYap(nint p) =>
-        SetWindowLongPtrW(p, GWL_EXSTYLE, GetWindowLongPtrW(p, GWL_EXSTYLE) | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
+    /// <summary>Pencere Alt+Tab listesinde görünmez ve istenmedikçe odak almaz.</summary>
+    public static void KatmanYap(nint p, bool odaklanir = false) =>
+        SetWindowLongPtrW(p, GWL_EXSTYLE, GetWindowLongPtrW(p, GWL_EXSTYLE) | WS_EX_TOOLWINDOW | (odaklanir ? 0 : WS_EX_NOACTIVATE));
 
     public static void EnUsteYerlestir(nint p, int x, int y, int genislik, int yukseklik) =>
         SetWindowPos(p, HWND_TOPMOST, x, y, genislik, yukseklik, SWP_NOACTIVATE);
