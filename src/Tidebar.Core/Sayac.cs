@@ -22,6 +22,8 @@ public sealed class Sayac
         public DateTime An { get; set; }
         /// <summary>Dururken: kronometrede geçen, diğerlerinde kalan süre. Hiç başlamadıysa null.</summary>
         public TimeSpan? Duran { get; set; }
+        /// <summary>Kurulu alarmın anı (UTC). Sayaçtan bağımsızdır, ikisi aynı anda çalışabilir.</summary>
+        public DateTime? Alarm { get; set; }
     }
 
     private readonly string _dosya;
@@ -70,6 +72,34 @@ public sealed class Sayac
             var ms = Deger.TotalMilliseconds % 1000;
             return TimeSpan.FromMilliseconds((_k.Tur == SayacTuru.Kronometre ? 1000 - ms : ms == 0 ? 1000 : ms) + 5);
         }
+    }
+
+    public DateTime? AlarmYerel => _k.Alarm?.ToLocalTime();
+    public TimeSpan? AlarmaKalan => _k.Alarm is { } a ? a - _simdi() : null;
+
+    /// <summary>"7:30", "07.30" veya "730" yazılabilir. Saat geçtiyse yarına kurulur.</summary>
+    public bool AlarmKur(string saat)
+    {
+        saat = saat.Trim().Replace('.', ':').Replace(' ', ':');
+        if (saat.Length is 3 or 4 && saat.All(char.IsAsciiDigit)) saat = saat.Insert(saat.Length - 2, ":");
+        if (!TimeOnly.TryParseExact(saat, ["H:mm", "HH:mm"], out var s)) return false;
+        var simdi = _simdi().ToLocalTime();
+        var an = simdi.Date + s.ToTimeSpan();
+        _k.Alarm = (an > simdi ? an : an.AddDays(1)).ToUniversalTime();
+        Kaydet();
+        return true;
+    }
+
+    public void AlarmIptal() { _k.Alarm = null; Kaydet(); }
+
+    /// <returns>Alarm çaldıysa gösterilecek ileti. Bilgisayar o saatte kapalı veya uykudaysa Kacti true olur.</returns>
+    public (string Metin, bool Kacti)? AlarmDenetle()
+    {
+        if (_k.Alarm is not { } a || _simdi() < a) return null;
+        var kacti = _simdi() - a > TimeSpan.FromMinutes(5);
+        var saat = a.ToLocalTime().ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+        AlarmIptal();
+        return (kacti ? $"Kaçan alarm: {saat}" : $"Alarm: {saat}", kacti);
     }
 
     public void TurSec(SayacTuru tur)

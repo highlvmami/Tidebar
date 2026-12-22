@@ -68,6 +68,25 @@ public sealed class SayacTestleri : IDisposable
     }
 
     [Fact]
+    public void Alarm_kurulur_calar_ve_kaciran_belli_olur()
+    {
+        _simdi = new DateTime(2026, 12, 22, 22, 0, 0, DateTimeKind.Local).ToUniversalTime();
+        var s = Ac();
+        foreach (var bozuk in new[] { "", "25:00", "7", "abc", "7:3" }) Assert.False(s.AlarmKur(bozuk));
+        Assert.True(s.AlarmKur("730"));
+        Assert.Equal(new DateTime(2026, 12, 23, 7, 30, 0), Ac().AlarmYerel);
+        Assert.True(s.AlarmKur("22.05"));
+        Gec(299);
+        Assert.Null(s.AlarmDenetle());
+        Gec(1);
+        Assert.Equal(("Alarm: 22:05", false), s.AlarmDenetle());
+        Assert.Null(s.AlarmDenetle());
+        s.AlarmKur("23:00");
+        Gec(7200);
+        Assert.Equal(("Kaçan alarm: 23:00", true), s.AlarmDenetle());
+    }
+
+    [Fact]
     public void Kronometre_ileri_sayar()
     {
         var s = Ac();
