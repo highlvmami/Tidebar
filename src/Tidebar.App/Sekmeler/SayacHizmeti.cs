@@ -48,7 +48,7 @@ internal sealed class SayacHizmeti : IDisposable
         _tik.Stop();
         _alarm.Stop();
         _zil.Stop();
-        _baglam.HapYazisi = null;
+        _baglam.HapYaz("sayac", null);
         _baglam.GeriSayimVar = false;
     }
 
@@ -77,8 +77,8 @@ internal sealed class SayacHizmeti : IDisposable
             _baglam.AdadaGoster(bitti);
         }
         _baglam.GeriSayimVar = Sayac.Calisiyor && Sayac.Tur != SayacTuru.Kronometre;
-        _baglam.HapYazisi = !Sayac.Calisiyor ? null
-            : Sayac.Tur == SayacTuru.Pomodoro ? $"{(Sayac.Asama == PomodoroAsamasi.Odak ? "Odak" : "Mola")} {Sayac.Yazi}" : Sayac.Yazi;
+        _baglam.HapYaz("sayac", !Sayac.Calisiyor ? null
+            : Sayac.Tur == SayacTuru.Pomodoro ? $"{(Sayac.Asama == PomodoroAsamasi.Odak ? "Odak" : "Mola")} {Sayac.Yazi}" : Sayac.Yazi);
         Degisti?.Invoke();
         if (!Sayac.Calisiyor) return;
         _tik.Interval = Sayac.SonrakiDegisim;

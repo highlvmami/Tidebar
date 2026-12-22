@@ -34,7 +34,7 @@ internal sealed class PanoIzleyici : IDisposable
         _pencere = new HwndSource(new HwndSourceParameters("Tidebar pano") { ParentWindow = PanoBildirimi.YalnizcaIletiPenceresi });
         _pencere.AddHook(Ileti);
         // Kopyalayan uygulama panoyu hâlâ tutuyor olabilir; biraz beklenir, olmazsa birkaç kez denenir.
-        _gecikme.Tick += (_, _) => { if (Oku() || ++_deneme >= 5) _gecikme.Stop(); };
+        _gecikme.Tick += (_, _) => { if (Oku() || ++_deneme >= 8) _gecikme.Stop(); };
         PanoBildirimi.Baslat(_pencere.Handle);
     }
 
@@ -60,8 +60,11 @@ internal sealed class PanoIzleyici : IDisposable
     {
         try
         {
-            if (Clipboard.GetDataObject() is not { } v) return true;
-            if (!Gizli(v) && v.GetDataPresent(DataFormats.UnicodeText)) Gecmis.Ekle(v.GetData(DataFormats.UnicodeText) as string);
+            // Pano o an başka uygulamadaysa nesne veya metin boş gelebilir; yeniden denenir.
+            if (Clipboard.GetDataObject() is not { } v) return false;
+            if (Gizli(v) || !v.GetDataPresent(DataFormats.UnicodeText)) return true;
+            if (v.GetData(DataFormats.UnicodeText) is not string metin) return false;
+            Gecmis.Ekle(metin);
             return true;
         }
         catch (Exception h) when (h is ExternalException or OutOfMemoryException) { return false; }

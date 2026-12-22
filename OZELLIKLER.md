@@ -73,14 +73,14 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |  | Bildirimde genişleme | bekliyor | İmzalı paket kimliği istiyor, Aşama 2 başında karar |
 |  | Ses/parlaklık tuşunda gösterge | yapıldı | Windows'un kendi göstergesi de görünmeye devam eder |
 |  | Şarj ve kulaklık animasyonu | yapıldı | Şarj, pil azalması ve ses çıkışı değişimi. Fiş ve kulaklık takılarak denenmedi |
-|  | İndirme ilerlemesi | bekliyor | Toplam boyut bilinmiyorsa inen boyut gösterilir |
+|  | İndirme ilerlemesi | yapıldı | İnen boyut gösterilir; toplamı tarayıcı dışarı bildirmiyor. Yalnızca İndirilenler klasörü |
 |  | Gezgin'in kopyalama ilerlemesi | çıkarıldı | Dışarıdan okunamıyor |
-|  | Mikrofon/kamera kullanım uyarısı | bekliyor |  |
+|  | Mikrofon/kamera kullanım uyarısı | yapıldı | Windows'un gizlilik kaydından. Gerçek kamerayla denenmedi |
 |  | Müziğe göre dalga ve renk | bekliyor |  |
 |  | İki iş varsa adanın ikiye bölünmesi | bekliyor |  |
-|  | Kopyalanan şeye göre öneri | bekliyor |  |
+|  | Kopyalanan şeye göre öneri | yapıldı | Bağlantı ve işlem. Metin bilgisayardan çıkmaz |
 |  | Toplantıda mikrofon susturma | bekliyor |  |
-|  | Mola ve su hatırlatma | bekliyor |  |
+|  | Mola ve su hatırlatma | yapıldı | Varsayılan kapalı. Süreleri dolana kadar beklenerek denenmedi |
 
 ### Ada fiziği ve görünümü
 
@@ -104,7 +104,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | B12 | Derleme durumu | bekliyor |  |
 | B13 | GitHub Actions takibi | bekliyor |  |
 | B14 | Claude Code haberleri | bekliyor | P08'e bağlı |
-| B15 | Bağlantı kopunca süre sayacı | bekliyor |  |
+| B15 | Bağlantı kopunca süre sayacı | yapıldı | Gerçek kopmayla denenmedi |
 | B16 | USB doluluk çubuğu ve güvenli çıkarma | bekliyor |  |
 | B17 | Caps Lock ve klavye dili göstergesi | bekliyor |  |
 | B18 | RAM'i en çok kullanan uygulama uyarısı | bekliyor |  |

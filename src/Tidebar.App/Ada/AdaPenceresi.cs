@@ -38,6 +38,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private bool _buyuk;
     private nint _oncekiPencere;
     private bool _yaziliyor;
+    private Action? _eylem;
 
     public AdaPenceresi(Ekran ekran, Baglam baglam, IReadOnlyList<AdaSekmesi> sekmeler) : base(ekran, baglam.Gorunum)
     {
@@ -89,6 +90,13 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         Govde.Child = new Grid { Children = { _hapIcerik, _kartIcerik } };
         Govde.MouseEnter += (_, _) => Planla(true, 110);
         Govde.MouseLeave += (_, _) => Planla(false, 320);
+        Govde.PreviewMouseLeftButtonUp += (_, e) =>
+        {
+            if (_eylem is not { } i || _buyuk) return;
+            e.Handled = true;
+            IletiyiKaldir();
+            i();
+        };
         Govde.PreviewMouseLeftButtonDown += (_, e) => { if (YaziKutusu(e.OriginalSource as DependencyObject)) KlavyeyiAl(); };
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && IsActive) { e.Handled = true; KlavyeyiBirak(); } };
         Deactivated += (_, _) => KlavyeBirakildi();
@@ -116,6 +124,9 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     public void IletiGoster(AdaIletisi ileti)
     {
         _ileti.Text = ileti.Metin;
+        _eylem = ileti.Eylem;
+        Govde.Cursor = _eylem is null || _buyuk ? null : Cursors.Hand;
+        if (_eylem is not null && !_buyuk) _gecikme.Stop();
         _iletiSimgesi.Text = ileti.Simge ?? "";
         _iletiSimgesi.Visibility = ileti.Simge is null ? Visibility.Collapsed : Visibility.Visible;
         _cubuk.Visibility = ileti.Oran is null ? Visibility.Collapsed : Visibility.Visible;
@@ -148,6 +159,12 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _iletiSonu.Stop();
         _iletiSatiri.Visibility = Visibility.Collapsed;
         _saat.Visibility = Visibility.Visible;
+        if (_eylem is not null)
+        {
+            _eylem = null;
+            Govde.Cursor = null;
+            if (Govde.IsMouseOver) Planla(true, 400);
+        }
         Hedefle();
     }
 
@@ -233,7 +250,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private void Planla(bool buyuk, int ms)
     {
         _gecikme.Stop();
-        if (_buyuk == buyuk) return;
+        if (_buyuk == buyuk || buyuk && _eylem is not null) return;
         _gecikme.Tag = buyuk;
         _gecikme.Interval = TimeSpan.FromMilliseconds(ms);
         _gecikme.Start();

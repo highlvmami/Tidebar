@@ -21,6 +21,11 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Adada dosya rafı: dosyaları adaya sürükleyip beklet, sonra başka yere sürükle. Dosyaların kendisi yerinden oynamaz.
 - Adada hesap makinesi, birim çevirici ve QR kod oluşturucu.
 - Canlı göstergeler: ses veya parlaklık tuşuna basınca, şarj takılınca, pil azalınca ve ses çıkışı değişince adada kısa süre görünür.
+- Kamera ve mikrofon uyarısı: bir uygulama kullanmaya başlayınca adada adı görünür.
+- Kopyalayınca öneri: bağlantı kopyalayınca açmayı, işlem kopyalayınca sonucunu tek tıkla önerir.
+- İndirme takibi: inen dosyanın boyutu saatin yerinde görünür, bitince haber verir.
+- İnternet kopunca adada geçen süre sayılır.
+- Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.
 - Bekçi süreç: Tidebar çökerse veya donarsa görev çubuğunu geri getirir, Tidebar'ı yeniden açar.

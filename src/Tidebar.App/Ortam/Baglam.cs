@@ -41,7 +41,9 @@ public sealed class Baglam : IDisposable
     public Action<Ekran>? HizliAyarlar { get; set; }
 
     private readonly List<AdaSekmesi> _sekmeler = [];
-    private string? _hapYazisi;
+    private readonly SortedDictionary<string, string> _hap = new(Comparer<string>.Create((a, b) => HapSirasi(a) != HapSirasi(b) ? HapSirasi(a) - HapSirasi(b) : string.CompareOrdinal(a, b)));
+    private static int HapSirasi(string kimlik) => Array.IndexOf(HapOnceligi, kimlik) is >= 0 and var i ? i : HapOnceligi.Length;
+    private static readonly string[] HapOnceligi = ["sayac", "baglanti", "indirme"];
 
     /// <summary>Modüllerin adaya eklediği sekmeler.</summary>
     public IReadOnlyList<AdaSekmesi> Sekmeler => _sekmeler;
@@ -50,10 +52,14 @@ public sealed class Baglam : IDisposable
     public void SekmeCikar(AdaSekmesi s) { if (_sekmeler.Remove(s)) SekmelerDegisti?.Invoke(); }
 
     /// <summary>Kapalı adada saatin yerine geçen yazı, örneğin kalan süre. Yoksa null.</summary>
-    public string? HapYazisi
+    public string? HapYazisi => _hap.Count == 0 ? null : _hap.First().Value;
+
+    /// <summary>Süren bir işin yazısını koyar veya null ile kaldırır. Birden çok iş varsa öncelikli olan görünür.</summary>
+    public void HapYaz(string kimlik, string? yazi)
     {
-        get => _hapYazisi;
-        set { if (_hapYazisi == value) return; _hapYazisi = value; HapDegisti?.Invoke(); }
+        if (_hap.GetValueOrDefault(kimlik) == yazi) return;
+        if (yazi is null) _hap.Remove(kimlik); else _hap[kimlik] = yazi;
+        HapDegisti?.Invoke();
     }
     public event Action? HapDegisti;
 

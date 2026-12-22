@@ -1,5 +1,6 @@
 namespace Tidebar.App.Ada;
 
 /// <summary>Kapalı adada kısa süre görünen ileti.</summary>
+/// <param name="Eylem">Verilirse ileti tıklanabilir ve o sırada ada büyümez.</param>
 /// <param name="Oran">0-1 arası; verilirse yazının yanında çubuk çizilir ve ileti daha çabuk kapanır.</param>
-public sealed record AdaIletisi(string Metin, string? Simge = null, double? Oran = null);
+public sealed record AdaIletisi(string Metin, string? Simge = null, double? Oran = null, Action? Eylem = null);
