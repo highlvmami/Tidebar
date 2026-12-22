@@ -94,7 +94,7 @@ internal sealed partial class MuzikIcerik : UserControl
         catch (COMException) { }
     }
 
-    private static async Task<BitmapImage?> KapakAl(IRandomAccessStreamReference kaynak)
+    internal static async Task<BitmapImage?> KapakAl(IRandomAccessStreamReference kaynak)
     {
         try
         {

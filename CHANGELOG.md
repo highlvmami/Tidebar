@@ -30,6 +30,10 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Caps Lock ve klavye dili değişince kısa gösterge. Bastığın tuşlar dinlenmez.
 - USB bellek takılınca boş yeri görünür, takılıyken adada güvenle çıkarma sekmesi olur.
 - Bellek dolmaya yaklaşınca en çok kullanan uygulamayı söyler.
+- Müzik çalarken adada kapağın renginde oynayan çubuklar.
+- Adanın kenarı pil yüzdesi kadar parlar, pil azalınca rengi değişir.
+- Saat ve sayaç rakamları dönerek değişir, sekme değişince kart hafifçe esner. "Hareketi azalt" açıkken ikisi de durur.
+- Açık adada tekerlek komşu sekmeye geçirir.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.

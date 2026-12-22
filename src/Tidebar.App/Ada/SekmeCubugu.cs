@@ -44,6 +44,20 @@ internal sealed class SekmeCubugu : StackPanel
     public event Action<AdaSekmesi>? Secildi;
     public event Action<IReadOnlyList<string>>? SiraDegisti;
 
+    /// <summary>Görünen sıradaki komşu sekmeye geçer.</summary>
+    public void Kaydir(int yon)
+    {
+        var liste = Children.Cast<RadioButton>().ToList();
+        var n = liste.FindIndex(d => d.IsChecked == true) + yon;
+        if (n < 0 || n >= liste.Count) return;
+        liste[n].IsChecked = true;
+        // Komşusu da görünsün ki devamı olduğu anlaşılsın.
+        liste[Math.Clamp(n + yon, 0, liste.Count - 1)].BringIntoView();
+    }
+
+    /// <summary>Sekmenin çubuktaki yeri.</summary>
+    public int Yeri(AdaSekmesi s) => Children.IndexOf(_dugmeler.First(d => d.Sekme == s).Dugme);
+
     public void Sec(int dizin) => _dugmeler[dizin].Dugme.IsChecked = true;
     public void Sec(AdaSekmesi s) => _dugmeler.First(d => d.Sekme == s).Dugme.IsChecked = true;
 

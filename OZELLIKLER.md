@@ -76,7 +76,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |  | İndirme ilerlemesi | yapıldı | İnen boyut gösterilir; toplamı tarayıcı dışarı bildirmiyor. Yalnızca İndirilenler klasörü |
 |  | Gezgin'in kopyalama ilerlemesi | çıkarıldı | Dışarıdan okunamıyor |
 |  | Mikrofon/kamera kullanım uyarısı | yapıldı | Windows'un gizlilik kaydından. Gerçek kamerayla denenmedi |
-|  | Müziğe göre dalga ve renk | bekliyor |  |
+|  | Müziğe göre dalga ve renk | yapıldı | Çubuklar sesin yüksekliğini izler, renk kapaktan. Sessiz deneme sesiyle bakıldı, gerçek müzikle denenmedi |
 |  | İki iş varsa adanın ikiye bölünmesi | yapıldı | İkinci iş adanın yanında ayrı hapta |
 |  | Kopyalanan şeye göre öneri | yapıldı | Bağlantı ve işlem. Metin bilgisayardan çıkmaz |
 |  | Toplantıda mikrofon susturma | yapıldı | Mikrofonu bütün uygulamalar için susturur. Gerçek görüşmede denenmedi |
@@ -86,16 +86,16 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-| A21 | Sekme değişince sıvı şekil geçişi | bekliyor |  |
+| A21 | Sekme değişince sıvı şekil geçişi | yapıldı | Kart esner, içerik kayarak gelir |
 | A22 | Bölünürken damla gibi kopan bağ | bekliyor |  |
 | A23 | Boyuta göre değişen squircle köşeler | bekliyor |  |
 | A24 | Adanın yaklaşan imlece eğilmesi | bekliyor |  |
 | A25 | Dört boy: nokta, hap, kart, tam panel | bekliyor |  |
-| A26 | Tekerlekle sekme, basılı tutunca büyüme, yana fırlatma | bekliyor | Bildirim atma kısmı bildirim erişimine bağlı |
-| A27 | Pil yüzdesi kadar dolan ışık halkası | bekliyor |  |
+| A26 | Tekerlekle sekme, basılı tutunca büyüme, yana fırlatma | bekliyor | Tekerlekle sekme hazır. Bildirim atma kısmı bildirim erişimine bağlı |
+| A27 | Pil yüzdesi kadar dolan ışık halkası | yapıldı | Pil yüzdesi kadar dolan çizgi |
 | A28 | Boştayken %1'lik nefes alma | bekliyor | Sürekli çizim yapmadan |
 | A29 | Adayı koparıp istenen yere yapıştırma | bekliyor |  |
-| A30 | Dönen rakamlar | bekliyor |  |
+| A30 | Dönen rakamlar | yapıldı | Saat ve sayaç |
 
 ### Ek canlı durumlar
 

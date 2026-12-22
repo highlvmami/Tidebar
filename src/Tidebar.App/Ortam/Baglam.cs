@@ -86,6 +86,15 @@ public sealed class Baglam : IDisposable
     }
     public event Action? HapDegisti;
 
+    /// <summary>Adanın kenarındaki pil çizgisi. Oran null ise çizilmez.</summary>
+    public (double? Oran, bool Sarjda) Pil { get; private set; }
+    public event Action? PilDegisti;
+    public void PilYaz(double? oran, bool sarjda) { Pil = (oran, sarjda); PilDegisti?.Invoke(); }
+
+    /// <summary>Çalan müziğin o anki yüksekliği ve rengi. Müzik yoksa null.</summary>
+    public event Action<double?, System.Windows.Media.Brush?>? Dalga;
+    public void DalgaYaz(double? tepe, System.Windows.Media.Brush? renk) => Dalga?.Invoke(tepe, renk);
+
     /// <summary>Çalışan pomodoro veya geri sayım varken güncelleme kurulmaz.</summary>
     public bool GeriSayimVar { get; set; }
 

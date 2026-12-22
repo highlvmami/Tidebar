@@ -23,6 +23,9 @@ public sealed class Yay(double deger, double sertlik = 320, double sonum = 30, d
         Hiz = _kalan = 0;
     }
 
+    /// <summary>Hedefi değiştirmeden iter; yay salınıp yerine döner.</summary>
+    public void Durt(double hiz) => Hiz += hiz;
+
     public void Ilerle(double saniye)
     {
         if (Durdu) return;
