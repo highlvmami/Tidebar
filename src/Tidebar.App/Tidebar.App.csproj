@@ -8,6 +8,10 @@
     <ApplicationIcon>..\..\assets\logo.ico</ApplicationIcon>
     <StartupObject>Tidebar.App.Program</StartupObject>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Uzun süre boşta duran bir uygulama: arka plan toplayıcısı ve profil toplama belleği boşuna tutar. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Tidebar.Core\Tidebar.Core.csproj" />
