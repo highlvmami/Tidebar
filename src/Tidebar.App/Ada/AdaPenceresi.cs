@@ -26,6 +26,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private readonly DonenYazi _saat = new();
     private readonly PilHalkasi _halka = new() { Margin = new Thickness(-1) }; // Gövdenin kenar çizgisinin üstüne oturur.
     private readonly DalgaCubuklari _dalga = new() { Margin = new Thickness(14, 0, 0, 0) };
+    private readonly AdaYuzu _yuz = new() { Margin = new Thickness(13, 0, 0, 0) };
+    private readonly DispatcherTimer _naz = new() { Interval = TimeSpan.FromMilliseconds(900) };
     private readonly System.Windows.Media.TranslateTransform _kayma = new();
     private int _sekmeYeri = -1;
     private long _sonTekerlek;
@@ -106,7 +108,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         cubuk.Sec(0);
 
         Govde.ClipToBounds = true;
-        Govde.Child = new Grid { Children = { _halka, _dalga, _hapIcerik, _kartIcerik } };
+        Govde.Child = new Grid { Children = { _halka, _dalga, _yuz, _hapIcerik, _kartIcerik } };
         Govde.MouseEnter += (_, _) => Planla(true, 110);
         Govde.MouseLeave += (_, _) => Planla(false, 320);
         Govde.PreviewMouseLeftButtonUp += (_, e) =>
@@ -117,6 +119,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
             i();
         };
         Govde.PreviewMouseLeftButtonDown += (_, e) => { if (YaziKutusu(e.OriginalSource as DependencyObject)) KlavyeyiAl(); };
+        baglam.RuhDegisti += RuhuYaz;
+        RuhuYaz();
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && IsActive) { e.Handled = true; KlavyeyiBirak(); } };
         Deactivated += (_, _) => KlavyeBirakildi();
         if (sekmeler.FirstOrDefault(s => s.DosyaAl is not null) is { } raf) DosyaBirakmayiAc(cubuk, raf);
@@ -134,6 +138,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         };
         _gecikme.Tick += (_, _) => GecikmeBitti();
         _iletiSonu.Tick += (_, _) => IletiyiKaldir();
+        _naz.Tick += (_, _) => { _naz.Stop(); _sekmeIcerigi.Content = _naz.Tag; };
         Govde.MouseLeftButtonDown += (_, e) => SurukleBasla(e);
         Govde.MouseMove += (_, _) => Suruklendi();
         Govde.MouseLeftButtonUp += (_, _) => Govde.ReleaseMouseCapture();
@@ -274,6 +279,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _iletiSatiri.Visibility = Visibility.Visible;
         _dalga.Visibility = Visibility.Collapsed;
         _saat.Visibility = Visibility.Collapsed;
+        YuzuYerlestir();
         _ileti.MaxWidth = Kart.Width - 70;
         _iletiSatiri.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         _iletiSonu.Stop();
@@ -289,6 +295,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _baglam.Ayarlar.Degisti -= Tasi;
         _baglam.AdaCanliDegisti -= CanliYaz;
         _imlec.Stop();
+        _naz.Stop();
+        _baglam.RuhDegisti -= RuhuYaz;
         _baglam.HapDegisti -= SaatiYaz;
         _baglam.PilDegisti -= PiliYaz;
         _baglam.Dalga -= DalgayiYaz;
@@ -315,7 +323,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         if (_caliyor != tepe is not null) { _caliyor = tepe is not null; NoktayaBak(); }
         _dalga.Yaz(_buyuk || _iletiSatiri.Visibility == Visibility.Visible ? null : tepe, renk ?? (System.Windows.Media.Brush)FindResource("Vurgu"));
         // Uzun yazı çubuklara değmesin.
-        _saat.Margin = new Thickness(tepe is null ? 0 : 20, 0, 0, 0);
+        YuzuYerlestir();
     }
 
     private void SaatiYaz()
@@ -348,6 +356,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _iletiSonu.Stop();
         _iletiSatiri.Visibility = Visibility.Collapsed;
         _saat.Visibility = Visibility.Visible;
+        YuzuYerlestir();
         if (_eylem is not null)
         {
             _eylem = null;
@@ -373,7 +382,33 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         if (_buyuk && _sekmeYeri >= 0 && yer != _sekmeYeri && !AnimasyonMotoru.HareketAzalt) Esnet(yer > _sekmeYeri ? 1 : -1);
         _sekmeYeri = yer;
         if (!_icerikler.TryGetValue(s.Kimlik, out var icerik)) _icerikler[s.Kimlik] = icerik = s.Olustur();
-        _sekmeIcerigi.Content = icerik;
+        _naz.Stop();
+        if (_buyuk && _baglam.KusmeKalan > 0) Nazlan(icerik); else _sekmeIcerigi.Content = icerik;
+    }
+
+    /// <summary>Küsen ada sekmeyi biraz bekletip açar.</summary>
+    private void Nazlan(FrameworkElement icerik)
+    {
+        var kalan = --_baglam.KusmeKalan;
+        _sekmeIcerigi.Content = new TextBlock { Text = kalan switch { 0 => "Neyse, barıştık.", 1 => "Peki, ama kırıldım.", _ => "Günlerdir uğramadın. Hıh." }, FontSize = 17, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        if (!AnimasyonMotoru.HareketAzalt) { _x.Durt(kalan == 0 ? 200 : 600); AnimasyonMotoru.Baslat(_kare, "ada"); }
+        _naz.Tag = icerik;
+        _naz.Start();
+    }
+
+    private void RuhuYaz()
+    {
+        _yuz.Ruh = _baglam.Ruh;
+        if (_baglam.Ruh == Ruh.Panik && !AnimasyonMotoru.HareketAzalt) { _x.Durt(700); AnimasyonMotoru.Baslat(_kare, "ada"); }
+        YuzuYerlestir();
+    }
+
+    /// <summary>Yüz, müzik dalgasıyla aynı yerdedir; müzik çalarken veya ileti varken görünmez.</summary>
+    private void YuzuYerlestir()
+    {
+        var gorunur = _baglam.Ruh != Ruh.Sakin && !_caliyor && _iletiSatiri.Visibility != Visibility.Visible;
+        _yuz.Visibility = gorunur ? Visibility.Visible : Visibility.Collapsed;
+        _saat.Margin = new Thickness(_caliyor || gorunur ? 20 : 0, 0, 0, 0);
     }
 
     /// <summary>Sekme değişince kart jöle gibi esner, içerik o yönden kayarak gelir.</summary>
@@ -392,7 +427,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private static bool YaziKutusu(DependencyObject? o)
     {
         for (; o is System.Windows.Media.Visual; o = System.Windows.Media.VisualTreeHelper.GetParent(o))
-            if (o is TextBoxBase) return true;
+            if (o is TextBoxBase or FrameworkElement { Tag: "klavye" }) return true;
         return false;
     }
 
@@ -467,7 +502,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         // Yazı yazarken veya sağ tık menüsü açıkken de kapanma.
         if (_gecikme.Tag is false && (Mouse.LeftButton == MouseButtonState.Pressed || Mouse.Captured is not null || _yaziliyor)) { _gecikme.Start(); return; }
         _buyuk = _gecikme.Tag is true;
-        if (_buyuk) OncekiniTut(); else _panel = false;
+        if (_buyuk) { OncekiniTut(); _baglam.AdaAcildiBildir(); } else _panel = false;
         Hedefle();
     }
 
@@ -507,7 +542,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     {
         var a = Math.Clamp(_acik.Deger, 0, 1);
         _halka.Opacity = 1 - Math.Min(1, a * 2.5);
-        _hapIcerik.Opacity = _dalga.Opacity = _halka.Opacity * Math.Clamp((_en.Deger - 70) / 50, 0, 1);
+        _hapIcerik.Opacity = _dalga.Opacity = _yuz.Opacity = _halka.Opacity * Math.Clamp((_en.Deger - 70) / 50, 0, 1);
         _kartIcerik.Opacity = Math.Max(0, a * 1.6 - 0.6);
         _kartIcerik.Visibility = a > 0.02 ? Visibility.Visible : Visibility.Collapsed;
         var kose = Math.Min(_kose.Deger, Math.Min(_en.Deger, _boy.Deger) / 2);

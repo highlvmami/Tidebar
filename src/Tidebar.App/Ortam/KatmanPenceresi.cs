@@ -67,6 +67,7 @@ public abstract class KatmanPenceresi : Window
     protected virtual bool Odaklanir => false;
 
     protected Border Govde { get; }
+    internal FrameworkElement DonenKisim => Govde;
 
     public bool Gizli
     {

@@ -23,6 +23,15 @@ public sealed unsafe partial class SistemOlcer : IDisposable
         Oku();
     }
 
+    /// <summary>Yalnızca işlemci. Önceki okumayı saklayıp yenisiyle karşılaştırır, çok ucuzdur.</summary>
+    public static double Islemci(ref (long Bosta, long Toplam) onceki)
+    {
+        GetSystemTimes(out var bosta, out var cekirdek, out var kullanici);
+        var (o, t) = (onceki, cekirdek + kullanici);
+        onceki = (bosta, t);
+        return o.Toplam == 0 || t <= o.Toplam ? 0 : 100.0 * (1 - (double)(bosta - o.Bosta) / (t - o.Toplam));
+    }
+
     public SistemOlcumu Oku()
     {
         GetSystemTimes(out var bosta, out var cekirdek, out var kullanici);

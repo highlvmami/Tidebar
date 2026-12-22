@@ -15,14 +15,18 @@
 
 **Tidebar**, Windows için bir masaüstü arayüzü: üstte dinamik ada, altta imleç yaklaşınca büyüyen dock, solda ve sağda açılır paneller. Windows'un kabuğunu değiştirmez, üstünde ayrı bir katman olarak çalışır.
 
-> Proje daha yolun başında. Şu an dinamik ada (müzik, ses, sistem, sayaç, notlar, pano, dosya rafı, hesap makinesi, QR kod), dock, başlat menüsü, hızlı ayarlar, Claude ve Gemini paneli, acil çıkış ve otomatik güncelleme çalışıyor. Yan panellerin çoğu henüz yazılmadı, indirilecek bir sürüm de yok. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
+> Altı aşamanın özellikleri yazıldı ve tek bir bilgisayarda (Windows 11, tek ekran) denendi. Henüz indirilecek bir sürüm yok, şimdilik [kaynak koddan](#kaynak-koddan-derleme) derlenir. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
 
-## Planlananlar
+## Neler var
 
-- **Dinamik ada:** müzik, ses, pil, takvim, sayaçlar, dosya rafı ve hızlı notlar tek yerde
-- **Dock:** dalga gibi büyüyen ikonlar, otomatik gizlenme, sabit ve açık uygulamalar
-- **Başlat menüsü:** cam panel, uygulama arama, sabitlenenler, kapatma ve uyku düğmeleri
-- **Yan paneller:** uygulama çekmecesi, hızlı ayarlar, widget alanı, notlar
+- **Dinamik ada:** müzik, ses, pil, takvim, sayaçlar, pano geçmişi, dosya rafı, notlar ve iki mini oyun
+- **Dock:** dalga gibi büyüyen ikonlar, otomatik gizlenme, pencere önizlemesi, klasörler
+- **Başlat menüsü ve hızlı ayarlar:** uygulama arama, sabitlenenler, Wi-Fi, Bluetooth, güç
+- **Yan paneller:** uygulamalar, dosyalar, projeler, ders programı, boyutlandırılan pano, sohbet, yapışkan notlar, ekran araçları
+- **Arama ve komut kutusu:** uygulama ve dosya bulur, "parlaklığı 40 yap" veya "ders modunu aç" gibi komutları anlar
+- **Kurallar ve profiller:** saate, Wi-Fi'ye, kulaklığa, uygulamaya veya pile göre komut çalıştırır
+- **Görünüm:** altı tema, tema stüdyosu, pencere ızgarası, odak modu, bekleme ekranı
+- **Eklentiler:** bir klasör ve küçük bir JSON dosyasıyla kendi komutların
 - **Modüler yapı:** her özellik ayarlardan tek tek açılıp kapatılır, kapalı olan çalışmaz
 - **Oyun güvenliği:** hile korumalı bir oyun açılınca riskli modüller kapanır; hiçbir sürece müdahale edilmez
 
@@ -63,6 +67,10 @@ dotnet run --project src/Tidebar.App
 | Kısayol | İş |
 |---|---|
 | `Ctrl+Alt+Shift+Q` | Acil çıkış: Tidebar'ı kapatır, görev çubuğunu geri getirir |
+| `Windows+Alt+A` | Arama ve komut kutusu |
+| `Windows+Alt+Boşluk` | Başlat menüsü |
+| `Windows+Alt+F` | Öndeki pencerenin düğmelerine harf koyar, harfi yazınca basar |
+| `Windows+Alt+X` | Panik tuşu: her şeyi gizler, yeniden basınca geri getirir |
 
 Acil çıkışı arayüzden ayrı bir bekçi süreç dinler, bu yüzden arayüz donsa bile çalışır. Tidebar çökerse bekçi görev çubuğunu kendiliğinden geri getirir. Kısayolu başka bir uygulama almışsa Tidebar görev çubuğunu hiç gizlemez.
 
@@ -92,11 +100,29 @@ Sağ kenarın üstündeki ince kulpa tıklayınca açılır.
 - **Gemini:** [Google AI Studio](https://aistudio.google.com/app/apikey)'dan aldığın kendi API anahtarınla çalışır. Gemini üyeliğinin kotası buradan okunamaz ve kullanılmaz; panel yalnızca Tidebar üzerinden yapılan istekleri sayar.
 - **Günlük:** işin türünü, zamanını ve token sayısını tutar. Gönderdiğin metin ve gelen yanıt kaydedilmez.
 
+## Eklenti yazma
+
+Eklentiler `%APPDATA%\Tidebar\eklentiler` içindeki klasörlerdir. Her klasörde bir `eklenti.json` bulunur:
+
+```json
+{
+  "ad": "Örnek eklenti",
+  "komutlar": [
+    { "ad": "Sessiz çalışma", "komutlar": ["ses:20", "ac:odak"] },
+    { "ad": "Windows sürümü", "program": "cmd.exe", "argumanlar": ["/c", "ver"], "adada": true }
+  ]
+}
+```
+
+`adada` programın yazdığı ilk satırı adada gösterir, `dakika` programı o aralıkla kendiliğinden çalıştırır. Arama kutusuna Eklentiler yazıp izin vermeden hiçbir eklenti çalışmaz ve klasördeki bir dosya değişirse izin yeniden sorulur. İzin verdiğin eklenti seninle aynı yetkiyle program çalıştırır, yalnızca güvendiğine izin ver.
+
 ## Gizlilik
 
 Tidebar veri toplamaz. İnternete güncelleme denetimi, senin başlattığın Gemini işleri (çeviri sekmesi ve sohbet dahil), hava durumu, GitHub Actions takibi ve sağ paneldeki döviz kutusu için bağlanır. Döviz kurları [Frankfurter](https://frankfurter.dev/) hizmetinden gelir, kutu panoda yoksa istek gitmez. Actions takibi, ayarlara depo adı yazmadan istek göndermez. Hava durumu şehir seçmeden istek göndermez; seçtiğin şehrin yaklaşık konumu [Open-Meteo](https://open-meteo.com/)'ya gider, IP adresini de görür. Gemini'ye yalnızca kutuya yazdığın veya komutla verdiğin metin gider; ücretsiz katmanda Google bu metni ürünlerini geliştirmek için kullanabilir. API anahtarı Windows'un DPAPI şifrelemesiyle saklanır. Güncelleme için GitHub'dan bu reponun sürüm listesini ve paketlerini ister. GitHub bu isteklerde her site gibi IP adresini görür. Otomatik güncellemeyi ayarlardan kapatabilirsin.
 
-Telefondan dosya alma ve kamera aynası kapalı gelir. Telefon bağlantısı yalnızca sen başlatınca, yalnızca yerel ağda ve her seferinde değişen gizli bir adreste açılır; 15 dakika dosya gelmezse kapanır. Aktarım şifreli değildir, güvendiğin bir ağda kullan. Kamera görüntüsü kaydedilmez ve gönderilmez.
+Ekran süresi ve farenin gittiği yol kapalı gelir, kayıtları yalnızca bu bilgisayarda durur ve tek düğmeyle silinir. Pencere başlıkları, basılan tuşlar ve imlecin gittiği yerler kaydedilmez.
+
+Telefondan dosya alma, telefondan kumanda ve kamera aynası kapalı gelir. Telefon bağlantısı yalnızca sen başlatınca, yalnızca yerel ağda ve her seferinde değişen gizli bir adreste açılır; 15 dakika dosya gelmezse kapanır. Aktarım şifreli değildir, güvendiğin bir ağda kullan. Kamera görüntüsü kaydedilmez ve gönderilmez.
 
 ## Lisans
 

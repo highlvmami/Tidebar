@@ -184,6 +184,15 @@
                     </DockPanel>
                 </Border>
                 <Border Style="{StaticResource KartStili}">
+                    <DockPanel>
+                        <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding SesPaketleri, Mode=OneWay}" SelectedIndex="{Binding SesPaketi}" Width="130" VerticalAlignment="Center" AutomationProperties.Name="Ses paketi" />
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Ses paketi" />
+                            <TextBlock Text="Etkileşim sesleri açıkken kullanılan tını. Seçince bir örnek çalar." Style="{StaticResource Alt}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource KartStili}">
                     <StackPanel>
                         <TextBlock Text="Panik tuşu" />
                         <TextBlock Text="Windows+Alt+X basılınca açılacak dosya veya adres, örneğin ders notun. Boş bırakırsan yalnızca pencereler gizlenir." Style="{StaticResource Alt}" />

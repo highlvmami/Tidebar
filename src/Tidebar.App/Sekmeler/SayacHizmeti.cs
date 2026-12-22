@@ -71,8 +71,10 @@ internal sealed class SayacHizmeti : IDisposable
     private void Yenile()
     {
         _tik.Stop();
+        var odak = Sayac.Tur == SayacTuru.Pomodoro && Sayac.Asama == PomodoroAsamasi.Odak;
         if (Sayac.Denetle() is { } bitti)
         {
+            if (odak && Sayac.Asama != PomodoroAsamasi.Odak) _baglam.OlayBildir("pomodoro");
             SystemSounds.Asterisk.Play();
             _baglam.AdadaGoster(bitti);
         }

@@ -6,18 +6,18 @@ namespace Tidebar.App.Ortam;
 /// <summary>Kısa arayüz sesleri ve arkada dönen ortam sesi. Sesler hesaplanır, dosyadan okunmaz.</summary>
 internal static class Sesler
 {
-    private static readonly Dictionary<(SesTuru, int, int), byte[]> Bellek = [];
+    private static readonly Dictionary<(SesTuru, int, int, SesPaketi), byte[]> Bellek = [];
     private static readonly List<SesCikisi> Calanlar = [];
     private static SesCikisi? s_ortam;
 
     public static OrtamSesi? Ortam { get; private set; }
 
-    public static void Cal(SesTuru tur, double siddet = 0.5, double yon = 0)
+    public static void Cal(SesTuru tur, double siddet = 0.5, double yon = 0, SesPaketi paket = SesPaketi.Su)
     {
         Calanlar.RemoveAll(c => { if (!c.Bitti) return false; c.Dispose(); return true; });
         if (Calanlar.Count > 6) return;
-        var k = (tur, (int)(siddet * 10), (int)Math.Round(yon * 4));
-        if (!Bellek.TryGetValue(k, out var wav)) Bellek[k] = wav = Sentez.Uret(tur, k.Item2 / 10.0, k.Item3 / 4.0);
+        var k = (tur, (int)(siddet * 10), (int)Math.Round(yon * 4), paket);
+        if (!Bellek.TryGetValue(k, out var wav)) Bellek[k] = wav = Sentez.Uret(tur, k.Item2 / 10.0, k.Item3 / 4.0, paket);
         if (SesCikisi.Cal(wav) is { } s) Calanlar.Add(s);
     }
 

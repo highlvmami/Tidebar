@@ -64,6 +64,9 @@ public sealed class Ayarlar
     /// <summary>0 temanın rengi, 1 siyah, 2 büyük beyaz.</summary>
     public int ImlecPaketi { get; set; }
 
+    /// <summary>Kısa seslerin tınısı: 0 su, 1 ahşap, 2 retro.</summary>
+    public int SesPaketi { get; set; }
+
     /// <summary>Panik tuşuna basınca açılacak dosya veya adres.</summary>
     public string PanikDosyasi { get; set; } = "";
 

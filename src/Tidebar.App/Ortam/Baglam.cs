@@ -63,6 +63,20 @@ public sealed class Baglam : IDisposable
     public Depo<SureVerisi> Sure => _sure ??= new Depo<SureVerisi>(Yollar.Varsayilan.EkranSuresi);
     private Depo<SureVerisi>? _sure;
 
+    /// <summary>Rozetler, rekorlar ve izin verilen eklentiler.</summary>
+    public Depo<EglenceVerisi> EglenceDeposu => _eglence ??= new Depo<EglenceVerisi>(Yollar.Varsayilan.Eglence);
+    private Depo<EglenceVerisi>? _eglence;
+
+    /// <summary>Adanın yüzü.</summary>
+    public Ruh Ruh { get; private set; }
+    public event Action? RuhDegisti;
+    public void RuhYaz(Ruh r) { if (Ruh == r) return; Ruh = r; RuhDegisti?.Invoke(); }
+
+    /// <summary>Küsen ada kaç sekmeyi daha nazlanarak açacak.</summary>
+    public int KusmeKalan { get; set; }
+    public event Action? AdaAcildi;
+    public void AdaAcildiBildir() => AdaAcildi?.Invoke();
+
     public EkranArac.EkranAraclari EkranAraclari => _ekranAraclari ??= new EkranArac.EkranAraclari(this);
     private EkranArac.EkranAraclari? _ekranAraclari;
 

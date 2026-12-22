@@ -70,6 +70,8 @@ public sealed class AyarModeli : Bildiren, IDisposable
     public IReadOnlyList<string> SaatListesi { get; } = [.. Enumerable.Range(0, 24).Select(s => $"{s:00}.00")];
     public IReadOnlyList<string> Temalar => [.. Core.Tema.Hazir.Select(t => t.Ad), .. _depo.Simdiki.OzelTemalar.Select(t => t.Ad)];
     public string Tema { get => _depo.Simdiki.Tema; set { if (value is not null) _depo.Degistir(a => a.Tema = value); } }
+    public IReadOnlyList<string> SesPaketleri { get; } = ["Su", "Ahşap", "Retro"];
+    public int SesPaketi { get => _depo.Simdiki.SesPaketi; set { _depo.Degistir(a => a.SesPaketi = value); Bildir(); Sesler.Cal(Tidebar.Core.SesTuru.Rozet, paket: (Tidebar.Core.SesPaketi)value); } }
     public string PanikDosyasi { get => _depo.Simdiki.PanikDosyasi; set { _depo.Degistir(a => a.PanikDosyasi = value?.Trim() ?? ""); Bildir(); } }
     public int GeceBas { get => _depo.Simdiki.GeceBas; set { if (value >= 0) _depo.Degistir(a => a.GeceBas = value); } }
     public int GeceBit { get => _depo.Simdiki.GeceBit; set { if (value >= 0) _depo.Degistir(a => a.GeceBit = value); } }

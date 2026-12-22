@@ -31,7 +31,7 @@ internal sealed class PanoIzleyici : IDisposable
 
     public PanoIzleyici()
     {
-        _pencere = new HwndSource(new HwndSourceParameters("Tidebar pano") { ParentWindow = PanoBildirimi.YalnizcaIletiPenceresi });
+        _pencere = new HwndSource(new HwndSourceParameters("Tidebar pano") { ParentWindow = PanoBildirimi.YalnizcaIletiPenceresi, WindowStyle = 0, Width = 0, Height = 0 });
         _pencere.AddHook(Ileti);
         // Kopyalayan uygulama panoyu hâlâ tutuyor olabilir; biraz beklenir, olmazsa birkaç kez denenir.
         _gecikme.Tick += (_, _) => { if (Oku() || ++_deneme >= 8) _gecikme.Stop(); };

@@ -262,17 +262,17 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-|  | Adada mini oyunlar (yılan, 2048) | bekliyor |  |
-|  | Seri ve rozet sistemi | bekliyor |  |
-|  | Ses efektleri paketi | bekliyor |  |
-|  | Easter egg'ler | bekliyor |  |
-|  | Eklenti sistemi | bekliyor |  |
-|  | Tema içe/dışa aktarma | bekliyor |  |
-|  | İlk açılış kurulum sihirbazı | bekliyor |  |
-|  | Port ve çalışan sunucu görüntüleyici | bekliyor |  |
-| K05 | Adanın ruh hâli | bekliyor |  |
-| K06 | İhmal edilince küsen ada | bekliyor |  |
-| K07 | Farenin kat ettiği mesafe | bekliyor |  |
-| K08 | Konami koduyla ters dönen arayüz | bekliyor |  |
-| K09 | Yer çekimi modu | bekliyor | Gerçek dosyalara ve ikon konumlarına dokunmadan |
-| K10 | Aylık bilgisayar karnesi | bekliyor |  |
+|  | Adada mini oyunlar (yılan, 2048) | yapıldı |  |
+|  | Seri ve rozet sistemi | yapıldı | On altı rozet, üçü gizli |
+|  | Ses efektleri paketi | yapıldı | Su, ahşap ve retro. Hepsi Tidebar'ın kendi hesapladığı sesler |
+|  | Easter egg'ler | yapıldı | Arama kutusuna çay, 42 veya zar at yaz |
+|  | Eklenti sistemi | yapıldı | Klasör ve eklenti.json. İzin verilmeden çalışmaz, dosyası değişirse yeniden izin ister |
+|  | Tema içe/dışa aktarma | yapıldı | Tema stüdyosunda |
+|  | İlk açılış kurulum sihirbazı | yapıldı | Dört adım, arama kutusundan yeniden açılır |
+|  | Port ve çalışan sunucu görüntüleyici | yapıldı | Tarayıcıda açma ve onaylı durdurma |
+| K05 | Adanın ruh hâli | yapıldı | Gece 2-6 arası uykulu, işlemci otuz saniye %90 üstündeyse panik |
+| K06 | İhmal edilince küsen ada | yapıldı | Üç gün uğranmazsa. Ayardan kapanır |
+| K07 | Farenin kat ettiği mesafe | yapıldı | Varsayılan kapalı, ekran süresi penceresinde görünür |
+| K08 | Konami koduyla ters dönen arayüz | yapıldı | Yalnızca Tidebar'ın kendi pencereleri döner |
+| K09 | Yer çekimi modu | yapıldı | İkonların kopyaları ayrı bir ekranda düşer, gerçek masaüstüne dokunulmaz |
+| K10 | Aylık bilgisayar karnesi | yapıldı | Ekran süresi penceresinde |

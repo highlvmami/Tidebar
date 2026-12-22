@@ -30,6 +30,10 @@ internal static class OzelKomutlar
         yield return new("indirilenler", "İndirilenleri düzenle", "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
         yield return new("istatistik", "Ekran süresi ve karne", "\uE9D2", () => AracPenceresi.Goster(() => new IstatistikPenceresi(b)));
         yield return new("baglantilar", "İnternete bağlı uygulamalar", "\uE774", () => AracPenceresi.Goster(() => new AgPenceresi(false)));
+        yield return new("sunucular", "Çalışan sunucular ve kapılar", "\uE968", () => AracPenceresi.Goster(() => new SunucuPenceresi()));
+        yield return new("rozetler", "Rozetler ve seri", "\uE734", () => AracPenceresi.Goster(() => new Eglence.RozetPenceresi(b)));
+        yield return new("yercekimi", "Yer çekimi modu", "\uE74B", () => { Eglence.YerCekimiPenceresi.Ac(Ekran.Hepsi().First(e => e.Ana)); b.OlayBildir("yercekimi"); });
+        yield return new("kurulum", "Kurulum sihirbazı", "\uE771", () => AracPenceresi.Goster(() => new Eglence.KurulumPenceresi(b)));
         yield return new("sessiz", "Sesi kapat", "\uE74F", () => Ses.SessizYaz(true), Aramada: true);
         yield return new("sesli", "Sesi aç", "\uE767", () => Ses.SessizYaz(false), Aramada: true);
         yield return new("muzik", "Müziği çal veya duraklat", "\uE768", () => Kabuk.MedyaTusu(0xB3), Aramada: true);

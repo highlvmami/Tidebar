@@ -11,8 +11,10 @@ using static Tidebar.App.Yan.Arayuz;
 
 namespace Tidebar.App.Gizlilik;
 
+internal sealed class SunucuPenceresi() : AgPenceresi(true);
+
 /// <summary>İnternete bağlı uygulamalar ve bu bilgisayarda çalışan sunucular.</summary>
-internal sealed class AgPenceresi : AracPenceresi
+internal class AgPenceresi : AracPenceresi
 {
     private readonly DispatcherTimer _tik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(4) };
     private readonly bool _sunucular;

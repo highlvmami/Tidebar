@@ -210,5 +210,6 @@ internal static class ModulListesi
             VarsayilanAcik: false, ModulEtiketi.OyundaKapan, () => new GorevCubuguModulu(baglam.Bekci)),
         .. Masaustu.MasaustuModulleri.Liste(baglam),
         .. Komut.OzelKomutlar.Moduller(baglam),
+        .. Eglence.EglenceModulleri.Liste(baglam),
     ];
 }

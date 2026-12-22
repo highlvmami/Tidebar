@@ -126,6 +126,7 @@ internal sealed class AramaPenceresi : KatmanPenceresi
         else
         {
             if (Hesap.Coz(m) is { } h && h != m) s.Add(new(h, "Kopyalamak için Enter", "\uE8EF", null, () => { try { Clipboard.SetText(h); } catch (System.Runtime.InteropServices.COMException) { } }));
+            if (Surpriz.Bul(m) is { } sz) s.Add(new(sz, null, "\uEC32", null, () => { _baglam.AdadaGoster(sz); _baglam.OlayBildir("surpriz"); }));
             if (DogalKomut.Coz(m, _baglam.Yan.Veri.Profiller.Select(p => p.Ad)) is { } d) s.Add(new(d.Ad, "Komut", "\uE945", null, () => _baglam.KomutCalistir(d.Kimlik)));
             s.AddRange(UygulamaArama.Ara(_baglam.Uygulamalar.Uygulamalar, m, u => u.Ad).Take(5).Select(u => new Sonuc(u.Ad, "Uygulama", null, IkonDeposu.Al(u.Yol), () => UygulamaDeposu.Ac("explorer.exe", $"\"{u.Yol}\""))));
             s.AddRange(UygulamaArama.Ara(_baglam.Komutlar.ToList(), m, k => k.Ad).Take(6).Select(Cevir));

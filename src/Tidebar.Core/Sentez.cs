@@ -2,6 +2,9 @@ namespace Tidebar.Core;
 
 public enum OrtamSesi { Yagmur, Dalga, Ruzgar, BeyazGurultu, Ugultu }
 
+/// <summary>Kısa seslerin tınısı.</summary>
+public enum SesPaketi { Su, Ahsap, Retro }
+
 public enum SesTuru { Tik, Ac, Kapat, Kagit, Basari, Hata, Acilis, Kapanis, Rozet }
 
 /// <summary>Kısa sesleri hazır dosya kullanmadan hesaplar. Sonuç 16 bit stereo WAV'dır.</summary>
@@ -10,7 +13,37 @@ public static class Sentez
     public const int Hz = 44100;
 
     /// <param name="yon">-1 sol, 0 orta, 1 sağ.</param>
-    public static byte[] Uret(SesTuru tur, double siddet = 0.5, double yon = 0) => tur switch
+    public static byte[] Uret(SesTuru tur, double siddet = 0.5, double yon = 0, SesPaketi paket = SesPaketi.Su) => paket switch
+    {
+        SesPaketi.Ahsap => Paket(tur, siddet, yon, 0.5, 26, (f, u) => Math.Sin(2 * Math.PI * f * u) * Math.Exp(-u * 26) + 0.5 * Math.Sin(2 * Math.PI * f * 2.76 * u) * Math.Exp(-u * 60)),
+        SesPaketi.Retro => Paket(tur, siddet * 0.45, yon, 1, 12, (f, u) => Math.Sign(Math.Sin(2 * Math.PI * f * u)) * Math.Exp(-u * 12)),
+        _ => Su(tur, siddet, yon),
+    };
+
+    /// <summary>Aynı notaları başka bir çalgıyla çalar.</summary>
+    private static byte[] Paket(SesTuru tur, double siddet, double yon, double kat, double sonme, Func<double, double, double> calgi)
+    {
+        var (f, uzunluk) = tur switch
+        {
+            SesTuru.Tik => (new[] { 1200.0 }, 0.03),
+            SesTuru.Ac => ([523, 784], 0.05),
+            SesTuru.Kapat => ([784, 523], 0.05),
+            SesTuru.Kagit => ([392, 330, 392, 262], 0.06),
+            SesTuru.Basari => ([659, 880], 0.09),
+            SesTuru.Hata => ([330, 247], 0.12),
+            SesTuru.Rozet => ([523, 659, 784, 1047], 0.08),
+            SesTuru.Acilis => ([392, 523, 659, 784], 0.13),
+            _ => (new[] { 784.0, 659, 523, 392 }, 0.12),
+        };
+        return Wav(uzunluk * f.Length + 3 / sonme, siddet * 0.5, yon, t =>
+        {
+            var toplam = 0.0;
+            for (var i = 0; i < f.Length; i++) if (t - i * uzunluk is > 0 and var u) toplam += calgi(f[i] * kat, u) * Math.Min(1, u * 400);
+            return toplam * 0.6;
+        });
+    }
+
+    private static byte[] Su(SesTuru tur, double siddet, double yon) => tur switch
     {
         SesTuru.Tik => Wav(0.05, siddet * 0.5, yon, t => Math.Sin(2 * Math.PI * 1900 * t) * Math.Exp(-t * 110)),
         SesTuru.Ac => Wav(0.16, siddet * 0.45, yon, t => Math.Sin(2 * Math.PI * (420 * t + 1500 * t * t)) * Zarf(t, 0.16)),

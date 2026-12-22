@@ -37,7 +37,7 @@ public sealed class Gorunum : IDisposable
         if (!Bayrak("sesler") || Bayrak("gizle")) return;
         var a = _ayarlar.Simdiki;
         var gece = Bayrak("ses-gece") && Tidebar.Core.Zamanli.Arada(DateTime.Now.Hour, a.GeceBas, a.GeceBit);
-        Sesler.Cal(tur, gece ? 0.2 : 0.5, Bayrak("ses-yon") ? Math.Clamp(yon, -1, 1) : 0);
+        Sesler.Cal(tur, gece ? 0.2 : 0.5, Bayrak("ses-yon") ? Math.Clamp(yon, -1, 1) : 0, (Tidebar.Core.SesPaketi)a.SesPaketi);
     }
 
     public void Dispose()

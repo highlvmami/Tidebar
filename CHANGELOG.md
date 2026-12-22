@@ -64,6 +64,15 @@ Windows+Alt+X panik tuşu: pencereleri küçültür, sesi kapatır, seçtiğin d
 Telefondan kumanda: müzik, ses, slayt ve kilit düğmeleri. Kapalı gelir.
 Ekran paylaşımında Tidebar'ı gizleme ve parolaya benzeyen metni pano geçmişine almama.
 İnternete bağlı uygulamalar listesi.
+Adada iki mini oyun: yılan ve 2048.
+Gün serisi ve rozetler. Üç rozet gizli.
+İlk açılışta dört adımlık kurulum sihirbazı.
+Eklentiler: kendi komutlarını bir klasör ve küçük bir dosyayla ekleyebilirsin. İzin vermediğin eklenti çalışmaz.
+Etkileşim sesleri için üç ses paketi: su, ahşap ve retro.
+Çalışan sunucular ve kapı numaraları listesi.
+Yer çekimi modu: masaüstündeki ikonların kopyaları düşer, tutup fırlatabilirsin. Gerçek dosyalara dokunmaz.
+Adanın ruh hâli var: gece uykulu, işlemci dolunca panik. Üç gün uğramazsan küser.
+Farenin gittiği yol ve aylık bilgisayar karnesi.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.
