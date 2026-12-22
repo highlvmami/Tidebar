@@ -104,7 +104,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
             d.Guncelle(o, o.Pencereler.Any(p => p.Tutamac == onde));
             _dugmeler.Add(d);
         }
-        _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, "Hızlı ayarlar", "\uE9E9", () => Kabuk.WindowsTusu('A'))));
+        _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, "Hızlı ayarlar", "\uE9E9", HizliAc)));
         foreach (var kalan in eski.Values) _tuval.Children.Remove(kalan);
 
         GizlilikHesapla();
@@ -118,6 +118,12 @@ internal sealed class DockPenceresi : KatmanPenceresi
             _tuval.Children.Add(yeni);
             return yeni;
         }
+    }
+
+    private void HizliAc()
+    {
+        if (_baglam.HizliAyarlar is { } ac) ac(Ekran);
+        else Kabuk.WindowsTusu('A');
     }
 
     private void BaslatAc()

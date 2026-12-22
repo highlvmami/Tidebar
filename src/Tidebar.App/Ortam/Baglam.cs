@@ -32,6 +32,9 @@ public sealed class Baglam : IDisposable
     /// <summary>Tidebar'ın başlat menüsünü açar veya kapatır. Modül kapalıysa null.</summary>
     public Action<Ekran>? BaslatMenusu { get; set; }
 
+    /// <summary>Tidebar'ın hızlı ayarlarını açar veya kapatır. Modül kapalıysa null.</summary>
+    public Action<Ekran>? HizliAyarlar { get; set; }
+
     /// <summary>Adada gösterilecek kısa ileti. Ada kapalıysa kimse dinlemez.</summary>
     public event Action<string>? AdaIletisi;
 

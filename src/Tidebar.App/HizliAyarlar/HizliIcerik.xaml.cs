@@ -1,0 +1,44 @@
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Controls;
+using Tidebar.Native;
+
+namespace Tidebar.App.HizliAyarlar;
+
+internal sealed partial class HizliIcerik : UserControl
+{
+    private readonly HizliModel _model = new();
+    private readonly Action _kapan;
+
+    public HizliIcerik(Action kapan)
+    {
+        InitializeComponent();
+        _kapan = kapan;
+        DataContext = _model;
+    }
+
+    public Task Yenile() => _model.Yenile(SesKaydirici.IsMouseCaptureWithin || ParlaklikKaydirici.IsMouseCaptureWithin);
+
+    private void SessizTikla(object s, RoutedEventArgs e) => _model.SessizCevir();
+
+    private async void RadyoTikla(object s, RoutedEventArgs e)
+    {
+        var dugme = (Button)s;
+        dugme.IsEnabled = false;
+        try { await _model.Cevir((RadyoDugmesi)dugme.DataContext); }
+        finally { dugme.IsEnabled = true; }
+    }
+
+    private void BaglantiTikla(object s, RoutedEventArgs e)
+    {
+        var adres = (string)((Button)s).Tag;
+        _kapan();
+        Process.Start(new ProcessStartInfo(adres) { UseShellExecute = true })?.Dispose();
+    }
+
+    private void WindowsTikla(object s, RoutedEventArgs e)
+    {
+        _kapan();
+        Kabuk.WindowsTusu('A');
+    }
+}

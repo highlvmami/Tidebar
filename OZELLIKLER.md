@@ -153,7 +153,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
 |  | Bildirim merkezi | bekliyor | İmzalı paket kimliği istiyor, Aşama 2 başında karar |
-|  | Hızlı ayarlar | bekliyor |  |
+|  | Hızlı ayarlar | yapıldı | Ses, parlaklık, Wi-Fi, Bluetooth, pil. Wi-Fi ve Bluetooth kapatılıp açılarak denenmedi. Gece ışığının Windows'ta açık bir yolu yok, ayar sayfası açılır. Harici monitör parlaklığı yok |
 |  | Boyutlandırılan widget alanı | bekliyor |  |
 |  | Claude ve Gemini paneli | yapıldı | Sonradan eklendi. Claude tokenları, limitten kalan, Gemini işleri, ortak günlük. Gemini geçerli anahtarla ve limitler gerçek Claude Code verisiyle denenmedi |
 |  | Yapay zekâ sohbet paneli | bekliyor |  |

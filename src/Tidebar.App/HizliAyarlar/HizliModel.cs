@@ -1,0 +1,150 @@
+using System.Globalization;
+using System.Runtime.InteropServices;
+using Tidebar.App.Pencereler;
+using Tidebar.Native;
+using Windows.Devices.Radios;
+using Windows.Networking.Connectivity;
+using Windows.System.Power;
+
+namespace Tidebar.App.HizliAyarlar;
+
+/// <summary>Wi-Fi veya Bluetooth düğmesi.</summary>
+internal sealed class RadyoDugmesi(RadioKind tur, string ad) : Bildiren
+{
+    private Radio? _radyo;
+    private string _hata = "";
+
+    public string Ad => ad;
+    public bool Var => _radyo is not null;
+    public bool Acik => _radyo?.State == RadioState.On;
+    public string Ayrinti { get; private set; } = "";
+
+    public void Guncelle(IReadOnlyList<Radio> hepsi, string? bagli)
+    {
+        _radyo = hepsi.FirstOrDefault(r => r.Kind == tur);
+        Ayrinti = _hata.Length > 0 ? _hata : _radyo?.State switch
+        {
+            RadioState.On => bagli ?? "Açık",
+            RadioState.Off => "Kapalı",
+            _ => "Windows kapatmış",
+        };
+        Bildir("");
+    }
+
+    public async Task Cevir()
+    {
+        if (_radyo is null) return;
+        var yeni = Acik ? RadioState.Off : RadioState.On;
+        _hata = "";
+        try
+        {
+            if (await Radio.RequestAccessAsync() != RadioAccessStatus.Allowed || await _radyo.SetStateAsync(yeni) != RadioAccessStatus.Allowed)
+                _hata = "Windows izin vermedi";
+        }
+        catch (COMException) { _hata = "Değiştirilemedi"; }
+    }
+}
+
+internal sealed class HizliModel : Bildiren
+{
+    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+    private bool _yenileniyor;
+
+    public RadyoDugmesi Wifi { get; } = new(RadioKind.WiFi, "Wi-Fi");
+    public RadyoDugmesi Bluetooth { get; } = new(RadioKind.Bluetooth, "Bluetooth");
+
+    public bool SesVar { get; private set; }
+    public bool Sessiz { get; private set; }
+    public string SesSimgesi => Sessiz ? "\uE74F" : "\uE767";
+    public string SesIpucu => Sessiz ? "Sesi aç" : "Sesi kapat";
+    private double _ses;
+    public double SesDuzeyi
+    {
+        get => _ses;
+        set
+        {
+            _ses = value;
+            Ses.DuzeyYaz(value / 100);
+            if (Sessiz && value > 0) { Ses.SessizYaz(false); Sessiz = false; }
+            Bildir("");
+        }
+    }
+    public string SesYazisi => $"%{_ses:0}";
+
+    public bool ParlaklikVar { get; private set; }
+    private double _parlaklik;
+    public double ParlaklikDuzeyi
+    {
+        get => _parlaklik;
+        set { _parlaklik = value; Parlaklik.Yaz((int)Math.Round(value)); Bildir(""); }
+    }
+    public string ParlaklikYazisi => $"%{_parlaklik:0}";
+
+    public bool PilVar { get; private set; }
+    public string PilYazisi { get; private set; } = "";
+
+    public void SessizCevir()
+    {
+        Ses.SessizYaz(!Sessiz);
+        SesOku();
+        Bildir("");
+    }
+
+    /// <param name="kaydirilan">Kullanıcı o an bir kaydırıcıyı tutuyorsa düzeyler ezilmez.</param>
+    public async Task Yenile(bool kaydirilan)
+    {
+        if (_yenileniyor) return;
+        _yenileniyor = true;
+        try
+        {
+            if (!kaydirilan)
+            {
+                SesOku();
+                var p = Parlaklik.Oku();
+                ParlaklikVar = p is not null;
+                _parlaklik = p ?? 0;
+            }
+            PilOku();
+            Bildir("");
+            await RadyolariOku();
+        }
+        finally { _yenileniyor = false; }
+    }
+
+    public async Task Cevir(RadyoDugmesi d)
+    {
+        await d.Cevir();
+        await RadyolariOku();
+    }
+
+    private void SesOku()
+    {
+        var s = Ses.Oku();
+        SesVar = s is not null;
+        (_ses, Sessiz) = s is { } v ? (Math.Round(v.Duzey * 100), v.Sessiz) : (0, false);
+    }
+
+    private void PilOku()
+    {
+        PilVar = PowerManager.BatteryStatus != BatteryStatus.NotPresent;
+        if (!PilVar) return;
+        var durum = PowerManager.BatteryStatus == BatteryStatus.Charging ? ", şarj oluyor"
+            : PowerManager.PowerSupplyStatus != PowerSupplyStatus.NotPresent ? ", fişte" : "";
+        PilYazisi = string.Create(Tr, $"Pil %{PowerManager.RemainingChargePercent}{durum}");
+    }
+
+    private async Task RadyolariOku()
+    {
+        IReadOnlyList<Radio> hepsi;
+        string? ag = null;
+        try
+        {
+            hepsi = await Radio.GetRadiosAsync();
+            var profil = NetworkInformation.GetInternetConnectionProfile();
+            if (profil is { IsWlanConnectionProfile: true }) ag = profil.ProfileName;
+        }
+        catch (COMException) { hepsi = []; }
+        Wifi.Guncelle(hepsi, ag);
+        Bluetooth.Guncelle(hepsi, null);
+    }
+}
