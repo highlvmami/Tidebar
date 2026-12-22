@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Tidebar.App.Guncelleme;
 using Tidebar.App.Ortam;
 using Tidebar.Core;
 using Tidebar.Core.Api;
@@ -44,9 +45,12 @@ public sealed class AyarModeli : Bildiren, IDisposable
     private readonly AyarDeposu _depo;
 
     private readonly EslesmeDefteri _defter;
+    private readonly Guncelleyici _guncelleyici;
 
-    public AyarModeli(ModulYoneticisi yonetici, Baglam baglam, EslesmeDefteri defter)
+    public AyarModeli(ModulYoneticisi yonetici, Baglam baglam, EslesmeDefteri defter, Guncelleyici guncelleyici)
     {
+        _guncelleyici = guncelleyici;
+        guncelleyici.Degisti += AyarDegisti;
         _defter = defter;
         _depo = baglam.Ayarlar;
         _yonetici = yonetici;
@@ -121,6 +125,25 @@ public sealed class AyarModeli : Bildiren, IDisposable
         Bildir("");
     }
 
+    public bool OtomatikGuncelleme
+    {
+        get => _depo.Simdiki.OtomatikGuncelleme;
+        set => _depo.Degistir(a => a.OtomatikGuncelleme = value);
+    }
+
+    public bool BetaKanali
+    {
+        get => _depo.Simdiki.BetaKanali;
+        set => _depo.Degistir(a => a.BetaKanali = value);
+    }
+
+    public bool GuncellemeVar => _guncelleyici.Kurulu;
+    public string GuncellemeDurumu => _guncelleyici.Durum;
+    public bool GuncellemeHazir => _guncelleyici.HazirSurum is not null;
+    public Task GuncellemeKontrol() => _guncelleyici.KontrolEt(elle: true);
+    public void GuncellemeKur() => _guncelleyici.SimdiKur();
+    public void GuncellemeAtla() => _guncelleyici.Atla();
+
     public IReadOnlyList<DateTime> Gecmis => _depo.Gecmis();
 
     public DateTime? SeciliGecmis { get; set; }
@@ -131,6 +154,7 @@ public sealed class AyarModeli : Bildiren, IDisposable
     {
         _yonetici.DurumDegisti -= Yenile;
         _depo.Degisti -= AyarDegisti;
+        _guncelleyici.Degisti -= AyarDegisti;
     }
 
     private void AyarDegisti() => Bildir("");

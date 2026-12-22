@@ -1,11 +1,13 @@
 using System.Windows;
 using System.Windows.Threading;
+using Tidebar.App.Guncelleme;
 using Tidebar.App.Ortam;
 using Tidebar.App.Pencereler;
 using Tidebar.Core;
 using Tidebar.Core.Api;
 using Tidebar.Core.Ayar;
 using Tidebar.Core.Bekci;
+using Tidebar.Core.Guncelleme;
 using Tidebar.Core.Modul;
 using Tidebar.Render;
 
@@ -25,6 +27,8 @@ public partial class App : Application
     private DispatcherTimer? _butce;
     private readonly EslesmeDefteri _defter = new(Yollar.Varsayilan.ApiEslesmeleri);
     private ApiSunucusu? _api;
+    private EventWaitHandle? _kapan;
+    private Guncelleyici? _guncelleyici;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -43,6 +47,10 @@ public partial class App : Application
         ThreadPool.RegisterWaitForSingleObject(_ayarlariAc,
             (_, _) => Dispatcher.InvokeAsync(AyarlariGoster), null, Timeout.Infinite, executeOnlyOnce: false);
 
+        _kapan = new EventWaitHandle(false, EventResetMode.AutoReset, BekciProtokolu.KapanOlayi);
+        ThreadPool.RegisterWaitForSingleObject(_kapan,
+            (_, _) => Dispatcher.InvokeAsync(() => Shutdown()), null, Timeout.Infinite, executeOnlyOnce: true);
+
         var guvenliMod = e.Args.Contains("--guvenli-mod");
         _bekci = new BekciBaglantisi(_gunluk);
         var depo = new AyarDeposu(Yollar.Varsayilan.AyarDosyasi);
@@ -52,6 +60,9 @@ public partial class App : Application
 
         _baglam.Izleyici.Degisti += () => _moduller.OyunVar = _baglam.Izleyici.OyunVar;
         _baglam.Izleyici.Tik();
+
+        _guncelleyici = new Guncelleyici(_baglam, _gunluk, Shutdown) { PencereAcik = () => _ayarPenceresi is not null };
+        if (_guncelleyici.Acilis()) return;
 
         _api = new ApiSunucusu(_defter, _gunluk, istek => Dispatcher.InvokeAsync(() => ApiCalistir(istek)).Task) { Acik = depo.Simdiki.YerelApi };
         depo.Degisti += () => _api.Acik = depo.Simdiki.YerelApi;
@@ -63,10 +74,26 @@ public partial class App : Application
         if (!e.Args.Contains("--baslangic")) AyarlariGoster();
         await _bekci.IlkYanit;
         _moduller.Uygula();
+        if (_guncelleyici.BildirimiAl() is { } bildirim) MessageBox.Show(bildirim, "Tidebar", MessageBoxButton.OK, MessageBoxImage.Warning);
+        YenilikleriGoster(depo);
+    }
+
+    /// <summary>Güncellemeden sonraki ilk açılışta bir kez.</summary>
+    private static void YenilikleriGoster(AyarDeposu depo)
+    {
+        var son = depo.Simdiki.SonGorulenSurum;
+        if (son == UygulamaBilgisi.Surum) return;
+        depo.Degistir(a => a.SonGorulenSurum = UygulamaBilgisi.Surum);
+        if (son is null) return;
+        var notlar = SurumNotlari.Arasi(NotlarPenceresi.Notlar, son, UygulamaBilgisi.Surum);
+        if (notlar.Count > 0) new NotlarPenceresi("Yenilikler", notlar).Show();
     }
 
     protected override void OnExit(ExitEventArgs e)
     {
+        // Kullanıcı yeni sürümü hemen kapatırsa bu bir çökme değildir.
+        _guncelleyici?.Onayla();
+        _guncelleyici?.Dispose();
         _api?.Dispose();
         _moduller?.Dispose();
         _baglam?.Dispose();
@@ -111,7 +138,7 @@ public partial class App : Application
     {
         if (_ayarPenceresi is null)
         {
-            _ayarPenceresi = new AyarPenceresi(new AyarModeli(_moduller!, _baglam!, _defter));
+            _ayarPenceresi = new AyarPenceresi(new AyarModeli(_moduller!, _baglam!, _defter, _guncelleyici!));
             _ayarPenceresi.Closed += (_, _) => _ayarPenceresi = null;
             _ayarPenceresi.Show();
         }

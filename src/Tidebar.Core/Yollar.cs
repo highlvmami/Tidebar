@@ -14,6 +14,12 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     /// <summary>Komut satırı aracının anahtarı, DPAPI ile şifreli.</summary>
     public string KomutAnahtari => Path.Combine(yerelKok, "komut-anahtari.bin");
     public string GorevCubuguDurumu => Path.Combine(yerelKok, "gorev-cubugu.json");
+    public string GuncellemeDurumu => Path.Combine(yerelKok, "guncelleme.json");
+    /// <summary>Yeni sürüm açılamazsa geri kurulacak paket.</summary>
+    public string OncekiPaket(string surum) => Path.Combine(yerelKok, "onceki", $"Tidebar-{surum}-full.nupkg");
+    public string OncekiAyarlar => Path.Combine(yerelKok, "onceki", "ayarlar.json");
+    /// <summary>Güncellemeyi izleyen bekçi kopyasının klasörü.</summary>
+    public string Nobetci => Path.Combine(yerelKok, "nobetci");
     public string CokmeDosyasi => Path.Combine(yerelKok, "cokme.json");
     public string GunlukDosyasi(string surec) => Path.Combine(yerelKok, $"{surec}.log");
 }

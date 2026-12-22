@@ -26,6 +26,16 @@ public sealed class Ayarlar
     /// <summary>Kullanıcının eklediği hile korumalı oyunların süreç adları.</summary>
     public List<string> EkOyunlar { get; set; } = [];
 
+    public bool OtomatikGuncelleme { get; set; } = true;
+
+    /// <summary>Deneme sürümleri de alınsın mı.</summary>
+    public bool BetaKanali { get; set; }
+
+    public string? AtlananSurum { get; set; }
+
+    /// <summary>"Yenilikler" kartının en son gösterildiği sürüm.</summary>
+    public string? SonGorulenSurum { get; set; }
+
     /// <summary>Komut satırı ve başka uygulamalar Tidebar'a ileti gönderebilsin mi.</summary>
     public bool YerelApi { get; set; }
 

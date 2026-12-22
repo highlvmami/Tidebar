@@ -22,5 +22,7 @@ public static class BekciProtokolu
     public static readonly string KanalAdi = $"Tidebar.Bekci.{Ek}";
     public static readonly string BekciKilidi = $@"Local\Tidebar.Bekci.{Ek}";
     public static readonly string UygulamaKilidi = $@"Local\Tidebar.App.{Ek}";
+    /// <summary>Kaldırma sırasında çalışan uygulamadan düzgün kapanmasını ister.</summary>
+    public static readonly string KapanOlayi = $@"Local\Tidebar.Kapan.{Ek}";
     public static readonly string AyarlariAcOlayi = $@"Local\Tidebar.AyarlariAc.{Ek}";
 }

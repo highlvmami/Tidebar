@@ -32,6 +32,15 @@ public partial class AyarPenceresi : Window
 
     private void EslesmeleriKaldir_Click(object sender, RoutedEventArgs e) => Model.EslesmeleriKaldir();
 
+    private async void Kontrol_Click(object sender, RoutedEventArgs e) => await Model.GuncellemeKontrol();
+
+    private void Kur_Click(object sender, RoutedEventArgs e) => Model.GuncellemeKur();
+
+    private void Atla_Click(object sender, RoutedEventArgs e) => Model.GuncellemeAtla();
+
+    private void Notlar_Click(object sender, RoutedEventArgs e) =>
+        new NotlarPenceresi("Sürüm geçmişi", NotlarPenceresi.Notlar) { Owner = this }.ShowDialog();
+
     private void GecmiseDon_Click(object sender, RoutedEventArgs e)
     {
         if (Model.SeciliGecmis is not null && !Model.GecmiseDon())

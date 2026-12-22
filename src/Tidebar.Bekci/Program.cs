@@ -28,8 +28,14 @@ internal sealed partial class Program : IBekciEylemleri
     private Program() =>
         _mantik = new BekciMantigi(this, new CokmeSayaci(Yollar.Varsayilan.CokmeDosyasi), _dongu.KisayolVar);
 
-    private static void Main()
+    private static void Main(string[] args)
     {
+        if (args is ["--nobet", var kurulum])
+        {
+            new GuncellemeNobeti(kurulum, new Gunluk(Yollar.Varsayilan.GunlukDosyasi("nobetci"))).Calistir();
+            return;
+        }
+
         using var kilit = new Mutex(true, BekciProtokolu.BekciKilidi, out var ilk);
         if (ilk) new Program().Calistir();
     }

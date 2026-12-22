@@ -18,3 +18,6 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Dock: sabit ve açık uygulamalar altta durur, imleç yaklaşınca ikonlar büyür, üstüne pencere gelince gizlenir. Sağ tıkla uygulama sabitleyebilir, pencerelerini kapatabilirsin.
 - Komut satırı: ayarlardan yerel API'yi açıp bir kez eşleştirince `tidebar ada "merhaba"` adada ileti gösterir. Varsayılan olarak kapalıdır.
 - Ayar geçmişi: ayarları son 20 hâlinden birine döndürebilirsin.
+- Otomatik güncelleme: yeni sürüm arka planda iner, bilgisayar boştayken veya sonraki açılışta kurulur. Oyun, tam ekran, ekran kaydı ve görüşme sırasında kurulmaz. İstersen kapatabilir, sürüm atlayabilir veya beta sürümlerini alabilirsin.
+- Yeni sürüm açılamazsa Tidebar kendiliğinden önceki sürüme ve ayarlarına döner.
+- Yenilikler penceresi ve ayarlardan açılan sürüm geçmişi.

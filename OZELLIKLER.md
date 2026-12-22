@@ -30,8 +30,8 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | P06 | Pilde animasyon ve bulanıklığın azalması | yapıldı | 1.5. Pilde 30 kare ve düz cam. Fişten çekilerek denenmedi |
 | P08 | Yerel API ve komut satırı | yapıldı | 1.6. Varsayılan kapalı, kodla eşleştirme ister, ağa açılmaz |
 | P09 | Ayar geçmişi ve eski hâle dönme | yapıldı | 1.6. Son 20 değişiklik saklanır |
-| R03 | Otomatik güncelleme | bekliyor | 1.6 |
-| R04 | Uygulama içi sürüm notları | bekliyor | 1.6 |
+| R03 | Otomatik güncelleme | yapıldı | 1.6. Yerel kaynakla 0.1.0'dan 0.1.1'e geçiş, bozuk paketin reddi ve açılamayan sürümden geri dönüş denendi. GitHub üzerinden ilk sürümle denenecek |
+| R04 | Uygulama içi sürüm notları | yapıldı | 1.6 |
 
 ## Aşama 2: Dinamik ada
 

@@ -15,7 +15,7 @@
 
 **Tidebar**, Windows için bir masaüstü arayüzü: üstte dinamik ada, altta imleç yaklaşınca büyüyen dock, solda ve sağda açılır paneller. Windows'un kabuğunu değiştirmez, üstünde ayrı bir katman olarak çalışır.
 
-> Proje daha yolun başında. Şu an dinamik adanın ilk hâli, dock, ayarlar penceresi, görev çubuğunu gizleme ve acil çıkış çalışıyor. Paneller henüz yazılmadı, indirilecek bir sürüm de yok. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
+> Proje daha yolun başında. Şu an dinamik adanın ilk hâli, dock, ayarlar, görev çubuğunu gizleme, acil çıkış ve otomatik güncelleme çalışıyor. Paneller henüz yazılmadı, indirilecek bir sürüm de yok. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
 
 ## Planlananlar
 
@@ -34,6 +34,16 @@ Yeni parçalar hazır oldukça buraya eklenecek.
 ## Kurulum
 
 Henüz yayımlanmış sürüm yok. İlk sürüm çıkınca kurulum dosyası [Releases](https://github.com/highlvmami/Tidebar/releases) sayfasında olacak. O zamana kadar aşağıdaki gibi kaynaktan derleyebilirsin.
+
+Kurulum dosyası henüz imzalı değil. Windows SmartScreen "Bilinmeyen yayımcı" uyarısı gösterebilir; dosyayı bu reponun Releases sayfasından indirdiysen **Ek bilgi > Yine de çalıştır** ile devam edebilirsin. Kurulum yönetici izni istemez. .NET 10 masaüstü çalışma zamanı yoksa kurulum onu Microsoft'tan indirir.
+
+Tidebar'ı Windows Ayarlar > Uygulamalar bölümünden kaldırabilirsin. Ayarların `%AppData%\Tidebar`, günlükler `%LocalAppData%\TidebarVeri` klasöründe kalır; istersen elle silebilirsin.
+
+## Güncelleme
+
+Kurulu sürüm açılıştan kısa süre sonra ve 6 saatte bir bu reponun Releases sayfasını denetler, varsa yalnızca fark paketini indirir. Paketin SHA256 özeti tutmazsa kurulmaz. Kurulum, bilgisayar beş dakika boştayken veya Tidebar'ın sonraki açılışında yapılır. Yeni sürüm iki kez açılamazsa önceki sürüm ve ayarlar geri gelir, bozuk sürüm bir daha kurulmaz.
+
+Ekran kaydını Windows'un gizlilik kaydından ve bilinen kayıt uygulamalarının adından anlıyor. Eski yöntemle yakalayan, listede olmayan bir uygulamayı fark edemeyebilir. Böyle bir uygulama kullanıyorsan otomatik güncellemeyi kapatıp **Şimdi yeniden başlat** düğmesini kullan.
 
 ## Kaynak koddan derleme
 
@@ -57,9 +67,21 @@ Acil çıkışı arayüzden ayrı bir bekçi süreç dinler, bu yüzden arayüz 
 
 Tidebar açıkken bir kez daha çalıştırırsan ayarlar penceresi açılır.
 
+## Komut satırı
+
+Yerel API varsayılan olarak kapalıdır. Ayarlar > Gelişmiş bölümünden aç, **Eşleştirme kodu al** düğmesine bas ve kodu beş dakika içinde gir:
+
+```powershell
+tidebar eslestir 123456
+tidebar ada "Derleme bitti"
+tidebar durum
+```
+
+`tidebar.exe` uygulamanın klasöründedir. Bağlantı yalnızca bu bilgisayardaki aynı kullanıcıya açıktır, ağa açılmaz. Anahtar Windows'un DPAPI şifrelemesiyle saklanır.
+
 ## Gizlilik
 
-Şu anki sürüm hiçbir veri toplamaz ve internete bağlanmaz. İnternete bağlanan bir özellik eklendiğinde hangi verinin nereye gittiği burada yazacak.
+Tidebar veri toplamaz. İnternete yalnızca güncelleme denetimi için bağlanır: GitHub'dan bu reponun sürüm listesini ve paketlerini ister. GitHub bu isteklerde her site gibi IP adresini görür. Otomatik güncellemeyi ayarlardan kapatabilirsin.
 
 ## Lisans
 

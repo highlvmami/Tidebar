@@ -113,6 +113,32 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <TextBlock Text="Güncelleme" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding OtomatikGuncelleme}" AutomationProperties.Name="Otomatik güncelle" />
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="Otomatik güncelle" />
+                                <TextBlock Text="GitHub'daki yeni sürümü indirir; bilgisayar boştayken veya sonraki açılışta kurar. Oyun, tam ekran, ekran kaydı ve görüşme sırasında kurmaz." Style="{StaticResource Alt}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <DockPanel Margin="0,12,0,0">
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding BetaKanali}" AutomationProperties.Name="Beta sürümlerini de al" />
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="Beta sürümlerini de al" />
+                                <TextBlock Text="Yenilikler erken gelir ama hatalı olabilir." Style="{StaticResource Alt}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <TextBlock Text="{Binding GuncellemeDurumu, Mode=OneWay}" Style="{StaticResource DurumYazisi}" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite" />
+                        <WrapPanel Margin="0,10,0,0">
+                            <Button Content="Şimdi kontrol et" Style="{StaticResource Dugme}" Click="Kontrol_Click" Margin="0,0,8,8" IsEnabled="{Binding GuncellemeVar, Mode=OneWay}" />
+                            <Button Content="Şimdi yeniden başlat" Style="{StaticResource Dugme}" Click="Kur_Click" Margin="0,0,8,8" Visibility="{Binding GuncellemeHazir, Mode=OneWay, Converter={StaticResource Gorunurluk}}" />
+                            <Button Content="Bu sürümü atla" Style="{StaticResource Dugme}" Click="Atla_Click" Margin="0,0,8,8" Visibility="{Binding GuncellemeHazir, Mode=OneWay, Converter={StaticResource Gorunurluk}}" />
+                            <Button Content="Sürüm geçmişi" Style="{StaticResource Dugme}" Click="Notlar_Click" Margin="0,0,8,8" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
                 <TextBlock Text="Gelişmiş" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
                 <Border Style="{StaticResource KartStili}">
                     <StackPanel>

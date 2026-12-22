@@ -5,6 +5,8 @@
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <UseWPF>true</UseWPF>
     <AssemblyName>TidebarApp</AssemblyName>
+    <ApplicationIcon>..\..\assets\logo.ico</ApplicationIcon>
+    <StartupObject>Tidebar.App.Program</StartupObject>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
@@ -15,4 +17,12 @@
     <ProjectReference Include="..\Tidebar.Bekci\Tidebar.Bekci.csproj" />
     <ProjectReference Include="..\Tidebar.Cli\Tidebar.Cli.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <EmbeddedResource Include="..\..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+  </ItemGroup>
+  <!-- Yalnızca güncelleme denemesi: dotnet publish -p:YerelGuncelleme=true -->
+  <PropertyGroup Condition="'$(YerelGuncelleme)' == 'true'">
+    <DefineConstants>$(DefineConstants);YEREL_GUNCELLEME</DefineConstants>
+  </PropertyGroup>
 </Project>
