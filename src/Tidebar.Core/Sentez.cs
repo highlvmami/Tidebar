@@ -1,5 +1,7 @@
 namespace Tidebar.Core;
 
+public enum OrtamSesi { Yagmur, Dalga, Ruzgar, BeyazGurultu, Ugultu }
+
 public enum SesTuru { Tik, Ac, Kapat, Kagit, Basari, Hata, Acilis, Kapanis, Rozet }
 
 /// <summary>Kısa sesleri hazır dosya kullanmadan hesaplar. Sonuç 16 bit stereo WAV'dır.</summary>
@@ -20,6 +22,42 @@ public static class Sentez
         SesTuru.Acilis => Notalar([392, 523, 659, 784], 0.16, siddet, yon),
         _ => Notalar([784, 659, 523, 392], 0.14, siddet, yon),
     };
+
+    /// <summary>Başı sonuna eklenince duyulmayacak biçimde kapanan on saniyelik ortam sesi.</summary>
+    public static byte[] Ortam(OrtamSesi tur)
+    {
+        const int saniye = 10, gecis = Hz;
+        var r = new Random(11);
+        var n = saniye * Hz;
+        var d = new double[n + gecis];
+        double kahve = 0, a = 0, b = 0, damla = 0, damlaHz = 0, faz = 0;
+        for (var i = 0; i < d.Length; i++)
+        {
+            var t = (double)i / Hz;
+            var g = r.NextDouble() * 2 - 1;
+            kahve = (kahve + 0.02 * g) / 1.02;
+            a += (g - a) * 0.35;
+            b += (g - b) * 0.06;
+            // Dalga biçimleri on saniyede tam tur atar, dikiş yerinde aynı yerdedir.
+            var yavas = Math.Sin(2 * Math.PI * t / saniye);
+            switch (tur)
+            {
+                case OrtamSesi.Yagmur:
+                    if (r.NextDouble() < 0.0009) { damla = 0.5 + r.NextDouble() * 0.5; damlaHz = 900 + r.NextDouble() * 2200; }
+                    damla *= 0.996;
+                    faz += damlaHz / Hz;
+                    d[i] = (g - a) * 0.16 + b * 0.5 + Math.Sin(2 * Math.PI * faz) * damla * 0.12;
+                    break;
+                case OrtamSesi.Dalga: d[i] = (a * 0.55 + kahve * 1.8) * (0.18 + 0.5 * Math.Pow((yavas + 1) / 2, 2)); break;
+                case OrtamSesi.Ruzgar: d[i] = b * (1.1 + 0.6 * yavas + 0.3 * Math.Sin(6 * Math.PI * t / saniye)); break;
+                case OrtamSesi.BeyazGurultu: d[i] = g * 0.22; break;
+                default: d[i] = kahve * 3.2; break;
+            }
+        }
+        // Son saniye baştakiyle karıştırılır, döngü çıt çıkarmaz.
+        for (var i = 0; i < gecis; i++) { var k = (double)i / gecis; d[i] = d[i] * Math.Sqrt(k) + d[n + i] * Math.Sqrt(1 - k); }
+        return Wav(saniye, 1.0, 0, t => d[Math.Min(n - 1, (int)Math.Round(t * Hz))]);
+    }
 
     private static byte[] Notalar(double[] f, double uzunluk, double siddet, double yon) =>
         Wav(uzunluk * f.Length + 0.25, siddet * 0.4, yon, t =>

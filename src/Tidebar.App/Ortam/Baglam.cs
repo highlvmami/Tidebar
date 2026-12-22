@@ -49,6 +49,23 @@ public sealed class Baglam : IDisposable
         AdaCanliDegisti?.Invoke();
     }
 
+    /// <summary>Yan panellerde kullanıcının girdikleri.</summary>
+    public Depo<YanVeri> Yan => _yan ??= new Depo<YanVeri>(Yollar.Varsayilan.YanVeri);
+    private Depo<YanVeri>? _yan;
+
+    public EkranArac.EkranAraclari EkranAraclari => _ekranAraclari ??= new EkranArac.EkranAraclari(this);
+    private EkranArac.EkranAraclari? _ekranAraclari;
+
+    /// <summary>Yan paneli verilen sekmede açar. Modül kapalıysa null.</summary>
+    public Action<string?>? SolPanel { get; set; }
+    public Action<string?>? SagPanel { get; set; }
+    public Action? YapiskanEkle { get; set; }
+    public Action<YapiskanNot>? YapiskanGoster { get; set; }
+
+    /// <summary>Rozet ve sayaçlar için küçük olay adı: pomodoro, aliskanlik, oyun gibi.</summary>
+    public event Action<string>? Olay;
+    public void OlayBildir(string ad) => Olay?.Invoke(ad);
+
     private readonly HashSet<string> _bayraklar = [];
     /// <summary>Basit aç/kapat seçenekleri. Kimliği modülün kimliğidir.</summary>
     public bool Bayrak(string kimlik) => _bayraklar.Contains(kimlik);

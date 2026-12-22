@@ -64,7 +64,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |  | QR kod oluşturucu | yapıldı | QRCoder (MIT) |
 |  | Telefondan dosya aktarımı (yerel ağ) | yapıldı | Varsayılan kapalı, her açılışta yeni gizli adres. Gerçek telefonla denenmedi |
 |  | Telefon bildirimleri | çıkarıldı | Telefonda ayrı uygulama gerektiriyor |
-|  | Maç skoru, döviz, kripto | bekliyor | Kaynağın koşulları eklemeden önce sorulacak |
+|  | Maç skoru, döviz, kripto | yapıldı | Döviz sağ paneldeki kutuda (Frankfurter, Avrupa Merkez Bankası kurları). Maç ve kripto şimdilik yok |
 
 ### Canlı davranışlar
 
@@ -141,12 +141,12 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-|  | Uygulama çekmecesi, favori klasörler, son dosyalar | bekliyor |  |
-|  | Ders, Kod, Oyun çalışma alanları | bekliyor |  |
+|  | Uygulama çekmecesi, favori klasörler, son dosyalar | yapıldı |  |
+|  | Ders, Kod, Oyun çalışma alanları | yapıldı |  |
 |  | Sanal masaüstü geçişi | çıkarıldı | Belgelenmemiş arayüz, Windows güncellemesiyle bozulabilir |
-|  | Proje başlatıcı | bekliyor |  |
-|  | Git durumu ve son commitler | bekliyor |  |
-|  | Ders programı ve sınav geri sayımı | bekliyor |  |
+|  | Proje başlatıcı | yapıldı | Klasör, VS Code ve terminal |
+|  | Git durumu ve son commitler | yapıldı |  |
+|  | Ders programı ve sınav geri sayımı | yapıldı |  |
 
 ### Sağ panel
 
@@ -154,29 +154,29 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |---|---|---|---|
 |  | Bildirim merkezi | bekliyor | İmzalı paket kimliği istiyor, Aşama 2 başında karar |
 |  | Hızlı ayarlar | yapıldı | Ses, parlaklık, Wi-Fi, Bluetooth, pil. Wi-Fi ve Bluetooth kapatılıp açılarak denenmedi. Gece ışığının Windows'ta açık bir yolu yok, ayar sayfası açılır. Harici monitör parlaklığı yok |
-|  | Boyutlandırılan widget alanı | bekliyor |  |
+|  | Boyutlandırılan widget alanı | yapıldı | Köşesinden çekilir, sağ tıkla taşınır |
 |  | Claude ve Gemini paneli | yapıldı | Sonradan eklendi. Claude tokenları, limitten kalan, Gemini işleri, ortak günlük. Gemini geçerli anahtarla ve limitler gerçek Claude Code verisiyle denenmedi |
-|  | Yapay zekâ sohbet paneli | bekliyor |  |
-|  | Yapışkan notlar | bekliyor |  |
-|  | Alışkanlık takibi | bekliyor |  |
-|  | Günün İngilizce kelimeleri | bekliyor |  |
-|  | Ekran görüntüsü | bekliyor | Varsayılan kapalı |
-|  | Ekran kaydı | bekliyor | Varsayılan kapalı |
-|  | Renk seçici | bekliyor | Varsayılan kapalı |
-|  | OCR | bekliyor | Varsayılan kapalı |
+|  | Yapay zekâ sohbet paneli | yapıldı | Kullanıcının kendi Gemini anahtarıyla. Gerçek yanıt anahtar girilince denenecek |
+|  | Yapışkan notlar | yapıldı |  |
+|  | Alışkanlık takibi | yapıldı |  |
+|  | Günün İngilizce kelimeleri | yapıldı | Liste uygulamanın içinde |
+|  | Ekran görüntüsü | yapıldı | Varsayılan kapalı |
+|  | Ekran kaydı | yapıldı | Varsayılan kapalı, sessiz MP4, kırmızı çerçeveyle |
+|  | Renk seçici | yapıldı | Varsayılan kapalı |
+|  | OCR | yapıldı | Varsayılan kapalı, bilgisayarda çözülür |
 
 ### Panel ekleri
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-| D08 | Lastik direnci ve yaylanma | bekliyor |  |
-| D09 | Boşluk tuşuyla hızlı dosya önizleme | bekliyor |  |
-| D10 | Kod parçacığı deposu | bekliyor |  |
-| D11 | Ders bazlı klasör | bekliyor |  |
-| E09 | Sesli not ve yazıya dökme | bekliyor | Varsayılan kapalı |
-| E10 | Panodaki metni yapay zekâyla işleme | bekliyor |  |
-| E11 | Ekrandan alan seçip yapay zekâya sorma | bekliyor | Varsayılan kapalı |
-| E12 | Ortam sesleri | bekliyor |  |
+| D08 | Lastik direnci ve yaylanma | yapıldı | Panelin başlığından çekilir |
+| D09 | Boşluk tuşuyla hızlı dosya önizleme | yapıldı | Resim, metin, video ve ses |
+| D10 | Kod parçacığı deposu | yapıldı |  |
+| D11 | Ders bazlı klasör | yapıldı |  |
+| E09 | Sesli not ve yazıya dökme | yapılamıyor | Windows'un konuşma tanıması Türkçe desteklemiyor, dış servise ses göndermek de kurallara aykırı. Yerine Windows+H ile yazdırma kullanılabilir |
+| E10 | Panodaki metni yapay zekâyla işleme | yapıldı | Sağ paneldeki sohbette |
+| E11 | Ekrandan alan seçip yapay zekâya sorma | yapıldı | Varsayılan kapalı. Alandaki yazı bilgisayarda çözülür, yalnızca metin gider |
+| E12 | Ortam sesleri | yapıldı | Yağmur, deniz, rüzgâr, uğultu, beyaz gürültü |
 
 ## Aşama 4: Masaüstü ve görünüm
 

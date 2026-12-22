@@ -1,0 +1,229 @@
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Input;
+using Tidebar.App.Ortam;
+using Tidebar.Core;
+using Tidebar.Native;
+using Tidebar.Render;
+
+namespace Tidebar.App.Yan;
+
+/// <param name="Kimlik">Bu sekmeyi açıp kapatan modülün kimliği.</param>
+internal sealed record YanSekme(string Kimlik, string Simge, string Ad, Func<FrameworkElement> Olustur);
+
+/// <summary>Kenardaki ince kulp. Tıklanınca veya içeri doğru çekilince panel açılır.</summary>
+internal sealed class YanKulp : KatmanPenceresi
+{
+    private const double Boy = 96, En = 14, Dar = 5;
+    private readonly bool _sol;
+    private double? _basma;
+
+    public YanKulp(Ekran ekran, Baglam baglam, bool sol, Action<Ekran, double?> ac) : base(ekran, baglam.Gorunum)
+    {
+        _sol = sol;
+        var ad = sol ? "Sol panel" : "Sağ panel";
+        Title = $"Tidebar {ad} kulpu";
+        var dugme = new Button { Opacity = 0, Cursor = Cursors.Hand, Focusable = false };
+        AutomationProperties.SetName(dugme, ad);
+        dugme.Click += (_, _) => ac(ekran, null);
+        dugme.PreviewMouseLeftButtonDown += (_, e) => _basma = PointToScreen(e.GetPosition(this)).X;
+        dugme.PreviewMouseMove += (_, e) =>
+        {
+            if (_basma is not { } b || e.LeftButton != MouseButtonState.Pressed) return;
+            var cekme = (PointToScreen(e.GetPosition(this)).X - b) / Ekran.Olcek * (sol ? 1 : -1);
+            if (cekme < 6) return;
+            _basma = null;
+            dugme.ReleaseMouseCapture();
+            ac(ekran, b);
+        };
+        dugme.PreviewMouseLeftButtonUp += (_, _) => _basma = null;
+        Govde.Child = dugme;
+        ToolTip = ad;
+        MouseEnter += (_, _) => Yerles(En);
+        MouseLeave += (_, _) => Yerles(Dar);
+        Yerles(Dar);
+    }
+
+    protected override Dikdortgen Yer
+    {
+        get
+        {
+            var (o, c) = (Ekran.Olcek, Ekran.CalismaAlani);
+            var ust = c.Ust + (int)(c.Yukseklik * 0.42 - Boy * o / 2);
+            var en = (int)(En * o);
+            return _sol ? new Dikdortgen(c.Sol, ust, c.Sol + en, ust + (int)(Boy * o)) : new Dikdortgen(c.Sag - en, ust, c.Sag, ust + (int)(Boy * o));
+        }
+    }
+
+    private void Yerles(double en) => SekilAyarla(_sol ? 0 : En - en, 0, en, Boy, en / 2);
+}
+
+/// <summary>Kenardan açılan sekmeli panel. Başlığından tutup çekilince lastik gibi direnir, kenara itilince kapanır.</summary>
+internal sealed class YanPanel : KatmanPenceresi
+{
+    private const double Genislik = 400, KenarPayi = 12, Esneme = 70, AltPay = 90, Ust = 40, KoseCapi = 22;
+    private readonly bool _sol;
+    private readonly double _boy;
+    private readonly Yay _kayma = new(Genislik + KenarPayi, sertlik: 300, sonum: 27) { Hedef = 0 };
+    private readonly ContentControl _icerik = new() { Focusable = false };
+    private readonly Dictionary<string, FrameworkElement> _acik = [];
+    private double? _cekme;
+    private bool _kapandi, _kapaniyor;
+
+    /// <summary>Dosya seçme penceresi gibi bir şey açıkken panel kapanmasın.</summary>
+    public bool Tut { get; set; }
+
+    public YanPanel(Ekran ekran, Baglam baglam, bool sol, IReadOnlyList<YanSekme> sekmeler, string? secili, Action<string> secildi) : base(ekran, baglam.Gorunum)
+    {
+        _sol = sol;
+        Title = sol ? "Tidebar sol panel" : "Tidebar sağ panel";
+        AutomationProperties.SetName(this, Title);
+        _boy = Math.Min(820, ekran.CalismaAlani.Yukseklik / ekran.Olcek - Ust - AltPay);
+        var ad = Arayuz.Yazi("", 15, kalin: true);
+        var serit = new System.Windows.Controls.Primitives.UniformGrid { Rows = 1, Margin = new Thickness(0, 8, 0, 10) };
+        foreach (var s in sekmeler)
+        {
+            var d = new RadioButton { Content = s.Simge, Style = Arayuz.Kaynak<Style>("SekmeDugmesi"), ToolTip = s.Ad, GroupName = "yan" };
+            AutomationProperties.SetName(d, s.Ad);
+            d.Checked += (_, _) =>
+            {
+                if (!_acik.TryGetValue(s.Kimlik, out var i)) _acik[s.Kimlik] = i = s.Olustur();
+                (_icerik.Content, ad.Text) = (i, s.Ad);
+                secildi(s.Kimlik);
+            };
+            serit.Children.Add(d);
+        }
+        var tutamac = new Border { Background = System.Windows.Media.Brushes.Transparent, Child = ad, Padding = new Thickness(4, 4, 0, 4), Cursor = Cursors.SizeWE };
+        tutamac.MouseLeftButtonDown += (_, e) => { CekmeBaslat(PointToScreen(e.GetPosition(this)).X); e.Handled = true; };
+        PreviewMouseMove += (_, e) => { if (_cekme is not null) Cek(e); };
+        PreviewMouseLeftButtonUp += (_, _) => Birak();
+        var ust = new StackPanel { Children = { tutamac, serit } };
+        DockPanel.SetDock(ust, Dock.Top);
+        Govde.Child = new DockPanel { Margin = new Thickness(16, 12, 10, 14), Children = { ust, _icerik } };
+        Govde.ClipToBounds = true;
+        if (sekmeler.Count > 0) ((RadioButton)serit.Children[Math.Max(0, sekmeler.ToList().FindIndex(s => s.Kimlik == secili))]).IsChecked = true;
+        else ad.Text = "Ayarlardan bu panel için sekme aç";
+        if (AnimasyonMotoru.HareketAzalt) _kayma.Atla(0);
+        Yerles();
+        Deactivated += (_, _) => { if (!Tut) Kapan(); };
+        PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && !e.Handled) { e.Handled = true; Kapan(); } };
+    }
+
+    protected override bool Odaklanir => true;
+
+    protected override Dikdortgen Yer
+    {
+        get
+        {
+            var (o, c) = (Ekran.Olcek, Ekran.CalismaAlani);
+            var (ust, en) = (c.Ust + (int)(Ust * o), (int)((Genislik + KenarPayi + Esneme) * o));
+            var alt = ust + (int)Math.Ceiling(_boy * o);
+            return _sol ? new Dikdortgen(c.Sol, ust, c.Sol + en, alt) : new Dikdortgen(c.Sag - en, ust, c.Sag, alt);
+        }
+    }
+
+    /// <param name="cekme">Kulptan çekilerek açıldıysa imlecin bastığı yer.</param>
+    public void Goster(double? cekme)
+    {
+        Show();
+        Activate();
+        if (cekme is { } x) { _kayma.Atla(Genislik); CekmeBaslat(x, Genislik); }
+        Oynat();
+    }
+
+    public void Kapan()
+    {
+        if (_kapandi || _kapaniyor) return;
+        if (AnimasyonMotoru.HareketAzalt) { Bitir(); return; }
+        _kapaniyor = true;
+        (_kayma.Sertlik, _kayma.Sonum, _kayma.Hedef) = (420, 42, Genislik + KenarPayi);
+        Oynat();
+    }
+
+    private void Bitir()
+    {
+        if (_kapandi) return;
+        _kapandi = true;
+        Close();
+    }
+
+    private double _cekmeBasi;
+    private void CekmeBaslat(double x, double kayma = 0) { (_cekme, _cekmeBasi) = (x, kayma); Mouse.Capture(this, CaptureMode.SubTree); }
+
+    private void Cek(MouseEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed) { Birak(); return; }
+        var fark = (PointToScreen(e.GetPosition(this)).X - _cekme!.Value) / Ekran.Olcek * (_sol ? -1 : 1) + _cekmeBasi;
+        // İçeri doğru çekince lastik gibi giderek daha az gelir.
+        _kayma.Atla(fark >= 0 ? Math.Min(fark, Genislik + KenarPayi) : -Esneme * (1 - 1 / (-fark * 0.55 / Esneme + 1)));
+        Yerles();
+    }
+
+    private void Birak()
+    {
+        if (_cekme is null) return;
+        _cekme = null;
+        Mouse.Capture(null);
+        if (_kayma.Deger > Genislik * 0.35) Kapan();
+        else { _kayma.Hedef = 0; Oynat(); }
+    }
+
+    private void Oynat() { if (!_kayma.Durdu) AnimasyonMotoru.Baslat(Kare, _sol ? "sol-panel" : "sag-panel"); }
+
+    private bool Kare(double saniye)
+    {
+        if (_kapandi) return false;
+        if (_cekme is not null) return true;
+        _kayma.Ilerle(saniye);
+        Yerles();
+        if (_kapaniyor && _kayma.Deger >= Genislik + KenarPayi - 4) { Bitir(); return false; }
+        return !_kayma.Durdu;
+    }
+
+    private void Yerles()
+    {
+        var k = _kayma.Deger;
+        SekilAyarla(_sol ? KenarPayi - k : Esneme + k, 0, Genislik, _boy, KoseCapi);
+    }
+}
+
+internal sealed class YanPanelModulu(Baglam baglam, bool sol) : Tidebar.Core.Modul.IModul
+{
+    private EkranPencereleri<YanKulp>? _kulplar;
+    private YanPanel? _panel;
+    private YanSekmeler? _sekmeler;
+    private string? _son;
+
+    public void Baslat()
+    {
+        _sekmeler = new YanSekmeler(baglam, () => _panel);
+        _kulplar = new EkranPencereleri<YanKulp>(baglam, e => new YanKulp(e, baglam, sol, AcKapat));
+        _kulplar.Baslat();
+        if (sol) baglam.SolPanel = Ac; else baglam.SagPanel = Ac;
+    }
+
+    public void Durdur()
+    {
+        if (sol) baglam.SolPanel = null; else baglam.SagPanel = null;
+        _panel?.Close();
+        _kulplar?.Dispose();
+        _sekmeler?.Dispose();
+    }
+
+    /// <summary>Paneli verilen sekmede açar.</summary>
+    private void Ac(string? sekme)
+    {
+        if (sekme is not null) _son = sekme;
+        if (_panel is not null) { _panel.Closed += (_, _) => AcKapat(Ekran.Hepsi().First(e => e.Ana), null); _panel.Kapan(); }
+        else AcKapat(Ekran.Hepsi().First(e => e.Ana), null);
+    }
+
+    private void AcKapat(Ekran ekran, double? cekme)
+    {
+        if (_panel is not null) { _panel.Kapan(); return; }
+        _panel = new YanPanel(ekran, baglam, sol, [.. (sol ? _sekmeler!.Sol : _sekmeler!.Sag).Where(s => baglam.Bayrak(s.Kimlik))], _son, s => _son = s);
+        _panel.Closed += (_, _) => _panel = null;
+        _panel.Goster(cekme);
+    }
+}

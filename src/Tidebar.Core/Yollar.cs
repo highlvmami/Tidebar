@@ -28,6 +28,7 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     public string Notlar => Path.Combine(ayarKoku, "notlar.json");
     public string DockKullanimi => Path.Combine(yerelKok, "dock-kullanim.json");
     public string IkonPaketleri => Path.Combine(ayarKoku, "ikonlar");
+    public string YanVeri => Path.Combine(ayarKoku, "yan-paneller.json");
     public string DosyaRafi => Path.Combine(yerelKok, "dosya-rafi.json");
     public string GorevCubuguDurumu => Path.Combine(yerelKok, "gorev-cubugu.json");
     public string GuncellemeDurumu => Path.Combine(yerelKok, "guncelleme.json");

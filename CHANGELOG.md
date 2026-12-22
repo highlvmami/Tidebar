@@ -46,6 +46,9 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Dock'ta pencere önizlemesi, uygulama klasörleri, indirilenler, çöp kutusu, müzik düğmesi ve sağ tıkta son dosyalar.
 - Dock'un büyüme eğrisi, ikon paketi, gölge ve yansıma ayarları. İkona dosya bırakınca o uygulamada açılır.
 - Uzun süre açılmayan ikonlar tozlanır, dock'tan kaldırılan ikon duman olur, çöp kutusu doldukça büyür.
+- Sol panel: uygulamalar, favori klasörler, son dosyalar, çalışma alanları, projelerin Git durumu, ders programı ve kod parçacıkları. Boşluk tuşu dosyayı açmadan gösterir.
+- Sağ panel: boyutlandırılan pano, Gemini sohbeti, yapışkan notlar, alışkanlıklar, günün İngilizce kelimeleri, ortam sesleri ve döviz.
+- Ekran görüntüsü, sessiz ekran kaydı, renk seçici ve ekrandan metin alma. Hepsi kapalı gelir.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.
