@@ -43,8 +43,8 @@ internal sealed partial class SistemIcerik : UserControl
         try
         {
             var o = await Task.Run(() => (_olcer ??= new SistemOlcer()).Oku());
-            Cpu.Value = o.Cpu;
-            CpuYazi.Text = $"%{o.Cpu:0}";
+            Cpu.Value = o.Cpu ?? 0;
+            CpuYazi.Text = o.Cpu is { } c ? $"%{c:0}" : "...";
             Bellek.Value = 100.0 * o.BellekDolu / o.BellekToplam;
             BellekYazi.Text = string.Create(Tr, $"{o.BellekDolu / 1073741824.0:0.0} / {o.BellekToplam / 1073741824.0:0.0} GB");
             GpuSatiri.Visibility = o.Gpu is null ? Visibility.Collapsed : Visibility.Visible;

@@ -6,7 +6,7 @@ namespace Tidebar.Native;
 /// <param name="Cpu">0-100.</param>
 /// <param name="Gpu">0-100; Windows bu ekran kartı için ölçüm vermiyorsa null.</param>
 /// <param name="Inen">Saniyede bayt.</param>
-public sealed record SistemOlcumu(double Cpu, ulong BellekDolu, ulong BellekToplam, double? Gpu, double Inen, double Giden);
+public sealed record SistemOlcumu(double? Cpu, ulong BellekDolu, ulong BellekToplam, double? Gpu, double Inen, double Giden);
 
 /// <summary>İşlemci, bellek, ekran kartı ve ağ kullanımı. İki okuma arasındaki farkı hesaplar; kimse bakmazken çalıştırılmaz.</summary>
 public sealed unsafe partial class SistemOlcer : IDisposable
@@ -15,6 +15,8 @@ public sealed unsafe partial class SistemOlcer : IDisposable
     private readonly nint _sorgu, _gpu;
     private long _bosta, _toplam, _inen, _giden, _an;
     private string? _ag;
+    /// <summary>200 ms, 100 nanosaniyelik birimle ve çekirdek başına.</summary>
+    private const long EnAzAralik = 2_000_000;
 
     public SistemOlcer()
     {
@@ -36,14 +38,20 @@ public sealed unsafe partial class SistemOlcer : IDisposable
     {
         GetSystemTimes(out var bosta, out var cekirdek, out var kullanici);
         var toplam = cekirdek + kullanici;
-        var cpu = toplam > _toplam ? 100.0 * (1 - (double)(bosta - _bosta) / (toplam - _toplam)) : 0;
-        (_bosta, _toplam) = (bosta, toplam);
+        // Çok kısa aralıktan çıkan oran anlamsızdır (çoğu zaman 0 veya 100); yeterince süre geçene kadar değer verilmez.
+        double? cpu = null;
+        if (_toplam == 0) (_bosta, _toplam) = (bosta, toplam);
+        else if (toplam - _toplam >= EnAzAralik * Environment.ProcessorCount)
+        {
+            cpu = Math.Clamp(100.0 * (1 - (double)(bosta - _bosta) / (toplam - _toplam)), 0, 100);
+            (_bosta, _toplam) = (bosta, toplam);
+        }
 
         var b = new MEMORYSTATUSEX { dwLength = (uint)sizeof(MEMORYSTATUSEX) };
         GlobalMemoryStatusEx(&b);
 
         var (inen, giden) = AgHizi();
-        return new SistemOlcumu(Math.Clamp(cpu, 0, 100), b.ullTotalPhys - b.ullAvailPhys, b.ullTotalPhys, GpuOku(), inen, giden);
+        return new SistemOlcumu(cpu, b.ullTotalPhys - b.ullAvailPhys, b.ullTotalPhys, GpuOku(), inen, giden);
     }
 
     public void Dispose()

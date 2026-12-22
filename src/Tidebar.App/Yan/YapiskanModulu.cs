@@ -98,6 +98,8 @@ internal sealed class YapiskanPencere : Window
         DockPanel.SetDock(ust, Dock.Top);
         govde.Child = new DockPanel { Children = { ust, kutu } };
         Content = govde;
+        // Not açılınca doğrudan yazılabilsin.
+        FocusManager.SetFocusedElement(this, kutu);
         SourceInitialized += (_, _) => Pencere.KatmanYap(new WindowInteropHelper(this).Handle, odaklanir: true);
         Closing += (_, _) => { if (gecikme.IsEnabled && !silinecek) { gecikme.Stop(); (n.X, n.Y, n.En, n.Boy, n.Metin) = (Left, Top, Width, Height, kutu.Text); kaydet(); } };
         gecikme.Stop();

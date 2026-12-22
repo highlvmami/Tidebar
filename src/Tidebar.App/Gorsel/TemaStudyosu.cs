@@ -60,7 +60,8 @@ internal sealed class TemaStudyosu : Window
         {
             var ozel = !Tema.Hazir.Contains(t);
             var renkler = Yatay([.. ((string[])[t.Zemin, t.Kart, t.Vurgu, t.Metin]).Select(r => new Border { Width = 14, Height = 14, CornerRadius = new CornerRadius(7), Margin = new Thickness(0, 0, 3, 0), Background = Firca(r), BorderThickness = new Thickness(1), BorderBrush = Kaynak<Brush>("Kenar") })]);
-            var satir = new Button { Style = Kaynak<Style>("SatirDugmesi"), HorizontalContentAlignment = HorizontalAlignment.Stretch, Content = Dikey(Yazi(t.Ad, 13.5, kalin: t.Ad == _baglam.Ayarlar.Simdiki.Tema), renkler) };
+            var satir = new Button { Style = Kaynak<Style>("SatirDugmesi"), HorizontalContentAlignment = HorizontalAlignment.Stretch, Content = Dikey(Yazi(t.Ad, 13.5, kalin: t.Ad == _baglam.Ayarlar.Simdiki.Tema), renkler), Margin = new Thickness(0, 0, 0, 6) };
+            renkler.Margin = new Thickness(0, 4, 0, 0);
             AutomationProperties.SetName(satir, t.Ad);
             satir.Click += (_, _) => { _tema = t; _baglam.Tema.Deneme = null; _baglam.Ayarlar.Degistir(a => a.Tema = t.Ad); Sol(); Sag(); };
             var d = new DockPanel();

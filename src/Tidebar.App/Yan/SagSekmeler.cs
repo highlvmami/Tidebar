@@ -87,7 +87,7 @@ internal sealed partial class YanSekmeler
                 var p = Dikey(cpu, ram);
                 SistemOlcer? olcer = null;
                 p.Unloaded += (_, _) => { olcer?.Dispose(); olcer = null; };
-                Periyodik(p, TimeSpan.FromSeconds(2), () => { var o = (olcer ??= new SistemOlcer()).Oku(); (cpu.Text, ram.Text) = ($"İşlemci %{o.Cpu:0}", $"Bellek %{100.0 * o.BellekDolu / Math.Max(1, o.BellekToplam):0}"); });
+                Periyodik(p, TimeSpan.FromSeconds(2), () => { var o = (olcer ??= new SistemOlcer()).Oku(); (cpu.Text, ram.Text) = (o.Cpu is { } c ? $"İşlemci %{c:0}" : "İşlemci ölçülüyor", $"Bellek %{100.0 * o.BellekDolu / Math.Max(1, o.BellekToplam):0}"); });
                 return p;
             case "gun":
                 return baglam.Notlar.Gunler.FirstOrDefault(g => g.Tarih >= bugun) is { } yakin
