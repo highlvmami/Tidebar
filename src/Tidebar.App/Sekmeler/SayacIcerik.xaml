@@ -1,0 +1,38 @@
+<UserControl x:Class="Tidebar.App.Sekmeler.SayacIcerik" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Tur" TargetType="RadioButton" BasedOn="{StaticResource SekmeDugmesi}">
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Width" Value="104" />
+        </Style>
+        <Style x:Key="Kucuk" TargetType="Button" BasedOn="{StaticResource Dugme}">
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="Margin" Value="4,0" />
+            <Setter Property="FontSize" Value="12.5" />
+        </Style>
+    </UserControl.Resources>
+    <StackPanel VerticalAlignment="Center">
+        <StackPanel x:Name="Turler" Orientation="Horizontal" HorizontalAlignment="Center">
+            <RadioButton Content="Pomodoro" Style="{StaticResource Tur}" Tag="Pomodoro" Click="TurTikla" />
+            <RadioButton Content="Geri sayım" Style="{StaticResource Tur}" Tag="GeriSayim" Click="TurTikla" />
+            <RadioButton Content="Kronometre" Style="{StaticResource Tur}" Tag="Kronometre" Click="TurTikla" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0">
+            <Button x:Name="Azalt" Style="{StaticResource SimgeDugmesi}" Click="AzaltTikla" AutomationProperties.Name="Bir dakika azalt">
+                <TextBlock Style="{StaticResource Simge}" Text="&#xE738;" />
+            </Button>
+            <TextBlock x:Name="Sure" FontSize="38" FontWeight="SemiBold" MinWidth="140" TextAlignment="Center" Typography.NumeralAlignment="Tabular" />
+            <Button x:Name="Artir" Style="{StaticResource SimgeDugmesi}" Click="ArtirTikla" AutomationProperties.Name="Beş dakika artır">
+                <TextBlock Style="{StaticResource Simge}" Text="&#xE710;" />
+            </Button>
+        </StackPanel>
+        <TextBlock x:Name="Aciklama" FontSize="12" Opacity="0.85" HorizontalAlignment="Center" Margin="0,0,0,6" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="Baslat" Style="{StaticResource Kucuk}" Click="BaslatTikla" />
+            <Button x:Name="Sifirla" Content="Sıfırla" Style="{StaticResource Kucuk}" Click="SifirlaTikla" />
+            <Button x:Name="Atla" Content="Atla" Style="{StaticResource Kucuk}" Click="AtlaTikla" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

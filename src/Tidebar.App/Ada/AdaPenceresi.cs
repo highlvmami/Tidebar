@@ -14,7 +14,7 @@ namespace Tidebar.App.Ada;
 internal sealed class AdaPenceresi : KatmanPenceresi
 {
     private const double Pay = 24, UstBosluk = 8;
-    private static readonly Size Hap = new(132, 34), Kart = new(400, 206);
+    private static readonly Size Hap = new(132, 34), Kart = new(440, 232);
     private static readonly TimeSpan IletiSuresi = TimeSpan.FromSeconds(5);
 
     private readonly Baglam _baglam;
@@ -52,8 +52,17 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         var cubuk = new SekmeCubugu(Siralama.Uygula(sekmeler, baglam.Ayarlar.Simdiki.AdaSekmeSirasi, s => s.Kimlik));
         cubuk.Secildi += SekmeSecildi;
         cubuk.SiraDegisti += sira => baglam.Ayarlar.Degistir(a => a.AdaSekmeSirasi = [.. sira]);
-        DockPanel.SetDock(cubuk, Dock.Bottom);
-        cubuk.Margin = new Thickness(0, 0, 0, 10);
+        // Sekmeler sığmayınca tekerlekle yana kayar.
+        var serit = new ScrollViewer
+        {
+            Content = cubuk,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Focusable = false,
+            Margin = new Thickness(16, 0, 16, 10),
+        };
+        serit.PreviewMouseWheel += (_, e) => { serit.ScrollToHorizontalOffset(serit.HorizontalOffset - e.Delta / 2.0); e.Handled = true; };
+        DockPanel.SetDock(serit, Dock.Bottom);
         _kartIcerik = new DockPanel
         {
             Width = Kart.Width - 2,
@@ -61,7 +70,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Top,
             Visibility = Visibility.Collapsed,
-            Children = { cubuk, _sekmeIcerigi },
+            Children = { serit, _sekmeIcerigi },
         };
         cubuk.Sec(0);
 
@@ -72,6 +81,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _gecikme.Tick += (_, _) => GecikmeBitti();
         _iletiSonu.Tick += (_, _) => IletiyiKaldir();
         Saat.Dakika += SaatiYaz;
+        baglam.HapDegisti += SaatiYaz;
         Yerles();
     }
 
@@ -103,12 +113,13 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     protected override void OnClosed(EventArgs e)
     {
         Saat.Dakika -= SaatiYaz;
+        _baglam.HapDegisti -= SaatiYaz;
         _gecikme.Stop();
         _iletiSonu.Stop();
         base.OnClosed(e);
     }
 
-    private void SaatiYaz() => _saat.Text = DateTime.Now.ToString("HH:mm");
+    private void SaatiYaz() => _saat.Text = _baglam.HapYazisi ?? DateTime.Now.ToString("HH:mm");
 
     private void IletiyiKaldir()
     {

@@ -1,0 +1,42 @@
+<UserControl x:Class="Tidebar.App.Sekmeler.MuzikIcerik" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="20,14,20,4">
+        <StackPanel x:Name="Bos" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="&#xE8D6;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26" HorizontalAlignment="Center" Opacity="0.7" />
+            <TextBlock Text="Çalan bir şey yok" FontSize="14" Margin="0,8,0,0" HorizontalAlignment="Center" />
+        </StackPanel>
+        <DockPanel x:Name="Dolu" Visibility="Collapsed">
+            <DockPanel DockPanel.Dock="Bottom" x:Name="Ilerleme">
+                <TextBlock x:Name="Gecen" DockPanel.Dock="Left" Width="44" FontSize="11.5" Opacity="0.8" VerticalAlignment="Center" />
+                <TextBlock x:Name="Toplam" DockPanel.Dock="Right" Width="44" FontSize="11.5" Opacity="0.8" VerticalAlignment="Center" TextAlignment="Right" />
+                <Slider x:Name="Konum" Maximum="1" PreviewMouseLeftButtonUp="KonumBirakildi" AutomationProperties.Name="Şarkıdaki yer" />
+            </DockPanel>
+            <Border DockPanel.Dock="Left" Width="88" Height="88" CornerRadius="12" Background="#26FFFFFF" VerticalAlignment="Center">
+                <Grid>
+                    <TextBlock Text="&#xE8D6;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.7" />
+                    <Border CornerRadius="12">
+                        <Border.Background>
+                            <ImageBrush x:Name="Kapak" Stretch="UniformToFill" />
+                        </Border.Background>
+                    </Border>
+                </Grid>
+            </Border>
+            <StackPanel VerticalAlignment="Center" Margin="14,0,0,0">
+                <TextBlock x:Name="Sarki" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="Sanatci" FontSize="12.5" Opacity="0.85" TextTrimming="CharacterEllipsis" Margin="0,2,0,6" />
+                <StackPanel Orientation="Horizontal" Margin="-8,0,0,0">
+                    <Button x:Name="Onceki" Style="{StaticResource SimgeDugmesi}" Click="OncekiTikla" AutomationProperties.Name="Önceki">
+                        <TextBlock Style="{StaticResource Simge}" Text="&#xE892;" />
+                    </Button>
+                    <Button x:Name="Oynat" Style="{StaticResource SimgeDugmesi}" Click="OynatTikla" Margin="4,0">
+                        <TextBlock x:Name="OynatSimgesi" Style="{StaticResource Simge}" FontSize="20" />
+                    </Button>
+                    <Button x:Name="Sonraki" Style="{StaticResource SimgeDugmesi}" Click="SonrakiTikla" AutomationProperties.Name="Sonraki">
+                        <TextBlock Style="{StaticResource Simge}" Text="&#xE893;" />
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</UserControl>

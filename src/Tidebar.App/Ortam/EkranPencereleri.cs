@@ -44,7 +44,8 @@ public sealed class EkranPencereleri<T>(Baglam baglam, Func<Ekran, T> olustur) :
         if (_tumEkranlar != baglam.Ayarlar.Simdiki.TumEkranlar) Kur();
     }
 
-    private void Kur()
+    /// <summary>Pencereleri kapatıp yeniden açar.</summary>
+    public void Kur()
     {
         Kapat();
         _tumEkranlar = baglam.Ayarlar.Simdiki.TumEkranlar;

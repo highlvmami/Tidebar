@@ -24,6 +24,7 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     public string GeminiAnahtari => Path.Combine(yerelKok, "gemini-anahtari.bin");
     public string YapayZekaGunlugu => Path.Combine(yerelKok, "yapay-zeka-gunlugu.json");
     public string ClaudeLimitleri => Path.Combine(yerelKok, "claude-limitleri.json");
+    public string SayacDurumu => Path.Combine(yerelKok, "sayac.json");
     public string GorevCubuguDurumu => Path.Combine(yerelKok, "gorev-cubugu.json");
     public string GuncellemeDurumu => Path.Combine(yerelKok, "guncelleme.json");
     /// <summary>Yeni sürüm açılamazsa geri kurulacak paket.</summary>

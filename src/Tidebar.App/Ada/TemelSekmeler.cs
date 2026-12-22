@@ -7,7 +7,7 @@ using Tidebar.Core;
 
 namespace Tidebar.App.Ada;
 
-/// <summary>Adanın ilk sekmeleri. Aşama 2'nin sekmeleri de aynı yapıyla eklenecek.</summary>
+/// <summary>Adanın her zaman duran sekmeleri ve modüllerin eklediği sekmeler.</summary>
 internal static class TemelSekmeler
 {
     private static readonly CultureInfo Turkce = CultureInfo.GetCultureInfo("tr-TR");
@@ -15,6 +15,7 @@ internal static class TemelSekmeler
     public static IReadOnlyList<AdaSekmesi> Olustur(Baglam baglam) =>
     [
         new("saat", "Saat", "\uE823", SaatIcerigi),
+        .. baglam.Sekmeler,
         new("hizli", "Hızlı işlemler", "\uE945", () => HizliIcerik(baglam)),
         new("hakkinda", "Hakkında", "\uE946", HakkindaIcerigi),
     ];

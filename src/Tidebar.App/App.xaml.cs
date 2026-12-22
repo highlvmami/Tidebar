@@ -133,7 +133,7 @@ public partial class App : Application
     private void HataYakala(object s, DispatcherUnhandledExceptionEventArgs e)
     {
         var iz = e.Exception.ToString();
-        foreach (var (alan, kimlik) in ((string, string)[])[("Tidebar.App.Ada.", "ada"), ("Tidebar.App.DockAlani.", "dock"), ("Tidebar.App.BaslatMenusu.", "baslat"), ("Tidebar.App.YapayZeka.", "yapay-zeka"), ("Tidebar.App.HizliAyarlar.", "hizli-ayarlar")])
+        foreach (var (alan, kimlik) in ((string, string)[])[("Tidebar.App.Sekmeler.Muzik", "muzik"), ("Tidebar.App.Sekmeler.Sayac", "sayac"), ("Tidebar.App.Ada.", "ada"), ("Tidebar.App.DockAlani.", "dock"), ("Tidebar.App.BaslatMenusu.", "baslat"), ("Tidebar.App.YapayZeka.", "yapay-zeka"), ("Tidebar.App.HizliAyarlar.", "hizli-ayarlar")])
             if (iz.Contains(alan) && _moduller!.Coktu(kimlik, e.Exception)) { e.Handled = true; return; }
     }
 

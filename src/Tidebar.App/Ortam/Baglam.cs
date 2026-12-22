@@ -1,4 +1,5 @@
 using System.Windows.Threading;
+using Tidebar.App.Ada;
 using Tidebar.App.YapayZeka;
 using Tidebar.Core;
 using Tidebar.Core.Ayar;
@@ -34,6 +35,26 @@ public sealed class Baglam : IDisposable
 
     /// <summary>Tidebar'ın hızlı ayarlarını açar veya kapatır. Modül kapalıysa null.</summary>
     public Action<Ekran>? HizliAyarlar { get; set; }
+
+    private readonly List<AdaSekmesi> _sekmeler = [];
+    private string? _hapYazisi;
+
+    /// <summary>Modüllerin adaya eklediği sekmeler.</summary>
+    public IReadOnlyList<AdaSekmesi> Sekmeler => _sekmeler;
+    public event Action? SekmelerDegisti;
+    public void SekmeEkle(AdaSekmesi s) { _sekmeler.Add(s); SekmelerDegisti?.Invoke(); }
+    public void SekmeCikar(AdaSekmesi s) { if (_sekmeler.Remove(s)) SekmelerDegisti?.Invoke(); }
+
+    /// <summary>Kapalı adada saatin yerine geçen yazı, örneğin kalan süre. Yoksa null.</summary>
+    public string? HapYazisi
+    {
+        get => _hapYazisi;
+        set { if (_hapYazisi == value) return; _hapYazisi = value; HapDegisti?.Invoke(); }
+    }
+    public event Action? HapDegisti;
+
+    /// <summary>Çalışan pomodoro veya geri sayım varken güncelleme kurulmaz.</summary>
+    public bool GeriSayimVar { get; set; }
 
     /// <summary>Adada gösterilecek kısa ileti. Ada kapalıysa kimse dinlemez.</summary>
     public event Action<string>? AdaIletisi;

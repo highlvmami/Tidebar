@@ -139,6 +139,7 @@ public sealed class Guncelleyici : IDisposable
     {
         if (_hazir is null) return;
         if (_baglam.Izleyici.OyunVar) Yaz("Oyun açıkken kurulmaz.");
+        else if (_baglam.GeriSayimVar) Yaz("Sayaç çalışırken kurulmaz. Sayaç bitince yeniden dene.");
         else Kur();
     }
 
@@ -158,7 +159,7 @@ public sealed class Guncelleyici : IDisposable
     }
 
     /// <summary>Yeniden başlatmak kullanıcının işini böler mi.</summary>
-    private bool Bolunur() => _baglam.Izleyici.OyunVar || _baglam.Izleyici.TamEkran != 0 || KullanimDurumu.KayitVeyaGorusme;
+    private bool Bolunur() => _baglam.GeriSayimVar || _baglam.Izleyici.OyunVar || _baglam.Izleyici.TamEkran != 0 || KullanimDurumu.KayitVeyaGorusme;
 
     private bool Istenir(string surum, bool elle) =>
         !GuncellemeKaydi.Oku(_yollar.GuncellemeDurumu).Engellenen.Contains(surum)
