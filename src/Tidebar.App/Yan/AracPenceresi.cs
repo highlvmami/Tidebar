@@ -29,6 +29,9 @@ internal abstract class AracPenceresi : Window
     {
         if (!Acik.TryGetValue(typeof(T), out var p)) { Acik[typeof(T)] = p = kur(); p.Show(); }
         if (p.WindowState == WindowState.Minimized) p.WindowState = WindowState.Normal;
+        // Köşe veya kuraldan açılınca Windows öne geçirmeye izin vermez; pencere en azından diğerlerinin üstüne çıksın.
+        p.Topmost = true;
+        p.Topmost = false;
         p.Activate();
     }
 
