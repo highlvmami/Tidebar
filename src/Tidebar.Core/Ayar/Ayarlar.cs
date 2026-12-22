@@ -50,5 +50,8 @@ public sealed class Ayarlar
     /// <summary>Başlat menüsünün üstünde duran uygulamalar.</summary>
     public List<SabitUygulama> BaslatSabitleri { get; set; } = [];
 
+    /// <summary>Hava durumunun gösterileceği şehir. Seçilmediyse internete istek gitmez.</summary>
+    public HavaKonumu? HavaKonumu { get; set; }
+
     public List<string> AdaSekmeSirasi { get; set; } = [];
 }

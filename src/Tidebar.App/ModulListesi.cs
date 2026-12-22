@@ -2,7 +2,6 @@ using Tidebar.App.Ada;
 using Tidebar.App.Moduller;
 using Tidebar.App.Ortam;
 using Tidebar.App.Sekmeler;
-using Tidebar.Core;
 using Tidebar.Core.Modul;
 
 namespace Tidebar.App;
@@ -24,11 +23,23 @@ internal static class ModulListesi
             "Adada işlemci, bellek, ekran kartı ve internet kullanımı. Yalnızca sekme açıkken ölçer.",
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("sistem", "Sistem", "\uE9D9", () => new SistemIcerik()))),
         new("sayac", "Sayaç sekmesi",
-            "Adada pomodoro, geri sayım ve kronometre. Çalışırken kalan süre adada saatin yerinde görünür.",
+            "Adada pomodoro, geri sayım, kronometre ve alarm. Çalışırken kalan süre adada saatin yerinde görünür.",
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new SayacModulu(baglam)),
         new("notlar", "Notlar sekmesi",
             "Adada yapılacaklar, hızlı not ve sınavlara kalan gün.",
-            VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("notlar", "Notlar", "\uE70B", () => new NotIcerik(new Notlar(Yollar.Varsayilan.Notlar))))),
+            VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("notlar", "Notlar", "\uE70B", () => new NotIcerik(baglam.Notlar)))),
+        new("takvim", "Takvim sekmesi",
+            "Adada ay görünümü ve Notlar sekmesine eklediğin yaklaşan günler.",
+            VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("takvim", "Takvim", "\uE787", () => new TakvimIcerik(baglam.Notlar)))),
+        new("hava", "Hava durumu sekmesi",
+            "Seçtiğin şehrin hava durumu ve beş günlük tahmini. Veri Open-Meteo'dan gelir; şehir seçmeden istek gitmez.",
+            VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("hava", "Hava durumu", "\uE753", () => new HavaIcerik(baglam.Ayarlar)))),
+        new("pil", "Pil sekmesi",
+            "Bilgisayarın pili, güç modu ve bağlı Bluetooth kulaklık veya farenin şarjı.",
+            VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("pil", "Pil", "\uE83F", () => new PilIcerik()))),
+        new("ceviri", "Çeviri sekmesi",
+            "Kendi Gemini anahtarınla Türkçe ve İngilizce çeviri. Metin yalnızca düğmeye basınca gönderilir.",
+            VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("ceviri", "Çeviri", "\uE8C1", () => new CeviriIcerik(baglam.Gemini)))),
         new("pano", "Pano geçmişi sekmesi",
             "Kopyaladığın son 25 metni adada gösterir. Metinler yalnızca bellekte durur, Tidebar kapanınca silinir. Parola yöneticilerinin gizli işaretlediği metinler alınmaz.",
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new PanoModulu(baglam)),
@@ -41,6 +52,12 @@ internal static class ModulListesi
         new("qr", "QR kod sekmesi",
             "Yazdığın metni veya bağlantıyı QR koda çevirir. İnternete bir şey göndermez.",
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("qr", "QR kod", "\uED14", () => new QrIcerik()))),
+        new("telefon", "Telefondan dosya alma sekmesi",
+            "Aynı Wi-Fi'daki telefonun QR kodu okutup bilgisayara dosya gönderir. Dosyalar İndirilenler içindeki Tidebar klasörüne gelir. Bağlantı yalnızca sen başlatınca açılır.",
+            VarsayilanAcik: false, ModulEtiketi.Yok, () => new TelefonModulu(baglam)),
+        new("kamera", "Kamera aynası sekmesi",
+            "Adada kendini görürsün. Kamera yalnızca düğmeye basınca açılır, ada kapanınca kapanır. Görüntü kaydedilmez.",
+            VarsayilanAcik: false, ModulEtiketi.Kamera | ModulEtiketi.OyundaKapan, () => new SekmeModulu(baglam, new AdaSekmesi("kamera", "Kamera aynası", "\uE722", () => new KameraIcerik()))),
         new("canli", "Adada canlı göstergeler",
             "Ses veya parlaklık tuşuna basınca, şarj takılınca, pil azalınca ve ses çıkışı değişince adada kısa gösterge çıkar.",
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new CanliModulu(baglam)),

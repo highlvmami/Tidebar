@@ -48,21 +48,21 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |  | Gece ışığı | çıkarıldı | Açık bir Windows API'si yok |
 |  | Wi-Fi ve Bluetooth | yapıldı | Hızlı ayarlar panelinde. Açıp kapatma denenmedi |
 |  | Uçak modu | çıkarıldı | Açık bir Windows API'si yok |
-|  | Pil, güç modu, kulaklık/mouse şarjı | bekliyor |  |
+|  | Pil, güç modu, kulaklık/mouse şarjı | yapıldı | Pil sekmesi. Güç modu yalnızca gösterilir; şarjı Windows'a bildiren Bluetooth aygıtları görünür |
 |  | CPU, RAM, GPU, internet hızı | yapıldı | Sistem sekmesi, yalnızca açıkken ölçer |
 |  | Sıcaklık | çıkarıldı | Çekirdek sürücüsü istiyor, hile korumalı oyunlarla çakışabilir |
-|  | Takvim ve yaklaşan etkinlikler | bekliyor |  |
-|  | Pomodoro, sayaç, kronometre, alarm | bekliyor | Pomodoro, geri sayım ve kronometre hazır; saatli alarm sırada |
+|  | Takvim ve yaklaşan etkinlikler | yapıldı | Yaklaşanlar Notlar sekmesindeki günlerdir. Windows takvimi imzalı paket kimliği istiyor |
+|  | Pomodoro, sayaç, kronometre, alarm | yapıldı | Sayaç sekmesi. Bilgisayar uykudaysa alarm uyanınca haber verir |
 |  | Hızlı not ve yapılacaklar | yapıldı | Notlar sekmesi |
 |  | Pano geçmişi | yapıldı | Son 25 metin, yalnızca bellekte. Resimler alınmaz |
 |  | Dosya rafı (sürükle bırak) | yapıldı | Yalnızca dosya yolu tutulur, dosya kopyalanır |
-|  | Hava durumu | bekliyor |  |
-|  | Kamera aynası | bekliyor | Varsayılan kapalı |
+|  | Hava durumu | yapıldı | Open-Meteo, CC BY 4.0. Şehir seçilmeden istek gitmez |
+|  | Kamera aynası | yapıldı | Varsayılan kapalı. Gerçek kamerayla denenmedi |
 |  | Hesap makinesi ve birim çevirici | yapıldı | Türkçe sayı biçimi |
 |  | Ders/sınav geri sayımı | yapıldı | Notlar sekmesinin içinde |
-|  | Anlık çeviri | bekliyor |  |
+|  | Anlık çeviri | yapıldı | Kullanıcının kendi Gemini anahtarıyla. Geçerli anahtarla denenmedi |
 |  | QR kod oluşturucu | yapıldı | QRCoder (MIT) |
-|  | Telefondan dosya aktarımı (yerel ağ) | bekliyor | Varsayılan kapalı |
+|  | Telefondan dosya aktarımı (yerel ağ) | yapıldı | Varsayılan kapalı, her açılışta yeni gizli adres. Gerçek telefonla denenmedi |
 |  | Telefon bildirimleri | çıkarıldı | Telefonda ayrı uygulama gerektiriyor |
 |  | Maç skoru, döviz, kripto | bekliyor | Kaynağın koşulları eklemeden önce sorulacak |
 

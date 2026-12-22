@@ -32,6 +32,25 @@ internal sealed class SayacModulu(Baglam baglam) : IModul
     }
 }
 
+internal sealed class TelefonModulu(Baglam baglam) : IModul
+{
+    private TelefonHizmeti? _hizmet;
+    private AdaSekmesi? _sekme;
+
+    public void Baslat()
+    {
+        _hizmet = new TelefonHizmeti(baglam);
+        _sekme = new AdaSekmesi("telefon", "Telefondan dosya al", "\uE8EA", () => new TelefonIcerik(_hizmet));
+        baglam.SekmeEkle(_sekme);
+    }
+
+    public void Durdur()
+    {
+        if (_sekme is not null) baglam.SekmeCikar(_sekme);
+        _hizmet?.Dispose();
+    }
+}
+
 internal sealed class PanoModulu(Baglam baglam) : IModul
 {
     private PanoIzleyici? _izleyici;

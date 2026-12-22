@@ -72,6 +72,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
             Margin = new Thickness(16, 0, 16, 6),
         };
         serit.PreviewMouseWheel += (_, e) => { serit.ScrollToHorizontalOffset(serit.HorizontalOffset - e.Delta / 2.0); e.Handled = true; };
+        serit.ScrollChanged += (_, _) => KenarlariSoldur(serit);
         DockPanel.SetDock(serit, Dock.Bottom);
         _kartIcerik = new DockPanel
         {
@@ -148,6 +149,16 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _iletiSatiri.Visibility = Visibility.Collapsed;
         _saat.Visibility = Visibility.Visible;
         Hedefle();
+    }
+
+    /// <summary>O yönde başka sekme varsa kenar solar.</summary>
+    private static void KenarlariSoldur(ScrollViewer s)
+    {
+        var (sol, sag) = (s.HorizontalOffset > 1, s.HorizontalOffset < s.ScrollableWidth - 1);
+        if (!sol && !sag) { s.OpacityMask = null; return; }
+        var (dolu, bos) = (System.Windows.Media.Colors.Black, System.Windows.Media.Colors.Transparent);
+        s.OpacityMask = new System.Windows.Media.LinearGradientBrush(
+            [new(sol ? bos : dolu, 0), new(dolu, 0.14), new(dolu, 0.86), new(sag ? bos : dolu, 1)], 0);
     }
 
     private void SekmeSecildi(AdaSekmesi s)

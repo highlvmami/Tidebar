@@ -10,6 +10,8 @@ Uygulamayla birlikte dağıtılan kütüphaneler:
 
 Üçüncü taraf ikon, ses veya yazı tipi dağıtılmaz. Arayüzdeki simgeler Windows'ta yüklü olan yazı tipinden gelir.
 
+Hava durumu verisi [Open-Meteo.com](https://open-meteo.com/) tarafından [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) lisansıyla sağlanır. Ücretsiz hizmet ticari olmayan kullanım içindir.
+
 Yalnızca geliştirme sırasında kullanılan, uygulamayla dağıtılmayan paketler:
 
 | Paket | Lisans |

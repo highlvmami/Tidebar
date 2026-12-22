@@ -30,6 +30,10 @@ public sealed class Baglam : IDisposable
     public OrtamIzleyici Izleyici { get; }
     public GeminiHizmeti Gemini { get; } = new(Yollar.Varsayilan.GeminiAnahtari, new IsGunlugu(Yollar.Varsayilan.YapayZekaGunlugu));
 
+    /// <summary>Notlar ve takvim sekmeleri aynı notları kullanır.</summary>
+    public Notlar Notlar => _notlar ??= new Notlar(Yollar.Varsayilan.Notlar);
+    private Notlar? _notlar;
+
     /// <summary>Tidebar'ın başlat menüsünü açar veya kapatır. Modül kapalıysa null.</summary>
     public Action<Ekran>? BaslatMenusu { get; set; }
 

@@ -9,8 +9,14 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Adada müzik sekmesi: çalan şarkı, kapağı, oynatma düğmeleri ve ilerleme çubuğu. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır.
 - Adada ses sekmesi: genel ses, ekran parlaklığı ve ses çalan her uygulamanın ayrı düzeyi.
 - Adada sistem sekmesi: işlemci, bellek, ekran kartı ve internet kullanımı. Yalnızca sekme açıkken ölçer.
-- Adada sayaç sekmesi: pomodoro, geri sayım ve kronometre. Çalışırken kalan süre adada saatin yerinde görünür ve güncelleme kurulmaz.
+- Adada sayaç sekmesi: pomodoro, geri sayım, kronometre ve saatli alarm. Çalışırken kalan süre adada saatin yerinde görünür ve güncelleme kurulmaz.
 - Adada notlar sekmesi: yapılacaklar, hızlı not ve sınavlara kalan gün.
+- Adada takvim sekmesi: ay görünümü ve Notlar'a eklediğin yaklaşan günler.
+- Adada hava durumu sekmesi: seçtiğin şehrin hava durumu ve beş günlük tahmini. Şehir seçmeden internete istek gitmez.
+- Adada pil sekmesi: bilgisayarın pili, güç modu ve bağlı Bluetooth kulaklık veya farenin şarjı.
+- Adada çeviri sekmesi: kendi Gemini anahtarınla Türkçe ve İngilizce çeviri.
+- Telefondan dosya alma: telefon QR kodu okutur, dosya İndirilenler içindeki Tidebar klasörüne gelir. Varsayılan olarak kapalıdır, bağlantıyı her seferinde sen açarsın.
+- Kamera aynası: adada kendini görürsün. Varsayılan olarak kapalıdır, görüntü kaydedilmez.
 - Adada pano geçmişi: kopyaladığın son 25 metin. Yalnızca bellekte durur, parola yöneticilerinin gizlediği metinler alınmaz.
 - Adada dosya rafı: dosyaları adaya sürükleyip beklet, sonra başka yere sürükle. Dosyaların kendisi yerinden oynamaz.
 - Adada hesap makinesi, birim çevirici ve QR kod oluşturucu.

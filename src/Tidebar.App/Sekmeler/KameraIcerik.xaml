@@ -1,0 +1,24 @@
+<UserControl x:Class="Tidebar.App.Sekmeler.KameraIcerik" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="16,8,16,2">
+        <StackPanel x:Name="Kapali" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock x:Name="Durum" FontSize="13" Opacity="0.9" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="340" Margin="0,0,0,12" />
+            <Button x:Name="Ac" Content="Kamerayı aç" Style="{StaticResource KucukDugme}" HorizontalAlignment="Center" Click="AcTikla" />
+        </StackPanel>
+        <Grid x:Name="Acik" Visibility="Collapsed">
+            <Border x:Name="Cerceve" CornerRadius="12" HorizontalAlignment="Center" Height="166">
+                <Border.Background>
+                    <ImageBrush x:Name="Goruntu" Stretch="UniformToFill" />
+                </Border.Background>
+            </Border>
+            <Border HorizontalAlignment="Left" VerticalAlignment="Top" Background="#B3000000" CornerRadius="9" Padding="9,3" Margin="4">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="8" Height="8" Fill="#FF5A5A" Margin="0,0,6,0" VerticalAlignment="Center" />
+                    <TextBlock Text="Kamera açık" FontSize="11.5" Foreground="White" />
+                </StackPanel>
+            </Border>
+            <Button Content="Kapat" Style="{StaticResource KucukDugme}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4" Click="KapatTikla" />
+        </Grid>
+    </Grid>
+</UserControl>

@@ -18,14 +18,16 @@ public static class GeminiProtokolu
     public const int EnUzunMetin = 20_000;
 
     public static readonly GeminiIsi Sor = new("Sor", null);
+    public static readonly GeminiIsi Turkceye = new("Türkçeye çevir", "Verilen metni Türkçeye çevir. Yalnızca çeviriyi yaz.");
+    public static readonly GeminiIsi Ingilizceye = new("İngilizceye çevir", "Verilen metni İngilizceye çevir. Yalnızca çeviriyi yaz.");
 
     public static readonly IReadOnlyList<GeminiIsi> Isler =
     [
         Sor,
         new("Özetle", "Verilen metni kendi dilinde kısa ve açık biçimde özetle. Yalnızca özeti yaz."),
         new("Düzelt", "Verilen metnin yazım ve dil bilgisi hatalarını düzelt. Anlamı ve dili değiştirme. Yalnızca düzeltilmiş metni yaz."),
-        new("Türkçeye çevir", "Verilen metni Türkçeye çevir. Yalnızca çeviriyi yaz."),
-        new("İngilizceye çevir", "Verilen metni İngilizceye çevir. Yalnızca çeviriyi yaz."),
+        Turkceye,
+        Ingilizceye,
     ];
 
     private static readonly JsonSerializerOptions Secenekler = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };

@@ -26,7 +26,7 @@ internal sealed partial class QrIcerik : UserControl
         Durum.Text = "Metin veya bağlantı yaz";
     }
 
-    private static BitmapSource Ciz(string metin)
+    internal static BitmapSource Ciz(string metin)
     {
         const int kare = 8;
         using var veri = QRCodeGenerator.GenerateQrCode(metin, QRCodeGenerator.ECCLevel.M);
