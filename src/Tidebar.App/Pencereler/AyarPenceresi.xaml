@@ -32,8 +32,8 @@
             <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" VerticalAlignment="Center" HorizontalAlignment="Left" MouseLeftButtonDown="Surum_Tiklandi" />
             <Button Content="Tidebar'ı kapat" Style="{StaticResource Dugme}" HorizontalAlignment="Right" Click="Kapat_Click" />
         </Grid>
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,-14,0">
+            <StackPanel Margin="0,0,14,0">
                 <Border Style="{StaticResource KartStili}" BorderBrush="{StaticResource Uyari}" BorderThickness="1"
                         Visibility="{Binding GuvenliMod, Mode=OneWay, Converter={StaticResource Gorunurluk}}">
                     <TextBlock TextWrapping="Wrap" Text="Tidebar üst üste çöktüğü için güvenli modda açıldı. Son açtığın modülü kapatıp Tidebar'ı yeniden başlat." />
@@ -83,7 +83,7 @@
                 </Border>
                 <Border Style="{StaticResource KartStili}">
                     <DockPanel>
-                        <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding DockGizlenme}" Width="170" VerticalAlignment="Center" AutomationProperties.Name="Dock ne zaman gizlensin">
+                        <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding DockGizlenme}" Width="210" VerticalAlignment="Center" AutomationProperties.Name="Dock ne zaman gizlensin">
                             <ComboBoxItem Content="Üstüne pencere gelince" />
                             <ComboBoxItem Content="Her zaman" />
                             <ComboBoxItem Content="Hiçbir zaman" />
