@@ -57,12 +57,14 @@ public sealed class Baglam : IDisposable
     public bool GeriSayimVar { get; set; }
 
     /// <summary>Adada gösterilecek kısa ileti. Ada kapalıysa kimse dinlemez.</summary>
-    public event Action<string>? AdaIletisi;
+    public event Action<AdaIletisi>? AdaIletisi;
 
     /// <returns>İleti gösterildiyse true.</returns>
-    public bool AdadaGoster(string metin)
+    public bool AdadaGoster(string metin) => AdadaGoster(new AdaIletisi(metin));
+
+    public bool AdadaGoster(AdaIletisi ileti)
     {
-        AdaIletisi?.Invoke(metin);
+        AdaIletisi?.Invoke(ileti);
         return AdaIletisi is not null;
     }
 

@@ -39,8 +39,8 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
         });
     }
 
-    private void Goster(string metin)
+    private void Goster(AdaIletisi ileti)
     {
-        foreach (var a in _adalar.Pencereler) a.IletiGoster(metin);
+        foreach (var a in _adalar.Pencereler) a.IletiGoster(ileti);
     }
 }

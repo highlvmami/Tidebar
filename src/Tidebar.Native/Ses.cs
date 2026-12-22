@@ -16,15 +16,15 @@ public static partial class Ses
     /// <param name="duzey">0 ile 1 arası.</param>
     public static void DuzeyYaz(double duzey) => Kullan(s =>
     {
-        var bos = Guid.Empty;
-        s.SetMasterVolumeLevelScalar((float)Math.Clamp(duzey, 0, 1), ref bos);
+        var kimlik = Kendi;
+        s.SetMasterVolumeLevelScalar((float)Math.Clamp(duzey, 0, 1), ref kimlik);
         return true;
     });
 
     public static void SessizYaz(bool sessiz) => Kullan(s =>
     {
-        var bos = Guid.Empty;
-        s.SetMute(sessiz ? 1 : 0, ref bos);
+        var kimlik = Kendi;
+        s.SetMute(sessiz ? 1 : 0, ref kimlik);
         return true;
     });
 

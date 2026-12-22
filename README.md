@@ -15,7 +15,7 @@
 
 **Tidebar**, Windows için bir masaüstü arayüzü: üstte dinamik ada, altta imleç yaklaşınca büyüyen dock, solda ve sağda açılır paneller. Windows'un kabuğunu değiştirmez, üstünde ayrı bir katman olarak çalışır.
 
-> Proje daha yolun başında. Şu an dinamik adanın ilk hâli, dock, başlat menüsü, ayarlar, görev çubuğunu gizleme, acil çıkış ve otomatik güncelleme çalışıyor. Paneller henüz yazılmadı, indirilecek bir sürüm de yok. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
+> Proje daha yolun başında. Şu an dinamik ada (müzik, ses, sistem, sayaç, notlar, pano, dosya rafı, hesap makinesi, QR kod), dock, başlat menüsü, hızlı ayarlar, Claude ve Gemini paneli, acil çıkış ve otomatik güncelleme çalışıyor. Yan panellerin çoğu henüz yazılmadı, indirilecek bir sürüm de yok. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
 
 ## Planlananlar
 

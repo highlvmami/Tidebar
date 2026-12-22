@@ -40,28 +40,28 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-|  | Müzik: kapak, kontroller, ilerleme çubuğu | bekliyor |  |
+|  | Müzik: kapak, kontroller, ilerleme çubuğu | yapıldı | Kapak, kontroller ve ilerleme. Yalnızca Windows'a bildiren oynatıcılar |
 |  | Senkronlu şarkı sözleri | bekliyor | Kaynağın koşulları eklemeden önce sorulacak |
-|  | Ses: genel ve uygulama bazlı mikser | bekliyor |  |
+|  | Ses: genel ve uygulama bazlı mikser | yapıldı | Ses sekmesi. Uygulama adları süreç adından gelir |
 |  | Ses: çıkış cihazı seçimi | çıkarıldı | Belgelenmemiş Windows arayüzü |
-|  | Parlaklık | bekliyor |  |
+|  | Parlaklık | yapıldı | Ses sekmesinde ve hızlı ayarlarda. Yalnızca dizüstünün kendi ekranı |
 |  | Gece ışığı | çıkarıldı | Açık bir Windows API'si yok |
-|  | Wi-Fi ve Bluetooth | bekliyor |  |
+|  | Wi-Fi ve Bluetooth | yapıldı | Hızlı ayarlar panelinde. Açıp kapatma denenmedi |
 |  | Uçak modu | çıkarıldı | Açık bir Windows API'si yok |
 |  | Pil, güç modu, kulaklık/mouse şarjı | bekliyor |  |
-|  | CPU, RAM, GPU, internet hızı | bekliyor |  |
+|  | CPU, RAM, GPU, internet hızı | yapıldı | Sistem sekmesi, yalnızca açıkken ölçer |
 |  | Sıcaklık | çıkarıldı | Çekirdek sürücüsü istiyor, hile korumalı oyunlarla çakışabilir |
 |  | Takvim ve yaklaşan etkinlikler | bekliyor |  |
-|  | Pomodoro, sayaç, kronometre, alarm | bekliyor |  |
-|  | Hızlı not ve yapılacaklar | bekliyor |  |
-|  | Pano geçmişi | bekliyor |  |
-|  | Dosya rafı (sürükle bırak) | bekliyor |  |
+|  | Pomodoro, sayaç, kronometre, alarm | bekliyor | Pomodoro, geri sayım ve kronometre hazır; saatli alarm sırada |
+|  | Hızlı not ve yapılacaklar | yapıldı | Notlar sekmesi |
+|  | Pano geçmişi | yapıldı | Son 25 metin, yalnızca bellekte. Resimler alınmaz |
+|  | Dosya rafı (sürükle bırak) | yapıldı | Yalnızca dosya yolu tutulur, dosya kopyalanır |
 |  | Hava durumu | bekliyor |  |
 |  | Kamera aynası | bekliyor | Varsayılan kapalı |
-|  | Hesap makinesi ve birim çevirici | bekliyor |  |
-|  | Ders/sınav geri sayımı | bekliyor |  |
+|  | Hesap makinesi ve birim çevirici | yapıldı | Türkçe sayı biçimi |
+|  | Ders/sınav geri sayımı | yapıldı | Notlar sekmesinin içinde |
 |  | Anlık çeviri | bekliyor |  |
-|  | QR kod oluşturucu | bekliyor |  |
+|  | QR kod oluşturucu | yapıldı | QRCoder (MIT) |
 |  | Telefondan dosya aktarımı (yerel ağ) | bekliyor | Varsayılan kapalı |
 |  | Telefon bildirimleri | çıkarıldı | Telefonda ayrı uygulama gerektiriyor |
 |  | Maç skoru, döviz, kripto | bekliyor | Kaynağın koşulları eklemeden önce sorulacak |
@@ -71,8 +71,8 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
 |  | Bildirimde genişleme | bekliyor | İmzalı paket kimliği istiyor, Aşama 2 başında karar |
-|  | Ses/parlaklık tuşunda gösterge | bekliyor |  |
-|  | Şarj ve kulaklık animasyonu | bekliyor |  |
+|  | Ses/parlaklık tuşunda gösterge | yapıldı | Windows'un kendi göstergesi de görünmeye devam eder |
+|  | Şarj ve kulaklık animasyonu | yapıldı | Şarj, pil azalması ve ses çıkışı değişimi. Fiş ve kulaklık takılarak denenmedi |
 |  | İndirme ilerlemesi | bekliyor | Toplam boyut bilinmiyorsa inen boyut gösterilir |
 |  | Gezgin'in kopyalama ilerlemesi | çıkarıldı | Dışarıdan okunamıyor |
 |  | Mikrofon/kamera kullanım uyarısı | bekliyor |  |

@@ -15,24 +15,29 @@ namespace Tidebar.App.Ada;
 /// <summary>Üstteki dinamik ada. Boştayken saati gösteren bir hap, üstüne gelince sekmeli karttır.</summary>
 internal sealed class AdaPenceresi : KatmanPenceresi
 {
-    private const double Pay = 24, UstBosluk = 8;
+    private const double CubukEni = 110, Pay = 24, UstBosluk = 8;
     private static readonly Size Hap = new(132, 34), Kart = new(440, 232);
-    private static readonly TimeSpan IletiSuresi = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan IletiSuresi = TimeSpan.FromSeconds(5), GostergeSuresi = TimeSpan.FromSeconds(1.8);
 
     private readonly Baglam _baglam;
     private readonly Yay _en = new(Hap.Width), _boy = new(Hap.Height), _kose = new(Hap.Height / 2);
     private readonly Yay _acik = new(0, sertlik: 260, sonum: 30, esik: 0.002);
     private readonly TextBlock _saat = new() { FontSize = 14, FontWeight = FontWeights.SemiBold };
-    private readonly TextBlock _ileti = new() { FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis, Visibility = Visibility.Collapsed };
+    private readonly TextBlock _ileti = new() { FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly TextBlock _iletiSimgesi = new() { Style = (Style)Application.Current.FindResource("Simge"), FontSize = 16, Margin = new Thickness(0, 0, 10, 0) };
+    private readonly Border _dolu = new() { HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(3), Background = (System.Windows.Media.Brush)Application.Current.FindResource("Vurgu") };
+    private readonly Border _cubuk = new() { Width = CubukEni, Height = 6, CornerRadius = new CornerRadius(3), Margin = new Thickness(0, 0, 10, 0), Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x33, 255, 255, 255)) };
+    private readonly StackPanel _iletiSatiri;
     private readonly Grid _hapIcerik;
     private readonly DockPanel _kartIcerik;
     private readonly ContentControl _sekmeIcerigi = new() { Focusable = false };
     private readonly Dictionary<string, FrameworkElement> _icerikler = [];
     private readonly DispatcherTimer _gecikme = new();
-    private readonly DispatcherTimer _iletiSonu = new() { Interval = IletiSuresi };
+    private readonly DispatcherTimer _iletiSonu = new();
     private readonly Func<double, bool> _kare;
     private bool _buyuk;
     private nint _oncekiPencere;
+    private bool _yaziliyor;
 
     public AdaPenceresi(Ekran ekran, Baglam baglam, IReadOnlyList<AdaSekmesi> sekmeler) : base(ekran, baglam.Gorunum)
     {
@@ -41,14 +46,16 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         AutomationProperties.SetName(Govde, "Dinamik ada");
         _kare = Kare;
 
+        _cubuk.Child = _dolu;
+        _iletiSatiri = new StackPanel { Orientation = Orientation.Horizontal, Visibility = Visibility.Collapsed, Children = { _iletiSimgesi, _cubuk, _ileti } };
         _hapIcerik = new Grid
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Top,
             Height = Hap.Height - 2,
-            Children = { _saat, _ileti },
+            Children = { _saat, _iletiSatiri },
         };
-        _saat.VerticalAlignment = _ileti.VerticalAlignment = VerticalAlignment.Center;
+        _saat.VerticalAlignment = _ileti.VerticalAlignment = _cubuk.VerticalAlignment = VerticalAlignment.Center;
         // Ekran okuyucu yeni iletiyi kendiliğinden okusun.
         AutomationProperties.SetLiveSetting(_ileti, AutomationLiveSetting.Polite);
 
@@ -58,11 +65,11 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         // Sekmeler sığmayınca tekerlekle yana kayar.
         var serit = new ScrollViewer
         {
-            Content = cubuk,
+            Content = new Border { Child = cubuk, Padding = new Thickness(0, 4, 0, 4) }, // Odak çizgisi kesilmesin.
             HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
             Focusable = false,
-            Margin = new Thickness(16, 0, 16, 10),
+            Margin = new Thickness(16, 0, 16, 6),
         };
         serit.PreviewMouseWheel += (_, e) => { serit.ScrollToHorizontalOffset(serit.HorizontalOffset - e.Delta / 2.0); e.Handled = true; };
         DockPanel.SetDock(serit, Dock.Bottom);
@@ -105,14 +112,21 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     }
 
     /// <summary>Kısa bir iletiyi adada gösterir.</summary>
-    public void IletiGoster(string metin)
+    public void IletiGoster(AdaIletisi ileti)
     {
-        _ileti.Text = metin;
-        _ileti.Visibility = Visibility.Visible;
+        _ileti.Text = ileti.Metin;
+        _iletiSimgesi.Text = ileti.Simge ?? "";
+        _iletiSimgesi.Visibility = ileti.Simge is null ? Visibility.Collapsed : Visibility.Visible;
+        _cubuk.Visibility = ileti.Oran is null ? Visibility.Collapsed : Visibility.Visible;
+        _dolu.Width = CubukEni * Math.Clamp(ileti.Oran ?? 0, 0, 1);
+        // Yüzde değiştikçe hapın eni oynamasın.
+        _ileti.MinWidth = ileti.Oran is null ? 0 : 38;
+        _iletiSatiri.Visibility = Visibility.Visible;
         _saat.Visibility = Visibility.Collapsed;
-        _ileti.MaxWidth = Kart.Width - 40;
-        _ileti.Measure(new Size(_ileti.MaxWidth, double.PositiveInfinity));
+        _ileti.MaxWidth = Kart.Width - 70;
+        _iletiSatiri.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         _iletiSonu.Stop();
+        _iletiSonu.Interval = ileti.Oran is null ? IletiSuresi : GostergeSuresi;
         _iletiSonu.Start();
         Hedefle();
     }
@@ -131,7 +145,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private void IletiyiKaldir()
     {
         _iletiSonu.Stop();
-        _ileti.Visibility = Visibility.Collapsed;
+        _iletiSatiri.Visibility = Visibility.Collapsed;
         _saat.Visibility = Visibility.Visible;
         Hedefle();
     }
@@ -152,10 +166,17 @@ internal sealed class AdaPenceresi : KatmanPenceresi
 
     private void KlavyeyiAl()
     {
-        if (IsActive) return;
-        _oncekiPencere = Pencere.Ondeki();
+        OncekiniTut();
         Pencere.OdakIzni(new WindowInteropHelper(this).Handle, true);
         Activate();
+        _yaziliyor = true;
+    }
+
+    /// <summary>Escape'e basınca klavye bu pencereye geri verilir.</summary>
+    private void OncekiniTut()
+    {
+        var onde = Pencere.Ondeki();
+        if (onde != new WindowInteropHelper(this).Handle) _oncekiPencere = onde;
     }
 
     private void KlavyeyiBirak()
@@ -167,6 +188,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
 
     private void KlavyeBirakildi()
     {
+        _yaziliyor = false;
         Pencere.OdakIzni(new WindowInteropHelper(this).Handle, false);
         if (!Govde.IsMouseOver) Planla(false, 320);
     }
@@ -211,14 +233,15 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _gecikme.Stop();
         // Sekme sürüklenirken imleç dışarı taşabilir; bırakılana kadar açık kal.
         // Yazı yazarken veya sağ tık menüsü açıkken de kapanma.
-        if (_gecikme.Tag is false && (Mouse.LeftButton == MouseButtonState.Pressed || Mouse.Captured is not null || IsActive)) { _gecikme.Start(); return; }
+        if (_gecikme.Tag is false && (Mouse.LeftButton == MouseButtonState.Pressed || Mouse.Captured is not null || _yaziliyor)) { _gecikme.Start(); return; }
         _buyuk = _gecikme.Tag is true;
+        if (_buyuk) OncekiniTut();
         Hedefle();
     }
 
     private void Hedefle()
     {
-        var hapEni = _ileti.Visibility == Visibility.Visible ? Math.Max(Hap.Width, _ileti.DesiredSize.Width + 36) : Hap.Width;
+        var hapEni = _iletiSatiri.Visibility == Visibility.Visible ? Math.Max(Hap.Width, _iletiSatiri.DesiredSize.Width + 36) : Hap.Width;
         _en.Hedef = _buyuk ? Kart.Width : hapEni;
         _boy.Hedef = _buyuk ? Kart.Height : Hap.Height;
         _kose.Hedef = _buyuk ? 30 : Hap.Height / 2;

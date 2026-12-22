@@ -11,8 +11,13 @@ public static unsafe partial class Parlaklik
     /// <returns>0-100 arası; bu ekranda ayarlanamıyorsa null.</returns>
     public static int? Oku() => Sor() is { } d ? (d.Ilke == 2 ? d.Pil : d.Fis) : null;
 
+    /// <summary>Son bir saniyede Tidebar değiştirdi mi; o zaman ayrıca gösterge çıkmaz.</summary>
+    public static bool YeniYazildi => Environment.TickCount64 - s_yazma < 1000;
+    private static long s_yazma = -1000;
+
     public static bool Yaz(int yuzde)
     {
+        s_yazma = Environment.TickCount64;
         if (Sor() is not { } d) return false;
         var y = (byte)Math.Clamp(yuzde, 0, 100);
         // Yalnızca o anki güç durumunun parlaklığı değişir, diğeri kullanıcının ayarında kalır.

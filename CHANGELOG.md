@@ -6,6 +6,16 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Adada müzik sekmesi: çalan şarkı, kapağı, oynatma düğmeleri ve ilerleme çubuğu. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır.
+- Adada ses sekmesi: genel ses, ekran parlaklığı ve ses çalan her uygulamanın ayrı düzeyi.
+- Adada sistem sekmesi: işlemci, bellek, ekran kartı ve internet kullanımı. Yalnızca sekme açıkken ölçer.
+- Adada sayaç sekmesi: pomodoro, geri sayım ve kronometre. Çalışırken kalan süre adada saatin yerinde görünür ve güncelleme kurulmaz.
+- Adada notlar sekmesi: yapılacaklar, hızlı not ve sınavlara kalan gün.
+- Adada pano geçmişi: kopyaladığın son 25 metin. Yalnızca bellekte durur, parola yöneticilerinin gizlediği metinler alınmaz.
+- Adada dosya rafı: dosyaları adaya sürükleyip beklet, sonra başka yere sürükle. Dosyaların kendisi yerinden oynamaz.
+- Adada hesap makinesi, birim çevirici ve QR kod oluşturucu.
+- Canlı göstergeler: ses veya parlaklık tuşuna basınca, şarj takılınca, pil azalınca ve ses çıkışı değişince adada kısa süre görünür.
+- Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.
 - Bekçi süreç: Tidebar çökerse veya donarsa görev çubuğunu geri getirir, Tidebar'ı yeniden açar.
 - Güvenli mod: Tidebar üst üste iki kez çökerse modüller kapalı açılır.
