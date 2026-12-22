@@ -39,6 +39,10 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - `tidebar calistir <komut>`: komut bitince adada başarı veya hata görünür, hatada ada titrer.
 - Claude Code işini bitirince veya onay bekleyince adada haber. Yapay zekâ panelinden açılır, konuşmanın içeriği okunmaz.
 - Adadaki iletiyi yana fırlatarak kapatma.
+- Açık karta basılı tutunca ada tam panele büyür, bir daha tutunca karta döner.
+- "Noktaya küçülme" ayarı: iş yokken ada küçük bir noktaya dönüşür, imleç yaklaşınca geri büyür.
+- İkinci iş adadan damla gibi uzayıp koparak ayrılır.
+- GitHub Actions takibi: ayarlara herkese açık bir depo yazınca çalışma sürerken adada görünür, bitince sonucu bildirir.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.

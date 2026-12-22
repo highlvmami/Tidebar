@@ -97,6 +97,16 @@ public sealed class AyarModeli : Bildiren, IDisposable
         }
     }
 
+    public string GithubDeposu
+    {
+        get => _depo.Simdiki.GithubDeposu;
+        set
+        {
+            _depo.Degistir(a => a.GithubDeposu = Tidebar.Core.GithubIsleri.DepoAdi(value) ?? "");
+            Bildir();
+        }
+    }
+
     public bool YerelApi
     {
         get => _depo.Simdiki.YerelApi;

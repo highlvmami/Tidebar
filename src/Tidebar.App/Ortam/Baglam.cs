@@ -49,6 +49,14 @@ public sealed class Baglam : IDisposable
         AdaCanliDegisti?.Invoke();
     }
 
+    /// <summary>İş yokken ada noktaya küçülsün mü.</summary>
+    public bool AdaNokta { get; private set; }
+    public void AdaNoktaYaz(bool acik)
+    {
+        AdaNokta = acik;
+        AdaCanliDegisti?.Invoke();
+    }
+
     /// <summary>Tidebar'ın başlat menüsünü açar veya kapatır. Modül kapalıysa null.</summary>
     public Action<Ekran>? BaslatMenusu { get; set; }
 
@@ -57,7 +65,7 @@ public sealed class Baglam : IDisposable
 
     private readonly List<AdaSekmesi> _sekmeler = [];
     // Birden çok iş sürüyorsa bu sıradaki ilk iş adanın kendisinde görünür.
-    private static readonly string[] HapOnceligi = ["sayac", "baglanti", "indirme"];
+    private static readonly string[] HapOnceligi = ["sayac", "baglanti", "indirme", "github"];
     private readonly List<HapIsi> _hap = [];
     private bool _adaSade = true;
 

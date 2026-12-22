@@ -17,6 +17,8 @@ internal sealed class AdaBalonu : KatmanPenceresi
     private readonly TextBlock _yazi = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly Yay _acik = new(0, sertlik: 240, sonum: 22, esik: 0.002);
     private readonly Yay _en = new(Yukseklik);
+    /// <summary>Adayla arasındaki boyun: 1 kalın, 0 kopmuş.</summary>
+    private readonly Yay _boyun = new(0, sertlik: 50, sonum: 14, esik: 0.01);
     private readonly Func<double, bool> _kare;
     private Action? _eylem;
 
@@ -64,8 +66,10 @@ internal sealed class AdaBalonu : KatmanPenceresi
             _yazi.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             _en.Hedef = Math.Min(EnGenis, Math.Ceiling(_yazi.DesiredSize.Width / 6) * 6 + 28);
         }
+        if (i is null) _boyun.Atla(0);
+        else if (_acik.Hedef == 0) { _boyun.Atla(1); _boyun.Hedef = 0; }
         _acik.Hedef = i is null ? 0 : 1;
-        if (AnimasyonMotoru.HareketAzalt) { _acik.Atla(_acik.Hedef); _en.Atla(_en.Hedef); Yerles(); }
+        if (AnimasyonMotoru.HareketAzalt) { _acik.Atla(_acik.Hedef); _en.Atla(_en.Hedef); _boyun.Atla(0); Yerles(); }
         else AnimasyonMotoru.Baslat(_kare, "ada");
     }
 
@@ -73,8 +77,9 @@ internal sealed class AdaBalonu : KatmanPenceresi
     {
         _acik.Ilerle(saniye);
         _en.Ilerle(saniye);
+        _boyun.Ilerle(saniye);
         Yerles();
-        return !(_acik.Durdu && _en.Durdu);
+        return !(_acik.Durdu && _en.Durdu && _boyun.Durdu);
     }
 
     private void Yerles()
@@ -86,6 +91,11 @@ internal sealed class AdaBalonu : KatmanPenceresi
         var boy = acik ? Yukseklik * Math.Min(1, 0.5 + a / 2) : 0;
         var en = acik ? Math.Max(boy, boy + (_en.Deger - boy) * Math.Min(1.05, a)) : 0;
         _yazi.Opacity = Math.Clamp(a * 2 - 1, 0, 1);
-        SekilAyarla((Yukseklik + Ara) * Math.Min(1.1, a), UstBosluk + (Yukseklik - boy) / 2, en, boy, boy / 2);
+        var x = (Yukseklik + Ara) * Math.Min(1.1, a);
+        // Damla uzaklaşınca incelen boyun, iyice incelince birden kopar.
+        var aralik = x - Yukseklik;
+        var kalin = acik && aralik > 0 ? Yukseklik * 0.7 * _boyun.Deger : 0;
+        BagAyarla(kalin > 2.5 ? new Rect(Yukseklik - 8, UstBosluk + (Yukseklik - kalin) / 2, Math.Max(1, aralik + 14), kalin) : Rect.Empty);
+        SekilAyarla(x, UstBosluk + (Yukseklik - boy) / 2, en, boy, boy / 2);
     }
 }

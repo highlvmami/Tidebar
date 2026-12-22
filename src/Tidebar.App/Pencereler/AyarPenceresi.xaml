@@ -94,6 +94,14 @@
                         </StackPanel>
                     </DockPanel>
                 </Border>
+                <Border Style="{StaticResource KartStili}">
+                    <StackPanel>
+                        <TextBlock Text="GitHub Actions takibi" />
+                        <TextBlock Text="Herkese açık deponu sahip/depo biçiminde yaz. Çalışma bitince adada haber verir. Boş bırakırsan GitHub'a bağlanmaz. Gizli depolar izlenemez." Style="{StaticResource Alt}" />
+                        <TextBox Text="{Binding GithubDeposu, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="İzlenecek GitHub deposu" Margin="0,10,0,0" Padding="8,6"
+                                 Background="{StaticResource Zemin}" Foreground="{StaticResource Metin}" CaretBrush="{StaticResource Metin}" BorderBrush="{StaticResource Kenar}" />
+                    </StackPanel>
+                </Border>
                 <TextBlock Text="Modüller" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
                 <ItemsControl ItemsSource="{Binding Moduller}" Focusable="False">
                     <ItemsControl.ItemTemplate>

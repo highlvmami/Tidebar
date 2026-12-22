@@ -25,6 +25,8 @@ public abstract class KatmanPenceresi : Window
     private bool _camBekliyor;
     private Rect _sekil;
     private double _kose;
+    private Rect _bagSekli = Rect.Empty;
+    private readonly Border _bag = new() { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Visibility = Visibility.Collapsed };
 
     protected KatmanPenceresi(Ekran ekran, Gorunum gorunum)
     {
@@ -41,7 +43,7 @@ public abstract class KatmanPenceresi : Window
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
         WindowStartupLocation = WindowStartupLocation.Manual;
         Govde = new Border { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, BorderThickness = new Thickness(1) };
-        Content = new Grid { Children = { Govde } };
+        Content = new Grid { Children = { _bag, Govde } };
         _gorunum.Degisti += GorunumUygula;
     }
 
@@ -90,6 +92,19 @@ public abstract class KatmanPenceresi : Window
         if (_camBekliyor) return;
         _camBekliyor = true;
         Dispatcher.InvokeAsync(() => { _camBekliyor = false; CamSekli(); }, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>Gövdeyi komşusuna bağlayan ince boyun. Boş dikdörtgen bağı kaldırır.</summary>
+    protected void BagAyarla(Rect r)
+    {
+        if (r == _bagSekli) return;
+        _bagSekli = r;
+        _bag.Visibility = r.IsEmpty ? Visibility.Collapsed : Visibility.Visible;
+        if (r.IsEmpty) return;
+        _bag.Margin = new Thickness(r.X, r.Y, 0, 0);
+        (_bag.Width, _bag.Height) = (r.Width, r.Height);
+        // Cam açıkken rengi cam verir.
+        _bag.Background = _cam is null ? Govde.Background : null;
     }
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -143,6 +158,8 @@ public abstract class KatmanPenceresi : Window
     {
         var o = Ekran.Olcek;
         _cam?.Sekil(_sekil.X * o, _sekil.Y * o, _sekil.Width * o, _sekil.Height * o, _kose * o);
+        if (_bagSekli.IsEmpty) _cam?.Bag(0, 0, 0, 0);
+        else _cam?.Bag(_bagSekli.X * o, _bagSekli.Y * o, _bagSekli.Width * o, _bagSekli.Height * o);
     }
 
     private static Brush Dondur(Brush b) { b.Freeze(); return b; }

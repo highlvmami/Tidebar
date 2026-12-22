@@ -87,11 +87,11 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
 | A21 | Sekme değişince sıvı şekil geçişi | yapıldı | Kart esner, içerik kayarak gelir |
-| A22 | Bölünürken damla gibi kopan bağ | bekliyor |  |
-| A23 | Boyuta göre değişen squircle köşeler | bekliyor |  |
+| A22 | Bölünürken damla gibi kopan bağ | yapıldı | İkinci iş adadan ince bir boyunla ayrılır, boyun incelip kopar |
+| A23 | Boyuta göre değişen squircle köşeler | yapılamıyor | Köşe yarıçapı boyuta göre değişir ama tam squircle değil: cam katmanı yalnızca yuvarlak dikdörtgeni düşük maliyetle kırpar |
 | A24 | Adanın yaklaşan imlece eğilmesi | yapıldı | İmleç yakındayken 3 piksele kadar |
-| A25 | Dört boy: nokta, hap, kart, tam panel | bekliyor |  |
-| A26 | Tekerlekle sekme, basılı tutunca büyüme, yana fırlatma | bekliyor | Tekerlekle sekme hazır. Bildirim atma kısmı bildirim erişimine bağlı |
+| A25 | Dört boy: nokta, hap, kart, tam panel | yapıldı | Nokta ayarla açılır. Tam panel için açık karta basılı tut |
+| A26 | Tekerlekle sekme, basılı tutunca büyüme, yana fırlatma | bekliyor | Tekerlek, basılı tutma ve ada iletisini fırlatma hazır. Windows bildirimini atma bildirim erişimine bağlı |
 | A27 | Pil yüzdesi kadar dolan ışık halkası | yapıldı | Pil yüzdesi kadar dolan çizgi |
 | A28 | Boştayken %1'lik nefes alma | yapıldı | Dakikada bir, üç saniyelik tek nefes |
 | A29 | Adayı koparıp istenen yere yapıştırma | yapıldı | Açık kart sürüklenir, üst ortaya yaklaşınca yerine yapışır. Tek ekranla denendi |
@@ -102,7 +102,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
 | B12 | Derleme durumu | yapıldı | tidebar calistir komutuyla. Başarıda yeşil, hatada kırmızı ve titreme |
-| B13 | GitHub Actions takibi | bekliyor |  |
+| B13 | GitHub Actions takibi | yapıldı | Herkese açık depolar, ayarlara depo adı yazılınca. Oturum istemez |
 | B14 | Claude Code haberleri | yapıldı | Yapay zekâ panelindeki düğmeyle açılır. Gerçek Claude Code oturumuyla denenmedi |
 | B15 | Bağlantı kopunca süre sayacı | yapıldı | Gerçek kopmayla denenmedi |
 | B16 | USB doluluk çubuğu ve güvenli çıkarma | yapıldı | Yalnızca USB bellekler. Gerçek bellekle denenmedi |

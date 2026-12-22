@@ -21,6 +21,8 @@ public sealed partial class CamKatmani : IDisposable
     private readonly ContainerVisual _kok;
     private readonly CompositionRoundedRectangleGeometry _sekil;
     private readonly CompositionColorBrush _renk;
+    private ContainerVisual? _bag;
+    private CompositionRoundedRectangleGeometry? _bagSekli;
 
     public static bool Destekleniyor => OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000);
 
@@ -42,17 +44,9 @@ public sealed partial class CamKatmani : IDisposable
 
         _sekil = c.CreateRoundedRectangleGeometry();
         _renk = c.CreateColorBrush();
-        var cam = c.CreateSpriteVisual();
-        cam.RelativeSizeAdjustment = Vector2.One;
-        cam.Brush = c.CreateHostBackdropBrush();
-        var boya = c.CreateSpriteVisual();
-        boya.RelativeSizeAdjustment = Vector2.One;
-        boya.Brush = _renk;
         _kok = c.CreateContainerVisual();
         _kok.RelativeSizeAdjustment = Vector2.One;
-        _kok.Clip = c.CreateGeometricClip(_sekil);
-        _kok.Children.InsertAtTop(cam);
-        _kok.Children.InsertAtTop(boya);
+        _kok.Children.InsertAtTop(Parca(c, _sekil));
         _hedef.Root = _kok;
     }
 
@@ -73,6 +67,37 @@ public sealed partial class CamKatmani : IDisposable
         _sekil.Offset = new Vector2((float)x, (float)y);
         _sekil.Size = new Vector2((float)Math.Max(0, genislik), (float)Math.Max(0, yukseklik));
         _sekil.CornerRadius = new Vector2((float)kose);
+    }
+
+    /// <summary>İkinci küçük cam parçası. Yalnızca ilk kullanıldığında oluşturulur.</summary>
+    public void Bag(double x, double y, double genislik, double yukseklik)
+    {
+        if (_bag is null)
+        {
+            if (yukseklik <= 0) return;
+            var c = _kok.Compositor;
+            _bagSekli = c.CreateRoundedRectangleGeometry();
+            _kok.Children.InsertAtBottom(_bag = Parca(c, _bagSekli));
+        }
+        _bag.IsVisible = yukseklik > 0;
+        _bagSekli!.Offset = new Vector2((float)x, (float)y);
+        _bagSekli.Size = new Vector2((float)genislik, (float)yukseklik);
+    }
+
+    private ContainerVisual Parca(Compositor c, CompositionGeometry sekil)
+    {
+        var cam = c.CreateSpriteVisual();
+        cam.RelativeSizeAdjustment = Vector2.One;
+        cam.Brush = c.CreateHostBackdropBrush();
+        var boya = c.CreateSpriteVisual();
+        boya.RelativeSizeAdjustment = Vector2.One;
+        boya.Brush = _renk;
+        var p = c.CreateContainerVisual();
+        p.RelativeSizeAdjustment = Vector2.One;
+        p.Clip = c.CreateGeometricClip(sekil);
+        p.Children.InsertAtTop(cam);
+        p.Children.InsertAtTop(boya);
+        return p;
     }
 
     public void Dispose()

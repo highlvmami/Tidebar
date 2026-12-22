@@ -48,6 +48,13 @@ internal sealed class AdaHareketModulu(Baglam baglam) : IModul
     public void Durdur() => baglam.AdaCanliYaz(false);
 }
 
+/// <summary>Uzun süre iş yoksa ada noktaya küçülür.</summary>
+internal sealed class AdaNoktaModulu(Baglam baglam) : IModul
+{
+    public void Baslat() => baglam.AdaNoktaYaz(true);
+    public void Durdur() => baglam.AdaNoktaYaz(false);
+}
+
 /// <summary>Müzik çalarken adada oynayan çubuklar, kapağın rengiyle. Çalan bir şey yokken hiç uyanmaz.</summary>
 internal sealed class DalgaModulu(Baglam baglam) : IModul
 {
