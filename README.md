@@ -34,6 +34,8 @@
 
 <p align="center"><img src="docs/ekran/ada.png" alt="Dinamik ada: yan yana iki iş, müzik sekmesi ve sistem sekmesi" width="900" /></p>
 
+<p align="center"><img src="docs/ekran/masaustu.png" alt="Yapışkan not, tema stüdyosu ve sağ panel" width="900" /></p>
+
 Yeni parçalar hazır oldukça buraya eklenecek.
 
 ## Kurulum
