@@ -183,19 +183,19 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
 |  | Başlat menüsü | yapıldı | Sonradan eklendi. Uyku, yeniden başlatma ve kapatma gerçekten çalıştırılmadı |
-|  | Spotlight tarzı arama (Alt+Space) | bekliyor | Uygulama araması Başlat menüsünde var |
-|  | Masaüstü ikonlarını gizleme ve gruplama kutuları | bekliyor |  |
+|  | Spotlight tarzı arama (Alt+Space) | yapıldı | Windows+Alt+A. Alt+Space başka arama uygulamalarıyla, Ctrl+Alt+Boşluk Claude ile çakıştığı için kullanılmadı |
+|  | Masaüstü ikonlarını gizleme ve gruplama kutuları | yapıldı | Varsayılan kapalı. Çökmede bekçi ikonları geri getirir |
 |  | Canlı duvar kâğıdı | çıkarıldı | Masaüstü arkasına yerleşmenin belgeli yolu yok |
-|  | Köşe kısayolları | bekliyor |  |
-|  | Pencere ızgarası | bekliyor |  |
+|  | Köşe kısayolları | yapıldı | Varsayılan kapalı |
+|  | Pencere ızgarası | yapıldı | Sürüklerken Shift |
 |  | Özel Alt+Tab | çıkarıldı | Global klavye dinleyicisi gerekiyor |
-|  | Odak modu | bekliyor |  |
-|  | Özel bekleme ekranı | bekliyor |  |
-|  | Koyu/açık tema (saate göre) | bekliyor |  |
-|  | Duvar kâğıdından renk | bekliyor |  |
-|  | Minimal/neon/pixel/retro temalar | bekliyor |  |
-|  | Düşük kaynak/oyun modu | bekliyor |  |
-|  | Ayar yedekleme | bekliyor |  |
+|  | Odak modu | yapıldı | Varsayılan kapalı |
+|  | Özel bekleme ekranı | yapıldı | Varsayılan kapalı |
+|  | Koyu/açık tema (saate göre) | yapıldı | Varsayılan kapalı |
+|  | Duvar kâğıdından renk | yapıldı | Varsayılan kapalı |
+|  | Minimal/neon/pixel/retro temalar | yapıldı |  |
+|  | Düşük kaynak/oyun modu | yapıldı | Tam ekranda kendiliğinden açılır |
+|  | Ayar yedekleme | yapıldı | Tek dosya, API anahtarı girmez |
 
 ### Masaüstü dünyası
 
@@ -206,35 +206,35 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | F11 | Fareyle parallax | çıkarıldı | Canlı duvar kâğıdına bağlı |
 | F12 | Müziğe tepki veren duvar kâğıdı | çıkarıldı | Canlı duvar kâğıdına bağlı |
 | F13 | Pencere kapanma efektleri | çıkarıldı | Kapanan pencerenin görüntüsü kalmıyor, sürekli yakalama pahalı |
-| F14 | Sallanan pencerenin diğerlerini küçültmesi | bekliyor |  |
-| F15 | Pencereyi küçük canlı kutuya çevirme | bekliyor |  |
-| F16 | Pencere düzenini kaydedip kurma | bekliyor |  |
-| F17 | Pencereleri kenarda istifleme | bekliyor |  |
+| F14 | Sallanan pencerenin diğerlerini küçültmesi | yapıldı | Varsayılan kapalı |
+| F15 | Pencereyi küçük canlı kutuya çevirme | yapıldı | Pencere yerinde kalır, canlı görüntüsü köşede durur |
+| F16 | Pencere düzenini kaydedip kurma | yapıldı | Arama kutusundan |
+| F17 | Pencereleri kenarda istifleme | yapıldı | Canlı görüntülerle, arama kutusundan |
 
 ### Görsel detaylar
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-| G06 | İnce film greni | bekliyor |  |
-| G07 | İmlecin altında ışık lekesi | bekliyor |  |
-| G08 | Cam kenarında ışık kırılması | bekliyor |  |
-| G09 | Açık pencerenin rengine boyanma | bekliyor |  |
-| G10 | Tıklanan noktadan yayılan dalga | bekliyor |  |
-| G11 | Saate göre uzayan gölgeler | bekliyor |  |
-| G12 | CRT modu | bekliyor |  |
-| G13 | Mevsim ve özel gün temaları | bekliyor |  |
-| G14 | Canlı önizlemeli tema stüdyosu | bekliyor |  |
-| G15 | İmleç paketleri ve imleç izi | bekliyor |  |
+| G06 | İnce film greni | yapıldı | Varsayılan kapalı |
+| G07 | İmlecin altında ışık lekesi | yapıldı |  |
+| G08 | Cam kenarında ışık kırılması | yapıldı |  |
+| G09 | Açık pencerenin rengine boyanma | yapıldı | Uygulamanın ikonundaki renk kullanılır, pencere içeriği okunmaz. Varsayılan kapalı |
+| G10 | Tıklanan noktadan yayılan dalga | yapıldı |  |
+| G11 | Saate göre uzayan gölgeler | yapıldı | Dock ikonlarında |
+| G12 | CRT modu | yapıldı | Varsayılan kapalı |
+| G13 | Mevsim ve özel gün temaları | yapıldı | Varsayılan kapalı |
+| G14 | Canlı önizlemeli tema stüdyosu | yapıldı |  |
+| G15 | İmleç paketleri ve imleç izi | yapıldı | Üç paket, varsayılan kapalı |
 
 ### Ses
 
 | Kod | Özellik | Durum | Not |
 |---|---|---|---|
-| M01 | Etkileşimlere özel minik sesler | bekliyor |  |
-| M02 | Konuma göre soldan/sağdan gelen ses | bekliyor |  |
+| M01 | Etkileşimlere özel minik sesler | yapıldı | Varsayılan kapalı |
+| M02 | Konuma göre soldan/sağdan gelen ses | yapıldı |  |
 | M03 | Mekanik klavye sesi | çıkarıldı | Global klavye dinleyicisi, hile korumasıyla çakışabilir |
-| M04 | Gece otomatik kısılma | bekliyor |  |
-| M05 | Özel açılış ve kapanış melodisi | bekliyor |  |
+| M04 | Gece otomatik kısılma | yapıldı |  |
+| M05 | Özel açılış ve kapanış melodisi | yapıldı | Varsayılan kapalı |
 
 ## Aşama 5: Akıllı özellikler ve istatistik
 

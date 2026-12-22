@@ -4,7 +4,7 @@
              xmlns:y="clr-namespace:Tidebar.App.BaslatMenusu">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="Gorunur" />
-        <SolidColorBrush x:Key="Ustunde" Color="#22FFFFFF" />
+        <SolidColorBrush x:Key="Ustunde" Color="{StaticResource Ortu22}" />
         <FontFamily x:Key="Simgeler">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
         <Style x:Key="Duz" TargetType="Button">
@@ -35,7 +35,7 @@
 
         <DataTemplate x:Key="Ikon">
             <Grid>
-                <Border Background="#22FFFFFF" CornerRadius="6" Visibility="{Binding IkonYok, Converter={StaticResource Gorunur}}">
+                <Border Background="{StaticResource Ortu22}" CornerRadius="6" Visibility="{Binding IkonYok, Converter={StaticResource Gorunur}}">
                     <TextBlock Text="{Binding BasHarf}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
                 </Border>
                 <Image Source="{Binding Ikon}" RenderOptions.BitmapScalingMode="HighQuality" />
@@ -54,7 +54,7 @@
     </UserControl.Resources>
 
     <DockPanel Margin="20">
-        <Border DockPanel.Dock="Top" Background="#26FFFFFF" CornerRadius="12" Padding="14,0" Height="44">
+        <Border DockPanel.Dock="Top" Background="{StaticResource Ortu26}" CornerRadius="12" Padding="14,0" Height="44">
             <DockPanel>
                 <TextBlock Text="&#xE721;" FontFamily="{StaticResource Simgeler}" FontSize="16" VerticalAlignment="Center" Opacity="0.8" />
                 <Grid Margin="12,0,0,0">

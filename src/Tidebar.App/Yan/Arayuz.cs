@@ -77,8 +77,8 @@ internal static class Arayuz
     /// <summary>Boşken içinde ipucu yazan kutu.</summary>
     public static Grid Ipuclu(TextBox k, string ipucu)
     {
-        var y = Yazi(ipucu, 12.5, soluk: true);
-        (y.IsHitTestVisible, y.Margin) = (false, new Thickness(12, 0, 8, 6));
+        var y = Yazi(ipucu, k.FontSize - 0.5, soluk: true);
+        (y.IsHitTestVisible, y.Margin) = (false, new Thickness(k.Margin.Left + 12, k.Margin.Top, k.Margin.Right + 8, k.Margin.Bottom));
         void Bak() => y.Visibility = k.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         k.TextChanged += (_, _) => Bak();
         Bak();
@@ -87,7 +87,7 @@ internal static class Arayuz
 
     public static ScrollViewer Kaydir(UIElement ic) => new() { Content = ic, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false, Padding = new Thickness(0, 0, 6, 0) };
 
-    public static Border Kart(UIElement ic) => new() { Child = ic, CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 9, 12, 9), Margin = new Thickness(0, 0, 0, 8), Background = new SolidColorBrush(Color.FromArgb(26, 255, 255, 255)) };
+    public static Border Kart(UIElement ic) => new() { Child = ic, CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 9, 12, 9), Margin = new Thickness(0, 0, 0, 8), Background = Gorsel.Palet.OrtuFircasi(26) };
 
     public static StackPanel Yatay(params UIElement[] ogeler) { var p = new StackPanel { Orientation = Orientation.Horizontal }; foreach (var o in ogeler) p.Children.Add(o); return p; }
     public static WrapPanel Sarmal(params UIElement[] ogeler) { var p = new WrapPanel(); foreach (var o in ogeler) p.Children.Add(o); return p; }

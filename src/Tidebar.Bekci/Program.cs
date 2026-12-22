@@ -49,6 +49,7 @@ internal sealed partial class Program : IBekciEylemleri
         };
 
         // Önceki çalışma yarıda kaldıysa çubuk gizli olabilir.
+        Masaustu.GeriAl(Yollar.Varsayilan.GeciciDurum);
         if (File.Exists(Yollar.Varsayilan.GorevCubuguDurumu)) _cubuk.GeriGetir();
         if (!_dongu.KisayolVar) _gunluk.Yaz("Acil çıkış kısayolu alınamadı, görev çubuğu gizlenmeyecek.");
 
@@ -63,6 +64,7 @@ internal sealed partial class Program : IBekciEylemleri
         new Thread(KanaliDinle) { IsBackground = true, Name = "Kanal" }.Start();
         _dongu.Calistir();
         _cubuk.GeriGetir();
+        Masaustu.GeriAl(Yollar.Varsayilan.GeciciDurum);
     }
 
     private void KanaliDinle()
@@ -108,6 +110,7 @@ internal sealed partial class Program : IBekciEylemleri
     {
         if (_uygulama != surec) return;
         _uygulama = null;
+        Masaustu.GeriAl(Yollar.Varsayilan.GeciciDurum);
         _baglantiSonu = Environment.TickCount64 + BaglantiBekleme;
         _mantik.UygulamaBitti(TimeSpan.FromMilliseconds(Environment.TickCount64 - _baslangic));
     }

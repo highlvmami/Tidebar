@@ -22,7 +22,11 @@ public sealed class Baglam : IDisposable
         Bekci = bekci;
         AyarlariAc = ayarlariAc;
         Gorunum = new Gorunum(ayarlar);
+        Gorunum.Bayrak = Bayrak;
+        BayrakDegisti += Gorunum.BayraklarDegisti;
         Izleyici = new OrtamIzleyici(() => Oyunlar.Liste(ayarlar.Simdiki.EkOyunlar));
+        KomutKaynaklari.Add(() => Komut.TemelKomutlar.Liste(this));
+        Tema = new Gorsel.TemaHizmeti(this);
         _tik = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => Izleyici.Tik(), Dispatcher.CurrentDispatcher);
     }
 
@@ -30,6 +34,7 @@ public sealed class Baglam : IDisposable
     public BekciBaglantisi Bekci { get; }
     public Action AyarlariAc { get; }
     public Gorunum Gorunum { get; }
+    internal Gorsel.TemaHizmeti Tema { get; }
     public OrtamIzleyici Izleyici { get; }
     public GeminiHizmeti Gemini { get; } = new(Yollar.Varsayilan.GeminiAnahtari, new IsGunlugu(Yollar.Varsayilan.YapayZekaGunlugu));
 
@@ -55,6 +60,23 @@ public sealed class Baglam : IDisposable
 
     public EkranArac.EkranAraclari EkranAraclari => _ekranAraclari ??= new EkranArac.EkranAraclari(this);
     private EkranArac.EkranAraclari? _ekranAraclari;
+
+    /// <summary>Komut paletinde, köşelerde ve kurallarda kullanılan komutlar. Modüller açılınca kendi komutlarını ekler.</summary>
+    internal List<Func<IEnumerable<Komut.Komut>>> KomutKaynaklari { get; } = [];
+    internal IEnumerable<Komut.Komut> Komutlar => KomutKaynaklari.ToList().SelectMany(k => k());
+    public bool KomutCalistir(string kimlik)
+    {
+        if (Komutlar.FirstOrDefault(k => k.Kimlik == kimlik) is not { } k) return false;
+        k.Yap();
+        return true;
+    }
+
+    /// <summary>Başlat menüsü ve arama aynı uygulama listesini kullanır.</summary>
+    internal BaslatMenusu.UygulamaDeposu Uygulamalar => _uygulamalar ??= new BaslatMenusu.UygulamaDeposu();
+    private BaslatMenusu.UygulamaDeposu? _uygulamalar;
+
+    public bool Kapaniyor { get; set; }
+    public Core.Modul.ModulYoneticisi? Moduller { get; set; }
 
     /// <summary>Yan paneli verilen sekmede açar. Modül kapalıysa null.</summary>
     public Action<string?>? SolPanel { get; set; }
@@ -153,12 +175,15 @@ public sealed class Baglam : IDisposable
     public bool AdadaGoster(AdaIletisi ileti)
     {
         AdaIletisi?.Invoke(ileti);
+        if (ileti.Oran is null) Gorunum.SesCal(ileti.Basarili switch { true => SesTuru.Basari, false => SesTuru.Hata, _ => SesTuru.Tik });
         return AdaIletisi is not null;
     }
 
     public void Dispose()
     {
         _tik.Stop();
+        _uygulamalar?.Dispose();
+        Tema.Dispose();
         Gemini.Dispose();
         Izleyici.Dispose();
         Gorunum.Dispose();

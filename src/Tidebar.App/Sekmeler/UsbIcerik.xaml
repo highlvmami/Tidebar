@@ -11,7 +11,7 @@
                             <Button DockPanel.Dock="Right" Content="Çıkar" Style="{StaticResource KucukDugme}" Margin="12,0,0,0" VerticalAlignment="Center" Click="CikarTikla" />
                             <StackPanel>
                                 <TextBlock Text="{Binding Ad}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                <ProgressBar Value="{Binding Dolu, Mode=OneTime}" Maximum="1" Height="6" Margin="0,5" BorderThickness="0" Background="#33FFFFFF" Foreground="{StaticResource Vurgu}" />
+                                <ProgressBar Value="{Binding Dolu, Mode=OneTime}" Maximum="1" Height="6" Margin="0,5" BorderThickness="0" Background="{StaticResource Ortu33}" Foreground="{StaticResource Vurgu}" />
                                 <TextBlock Text="{Binding Yazi}" FontSize="12" Opacity="0.85" />
                             </StackPanel>
                         </DockPanel>

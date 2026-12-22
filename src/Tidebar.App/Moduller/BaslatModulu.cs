@@ -15,7 +15,7 @@ internal sealed class BaslatModulu(Baglam baglam) : IModul
 
     public void Baslat()
     {
-        _depo = new UygulamaDeposu();
+        _depo = baglam.Uygulamalar;
         // Başka bir uygulama bu kısayolu almışsa menü dock düğmesiyle açılmaya devam eder.
         _kisayol = KisayolTusu.WinAltBosluk(KisayolKimligi);
         ComponentDispatcher.ThreadFilterMessage += IletiGeldi;
@@ -28,7 +28,6 @@ internal sealed class BaslatModulu(Baglam baglam) : IModul
         ComponentDispatcher.ThreadFilterMessage -= IletiGeldi;
         _kisayol?.Dispose();
         _pencere?.Kapan();
-        _depo?.Dispose();
     }
 
     private void IletiGeldi(ref MSG ileti, ref bool islendi)

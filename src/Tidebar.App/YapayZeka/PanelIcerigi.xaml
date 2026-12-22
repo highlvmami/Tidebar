@@ -4,7 +4,7 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="Gorunur" />
         <Style x:Key="KartStili" TargetType="Border">
-            <Setter Property="Background" Value="#1AFFFFFF" />
+            <Setter Property="Background" Value="{StaticResource Ortu1A}" />
             <Setter Property="CornerRadius" Value="14" />
             <Setter Property="Padding" Value="14,12" />
             <Setter Property="Margin" Value="0,0,0,10" />
@@ -31,7 +31,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
                         <Grid>
-                            <Border x:Name="PART_Track" Background="#33FFFFFF" CornerRadius="3" />
+                            <Border x:Name="PART_Track" Background="{StaticResource Ortu33}" CornerRadius="3" />
                             <Border x:Name="PART_Indicator" Background="{StaticResource Vurgu}" CornerRadius="3" HorizontalAlignment="Left" />
                         </Grid>
                     </ControlTemplate>
@@ -39,7 +39,7 @@
             </Setter>
         </Style>
         <Style x:Key="Kutu" TargetType="Control">
-            <Setter Property="Background" Value="#26FFFFFF" />
+            <Setter Property="Background" Value="{StaticResource Ortu26}" />
             <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Padding" Value="8,7" />

@@ -49,6 +49,12 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Sol panel: uygulamalar, favori klasörler, son dosyalar, çalışma alanları, projelerin Git durumu, ders programı ve kod parçacıkları. Boşluk tuşu dosyayı açmadan gösterir.
 - Sağ panel: boyutlandırılan pano, Gemini sohbeti, yapışkan notlar, alışkanlıklar, günün İngilizce kelimeleri, ortam sesleri ve döviz.
 - Ekran görüntüsü, sessiz ekran kaydı, renk seçici ve ekrandan metin alma. Hepsi kapalı gelir.
+- Windows+Alt+A ile arama ve komut kutusu: uygulama, dosya, hesap ve bütün Tidebar komutları.
+- Altı hazır tema ve canlı önizlemeli tema stüdyosu. Renk saate, mevsime, duvar kâğıdına veya öndeki uygulamaya göre değişebilir.
+- Pencere ızgarası (sürüklerken Shift), kayıtlı pencere düzenleri, canlı küçük pencere kutusu ve kenar istifi.
+- Odak modu, bekleme ekranı, köşe kısayolları, masaüstü kutuları ve ikon gizleme.
+- Cam ayrıntıları: ışık lekesi, kenar kırılması, tıklama dalgası, saate göre gölge, gren ve CRT çizgileri. Her biri ayrı kapatılır.
+- Etkileşim sesleri, açılış melodisi, gece kısılma. Ayarları tek dosyaya yedekleme.
 - Mola ve su hatırlatma. Varsayılan olarak kapalıdır.
 - Adadaki sekmelerin her birini ayarlardan kapatabilirsin. Sekmeler sığmayınca tekerlekle yana kayar.
 - Acil çıkış: `Ctrl+Alt+Shift+Q` Tidebar'ı kapatır ve görev çubuğunu geri getirir. Arayüz donmuşken de çalışır.

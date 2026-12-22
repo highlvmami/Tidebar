@@ -234,7 +234,7 @@ internal sealed partial class YanSekmeler
                 {
                     var g = bugun.AddDays(-i);
                     var dolu = a.Gunler.Contains(g);
-                    var d = new Button { Style = Kaynak<Style>("SimgeDugmesi"), Width = 40, Height = 34, ToolTip = g.ToString("d MMMM dddd"), Content = new Border { Width = 34, Height = 28, CornerRadius = new CornerRadius(8), Background = dolu ? Kaynak<Brush>("Vurgu") : new SolidColorBrush(Color.FromArgb(36, 255, 255, 255)), Child = new TextBlock { Text = g.ToString("ddd"), FontSize = 11, Foreground = dolu ? Kaynak<Brush>("Zemin") : Kaynak<Brush>("Metin"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } } };
+                    var d = new Button { Style = Kaynak<Style>("SimgeDugmesi"), Width = 40, Height = 34, ToolTip = g.ToString("d MMMM dddd"), Content = new Border { Width = 34, Height = 28, CornerRadius = new CornerRadius(8), Background = dolu ? Kaynak<Brush>("Vurgu") : Gorsel.Palet.OrtuFircasi(36), Child = new TextBlock { Text = g.ToString("ddd"), FontSize = 11, Foreground = dolu ? Kaynak<Brush>("Zemin") : Kaynak<Brush>("Metin"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } } };
                     System.Windows.Automation.AutomationProperties.SetName(d, $"{a.Ad}, {g:d MMMM}{(dolu ? ", yapıldı" : "")}");
                     d.Click += (_, _) => { D.Degistir(_ => a.Cevir(g)); baglam.OlayBildir("aliskanlik"); Yaz(); };
                     gunler.Children.Add(d);

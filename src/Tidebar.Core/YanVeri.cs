@@ -5,6 +5,8 @@ namespace Tidebar.Core;
 
 public sealed record CalismaAlani(string Ad, List<SabitUygulama> Uygulamalar);
 public sealed record Ders(string Ad, DayOfWeek Gun, TimeOnly Bas, TimeOnly Bit, string Yer = "", string Klasor = "");
+public sealed record PencereYeri(string Yol, string Baslik, int Sol, int Ust, int Sag, int Alt, bool Kapli);
+public sealed record PencereKaydi(string Ad, List<PencereYeri> Pencereler);
 public sealed record KodParcacigi(string Ad, string Kod);
 
 public sealed class Aliskanlik
@@ -50,6 +52,7 @@ public sealed class YanVeri
     public List<string> ProjeKokleri { get; set; } = [];
     public List<CalismaAlani> Alanlar { get; set; } = [new("Ders", []), new("Kod", []), new("Oyun", [])];
     public List<Ders> Dersler { get; set; } = [];
+    public List<PencereKaydi> Duzenler { get; set; } = [];
     public List<KodParcacigi> Parcaciklar { get; set; } = [];
     public List<Aliskanlik> Aliskanliklar { get; set; } = [];
     public List<YapiskanNot> YapiskanNotlar { get; set; } = [];

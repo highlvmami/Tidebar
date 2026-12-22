@@ -208,5 +208,6 @@ internal static class ModulListesi
         new("gorev-cubugu", "Görev çubuğunu gizle",
             "Windows görev çubuğunu gizler. Tidebar kapanınca kendiliğinden geri gelir.",
             VarsayilanAcik: false, ModulEtiketi.OyundaKapan, () => new GorevCubuguModulu(baglam.Bekci)),
+        .. Masaustu.MasaustuModulleri.Liste(baglam),
     ];
 }

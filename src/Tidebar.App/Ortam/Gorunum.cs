@@ -26,6 +26,20 @@ public sealed class Gorunum : IDisposable
 
     public event Action? Degisti;
 
+    /// <summary>Baglam'daki aç/kapat seçenekleri. Pencereler Baglam'ı bilmeden bakabilsin diye buradadır.</summary>
+    public Func<string, bool> Bayrak { get; set; } = _ => false;
+    public event Action? SusDegisti;
+    public void BayraklarDegisti() { SusDegisti?.Invoke(); Yenile(); }
+
+    /// <summary>Etkileşim sesleri açıksa çalar. Yön -1 sol, 1 sağ.</summary>
+    public void SesCal(Tidebar.Core.SesTuru tur, double yon = 0)
+    {
+        if (!Bayrak("sesler") || Bayrak("gizle")) return;
+        var a = _ayarlar.Simdiki;
+        var gece = Bayrak("ses-gece") && Tidebar.Core.Zamanli.Arada(DateTime.Now.Hour, a.GeceBas, a.GeceBit);
+        Sesler.Cal(tur, gece ? 0.2 : 0.5, Bayrak("ses-yon") ? Math.Clamp(yon, -1, 1) : 0);
+    }
+
     public void Dispose()
     {
         SystemEvents.PowerModeChanged -= GucDegisti;
@@ -41,8 +55,8 @@ public sealed class Gorunum : IDisposable
         var once = (CamAcik, YuksekKontrast, Pilde);
         Pilde = SystemParameters.PowerLineStatus == PowerLineStatus.Offline;
         YuksekKontrast = SystemParameters.HighContrast;
-        CamAcik = CamKatmani.Destekleniyor && !YuksekKontrast && !Pilde && SaydamlikAcik();
-        AnimasyonMotoru.EnFazlaKare = Pilde ? PildeKare : 0;
+        CamAcik = CamKatmani.Destekleniyor && !YuksekKontrast && !Pilde && !Bayrak("dusuk-kaynak") && SaydamlikAcik();
+        AnimasyonMotoru.EnFazlaKare = Pilde || Bayrak("dusuk-kaynak") ? PildeKare : 0;
         AnimasyonMotoru.HareketAzalt = _ayarlar.Simdiki.HareketAzalt || !SystemParameters.ClientAreaAnimation;
         if (once != (CamAcik, YuksekKontrast, Pilde)) Degisti?.Invoke();
     }

@@ -8,7 +8,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
-                        <Border x:Name="PART_Track" Background="#33FFFFFF" CornerRadius="4">
+                        <Border x:Name="PART_Track" Background="{StaticResource Ortu33}" CornerRadius="4">
                             <Border x:Name="PART_Indicator" Background="{StaticResource Vurgu}" CornerRadius="4" HorizontalAlignment="Left" />
                         </Border>
                     </ControlTemplate>

@@ -52,8 +52,10 @@ internal sealed class DockDugmesi : Button
         AdAyarla(ad);
     }
 
-    public void Sus(bool golge, bool toz, double yuk)
+    public void Sus(bool golge, bool toz, double yuk, (double Kaydir, double Uza) gunes)
     {
+        // Gölge güneşle birlikte sabah bir yana, akşam öbür yana uzar.
+        if (_golge is not null) _golge.RenderTransform = new TransformGroup { Children = { new ScaleTransform(gunes.Uza, 1, 20, 4), new TranslateTransform(gunes.Kaydir * 13, 0) } };
         if (_golge is not null) _golge.Visibility = _yansima!.Visibility = golge ? Visibility.Visible : Visibility.Collapsed;
         if (_toz is not null) _toz.Visibility = toz ? Visibility.Visible : Visibility.Collapsed;
         _hale.Opacity = yuk < 0.08 ? 0 : Math.Min(0.9, yuk * 1.4);
@@ -73,7 +75,7 @@ internal sealed class DockDugmesi : Button
     {
         var izgara = new System.Windows.Controls.Primitives.UniformGrid { Rows = 2, Columns = 2, Margin = new Thickness(5) };
         foreach (var i in ikonlar.Take(4)) izgara.Children.Add(new Image { Source = i, Margin = new Thickness(1.5) });
-        return new DockDugmesi(kimlik, ad, boyut, new Border { Child = izgara, CornerRadius = new CornerRadius(11), Background = new SolidColorBrush(Color.FromArgb(60, 255, 255, 255)), Margin = new Thickness(2, 2, 2, AltPay) });
+        return new DockDugmesi(kimlik, ad, boyut, new Border { Child = izgara, CornerRadius = new CornerRadius(11), Background = Gorsel.Palet.OrtuFircasi(60), Margin = new Thickness(2, 2, 2, AltPay) });
     }
 
     /// <param name="simge">Windows simge yazı tipindeki karakter. null ise dört noktalı Başlat simgesi çizilir.</param>

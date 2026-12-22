@@ -10,12 +10,12 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Zemin" Background="#1AFFFFFF" CornerRadius="14" Padding="14,11">
+                        <Border x:Name="Zemin" Background="{StaticResource Ortu1A}" CornerRadius="14" Padding="14,11">
                             <ContentPresenter />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Zemin" Property="Background" Value="#2EFFFFFF" />
+                                <Setter TargetName="Zemin" Property="Background" Value="{StaticResource Ortu2E}" />
                             </Trigger>
                             <DataTrigger Binding="{Binding Acik}" Value="True">
                                 <Setter TargetName="Zemin" Property="Background" Value="{StaticResource Vurgu}" />
@@ -42,7 +42,7 @@
                     Click="RadyoTikla" Visibility="{Binding Var, Converter={StaticResource Gorunur}}" AutomationProperties.Name="Bluetooth" AutomationProperties.HelpText="{Binding Ayrinti}" />
         </UniformGrid>
 
-        <Border Background="#1AFFFFFF" CornerRadius="14" Padding="10,8" Margin="0,0,0,12">
+        <Border Background="{StaticResource Ortu1A}" CornerRadius="14" Padding="10,8" Margin="0,0,0,12">
             <StackPanel>
                 <DockPanel Visibility="{Binding SesVar, Converter={StaticResource Gorunur}}">
                     <Button DockPanel.Dock="Left" Style="{StaticResource SimgeDugmesi}" Click="SessizTikla" ToolTip="{Binding SesIpucu}" AutomationProperties.Name="{Binding SesIpucu}">

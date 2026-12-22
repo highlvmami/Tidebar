@@ -47,6 +47,26 @@ public partial class AyarPenceresi : Window
             MessageBox.Show(this, "Bu kayıt okunamadı, ayarların değişmedi.", "Tidebar", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
+    private void Studyo_Click(object s, RoutedEventArgs e) => Gorsel.TemaStudyosu.Goster(Model.Baglam);
+
+    private void Yedekle_Click(object s, RoutedEventArgs e)
+    {
+        var d = new Microsoft.Win32.SaveFileDialog { FileName = $"Tidebar yedeği {DateTime.Now:yyyy-MM-dd}.tidebar", Filter = "Tidebar yedeği|*.tidebar" };
+        if (d.ShowDialog(this) != true) return;
+        try { Tidebar.Core.Yedek.Al(Model.Baglam.Ayarlar, Model.Baglam.Yan, d.FileName); }
+        catch (Exception h) when (h is System.IO.IOException or UnauthorizedAccessException) { MessageBox.Show(this, "Yedek yazılamadı.", "Tidebar"); }
+    }
+
+    private void YedekKur_Click(object s, RoutedEventArgs e)
+    {
+        var d = new Microsoft.Win32.OpenFileDialog { Filter = "Tidebar yedeği|*.tidebar" };
+        if (d.ShowDialog(this) != true) return;
+        if (MessageBox.Show(this, "Ayarların ve yan panellerdeki kayıtların bu yedekle değişsin mi? Şimdiki ayarların Ayar geçmişinde kalır, yan panel kayıtları geri alınamaz.", "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        var tamam = Tidebar.Core.Yedek.Kur(Model.Baglam.Ayarlar, Model.Baglam.Yan, d.FileName);
+        Model.Baglam.Moduller?.Uygula();
+        MessageBox.Show(this, tamam ? "Yedek kuruldu. Yapışkan notlar için Tidebar'ı kapatıp aç." : "Bu dosya geçerli bir Tidebar yedeği değil, hiçbir şey değişmedi.", "Tidebar");
+    }
+
     private void Kapat_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
 
     private void IkonKlasoru(object s, RoutedEventArgs e)

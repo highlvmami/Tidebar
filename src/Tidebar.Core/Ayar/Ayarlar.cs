@@ -47,6 +47,25 @@ public sealed class Ayarlar
     /// <summary>null: henüz kurulmadı, ilk açılışta görev çubuğundaki sabitlerden doldurulur.</summary>
     public List<SabitUygulama>? DockSabitleri { get; set; }
 
+    /// <summary>Hazır veya özel temanın adı.</summary>
+    public string Tema { get; set; } = "Deniz";
+    public List<Tema> OzelTemalar { get; set; } = [];
+
+    /// <summary>Gece saatleri: koyu tema, sesin kısılması.</summary>
+    public int GeceBas { get; set; } = 21;
+    public int GeceBit { get; set; } = 7;
+
+    /// <summary>Ekranın köşelerine gidince çalışacak komutların kimliği: sol üst, sağ üst, sol alt, sağ alt.</summary>
+    public List<string> Koseler { get; set; } = ["", "", "", ""];
+
+    /// <summary>Shift ile sürüklerken görünen ızgara: 0 yarı, 1 üç sütun, 2 dörtlü, 3 geniş ve dar.</summary>
+    public int IzgaraDuzeni { get; set; } = 2;
+
+    /// <summary>0 temanın rengi, 1 siyah, 2 büyük beyaz.</summary>
+    public int ImlecPaketi { get; set; }
+
+    public int BeklemeDakika { get; set; } = 10;
+
     public List<DockKlasoru> DockKlasorleri { get; set; } = [];
 
     /// <summary>Büyüme eğrisi: en büyük ikon, etki yarıçapı (piksel), yay sertliği ve sönümü.</summary>

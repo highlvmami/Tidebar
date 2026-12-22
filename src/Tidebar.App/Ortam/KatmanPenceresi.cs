@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
+using Tidebar.App.Gorsel;
 using Tidebar.Native;
 using Tidebar.Render;
 
@@ -13,18 +14,17 @@ namespace Tidebar.App.Ortam;
 /// </summary>
 public abstract class KatmanPenceresi : Window
 {
-    private static readonly Windows.UI.Color CamRengi = Windows.UI.Color.FromArgb(175, 7, 24, 36);
     // Tamamen saydam piksel tıklamayı almaz; cam açıkken gövde neredeyse saydam çizilir.
     private static readonly Brush CamUstu = Dondur(new SolidColorBrush(Color.FromArgb(2, 0, 0, 0)));
-    private static readonly Brush Duz = Dondur(new SolidColorBrush(Color.FromArgb(242, 9, 28, 41)));
-    private static readonly Brush CamKenari = Dondur(new SolidColorBrush(Color.FromArgb(46, 255, 255, 255)));
+    private static readonly Brush CamKenari = Palet.OrtuFircasi(46);
+    private readonly KatmanSusu _sus = new();
 
     private readonly Gorunum _gorunum;
     private CamKatmani? _cam;
     private bool _gizli;
     private bool _camBekliyor;
     private Rect _sekil;
-    private double _kose;
+    private double _kose, _sonKose;
     private Rect _bagSekli = Rect.Empty;
     private readonly Border _bag = new() { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Visibility = Visibility.Collapsed };
 
@@ -40,11 +40,22 @@ public abstract class KatmanPenceresi : Window
         ShowActivated = false;
         Topmost = true;
         UseLayoutRounding = true;
-        FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
+        SetBinding(FontFamilyProperty, new System.Windows.Data.Binding(nameof(Palet.Yazi)) { Source = Palet.Tek });
         WindowStartupLocation = WindowStartupLocation.Manual;
         Govde = new Border { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, BorderThickness = new Thickness(1) };
-        Content = new Grid { Children = { _bag, Govde } };
+        Content = new Grid { Children = { _bag, Govde, _sus } };
         _gorunum.Degisti += GorunumUygula;
+        _gorunum.SusDegisti += SusUygula;
+        Palet.Tek.Degisti += PaletDegisti;
+        SusUygula();
+        MouseMove += (_, e) => _sus.Imlec(e.GetPosition(_sus));
+        MouseLeave += (_, _) => _sus.Imlec(null);
+        PreviewMouseLeftButtonDown += (_, e) =>
+        {
+            _sus.Tikla(e.GetPosition(_sus));
+            var x = (Ekran.Alan.Sol + Ekran.Alan.Sag) / 2.0;
+            _gorunum.SesCal(Core.SesTuru.Tik, (PointToScreen(e.GetPosition(this)).X - x) / (Ekran.Alan.Genislik / 2.0));
+        };
     }
 
     public Ekran Ekran { get; }
@@ -82,12 +93,15 @@ public abstract class KatmanPenceresi : Window
     /// <summary>Gövdenin yerini ve köşesini ayarlar. Cam da aynı karede aynı şekle geçer.</summary>
     protected void SekilAyarla(double x, double y, double genislik, double yukseklik, double kose)
     {
+        _sonKose = kose;
+        kose *= Palet.Tek.Tema.Kose;
         _sekil = new Rect(x, y, genislik, yukseklik);
         _kose = kose;
         Govde.Margin = new Thickness(x, y, 0, 0);
         Govde.Width = genislik;
         Govde.Height = yukseklik;
         Govde.CornerRadius = new CornerRadius(kose);
+        _sus.Sekil(_sekil, kose);
         // Cam hemen, WPF ise bir sonraki karede ekrana gelir. Camı çizimden sonraya bırakmak kenarları eşler.
         if (_camBekliyor) return;
         _camBekliyor = true;
@@ -122,9 +136,31 @@ public abstract class KatmanPenceresi : Window
     protected override void OnClosed(EventArgs e)
     {
         _gorunum.Degisti -= GorunumUygula;
+        _gorunum.SusDegisti -= SusUygula;
+        Palet.Tek.Degisti -= PaletDegisti;
         base.OnClosed(e);
         _cam?.Dispose();
         _cam = null;
+    }
+
+    private void SusUygula() => _sus.BayraklariUygula(_gorunum.Bayrak);
+
+    private void PaletDegisti()
+    {
+        if (_cam is not null) _cam.Renk = CamRengi;
+        if (!_sekil.IsEmpty && _sekil.Width > 0) SekilAyarla(_sekil.X, _sekil.Y, _sekil.Width, _sekil.Height, _sonKose);
+        GorunumUygula();
+    }
+
+    private static Windows.UI.Color CamRengi
+    {
+        get
+        {
+            var (t, z) = (Palet.Tek.Tema, Palet.Tek.Zemin);
+            // Cam, zeminden biraz koyudur; açık temada zeminin kendisi.
+            var k = t.AcikMi ? 1 : 0.78;
+            return Windows.UI.Color.FromArgb((byte)(t.Cam * 255), (byte)(z.R * k), (byte)(z.G * k), (byte)(z.B * k));
+        }
     }
 
     private void GorunumUygula()
@@ -149,7 +185,7 @@ public abstract class KatmanPenceresi : Window
             _cam = null;
         }
 
-        Govde.Background = _gorunum.YuksekKontrast ? SystemColors.WindowBrush : _cam is null ? Duz : CamUstu;
+        Govde.Background = _gorunum.YuksekKontrast ? SystemColors.WindowBrush : _cam is null ? new SolidColorBrush(Color.FromArgb(242, Palet.Tek.Zemin.R, Palet.Tek.Zemin.G, Palet.Tek.Zemin.B)) : CamUstu;
         Govde.BorderBrush = _gorunum.YuksekKontrast ? SystemColors.WindowTextBrush : CamKenari;
         Foreground = _gorunum.YuksekKontrast ? SystemColors.WindowTextBrush : (Brush)FindResource("Metin");
     }

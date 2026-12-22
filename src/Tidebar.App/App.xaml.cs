@@ -61,6 +61,7 @@ public partial class App : Application
         _baglam = new Baglam(depo, _bekci, AyarlariGoster);
         _moduller = new ModulYoneticisi(ModulListesi.Olustur(_baglam), depo, guvenliMod, _gunluk.Yaz);
 
+        _baglam.Moduller = _moduller;
         _baglam.Izleyici.Degisti += () => _moduller.OyunVar = _baglam.Izleyici.OyunVar;
         _baglam.Izleyici.Tik();
 
@@ -96,6 +97,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         // Kullanıcı yeni sürümü hemen kapatırsa bu bir çökme değildir.
+        if (_baglam is not null) _baglam.Kapaniyor = true;
         _guncelleyici?.Onayla();
         _guncelleyici?.Dispose();
         _api?.Dispose();
@@ -152,7 +154,7 @@ public partial class App : Application
     private void HataYakala(object s, DispatcherUnhandledExceptionEventArgs e)
     {
         var iz = e.Exception.ToString();
-        foreach (var (alan, kimlik) in ((string, string)[])[("Tidebar.App.Sekmeler.Muzik", "muzik"), ("Tidebar.App.Sekmeler.Sayac", "sayac"), ("Tidebar.App.Sekmeler.Ses", "ses"), ("Tidebar.App.Sekmeler.Sistem", "sistem"), ("Tidebar.App.Sekmeler.Not", "notlar"), ("Tidebar.App.Sekmeler.Pano", "pano"), ("Tidebar.App.Sekmeler.Takvim", "takvim"), ("Tidebar.App.Sekmeler.Hava", "hava"), ("Tidebar.App.Sekmeler.Pil", "pil"), ("Tidebar.App.Sekmeler.Ceviri", "ceviri"), ("Tidebar.App.Sekmeler.Telefon", "telefon"), ("Tidebar.App.Sekmeler.Kamera", "kamera"), ("Tidebar.App.Sekmeler.Raf", "raf"), ("Tidebar.App.Sekmeler.Hesap", "hesap"), ("Tidebar.App.Sekmeler.Qr", "qr"), ("Tidebar.App.Moduller.CanliModulu", "canli"), ("Tidebar.App.Moduller.KullanimUyarisi", "kullanim"), ("Tidebar.App.Moduller.Oneri", "oneri"), ("Tidebar.App.Moduller.Indirme", "indirme"), ("Tidebar.App.Moduller.Baglanti", "baglanti"), ("Tidebar.App.Moduller.Mola", "mola"), ("Tidebar.App.Moduller.Dalga", "dalga"), ("Tidebar.App.Moduller.AdaHareket", "ada-hareket"), ("Tidebar.App.Moduller.AdaNokta", "ada-nokta"), ("Tidebar.App.Moduller.Github", "github"), ("Tidebar.App.Moduller.PilHalkasi", "pil-halkasi"), ("Tidebar.App.Moduller.Mikrofon", "mikrofon"), ("Tidebar.App.Moduller.Klavye", "klavye"), ("Tidebar.App.Moduller.Usb", "usb"), ("Tidebar.App.Sekmeler.Usb", "usb"), ("Tidebar.App.Moduller.Bellek", "bellek"), ("Tidebar.App.Ada.", "ada"), ("Tidebar.App.DockAlani.", "dock"), ("Tidebar.App.BaslatMenusu.", "baslat"), ("Tidebar.App.YapayZeka.", "yapay-zeka"), ("Tidebar.App.HizliAyarlar.", "hizli-ayarlar"), ("Tidebar.App.EkranArac.", "sag-ekran"), ("Tidebar.App.Yan.Yapiskan", "sag-not"), ("Tidebar.App.Yan.YanSekmeler.Widget", "sag-widget"), ("SagSekmeler.cs", "sag-panel"), ("Tidebar.App.Yan.YanSekmeler", "sol-panel")])
+        foreach (var (alan, kimlik) in ((string, string)[])[("Tidebar.App.Sekmeler.Muzik", "muzik"), ("Tidebar.App.Sekmeler.Sayac", "sayac"), ("Tidebar.App.Sekmeler.Ses", "ses"), ("Tidebar.App.Sekmeler.Sistem", "sistem"), ("Tidebar.App.Sekmeler.Not", "notlar"), ("Tidebar.App.Sekmeler.Pano", "pano"), ("Tidebar.App.Sekmeler.Takvim", "takvim"), ("Tidebar.App.Sekmeler.Hava", "hava"), ("Tidebar.App.Sekmeler.Pil", "pil"), ("Tidebar.App.Sekmeler.Ceviri", "ceviri"), ("Tidebar.App.Sekmeler.Telefon", "telefon"), ("Tidebar.App.Sekmeler.Kamera", "kamera"), ("Tidebar.App.Sekmeler.Raf", "raf"), ("Tidebar.App.Sekmeler.Hesap", "hesap"), ("Tidebar.App.Sekmeler.Qr", "qr"), ("Tidebar.App.Moduller.CanliModulu", "canli"), ("Tidebar.App.Moduller.KullanimUyarisi", "kullanim"), ("Tidebar.App.Moduller.Oneri", "oneri"), ("Tidebar.App.Moduller.Indirme", "indirme"), ("Tidebar.App.Moduller.Baglanti", "baglanti"), ("Tidebar.App.Moduller.Mola", "mola"), ("Tidebar.App.Moduller.Dalga", "dalga"), ("Tidebar.App.Moduller.AdaHareket", "ada-hareket"), ("Tidebar.App.Moduller.AdaNokta", "ada-nokta"), ("Tidebar.App.Moduller.Github", "github"), ("Tidebar.App.Moduller.PilHalkasi", "pil-halkasi"), ("Tidebar.App.Moduller.Mikrofon", "mikrofon"), ("Tidebar.App.Moduller.Klavye", "klavye"), ("Tidebar.App.Moduller.Usb", "usb"), ("Tidebar.App.Sekmeler.Usb", "usb"), ("Tidebar.App.Moduller.Bellek", "bellek"), ("Tidebar.App.Ada.", "ada"), ("Tidebar.App.DockAlani.", "dock"), ("Tidebar.App.BaslatMenusu.", "baslat"), ("Tidebar.App.YapayZeka.", "yapay-zeka"), ("Tidebar.App.HizliAyarlar.", "hizli-ayarlar"), ("Tidebar.App.EkranArac.", "sag-ekran"), ("Tidebar.App.Yan.Yapiskan", "sag-not"), ("Tidebar.App.Yan.YanSekmeler.Widget", "sag-widget"), ("SagSekmeler.cs", "sag-panel"), ("Tidebar.App.Yan.YanSekmeler", "sol-panel"), ("Tidebar.App.Komut.", "arama"), ("Tidebar.App.Masaustu.Kutu", "masaustu-kutu"), ("Tidebar.App.Masaustu.Kose", "kose"), ("Tidebar.App.Masaustu.Izgara", "pencere-izgara"), ("Tidebar.App.Masaustu.Canli", "pencere-kutu"), ("Tidebar.App.Masaustu.Odak", "odak"), ("Tidebar.App.Masaustu.Bekleme", "bekleme"), ("Tidebar.App.Masaustu.Imlec", "imlec-iz")])
             if (iz.Contains(alan) && _moduller!.Coktu(kimlik, e.Exception)) { e.Handled = true; return; }
     }
 

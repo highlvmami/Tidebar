@@ -41,6 +41,7 @@ internal static class Program
             var son = DateTime.UtcNow + KapanmaBekleme;
             while (DateTime.UtcNow < son && (Var(BekciProtokolu.UygulamaKilidi) || Var(BekciProtokolu.BekciKilidi))) Thread.Sleep(100);
         }
+        Native.Masaustu.GeriAl(Yollar.Varsayilan.GeciciDurum);
         if (File.Exists(Yollar.Varsayilan.GorevCubuguDurumu)) new GorevCubugu(Yollar.Varsayilan.GorevCubuguDurumu).GeriGetir();
     }
 

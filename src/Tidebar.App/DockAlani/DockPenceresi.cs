@@ -139,7 +139,8 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private void Susle()
     {
         var golge = _baglam.Bayrak("dock-golge");
-        foreach (var d in _dugmeler) if (d.Oge is { } o) d.Sus(golge, _liste.Tozlu(o), _liste.Yuk(o.Yol));
+        var gunes = _baglam.Bayrak("gorsel-golge") ? Zamanli.Golge(DateTime.Now.TimeOfDay.TotalHours) : (0, 1);
+        foreach (var d in _dugmeler) if (d.Oge is { } o) d.Sus(golge, _liste.Tozlu(o), _liste.Yuk(o.Yol), gunes);
     }
 
     private void ListeDegisti()

@@ -31,6 +31,8 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     public string YanVeri => Path.Combine(ayarKoku, "yan-paneller.json");
     public string DosyaRafi => Path.Combine(yerelKok, "dosya-rafi.json");
     public string GorevCubuguDurumu => Path.Combine(yerelKok, "gorev-cubugu.json");
+    /// <summary>Gizlenen masaüstü ikonları ve değişen imleç gibi, çökünce bekçinin geri alacağı işler.</summary>
+    public string GeciciDurum => Path.Combine(yerelKok, "gecici.txt");
     public string GuncellemeDurumu => Path.Combine(yerelKok, "guncelleme.json");
     /// <summary>Yeni sürüm açılamazsa geri kurulacak paket.</summary>
     public string OncekiPaket(string surum) => Path.Combine(yerelKok, "onceki", $"Tidebar-{surum}-full.nupkg");

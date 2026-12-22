@@ -54,12 +54,44 @@ public sealed class AyarModeli : Bildiren, IDisposable
         _defter = defter;
         _depo = baglam.Ayarlar;
         _yonetici = yonetici;
-        Moduller = [.. yonetici.Tanimlar.Select(t => new ModulSatiri(yonetici, t))];
+        Baglam = baglam;
+        _moduller = [.. yonetici.Tanimlar.Select(t => new ModulSatiri(yonetici, t))];
         yonetici.DurumDegisti += Yenile;
         _depo.Degisti += AyarDegisti;
     }
 
-    public IReadOnlyList<ModulSatiri> Moduller { get; }
+    private readonly IReadOnlyList<ModulSatiri> _moduller;
+    private string _arama = "";
+    public string ModulArama { get => _arama; set { _arama = value; Bildir(nameof(Moduller)); } }
+    public IReadOnlyList<ModulSatiri> Moduller => _arama.Trim().Length == 0 ? _moduller : UygulamaArama.Ara(_moduller, _arama, m => m.Ad);
+
+    private const string KomutYok = "Kapalı";
+    public Baglam Baglam { get; }
+    public IReadOnlyList<string> SaatListesi { get; } = [.. Enumerable.Range(0, 24).Select(s => $"{s:00}.00")];
+    public IReadOnlyList<string> Temalar => [.. Core.Tema.Hazir.Select(t => t.Ad), .. _depo.Simdiki.OzelTemalar.Select(t => t.Ad)];
+    public string Tema { get => _depo.Simdiki.Tema; set { if (value is not null) _depo.Degistir(a => a.Tema = value); } }
+    public int GeceBas { get => _depo.Simdiki.GeceBas; set { if (value >= 0) _depo.Degistir(a => a.GeceBas = value); } }
+    public int GeceBit { get => _depo.Simdiki.GeceBit; set { if (value >= 0) _depo.Degistir(a => a.GeceBit = value); } }
+    public int IzgaraDuzeni { get => _depo.Simdiki.IzgaraDuzeni; set { if (value >= 0) _depo.Degistir(a => a.IzgaraDuzeni = value); } }
+    public int ImlecPaketi { get => _depo.Simdiki.ImlecPaketi; set { if (value >= 0) _depo.Degistir(a => a.ImlecPaketi = value); } }
+    public string BeklemeDakika { get => _depo.Simdiki.BeklemeDakika.ToString(); set { if (int.TryParse(value, out var d) && d is >= 1 and <= 120) _depo.Degistir(a => a.BeklemeDakika = d); Bildir(); } }
+
+    public sealed record KomutSecenegi(string Kimlik, string Ad);
+    /// <summary>Pencere açıkken modül listesi değişse de seçim kaybolmasın diye bir kez okunur.</summary>
+    public IReadOnlyList<KomutSecenegi> KoseKomutlari => _koseKomutlari ??= [new("", KomutYok), .. Baglam.Komutlar.Select(k => new KomutSecenegi(k.Kimlik, k.Ad)), .. KayipKomutlar()];
+    private IReadOnlyList<KomutSecenegi>? _koseKomutlari;
+    private IEnumerable<KomutSecenegi> KayipKomutlar() { var var_ = Baglam.Komutlar.Select(k => k.Kimlik).ToHashSet(); return _depo.Simdiki.Koseler.Where(k => k.Length > 0 && !var_.Contains(k)).Distinct().Select(k => new KomutSecenegi(k, k + " (şu an kapalı)")); }
+    public string Kose0 { get => KoseAl(0); set => KoseYaz(0, value); }
+    public string Kose1 { get => KoseAl(1); set => KoseYaz(1, value); }
+    public string Kose2 { get => KoseAl(2); set => KoseYaz(2, value); }
+    public string Kose3 { get => KoseAl(3); set => KoseYaz(3, value); }
+    private string KoseAl(int i) => _depo.Simdiki.Koseler.ElementAtOrDefault(i) ?? "";
+    private void KoseYaz(int i, string? k)
+    {
+        if (k is null || k == KoseAl(i)) return;
+        // Liste yerinde değişirse ayar geçmişi farkı görür; yeni liste daha güvenli.
+        _depo.Degistir(a => { var l = a.Koseler.Concat(Enumerable.Repeat("", 4)).Take(4).ToList(); l[i] = k; a.Koseler = l; });
+    }
     public string Surum => $"Sürüm {UygulamaBilgisi.Surum}";
     public bool GuvenliMod => _yonetici.GuvenliMod;
 

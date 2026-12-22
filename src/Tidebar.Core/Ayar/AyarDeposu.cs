@@ -68,6 +68,21 @@ public sealed class AyarDeposu
         return true;
     }
 
+    public string DisaAktar() => Metin();
+
+    /// <summary>Yedekteki ayarları kurar. Şimdiki hâl geçmişe eklenir.</summary>
+    public bool IceAktar(string metin)
+    {
+        Ayarlar yeni;
+        try { yeni = Coz(metin); }
+        catch (Exception h) when (CozmeHatasi(h)) { return false; }
+        GecmiseEkle(Metin());
+        Simdiki = yeni;
+        Dosya.AtomikYaz(_yol, Metin());
+        Degisti?.Invoke();
+        return true;
+    }
+
     private string Metin() => JsonSerializer.Serialize(Simdiki, Secenekler);
 
     private string GecmisDosyasi(DateTime zaman) => Path.Combine(_gecmis, zaman.ToString(GecmisBicimi) + ".json");

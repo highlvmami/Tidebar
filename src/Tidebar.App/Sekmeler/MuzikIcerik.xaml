@@ -12,7 +12,7 @@
                 <TextBlock x:Name="Toplam" DockPanel.Dock="Right" Width="44" FontSize="11.5" Opacity="0.8" VerticalAlignment="Center" TextAlignment="Right" />
                 <Slider x:Name="Konum" Maximum="1" PreviewMouseLeftButtonUp="KonumBirakildi" AutomationProperties.Name="Şarkıdaki yer" />
             </DockPanel>
-            <Border DockPanel.Dock="Left" Width="88" Height="88" CornerRadius="12" Background="#26FFFFFF" VerticalAlignment="Center">
+            <Border DockPanel.Dock="Left" Width="88" Height="88" CornerRadius="12" Background="{StaticResource Ortu26}" VerticalAlignment="Center">
                 <Grid>
                     <TextBlock Text="&#xE8D6;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.7" />
                     <Border CornerRadius="12">
