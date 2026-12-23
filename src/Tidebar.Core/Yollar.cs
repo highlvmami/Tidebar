@@ -38,6 +38,7 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     /// <summary>Rozetler, rekorlar ve izin verilen eklentiler.</summary>
     public string Eglence => Path.Combine(ayarKoku, "eglence.json");
     public string Eklentiler => Path.Combine(ayarKoku, "eklentiler");
+    public string OdakKaydi => Path.Combine(yerelKok, "odak.json");
     public string EkranSuresi => Path.Combine(yerelKok, "ekran-suresi.json");
     /// <summary>Son İndirilenler taşıması, geri almak için.</summary>
     public string IndirilenKaydi => Path.Combine(yerelKok, "indirilen-tasima.json");

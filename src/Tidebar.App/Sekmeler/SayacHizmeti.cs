@@ -96,6 +96,7 @@ internal sealed class SayacHizmeti : IDisposable
         _baglam.HapYaz("sayac", null);
         _baglam.HapYaz("sayac-ad", null);
         _baglam.SayacCevir = null;
+        _baglam.OdakYaz(false);
         _baglam.GeriSayimVar = false;
     }
 
@@ -124,7 +125,9 @@ internal sealed class SayacHizmeti : IDisposable
             if (odak && Sayac.Asama != PomodoroAsamasi.Odak) _baglam.OlayBildir("pomodoro");
             SystemSounds.Asterisk.Play();
             _baglam.AdadaGoster(bitti);
+            _baglam.OdakYaz(false, tamam: true);
         }
+        _baglam.OdakYaz(Sayac.Calisiyor && Sayac.Tur == SayacTuru.Pomodoro && Sayac.Asama == PomodoroAsamasi.Odak);
         GeriSayimYaz();
         _baglam.HapYaz("sayac", !Sayac.Calisiyor ? null
             : Sayac.Tur == SayacTuru.Pomodoro ? $"{(Sayac.Asama == PomodoroAsamasi.Odak ? "Odak" : "Mola")} {Sayac.Yazi}" : Sayac.Yazi);

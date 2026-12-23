@@ -133,6 +133,7 @@ public partial class AyarPenceresi : Window
         DockAlani.DockEkleri.Ac(k);
     }
 
+    private void IzgaraCiz_Click(object s, RoutedEventArgs e) => Yan.AracPenceresi.Goster(() => new Masaustu.IzgaraCizPenceresi(Model.Baglam));
     private void Studyo_Click(object s, RoutedEventArgs e) => Gorsel.TemaStudyosu.Goster(Model.Baglam);
 
     private void PanikSec_Click(object s, RoutedEventArgs e)

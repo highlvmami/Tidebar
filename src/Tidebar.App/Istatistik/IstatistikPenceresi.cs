@@ -14,14 +14,17 @@ internal sealed class IstatistikPenceresi : AracPenceresi
     private readonly Baglam _b;
     private int _sekme;
 
-    public IstatistikPenceresi(Baglam b) : base("Tidebar istatistik", 560, 680) { _b = b; Yaz(); }
+    public const int OdakSekmesi = 3;
+
+    public IstatistikPenceresi(Baglam b, int sekme = 0) : base("Tidebar istatistik", 560, 680) { (_b, _sekme) = (b, sekme); Yaz(); }
 
     private void Yaz()
     {
         Liste.Children.Clear();
         var bugun = DateOnly.FromDateTime(DateTime.Now);
         var v = _b.Sure.Veri;
-        Liste.Children.Add(Sarmal([.. ((string[])["Bugün", "Bu hafta", "Aylık karne"]).Select((a, i) => { var d = Dugme(a, () => { _sekme = i; Yaz(); }); if (i == _sekme) d.SetResourceReference(BorderBrushProperty, "Vurgu"); return d; })]));
+        Liste.Children.Add(Sarmal([.. ((string[])["Bugün", "Bu hafta", "Aylık karne", "Odak"]).Select((a, i) => { var d = Dugme(a, () => { _sekme = i; Yaz(); }); if (i == _sekme) d.SetResourceReference(BorderBrushProperty, "Vurgu"); return d; })]));
+        if (_sekme == OdakSekmesi) { Odak(bugun); return; }
         if (!_b.Bayrak("ekran-suresi")) Liste.Children.Add(Kart(Dikey(Uzun("Ekran süresi kapalı. Açarsan hangi uygulamada ne kadar kaldığın bu bilgisayarda sayılır, hiçbir yere gönderilmez.", 13), Dugme("Ekran süresini aç", () => { _b.KomutCalistir("ac:ekran-suresi"); Yaz(); }))));
         var bas = _sekme switch { 0 => bugun, 1 => bugun.AddDays(-6), _ => new DateOnly(bugun.Year, bugun.Month, 1) };
         var gunler = v.Aralik(bas, bugun).ToList();
@@ -32,7 +35,7 @@ internal sealed class IstatistikPenceresi : AracPenceresi
         {
             Liste.Children.Add(Yazi(Mesafe.Sure(toplam), 34, kalin: true));
             Liste.Children.Add(Uzun($"Odak puanı {puan}. Aynı uygulamada en az on dakika kaldığın sürenin payıdır. {gunler.Sum(g => g.Gecis)} kez uygulama değiştirdin.", soluk: true));
-            if (_sekme == 1) Hafta(bugun, v);
+            if (_sekme == 1) Hafta(bugun, [.. Enumerable.Range(0, 7).Select(i => v.Gunler.GetValueOrDefault(bugun.AddDays(i - 6))?.Toplam ?? 0)]);
         }
         var yol = gunler.Sum(g => g.FareMetre);
         if (yol > 0 && _sekme != 2) Liste.Children.Add(Kart(Satir($"Fare {Mesafe.Yaz(yol)} yol gitti", Mesafe.Anlat(yol), null)));
@@ -56,24 +59,51 @@ internal sealed class IstatistikPenceresi : AracPenceresi
         return new StackPanel { Margin = new Thickness(0, 4, 0, 6), Children = { new DockPanel { Margin = new Thickness(0, 0, 0, 4), Children = { sure, Yazi(ad) } }, r } };
     }
 
-    private void Hafta(DateOnly bugun, SureVerisi v)
+    /// <summary>Son yedi günün sütunları, saniye. Bugün sağdadır.</summary>
+    private void Hafta(DateOnly bugun, IReadOnlyList<int> saniyeler)
     {
         var g = new Grid { Height = 150, Margin = new Thickness(0, 14, 0, 8) };
-        var gunler = Enumerable.Range(0, 7).Select(i => bugun.AddDays(i - 6)).ToList();
-        var enCok = Math.Max(1, gunler.Max(d => v.Gunler.GetValueOrDefault(d)?.Toplam ?? 0));
-        foreach (var (d, i) in gunler.Select((d, i) => (d, i)))
+        var enCok = Math.Max(1, saniyeler.Max());
+        foreach (var (sn, i) in saniyeler.Select((sn, i) => (sn, i)))
         {
             g.ColumnDefinitions.Add(new());
-            var sn = v.Gunler.GetValueOrDefault(d)?.Toplam ?? 0;
             var r = new Rectangle { Width = 34, Height = Math.Max(2, 100.0 * sn / enCok), RadiusX = 5, RadiusY = 5, ToolTip = Mesafe.Sure(sn) };
             r.SetResourceReference(Shape.FillProperty, "Vurgu");
-            var (ust, alt) = (Yazi(sn < 60 ? "" : $"{sn / 3600.0:0.#} sa", 11, soluk: true), Yazi(d.ToString("ddd"), 12));
+            var (ust, alt) = (Yazi(sn < 60 ? "" : sn < 3600 ? $"{sn / 60} dk" : $"{sn / 3600.0:0.#} sa", 11, soluk: true), Yazi(bugun.AddDays(i - 6).ToString("ddd"), 12));
             ust.HorizontalAlignment = alt.HorizontalAlignment = HorizontalAlignment.Center;
             var s = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Children = { ust, r, alt } };
             Grid.SetColumn(s, i);
             g.Children.Add(s);
         }
         Liste.Children.Add(g);
+    }
+
+    private void Odak(DateOnly bugun)
+    {
+        var l = _b.Odak.Veri.Kayitlar;
+        if (!_b.Bayrak("odak-rapor")) Liste.Children.Add(Kart(Dikey(Uzun("Odak raporu kapalı. Açarsan pomodoro sürerken kullandığın uygulamalar bu bilgisayarda sayılır.", 13), Dugme("Odak raporunu aç", () => { _b.KomutCalistir("ac:odak-rapor"); Yaz(); }))));
+        if (l.Count == 0) { Liste.Children.Add(new Gorsel.Bos("\uE823", "Adadaki sayaç sekmesinden bir pomodoro başlat. Bitince raporu burada görünür.")); return; }
+        var hafta = _b.Odak.Veri.Hafta(bugun);
+        Liste.Children.Add(Yazi(Mesafe.Sure(hafta.Sum() * 60), 34, kalin: true));
+        Liste.Children.Add(Uzun("Son yedi günde odaklandığın süre.", soluk: true));
+        Hafta(bugun, [.. hafta.Select(d => d * 60)]);
+        Liste.Children.Add(Baslik("Son odaklar"));
+        foreach (var k in Enumerable.Reverse(l).Take(12))
+        {
+            var enCok = string.Join(", ", k.Uygulamalar.OrderByDescending(u => u.Value).Take(3).Select(u => $"{u.Key} {Mesafe.Sure(u.Value)}"));
+            var ek = k.Dagilan > 0 ? $" Dikkat dağıtanlarda {Mesafe.Sure(k.Dagilan)}." : "";
+            var s = Satir($"{k.Bas:d MMMM HH:mm}, {Mesafe.Sure(k.Sure)}{(k.Tamam ? "" : ", yarıda kaldı")}", null, null, null, Yazi(k.Puan.ToString(), 20, kalin: true));
+            s.ToolTip = "Puan, dikkat dağıtan uygulamalarda geçmeyen sürenin yüzdesidir";
+            Liste.Children.Add(Kart(Dikey(s, Uzun($"{enCok}. {k.Gecis} kez uygulama değiştirdin.{ek}", 12, soluk: true))));
+        }
+        var d = _b.Ayarlar.Simdiki.DikkatDagitan;
+        Liste.Children.Add(Uzun(d.Count == 0 ? "Dikkatini dağıtan uygulamayı dock'ta sağ tıklayıp \"Odakta uyar\" ile seçebilirsin." : $"Odakta uyarılan: {string.Join(", ", d.Select(x => System.IO.Path.GetFileNameWithoutExtension(x)))}", soluk: true));
+        Liste.Children.Add(Dugme("Odak kayıtlarını sil", () =>
+        {
+            if (MessageBox.Show(this, "Bütün odak kayıtları silinsin mi? Bu geri alınamaz.", "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            _b.Odak.Degistir(x => x.Kayitlar.Clear());
+            Yaz();
+        }));
     }
 
     private void Karne(DateOnly bugun, List<GunKaydi> gunler, int toplam, int puan)

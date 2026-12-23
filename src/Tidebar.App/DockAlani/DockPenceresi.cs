@@ -215,10 +215,11 @@ internal sealed class DockPenceresi : KatmanPenceresi
         _dugmeler.Add(Bul(BaslatKimligi, () => Simge(BaslatKimligi, "Başlat", null, BaslatAc)));
         Ekler(_ekler.Bas);
         var klasorler = _baglam.Ayarlar.Simdiki.DockKlasorleri;
-        var sabitSayisi = _liste.Ogeler.Count(o => o.Sabit);
+        var ogeler = _baglam.Bayrak("dock-ekran") && _baglam.Ayarlar.Simdiki.TumEkranlar ? DockListesi.EkraninOgeleri(_liste.Ogeler, Ekran.Tutamac) : _liste.Ogeler;
+        var sabitSayisi = ogeler.Count(o => o.Sabit);
         if (sabitSayisi == 0) Klasorler();
         var sayac = 0;
-        foreach (var o in _liste.Ogeler)
+        foreach (var o in ogeler)
         {
             var ayrac = DockDuzeni.Ayrac(o.Yol);
             var d = Bul(o.Yol, () => ayrac ? AyracDugmesi(o) : UygulamaDugmesi(o));
@@ -463,7 +464,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     {
         _onizlemeGecikme.Stop();
         if (_onizleme is not null && _ustundeki?.Oge?.Pencereler.Count is not > 0) OnizlemeKapat();
-        if (_baglam.Bayrak("dock-onizleme") && _ustundeki?.Oge?.Pencereler.Count > 0) _onizlemeGecikme.Start();
+        if (!_menuAcik && _baglam.Bayrak("dock-onizleme") && _ustundeki?.Oge?.Pencereler.Count > 0) _onizlemeGecikme.Start();
     }
 
     private void OnizlemeAc()
@@ -531,6 +532,8 @@ internal sealed class DockPenceresi : KatmanPenceresi
         foreach (var k in _baglam.Ayarlar.Simdiki.DockKlasorleri) DockEkleri.Ekle(klasor, k.Ad, () => _liste.KlasoreTasi(oge, k.Ad));
         DockEkleri.Ekle(klasor, "Yeni klasör", () => _liste.KlasoreTasi(oge, null));
         menu.Items.Add(klasor);
+        if (oge.Pencereler.Count > 0) _baglam.PencereMenusu?.Invoke(menu, oge.Pencereler);
+        if (_baglam.Bayrak("odak-rapor") && _baglam.Bayrak("odak-bekci")) Istatistik.OdakTakibi.Menu(_baglam, menu, oge.Yol);
         if (_baglam.Bayrak("dock-son") && SonDosyalar.Al(6, oge.Yol) is { Count: > 0 } son)
         {
             menu.Items.Add(new Separator());

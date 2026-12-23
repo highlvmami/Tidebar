@@ -18,6 +18,9 @@ public sealed partial class KisayolTusu : IDisposable
     /// <summary>Windows+Alt+tuş. Başka bir uygulama almışsa null.</summary>
     public static KisayolTusu? WinAlt(int kimlik, uint tus) => RegisterHotKey(0, kimlik, MOD_WIN | MOD_ALT | MOD_NOREPEAT, tus) ? new KisayolTusu(kimlik) : null;
 
+    /// <summary>Ctrl+Alt+Shift+tuş. Başka bir uygulama almışsa null.</summary>
+    public static KisayolTusu? CtrlAltShift(int kimlik, uint tus) => RegisterHotKey(0, kimlik, 2 | MOD_ALT | 4 | MOD_NOREPEAT, tus) ? new KisayolTusu(kimlik) : null;
+
     public void Dispose() => UnregisterHotKey(0, _kimlik);
 
     [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)]

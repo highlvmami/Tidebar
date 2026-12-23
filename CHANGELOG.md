@@ -14,6 +14,11 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Aramada komutları "sonra" ile zincirleme, kendi komutlarını ekleme ve en çok kullandığını üste getiren sıralama. Alışkanlıkların yalnızca bilgisayarında durur.
 - Başlat menüsünde liste, ızgara ve tam ekran görünüm. Kutuları sürükleyip sıralayabilir veya üst üste bırakıp gruplayabilirsin.
 - Masaüstüne serbestçe yerleştirilen kutular: saat, takvim, hava, yapılacaklar ve altı tane daha. Hepsi widget galerisinde üç boyda.
+- Kendi pencere ızgaranı çizebilirsin. Shift'e basıp pencereyi sürükleyince çizdiğin alanlara oturur.
+- Dock'ta açık uygulamaya sağ tıklayıp pencereyi hep üstte tutabilir veya saydamlaştırabilirsin.
+- Sahneler: tek tuşla uygulamaları açar, pencereleri dizer, temayı ve sesi değiştirir.
+- Odak raporu ve odak bekçisi: pomodoro bitince nerede ne kadar kaldığını gösterir, seçtiğin uygulamayı açınca ada hafifçe hatırlatır.
+- Birden çok ekranda her dock yalnızca kendi ekranındaki pencereleri gösterebilir.
 - Kanban tahtası, biçimli ve aranabilen not defteri, çizim tahtası.
 - Sol panelde GitHub katkı haritası ve son depolar, izleme ve okuma listesi.
 - Yağmur, deniz ve rüzgâr gibi sesleri karıştırıp kendi karışımını kaydetme.

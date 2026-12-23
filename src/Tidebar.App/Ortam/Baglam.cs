@@ -67,6 +67,8 @@ public sealed class Baglam : IDisposable
     /// <summary>Ekran süresi kayıtları. Yalnızca bu bilgisayarda durur.</summary>
     public Depo<SureVerisi> Sure => _sure ??= new Depo<SureVerisi>(Yollar.Varsayilan.EkranSuresi);
     private Depo<SureVerisi>? _sure;
+    public Depo<OdakVerisi> Odak => _odak ??= new Depo<OdakVerisi>(Yollar.Varsayilan.OdakKaydi);
+    private Depo<OdakVerisi>? _odak;
 
     /// <summary>Rozetler, rekorlar ve izin verilen eklentiler.</summary>
     public Depo<EglenceVerisi> EglenceDeposu => _eglence ??= new Depo<EglenceVerisi>(Yollar.Varsayilan.Eglence);
@@ -222,6 +224,20 @@ public sealed class Baglam : IDisposable
 
     /// <summary>Çalışan pomodoro veya geri sayım varken güncelleme kurulmaz.</summary>
     public bool GeriSayimVar { get; set; }
+    /// <summary>Pomodoronun odak bölümü şu an çalışıyor mu.</summary>
+    public bool OdakVar { get; private set; }
+    /// <summary>Odak başladı veya bitti. Bittiyse süre dolduğu için mi (true) yoksa durdurulduğu için mi.</summary>
+    public event Action<bool>? OdakDegisti;
+    public void OdakYaz(bool var, bool tamam = false)
+    {
+        if (OdakVar == var) return;
+        OdakVar = var;
+        OdakDegisti?.Invoke(tamam);
+    }
+
+    /// <summary>Dock menüsüne pencere seçenekleri ekler. Modül kapalıysa null.</summary>
+    public Action<System.Windows.Controls.ItemsControl, IReadOnlyList<Native.AcikPencere>>? PencereMenusu { get; set; }
+
     /// <summary>Sayacı başlatır veya duraklatır. Modül kapalıysa null.</summary>
     public Action? SayacCevir { get; set; }
 

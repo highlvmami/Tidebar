@@ -54,6 +54,7 @@ public sealed class YanVeri
     public List<Ders> Dersler { get; set; } = [];
     public List<Kural> Kurallar { get; set; } = [];
     public List<Profil> Profiller { get; set; } = [];
+    public List<Sahne> Sahneler { get; set; } = [];
     public List<PencereKaydi> Duzenler { get; set; } = [];
     public List<KodParcacigi> Parcaciklar { get; set; } = [];
     public List<Aliskanlik> Aliskanliklar { get; set; } = [];

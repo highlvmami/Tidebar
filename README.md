@@ -26,7 +26,7 @@
 - **Masaüstü ve notlar:** serbest duran kutular, kanban, not defteri, çizim tahtası
 - **Arama ve komut kutusu:** uygulama ve dosya bulur, "parlaklığı 40 yap" veya "ders modunu aç" gibi komutları anlar
 - **Kurallar ve profiller:** saate, Wi-Fi'ye, kulaklığa, uygulamaya veya pile göre komut çalıştırır
-- **Görünüm:** on bir tema, tema galerisi ve stüdyosu, kendi simgeleri, pencere ızgarası, odak modu, bekleme ekranı
+- **Görünüm:** on bir tema, tema galerisi ve stüdyosu, kendi simgeleri, kendi çizdiğin pencere ızgarası, tek tuşla sahneler, odak modu ve raporu, bekleme ekranı
 - **Eklentiler:** bir klasör ve küçük bir JSON dosyasıyla kendi komutların
 - **Modüler yapı:** her özellik ayarlardan tek tek açılıp kapatılır, kapalı olan çalışmaz
 - **Oyun güvenliği:** hile korumalı bir oyun açılınca riskli modüller kapanır; hiçbir sürece müdahale edilmez
@@ -73,6 +73,7 @@ dotnet run --project src/Tidebar.App
 | `Windows+Alt+A` | Arama ve komut kutusu |
 | `Windows+Alt+Boşluk` | Başlat menüsü |
 | `Windows+Alt+F` | Öndeki pencerenin düğmelerine harf koyar, harfi yazınca basar |
+| `Ctrl+Alt+Shift+1` ile `9` | Kaydettiğin sahneyi kurar |
 | `Windows+Alt+X` | Panik tuşu: her şeyi gizler, yeniden basınca geri getirir |
 
 Acil çıkışı arayüzden ayrı bir bekçi süreç dinler, bu yüzden arayüz donsa bile çalışır. Tidebar çökerse bekçi görev çubuğunu kendiliğinden geri getirir. Kısayolu başka bir uygulama almışsa Tidebar görev çubuğunu hiç gizlemez.
@@ -123,7 +124,7 @@ Eklentiler `%APPDATA%\Tidebar\eklentiler` içindeki klasörlerdir. Her klasörde
 
 Tidebar veri toplamaz. İnternete güncelleme denetimi, senin başlattığın Gemini işleri (çeviri sekmesi ve sohbet dahil), hava durumu, GitHub Actions takibi, sol paneldeki GitHub sekmesi ve döviz kurları için bağlanır. Döviz kurları [Frankfurter](https://frankfurter.dev/) hizmetinden gelir; döviz kutusu ekli değilse ve aramaya kur hesabı yazmadıysan istek gitmez. GitHub sekmesi yazdığın kullanıcının yalnızca herkese açık bilgilerini ister, ad yazmadan istek göndermez. "yt lofi" gibi web aramaları yalnızca Enter'a basınca tarayıcında açılır. Actions takibi, ayarlara depo adı yazmadan istek göndermez. Hava durumu şehir seçmeden istek göndermez; seçtiğin şehrin yaklaşık konumu [Open-Meteo](https://open-meteo.com/)'ya gider, IP adresini de görür. Gemini'ye yalnızca kutuya yazdığın veya komutla verdiğin metin gider; ücretsiz katmanda Google bu metni ürünlerini geliştirmek için kullanabilir. API anahtarı Windows'un DPAPI şifrelemesiyle saklanır. Güncelleme için GitHub'dan bu reponun sürüm listesini ve paketlerini ister. GitHub bu isteklerde her site gibi IP adresini görür. Otomatik güncellemeyi ayarlardan kapatabilirsin.
 
-Ekran süresi ve farenin gittiği yol kapalı gelir, kayıtları yalnızca bu bilgisayarda durur ve tek düğmeyle silinir. Pencere başlıkları, basılan tuşlar ve imlecin gittiği yerler kaydedilmez.
+Odak raporu yalnızca pomodoro sürerken, hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar ve ayarlardan kapatılabilir. Ekran süresi ve farenin gittiği yol kapalı gelir, kayıtları yalnızca bu bilgisayarda durur ve tek düğmeyle silinir. Pencere başlıkları, basılan tuşlar ve imlecin gittiği yerler kaydedilmez.
 
 Telefondan dosya alma, telefondan kumanda ve kamera aynası kapalı gelir. Telefon bağlantısı yalnızca sen başlatınca, yalnızca yerel ağda ve her seferinde değişen gizli bir adreste açılır; 15 dakika dosya gelmezse kapanır. Aktarım şifreli değildir, güvendiğin bir ağda kullan. Kamera görüntüsü kaydedilmez ve gönderilmez.
 

@@ -48,6 +48,7 @@ internal sealed class IzgaraModulu(Baglam baglam) : IModul
     {
         (string, string, Izgara.Oran)[] yerler = [("sol", "Pencereyi sol yarıya al", new(0, 0, 0.5, 1)), ("sag", "Pencereyi sağ yarıya al", new(0.5, 0, 1, 1)), ("orta", "Pencereyi ortaya al", new(0.15, 0.08, 0.85, 0.92))];
         foreach (var (k, ad, o) in yerler) yield return new("pencere-" + k, ad, "\uE78A", () => { if (Hedef() is { } p) PencereDuzeni.Yerlestir(p.Tutamac, Izgara.Cevir(o, EkranBul(p.Tutamac).CalismaAlani)); }, Aramada: true);
+        yield return new("izgara-ciz", "Kendi pencere ızgaranı çiz", "\uE80A", () => Yan.AracPenceresi.Goster(() => new IzgaraCizPenceresi(baglam)));
         yield return new("pencere-dose", "Pencereleri ızgaraya döşe", "\uF0E2", Dose);
     }
 
@@ -104,10 +105,17 @@ internal sealed class IzgaraModulu(Baglam baglam) : IModul
 
     private static SolidColorBrush Renk(byte a) { var v = Palet.Tek.Vurgu; return new(Color.FromArgb(a, v.R, v.G, v.B)); }
 
+    private IReadOnlyList<Izgara.Oran> Duzen()
+    {
+        var a = baglam.Ayarlar.Simdiki;
+        if (a.IzgaraDuzeni != Core.Ayar.Ayarlar.KendiIzgarasi) return Izgara.Duzenler[Math.Clamp(a.IzgaraDuzeni, 0, Izgara.Duzenler.Count - 1)];
+        return a.OzelIzgara.Count > 0 ? [.. a.OzelIzgara.Select(o => new Izgara.Oran(o.Sol, o.Ust, o.Sag, o.Alt))] : Izgara.Duzenler[2];
+    }
+
     private void Goster(Ekran ekran)
     {
         _ekran = ekran;
-        _alanlar = [.. Izgara.Duzenler[Math.Clamp(baglam.Ayarlar.Simdiki.IzgaraDuzeni, 0, Izgara.Duzenler.Count - 1)].Select(o => Izgara.Cevir(o, ekran.CalismaAlani))];
+        _alanlar = [.. Duzen().Select(o => Izgara.Cevir(o, ekran.CalismaAlani))];
         var tuval = new Canvas();
         _kutular = [.. _alanlar.Select(a =>
         {
@@ -161,13 +169,16 @@ internal sealed class DuzenModulu(Baglam baglam) : IModul
     private void Kaydet()
     {
         // Ad sorulurken öne gelen pencere sırayı bozmasın diye önce yerler alınır.
-        var yerler = IzgaraModulu.Pencereler(baglam).Select(p => (p, y: PencereDuzeni.Al(p.Tutamac))).Where(x => x.y is { Kucuk: false })
-            .Select(x => new PencereYeri(x.p.Yol, x.p.Baslik, x.y!.Value.Yer.Sol, x.y.Value.Yer.Ust, x.y.Value.Yer.Sag, x.y.Value.Yer.Alt, x.y.Value.Kapli)).ToList();
+        var yerler = Yerler(baglam);
         if (yerler.Count == 0) { baglam.AdadaGoster("Kaydedilecek açık pencere yok"); return; }
         if (MasaustuModulleri.Sor("Düzenin adı", $"Düzen {baglam.Yan.Veri.Duzenler.Count + 1}") is not { } ad) return;
         baglam.Yan.Degistir(v => { v.Duzenler.RemoveAll(d => d.Ad == ad); v.Duzenler.Add(new PencereKaydi(ad, yerler)); });
         baglam.AdadaGoster($"{ad} kaydedildi, {yerler.Count} pencere");
     }
+
+    /// <summary>Küçültülmemiş pencerelerin yerleri.</summary>
+    internal static List<PencereYeri> Yerler(Baglam b) => [.. IzgaraModulu.Pencereler(b).Select(p => (p, y: PencereDuzeni.Al(p.Tutamac))).Where(x => x.y is { Kucuk: false })
+        .Select(x => new PencereYeri(x.p.Yol, x.p.Baslik, x.y!.Value.Yer.Sol, x.y.Value.Yer.Ust, x.y.Value.Yer.Sag, x.y.Value.Yer.Alt, x.y.Value.Kapli))];
 
     private void Kur(PencereKaydi d)
     {

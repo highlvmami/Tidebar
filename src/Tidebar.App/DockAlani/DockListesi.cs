@@ -101,6 +101,10 @@ internal sealed class DockListesi : IDisposable
         return d;
     }
 
+    /// <summary>Yalnızca verilen ekrandaki pencereler. Sabit uygulama penceresi başka ekranda olsa da kalır.</summary>
+    public static IReadOnlyList<DockOgesi> EkraninOgeleri(IReadOnlyList<DockOgesi> l, nint ekran) =>
+        [.. l.Select(o => o.Pencereler.Count == 0 ? o : o with { Pencereler = [.. o.Pencereler.Where(p => Ekran.PencereninEkrani(p.Tutamac) == ekran)] }).Where(o => o.Sabit || o.Pencereler.Count > 0)];
+
     /// <summary>Uygulamanın pencerelerini sırayla öne getirir.</summary>
     public static void PencereGez(DockOgesi oge, int yon)
     {

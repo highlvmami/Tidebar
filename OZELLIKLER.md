@@ -353,14 +353,14 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | PL13 | GitHub katkı haritası ve son depolar | yapıldı | Oturum istemez, yalnızca herkese açık bilgiler |
 | PL14 | İzleme ve okuma listesi | yapıldı |  |
 | PL15 | Kendi ortam sesi karışımın | yapıldı | Beş ses birlikte çalar, düzeyleri ayrı |
-| PN1 | Kendi pencere ızgaranı çizme | bekliyor |  |
-| PN2 | Hep üstte tutma | bekliyor |  |
-| PN3 | Pencere saydamlığı | bekliyor |  |
-| PN4 | Odak bekçisi | bekliyor |  |
-| PN5 | Odak raporu | bekliyor |  |
-| PN6 | Tek tuşla sahne | bekliyor |  |
-| PN7 | Aramada açık pencereler | bekliyor |  |
-| PN8 | Her ekrana ayrı dock | bekliyor |  |
+| PN1 | Kendi pencere ızgaranı çizme | yapıldı | Ayarlardan veya aramadan açılır, fareyle çizilir; Shift ile sürüklerken görünür |
+| PN2 | Hep üstte tutma | yapıldı | Dock sağ tık menüsünde; kapanınca geri alınır |
+| PN3 | Pencere saydamlığı | yapıldı | Dock sağ tık menüsünde dört düzey; kapanınca geri alınır |
+| PN4 | Odak bekçisi | yapıldı | Dock menüsünde "Odakta uyar"; en sık üç dakikada bir hatırlatır |
+| PN5 | Odak raporu | yapıldı | İstatistik penceresinin Odak sekmesi; yalnızca yerel |
+| PN6 | Tek tuşla sahne | yapıldı | Ctrl+Alt+Shift+1 ile 9 arası veya arama |
+| PN7 | Aramada açık pencereler | yapıldı | Arama kutusunda |
+| PN8 | Her ekrana ayrı dock | yapıldı | Kapalı gelir. İkinci ekran olmadığı için iki ekranda denenmedi |
 | GL1 | Hafif mod düğmesi | bekliyor |  |
 | GL2 | Bellek diyeti | bekliyor |  |
 | GL3 | Sağlık sayfası | bekliyor |  |

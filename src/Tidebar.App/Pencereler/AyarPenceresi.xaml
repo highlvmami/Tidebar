@@ -309,7 +309,9 @@
                                     <ComboBoxItem Content="Üç sütun" />
                                     <ComboBoxItem Content="Dört köşe" />
                                     <ComboBoxItem Content="Geniş ve iki dar" />
+                                    <ComboBoxItem Content="Kendi ızgaran" />
                                 </ComboBox>
+                                <Button DockPanel.Dock="Right" Content="Çiz" Style="{StaticResource KucukDugme}" Margin="0,0,8,0" Click="IzgaraCiz_Click" />
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Text="Pencere ızgarası" />
                                     <TextBlock Text="Pencereyi sürüklerken Shift'e basınca görünen alanlar." Style="{StaticResource Alt}" />

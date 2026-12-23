@@ -15,7 +15,7 @@ internal sealed class SureModulu(Baglam baglam) : IModul
     private const int Aralik = 5;
     private static readonly TimeSpan Bos = TimeSpan.FromMinutes(2);
     private readonly DispatcherTimer _tik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(Aralik) };
-    private readonly Dictionary<string, string> _adlar = [];
+    private static readonly Dictionary<string, string> s_adlar = [];
     private SureSayaci? _sayac;
     private int _kaydet;
 
@@ -47,12 +47,16 @@ internal sealed class SureModulu(Baglam baglam) : IModul
     private string? Ad()
     {
         var onde = AcikPencereler.Ondeki();
-        if (IzgaraModulu.Pencereler(baglam).Find(p => p.Tutamac == onde) is not { } p) return null;
-        if (_adlar.TryGetValue(p.Yol, out var ad)) return ad;
+        return IzgaraModulu.Pencereler(baglam).Find(p => p.Tutamac == onde) is { } p ? UygulamaAdi(p) : null;
+    }
+
+    public static string UygulamaAdi(AcikPencere p)
+    {
+        if (s_adlar.TryGetValue(p.Yol, out var ad)) return ad;
         ad = Path.GetFileNameWithoutExtension(p.Yol);
         if (!File.Exists(p.Yol)) ad = p.Baslik.Split(" - ")[^1];
         else if (FileVersionInfo.GetVersionInfo(p.Yol).FileDescription is { Length: > 0 and < 60 } u) ad = u;
-        return _adlar[p.Yol] = ad;
+        return s_adlar[p.Yol] = ad;
     }
 }
 

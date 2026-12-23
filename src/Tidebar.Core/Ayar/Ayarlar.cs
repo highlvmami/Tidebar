@@ -62,8 +62,13 @@ public sealed class Ayarlar
     /// <summary>Ekranın köşelerine gidince çalışacak komutların kimliği: sol üst, sağ üst, sol alt, sağ alt.</summary>
     public List<string> Koseler { get; set; } = ["", "", "", ""];
 
-    /// <summary>Shift ile sürüklerken görünen ızgara: 0 yarı, 1 üç sütun, 2 dörtlü, 3 geniş ve dar.</summary>
+    /// <summary>Shift ile sürüklerken görünen ızgara: 0 yarı, 1 üç sütun, 2 dörtlü, 3 geniş ve dar, 4 kullanıcının çizdiği.</summary>
     public int IzgaraDuzeni { get; set; } = 2;
+    public const int KendiIzgarasi = 4;
+    public List<IzgaraAlani> OzelIzgara { get; set; } = [];
+
+    /// <summary>Odak süresinde açılınca hatırlatılacak uygulamalar, küçük harfli dosya adı veya mağaza kimliği.</summary>
+    public List<string> DikkatDagitan { get; set; } = [];
 
     /// <summary>0 temanın rengi, 1 siyah, 2 büyük beyaz.</summary>
     public int ImlecPaketi { get; set; }
