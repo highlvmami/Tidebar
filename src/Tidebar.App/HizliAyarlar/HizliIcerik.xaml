@@ -41,6 +41,8 @@
             <Button Style="{StaticResource Karo}" Margin="4,0" DataContext="{Binding Bluetooth}" Content="{Binding}" ContentTemplate="{StaticResource KaroIcerigi}"
                     Click="RadyoTikla" Visibility="{Binding Var, Converter={StaticResource Gorunur}}" AutomationProperties.Name="Bluetooth" AutomationProperties.HelpText="{Binding Ayrinti}" />
         </UniformGrid>
+        <Button Style="{StaticResource Karo}" Margin="0,0,0,12" DataContext="{Binding Hafif}" Content="{Binding}" ContentTemplate="{StaticResource KaroIcerigi}"
+                Click="HafifTikla" AutomationProperties.Name="Hafif mod" AutomationProperties.HelpText="{Binding Ayrinti}" ToolTip="Süsleri ve camı durdurur, bilgisayar yorulmaz" />
 
         <Border Background="{StaticResource Ortu1A}" CornerRadius="{DynamicResource KoseBuyuk}" Padding="10,8" Margin="0,0,0,12">
             <StackPanel>

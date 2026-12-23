@@ -45,8 +45,19 @@ internal sealed class RadyoDugmesi(RadioKind tur, string ad) : Bildiren
     }
 }
 
-internal sealed class HizliModel : Bildiren
+/// <summary>Hafif mod düğmesi.</summary>
+internal sealed class HafifDugmesi(Ortam.Baglam b) : Bildiren
 {
+    public string Ad => "Hafif mod";
+    public bool Acik => Core.HafifMod.Acik(b.Ayarlar.Simdiki);
+    public string Ayrinti => Acik ? "Açık, süsler durdu" : "Kapalı";
+    public void Cevir() { b.HafifModCevir(); Bildir(""); }
+    public void Yenile() => Bildir("");
+}
+
+internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
+{
+    public HafifDugmesi Hafif { get; } = new(b);
     private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
     private bool _yenileniyor;
 
@@ -105,6 +116,7 @@ internal sealed class HizliModel : Bildiren
                 _parlaklik = p ?? 0;
             }
             PilOku();
+            Hafif.Yenile();
             Bildir("");
             await RadyolariOku();
         }

@@ -83,6 +83,7 @@
             </Grid>
             <StackPanel DockPanel.Dock="Bottom">
                 <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" Margin="4,0,0,8" MouseLeftButtonDown="Surum_Tiklandi" />
+                <Button Content="Sağlık sayfası" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,8" Click="Saglik_Click" />
                 <Button Content="Tidebar'ı kapat" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Click="Kapat_Click" />
             </StackPanel>
             <ListBox x:Name="Bolumler" Background="Transparent" BorderThickness="0" Foreground="{StaticResource Metin}" ItemContainerStyle="{StaticResource BolumDugmesi}" SelectionChanged="BolumSecildi"

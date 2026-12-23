@@ -65,6 +65,8 @@ public sealed class Ayarlar
     /// <summary>Shift ile sürüklerken görünen ızgara: 0 yarı, 1 üç sütun, 2 dörtlü, 3 geniş ve dar, 4 kullanıcının çizdiği.</summary>
     public int IzgaraDuzeni { get; set; } = 2;
     public const int KendiIzgarasi = 4;
+    /// <summary>Hafif mod açıkken onun değiştirdiği modüller; kapalıyken null.</summary>
+    public List<string>? HafifModKaydi { get; set; }
     public List<IzgaraAlani> OzelIzgara { get; set; } = [];
 
     /// <summary>Odak süresinde açılınca hatırlatılacak uygulamalar, küçük harfli dosya adı veya mağaza kimliği.</summary>

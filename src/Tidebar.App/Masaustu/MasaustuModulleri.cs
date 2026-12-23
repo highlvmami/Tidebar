@@ -53,6 +53,7 @@ internal static class MasaustuModulleri
             Bayrak("ses-yon", "Sesin yönü", "Soldaki düğmenin sesi soldan, sağdakininki sağdan gelir.", true),
             Bayrak("ses-gece", "Gece sesleri kıs", "Gece saatlerinde Tidebar'ın sesleri kısılır.", true),
             new("ses-acilis", "Açılış ve kapanış melodisi", "Tidebar açılırken ve kapanırken kısa bir melodi çalar.", false, ModulEtiketi.Yok, () => new MelodiModulu(b)),
+            new("bellek-diyeti", "Bellek diyeti", "Panelleri işlemciyle çizer ve boşta belleği geri verir. Büyük ekranda animasyon takılırsa kapat.", true, ModulEtiketi.Yok, () => new Moduller.BellekDiyeti()),
             Bayrak("dusuk-kaynak", "Düşük kaynak modu", "Cam kapanır, animasyonlar saniyede 30 kareye iner.", false),
             new("oyun-modu", "Oyunda düşük kaynak", "Tam ekran bir uygulama açıkken düşük kaynak modu kendiliğinden açılır.", true, ModulEtiketi.Yok, () => new OyunModuModulu(b)),
         ];
@@ -121,6 +122,6 @@ internal sealed class OyunModuModulu(Baglam baglam) : IModul
     {
         var tam = baglam.Izleyici.TamEkran != 0 || baglam.Izleyici.OyunVar;
         if (tam && !baglam.Bayrak("dusuk-kaynak")) { _benActim = true; baglam.BayrakYaz("dusuk-kaynak", true); }
-        else if (!tam && _benActim) { _benActim = false; baglam.BayrakYaz("dusuk-kaynak", false); }
+        else if (!tam && _benActim) { _benActim = false; baglam.BayrakYaz("dusuk-kaynak", baglam.ModulAcik("dusuk-kaynak")); }
     }
 }

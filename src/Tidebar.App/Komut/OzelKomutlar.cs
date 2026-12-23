@@ -29,6 +29,8 @@ internal static class OzelKomutlar
     {
         yield return new("kurallar", "Kurallar ve profiller", "\uE945", () => AracPenceresi.Goster(() => new KuralPenceresi(b)));
         yield return new("indirilenler", "İndirilenleri düzenle", "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
+        yield return new("saglik", "Tidebar sağlık sayfası", "\uE95E", () => AracPenceresi.Goster(() => new Pencereler.SaglikPenceresi(b)));
+        yield return new("hafif-mod", Core.HafifMod.Acik(b.Ayarlar.Simdiki) ? "Hafif moddan çık" : "Hafif moda geç", "\uE945", b.HafifModCevir);
         yield return new("istatistik", "Ekran süresi ve karne", "\uE9D2", () => AracPenceresi.Goster(() => new IstatistikPenceresi(b)));
         yield return new("baglantilar", "İnternete bağlı uygulamalar", "\uE774", () => AracPenceresi.Goster(() => new AgPenceresi(false)));
         yield return new("sunucular", "Çalışan sunucular ve kapılar", "\uE968", () => AracPenceresi.Goster(() => new SunucuPenceresi()));

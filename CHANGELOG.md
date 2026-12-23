@@ -18,6 +18,9 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Dock'ta açık uygulamaya sağ tıklayıp pencereyi hep üstte tutabilir veya saydamlaştırabilirsin.
 - Sahneler: tek tuşla uygulamaları açar, pencereleri dizer, temayı ve sesi değiştirir.
 - Odak raporu ve odak bekçisi: pomodoro bitince nerede ne kadar kaldığını gösterir, seçtiğin uygulamayı açınca ada hafifçe hatırlatır.
+- Hafif mod: hızlı ayarlardaki tek düğme süsleri ve camı durdurur, kapatınca eski seçimlerin geri gelir.
+- Bellek diyeti: paneller açıldıktan sonra kullanılan bellek ölçümde yarıdan aza indi. Büyük ekranda animasyon takılırsa ayarlardan kapatılabilir.
+- Sağlık sayfası: hangi modülün arayüzü ne kadar meşgul ettiğini, sorunları ve son kayıtları gösterir. "Onar" düğmesi modülleri yeniden başlatır.
 - Birden çok ekranda her dock yalnızca kendi ekranındaki pencereleri gösterebilir.
 - Kanban tahtası, biçimli ve aranabilen not defteri, çizim tahtası.
 - Sol panelde GitHub katkı haritası ve son depolar, izleme ve okuma listesi.

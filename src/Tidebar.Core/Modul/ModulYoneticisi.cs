@@ -81,6 +81,20 @@ public sealed class ModulYoneticisi : IDisposable
         _ayarlar.Degistir(a => a.Moduller[t.Kimlik] = acik);
     }
 
+    /// <summary>Hata ve uyku kayıtlarını siler, modülleri yeniden başlatır.</summary>
+    /// <param name="kimlik">null: hepsi.</param>
+    public void Onar(string? kimlik = null)
+    {
+        foreach (var k in Tanimlar.Select(t => t.Kimlik).Where(k => kimlik is null || k == kimlik))
+        {
+            _hatalar.Remove(k);
+            _cokmeler.Remove(k);
+            _uyuyan.Remove(k);
+            Durdur(k);
+        }
+        Uygula();
+    }
+
     public string? Hata(ModulTanimi t) => _hatalar.GetValueOrDefault(t.Kimlik);
 
     public ModulDurumu Durum(ModulTanimi t) =>

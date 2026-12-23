@@ -361,9 +361,9 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | PN6 | Tek tuşla sahne | yapıldı | Ctrl+Alt+Shift+1 ile 9 arası veya arama |
 | PN7 | Aramada açık pencereler | yapıldı | Arama kutusunda |
 | PN8 | Her ekrana ayrı dock | yapıldı | Kapalı gelir. İkinci ekran olmadığı için iki ekranda denenmedi |
-| GL1 | Hafif mod düğmesi | bekliyor |  |
-| GL2 | Bellek diyeti | bekliyor |  |
-| GL3 | Sağlık sayfası | bekliyor |  |
+| GL1 | Hafif mod düğmesi | yapıldı | Hızlı ayarlarda ve aramada; kapatınca önceki seçimler geri gelir |
+| GL2 | Bellek diyeti | yapıldı | Paneller açıldıktan sonra 194 MB yerine 85 MB ölçüldü, ayarlardan kapatılabilir |
+| GL3 | Sağlık sayfası | yapıldı | Ayarlardan veya aramadan "sağlık" ile açılır |
 | GL8 | İngilizce arayüz | bekliyor |  |
 | GL9 | Tanıtım sayfası | bekliyor |  |
 | GL12 | winget ile kurulum | bekliyor |  |

@@ -8,17 +8,20 @@ namespace Tidebar.App.HizliAyarlar;
 
 internal sealed partial class HizliIcerik : UserControl
 {
-    private readonly HizliModel _model = new();
+    private readonly HizliModel _model;
     private readonly Action _kapan;
 
-    public HizliIcerik(Action kapan)
+    public HizliIcerik(Ortam.Baglam b, Action kapan)
     {
+        _model = new(b);
         InitializeComponent();
         _kapan = kapan;
         DataContext = _model;
     }
 
     public Task Yenile() => _model.Yenile(SesKaydirici.IsMouseCaptureWithin || ParlaklikKaydirici.IsMouseCaptureWithin);
+
+    private void HafifTikla(object s, RoutedEventArgs e) => _model.Hafif.Cevir();
 
     private void SessizTikla(object s, RoutedEventArgs e) => _model.SessizCevir();
 

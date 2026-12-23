@@ -12,7 +12,7 @@ namespace Tidebar.App.HizliAyarlar;
 /// <summary>Sağ altta açılan hızlı ayarlar. Her açılışta oluşturulur, odağı kaybedince kapanır.</summary>
 internal sealed class HizliPencere : KatmanPenceresi
 {
-    private const double Genislik = 380, EnBoy = 420, DockPayi = 88, KenarPayi = 12, KoseCapi = 22, IlkBoy = 80;
+    private const double Genislik = 380, EnBoy = 500, DockPayi = 88, KenarPayi = 12, KoseCapi = 22, IlkBoy = 80;
 
     private readonly HizliIcerik _icerik;
     private readonly Yay _acilma = new(IlkBoy, sertlik: 380, sonum: 36);
@@ -23,7 +23,7 @@ internal sealed class HizliPencere : KatmanPenceresi
     {
         Title = "Tidebar hızlı ayarlar";
         AutomationProperties.SetName(this, "Hızlı ayarlar paneli");
-        _icerik = new HizliIcerik(Kapan) { Width = Genislik - 2 };
+        _icerik = new HizliIcerik(baglam, Kapan) { Width = Genislik - 2 };
         // Yükseklik içeriğe göre: pil, parlaklık veya Bluetooth olmayan bilgisayarda panel kısalır.
         _icerik.SizeChanged += (_, e) => BoyAyarla(e.NewSize.Height);
         // Tuval içeriği sınırsız ölçer; yoksa içerik açılıştaki küçük boya sıkışıp öyle kalır.

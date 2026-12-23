@@ -224,6 +224,16 @@ public sealed class Baglam : IDisposable
 
     /// <summary>Çalışan pomodoro veya geri sayım varken güncelleme kurulmaz.</summary>
     public bool GeriSayimVar { get; set; }
+    public Core.Modul.ModulOlcer? Olcer { get; set; }
+    public bool BekciVar => Bekci.KisayolVar;
+    public bool ModulAcik(string kimlik) => Moduller is { } m && m.Tanimlar.FirstOrDefault(t => t.Kimlik == kimlik) is { } t && m.AcikMi(t);
+
+    public void HafifModCevir()
+    {
+        Ayarlar.Degistir(a => { if (HafifMod.Acik(a)) HafifMod.Kapat(a); else HafifMod.Ac(a, ModulAcik); });
+        AdadaGoster(HafifMod.Acik(Ayarlar.Simdiki) ? "Hafif mod açık, süsler durdu" : "Hafif mod kapandı, süsler geri geldi");
+    }
+
     /// <summary>Pomodoronun odak bölümü şu an çalışıyor mu.</summary>
     public bool OdakVar { get; private set; }
     /// <summary>Odak başladı veya bitti. Bittiyse süre dolduğu için mi (true) yoksa durdurulduğu için mi.</summary>
