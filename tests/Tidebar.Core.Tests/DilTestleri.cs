@@ -7,7 +7,7 @@ namespace Tidebar.Core.Tests;
 public sealed partial class DilTestleri
 {
     [GeneratedRegex(@"\{\d+[^}]*\}")] private static partial Regex Yer();
-    // Kaynakta çevrilen metinler: Dil.C("...") ve Dil.B($"...").
+    [GeneratedRegex(@"Dil\.C\(""((?:[^""\\]|\\.)*)""")] private static partial Regex Kod();
     [GeneratedRegex(@"\{g:Dil '((?:[^'\\]|\\.)*)'")] private static partial Regex Xaml();
 
     [Fact]
@@ -23,16 +23,16 @@ public sealed partial class DilTestleri
     }
 
     [Fact]
-    public void Xaml_metinlerinin_hepsi_sozlukte()
+    public void Koddaki_metinlerin_hepsi_sozlukte()
     {
         var s = Dil.Sozluk();
         var kok = new DirectoryInfo(AppContext.BaseDirectory);
         while (kok is not null && !File.Exists(Path.Combine(kok.FullName, "Tidebar.slnx"))) kok = kok.Parent;
-        var eksik = Directory.EnumerateFiles(Path.Combine(kok!.FullName, "src", "Tidebar.App"), "*.xaml", SearchOption.AllDirectories)
-            .Where(d => !d.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
-            .SelectMany(d => Xaml().Matches(File.ReadAllText(d)).Select(m => System.Net.WebUtility.HtmlDecode(m.Groups[1].Value).Replace("\\'", "'")))
-            .Where(m => !s.ContainsKey(m)).Distinct();
-        Assert.Empty(eksik);
+        IEnumerable<string> Dosyalar(string tur) => Directory.EnumerateFiles(Path.Combine(kok!.FullName, "src"), tur, SearchOption.AllDirectories)
+            .Where(d => !d.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"));
+        var xaml = Dosyalar("*.xaml").SelectMany(d => Xaml().Matches(File.ReadAllText(d)).Select(m => System.Net.WebUtility.HtmlDecode(m.Groups[1].Value).Replace("\\'", "'")));
+        var kod = Dosyalar("*.cs").SelectMany(d => Kod().Matches(File.ReadAllText(d)).Select(m => Regex.Unescape(m.Groups[1].Value)));
+        Assert.Empty(xaml.Concat(kod).Where(m => !s.ContainsKey(m)).Distinct());
     }
 
     [Fact]
