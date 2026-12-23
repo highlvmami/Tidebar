@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="ldeniz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E4A6B"/><stop offset="1" stop-color="#062338"/></linearGradient>
+    <linearGradient id="lsu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0EA5C6"/></linearGradient>
+    <clipPath id="lk"><rect width="256" height="256" rx="60"/></clipPath>
+  </defs>
+  <g clip-path="url(#lk)">
+    <rect width="256" height="256" fill="url(#ldeniz)"/>
+    <rect x="70" y="42" width="116" height="38" rx="19" fill="#FDF3DC"/>
+    <path d="M0 150 C42 112 86 112 128 142 S214 176 256 136 V256 H0 Z" fill="url(#lsu)" opacity=".45"/>
+    <path d="M0 186 C42 150 86 150 128 178 S214 210 256 172 V256 H0 Z" fill="url(#lsu)"/>
+  </g>
+</svg>

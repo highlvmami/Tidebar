@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidebar: Windows için dinamik ada, dock ve yan paneller</title>
+<meta name="description" content="Windows'un üstünde çalışan açık kaynak masaüstü katmanı: dinamik ada, dalga gibi büyüyen dock ve açılır yan paneller.">
+<meta property="og:title" content="Tidebar">
+<meta property="og:description" content="Masaüstün gelgit gibi açılıp kapansın.">
+<meta property="og:image" content="ekran/masaustu.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--gece:#061522;--derin:#0a1f2e;--kart:#112b3d;--kenar:#2c5067;--yazi:#eaf6f5;--soluk:#a9c6cf;--kopuk:#5eead4;--kum:#fbbf77;--mercan:#f98b7b;--cam:rgba(8,28,42,.78);--yay:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--derin);color:var(--yazi);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;padding-bottom:110px}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--kopuk)}
+:focus-visible{outline:3px solid var(--kum);outline-offset:3px;border-radius:10px}
+.en{display:none}html[lang=en] .en{display:revert}html[lang=en] .tr{display:none}
+.sar{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Ada: sayfanın menüsü */
+.ada{position:fixed;top:10px;left:50%;translate:-50% 0;z-index:9;display:flex;align-items:center;gap:4px;background:#04101a;border-radius:26px;padding:5px;box-shadow:0 8px 30px #0006}
+.ada b{padding:0 12px 0 14px;font-variant-numeric:tabular-nums;font-size:15px}
+.ada button,.ada a{font-family:inherit;font-size:14px;font-weight:600;line-height:1;color:var(--soluk);background:none;border:0;border-radius:20px;padding:13px 14px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ada button:hover,.ada a:hover{color:var(--yazi);background:#ffffff14}
+.ada .git{background:var(--kopuk);color:#04222a}.ada .git:hover{background:#8ff3e3;color:#04222a}
+
+/* Su üstü */
+.ust{position:relative;background:linear-gradient(120deg,#0e7490 0%,#14b8a6 42%,#7cc7a0 66%,#fbbf77 100%);padding:clamp(120px,17vh,190px) 0 220px;overflow:hidden}
+.ust h1{font-size:clamp(44px,8.2vw,116px);font-weight:700;letter-spacing:-.045em;color:#04202b;max-width:15ch}
+.ust p{font-size:clamp(18px,1.7vw,22px);max-width:34em;color:#052a35;margin:22px 0 30px}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dugme{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:16px;font-weight:650;text-decoration:none;background:#04202b;color:#eafffb;transition:transform .35s var(--yay)}
+.dugme:hover{transform:translateY(-3px)}.dugme:active{transform:scale(.97)}
+.dugme.ikinci{background:#ffffff52;color:#04202b}
+.ust .not{font-size:15px;margin:16px 0 0}
+.dalga{position:absolute;inset:auto 0 -1px;height:180px;width:100%}
+.dalga path{transform-box:fill-box}
+.d1{animation:gel 11s ease-in-out infinite alternate}.d2{animation:gel 7s ease-in-out infinite alternate-reverse}
+@keyframes gel{from{transform:translate(-3%,10px)}to{transform:translate(3%,-12px)}}
+
+section{padding:clamp(56px,9vw,112px) 0}
+h2{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.03em;font-weight:680;max-width:17ch}
+.giris{color:var(--soluk);max-width:40em;margin:18px 0 0}
+.ekran{display:block;width:100%;height:auto;border-radius:22px;margin-top:36px;border:1px solid var(--kenar);background:var(--gece)}
+
+.parcalar{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px}
+.parca{grid-column:span 2;background:var(--kart);border-radius:24px;padding:26px}
+.parca.gen{grid-column:span 4}
+.parca.yari{grid-column:span 3}
+.parca h3{font-size:23px;letter-spacing:-.015em;margin-bottom:8px}
+.parca p{margin:0;color:var(--soluk)}
+.parca.isik{background:linear-gradient(130deg,#0e7490,#14b8a6);}.parca.isik p{color:#e2fffa}
+.parca kbd{font-family:inherit;font-size:14px;font-weight:600;line-height:1;color:var(--yazi);background:var(--gece);border-radius:8px;padding:6px 9px;white-space:nowrap}
+
+.dip{background:var(--gece)}
+.soz{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px 40px;margin:40px 0 0;padding:0;list-style:none}
+.soz strong{display:block;font-size:19px;margin-bottom:4px}
+.soz span{color:var(--soluk)}
+pre{background:#030d16;border-radius:18px;padding:22px;overflow-x:auto;font:15px/1.7 "Cascadia Code",Consolas,monospace;margin:28px 0 0}
+footer{color:var(--soluk);padding:36px 0 20px;background:var(--gece)}
+
+/* Dock: bölümler arası geçiş */
+.dock{position:fixed;bottom:14px;left:50%;translate:-50% 0;z-index:9;display:flex;align-items:flex-end;gap:10px;height:66px;padding:9px 12px;background:var(--cam);border:1px solid #ffffff24;border-radius:22px}
+.dock a{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:#04202b;transform-origin:50% 100%;transition:transform .16s ease-out;text-decoration:none}
+.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock span{position:absolute;bottom:calc(100% + 10px);background:#04101a;color:var(--yazi);font-size:13px;line-height:1;padding:8px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dock a:hover span,.dock a:focus-visible span{opacity:1}
+.dock a.burada::after{content:"";position:absolute;bottom:-7px;width:5px;height:5px;border-radius:50%;background:var(--kopuk)}
+
+@media (max-width:820px){.parca,.parca.gen,.parca.yari{grid-column:1/-1}.ada .gizle{display:none}.ust{padding-bottom:170px}.dalga{height:120px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="ada" aria-label="Tidebar">
+  <b id="saat">00:00</b>
+  <a class="gizle" href="https://github.com/highlvmami/Tidebar">GitHub</a>
+  <button id="dil" type="button">English</button>
+  <a class="git" href="#indir"><span class="tr">Edin</span><span class="en">Get it</span></a>
+</nav>
+
+<header class="ust" id="bas">
+  <div class="sar">
+    <h1><span class="tr">Masaüstün gelgit gibi açılıp kapansın.</span><span class="en">A desktop that flows like the tide.</span></h1>
+    <p><span class="tr">Tidebar Windows'un üstüne bir dinamik ada, dalga gibi büyüyen bir dock ve kenardan açılan paneller koyar. Açık kaynak ve ücretsiz.</span><span class="en">Tidebar adds a dynamic island, a dock that swells like a wave and panels that slide in from the edges, right on top of Windows. Free and open source.</span></p>
+    <div class="dugmeler">
+      <a class="dugme" data-indir href="#indir"><span class="tr">Nasıl edinirim</span><span class="en">How to get it</span></a>
+      <a class="dugme ikinci" href="#izle"><span class="tr">Çalışırken izle</span><span class="en">See it running</span></a>
+    </div>
+    <p class="not">Windows 10 22H2, Windows 11</p>
+  </div>
+  <svg class="dalga" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path class="d1" d="M-80 90C120 20 320 20 560 80s460 80 700 10 300-40 340-20v160H-80z" fill="#0e4a6b" opacity=".55"/>
+    <path class="d2" d="M-80 120C160 60 380 70 620 116s480 40 700-4 240-20 280-10v130H-80z" fill="#0a1f2e"/>
+  </svg>
+</header>
+
+<main>
+<section id="izle"><div class="sar">
+  <h2><span class="tr">Yukarıda ada, aşağıda dock.</span><span class="en">Island above, dock below.</span></h2>
+  <p class="giris"><span class="tr">Görüntü uygulamanın kendisinden, bir deneme masaüstünde çekildi.</span><span class="en">Taken from the app itself on a demo desktop.</span></p>
+  <img class="ekran" src="ekran/masaustu.png" width="1920" height="1080" alt="Tidebar: üstte dinamik ada, altta dock">
+</div></section>
+
+<section id="neler"><div class="sar">
+  <h2><span class="tr">İhtiyacın olan şey bir imleç hareketi uzakta.</span><span class="en">What you need is one pointer move away.</span></h2>
+  <div class="parcalar">
+    <article class="parca gen isik"><h3><span class="tr">Dinamik ada</span><span class="en">Dynamic island</span></h3><p><span class="tr">Kapalıyken saati gösterir, üstüne gelince açılır. Müzik, hava, sayaçlar, takvim, pano geçmişi, dosya rafı ve sıradaki dersin aynı yerde.</span><span class="en">Shows the time when closed and opens when you hover. Music, weather, timers, calendar, clipboard history, a file shelf and your next class live in one place.</span></p></article>
+    <article class="parca"><h3>Dock</h3><p><span class="tr">Altta, solda veya sağda durur. İkonları üst üste bırakınca klasör olur.</span><span class="en">Sits at the bottom, left or right. Drop one icon on another to make a folder.</span></p></article>
+    <article class="parca"><h3><span class="tr">Yan paneller</span><span class="en">Side panels</span></h3><p><span class="tr">Solda uygulamalar, dosyalar ve ders programı. Sağda notlar, alışkanlıklar ve ortam sesleri.</span><span class="en">Apps, files and your timetable on the left. Notes, habits and ambient sounds on the right.</span></p></article>
+    <article class="parca gen"><h3><span class="tr">Arama ve komutlar</span><span class="en">Search and commands</span></h3><p><kbd>Windows+Alt+A</kbd> <span class="tr">uygulama ve dosya bulur, "parlaklığı 40 yap" yazınca yapar, "100 usd" yazınca çevirir.</span><span class="en">finds apps and files, sets the light when you type "brightness 40" and converts "100 usd".</span></p></article>
+    <article class="parca yari"><h3><span class="tr">Pencereler ve odak</span><span class="en">Windows and focus</span></h3><p><span class="tr">Kendi pencere ızgaranı çiz, masanı sahne olarak kaydet, tek tuşla geri kur. Pomodoro bitince nerede ne kadar kaldığını gör.</span><span class="en">Draw your own window grid, save your desk as a scene and bring it back with one key. See where your time went after a pomodoro.</span></p></article>
+    <article class="parca yari"><h3><span class="tr">On bir tema ve bir stüdyo</span><span class="en">Eleven themes and a studio</span></h3><p><span class="tr">Renkleri, camı ve köşeleri canlı değiştir veya bütün temayı duvar kâğıdından üret.</span><span class="en">Change colours, glass and corners live, or build the whole theme from your wallpaper.</span></p></article>
+  </div>
+  <img class="ekran" src="ekran/ada.png" width="1800" height="290" loading="lazy" alt="Dinamik ada: yan yana iki iş, müzik ve sistem sekmesi">
+</div></section>
+
+<section class="dip" id="guven"><div class="sar">
+  <h2><span class="tr">Windows'un yerine geçmez, üstünde durur.</span><span class="en">It sits on top of Windows, not in its place.</span></h2>
+  <ul class="soz">
+    <li><strong><span class="tr">Her zaman bir çıkış var</span><span class="en">There is always a way out</span></strong><span class="tr">Ctrl+Alt+Shift+Q Tidebar'ı kapatır ve görev çubuğunu geri getirir. Uygulama çökerse ayrı bir bekçi aynı işi yapar.</span><span class="en">Ctrl+Alt+Shift+Q closes Tidebar and brings the taskbar back. If the app crashes, a separate watchdog does the same.</span></li>
+    <li><strong><span class="tr">Oyunlara karışmaz</span><span class="en">Stays out of games</span></strong><span class="tr">Hile korumalı bir oyun açılınca klavye, fare ve ekranla ilgili modüller kapanır.</span><span class="en">Modules that touch the keyboard, mouse or screen turn off when a game with anti-cheat opens.</span></li>
+    <li><strong><span class="tr">Verilerin sende kalır</span><span class="en">Your data stays with you</span></strong><span class="tr">İstatistikler ve notlar yalnızca bilgisayarında durur. Kamera, mikrofon ve ekran kaydı kapalı gelir.</span><span class="en">Statistics and notes stay on your computer. Camera, microphone and screen recording are off by default.</span></li>
+    <li><strong><span class="tr">İstemediğin çalışmaz</span><span class="en">What you skip does not run</span></strong><span class="tr">Her özellik ayrı kapatılır. Hafif mod süsleri tek düğmeyle durdurur.</span><span class="en">Every feature can be turned off. Lite mode pauses the effects with one button.</span></li>
+  </ul>
+</div></section>
+
+<section class="dip" id="indir"><div class="sar">
+  <h2><span class="tr">Tidebar'ı edin</span><span class="en">Get Tidebar</span></h2>
+  <p class="giris" id="yok"><span class="tr">İlk kurulum dosyası henüz yayımlanmadı. Şimdilik .NET 10 SDK ile kaynaktan çalıştırabilirsin:</span><span class="en">The first installer is not published yet. For now you can run it from source with the .NET 10 SDK:</span></p>
+  <pre id="kod"><code>git clone https://github.com/highlvmami/Tidebar
+cd Tidebar
+dotnet run --project src/Tidebar.App</code></pre>
+  <p class="giris" id="var" hidden><span class="tr">Kurulum yönetici izni istemez. Dosya henüz imzalı olmadığı için Windows bir uyarı gösterebilir.</span><span class="en">Setup does not need administrator rights. Windows may show a warning because the file is not signed yet.</span></p>
+  <p style="margin-top:28px" class="dugmeler"><a class="dugme" id="son" style="background:var(--kopuk);color:#04222a" href="https://github.com/highlvmami/Tidebar"><span class="tr">GitHub'da aç</span><span class="en">Open on GitHub</span></a></p>
+</div></section>
+</main>
+
+<footer><div class="sar">Tidebar, <span class="tr">MIT lisanslı</span><span class="en">MIT licensed</span>. <a href="https://github.com/highlvmami/Tidebar/blob/main/CHANGELOG.md"><span class="tr">Değişiklikler</span><span class="en">Changes</span></a></div></footer>
+
+<nav class="dock" id="dock">
+  <a href="#bas" style="background:#0ea5c6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span class="tr">Başa dön</span><span class="en">Top</span></a>
+  <a href="#izle" style="background:#5eead4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span class="tr">Görünüm</span><span class="en">Look</span></a>
+  <a href="#neler" style="background:#fbbf77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="tr">Neler var</span><span class="en">Features</span></a>
+  <a href="#guven" style="background:#fdf3dc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="tr">Güvenlik</span><span class="en">Safety</span></a>
+  <a href="#indir" style="background:#f98b7b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="tr">Edin</span><span class="en">Get it</span></a>
+</nav>
+
+<script>
+const kok = document.documentElement, dil = document.getElementById("dil"), dock = document.getElementById("dock");
+function dilYaz(d) { kok.lang = d; dil.textContent = d === "tr" ? "English" : "Türkçe"; }
+let kayitli = null; try { kayitli = localStorage.getItem("dil"); } catch {}
+dilYaz(kayitli ?? (navigator.language.startsWith("tr") ? "tr" : "en"));
+dil.onclick = () => { dilYaz(kok.lang === "tr" ? "en" : "tr"); try { localStorage.setItem("dil", kok.lang); } catch {} };
+
+const saat = () => document.getElementById("saat").textContent = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+saat(); setInterval(saat, 5000);
+
+// Dock, uygulamadaki gibi imlece yakın ikonları büyütür.
+const ikonlar = [...dock.querySelectorAll("a")];
+if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
+  dock.onpointermove = e => ikonlar.forEach(a => {
+    const k = Math.max(0, 1 - Math.abs(e.clientX - (dock.offsetLeft - dock.offsetWidth / 2 + a.offsetLeft + a.offsetWidth / 2)) / 130);
+    a.style.transform = `scale(${1 + .42 * k * k * (3 - 2 * k)})`;
+  });
+  dock.onpointerleave = () => ikonlar.forEach(a => a.style.transform = "");
+}
+const goz = new IntersectionObserver(l => l.forEach(g => { if (g.isIntersecting) ikonlar.forEach(a => a.classList.toggle("burada", a.hash === "#" + g.target.id)); }), { rootMargin: "-45% 0px -50%" });
+document.querySelectorAll("header[id],section[id]").forEach(b => goz.observe(b));
+
+// Yayımlanmış bir sürüm varsa düğmeler doğrudan kurulum dosyasını indirir.
+fetch("https://api.github.com/repos/highlvmami/Tidebar/releases/latest").then(r => r.ok ? r.json() : null).then(s => {
+  const kur = s?.assets.find(a => a.name.endsWith("Setup.exe"));
+  if (!kur) return;
+  for (const d of [document.getElementById("son"), document.querySelector("[data-indir]")]) {
+    d.href = kur.browser_download_url;
+    d.innerHTML = '<span class="tr">Windows için indir</span><span class="en">Download for Windows</span>';
+  }
+  document.getElementById("yok").hidden = document.getElementById("kod").hidden = true;
+  document.getElementById("var").hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

@@ -365,5 +365,5 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | GL2 | Bellek diyeti | yapıldı | Paneller açıldıktan sonra 194 MB yerine 85 MB ölçüldü, ayarlardan kapatılabilir |
 | GL3 | Sağlık sayfası | yapıldı | Ayarlardan veya aramadan "sağlık" ile açılır |
 | GL8 | İngilizce arayüz | yapıldı | Sürüm notları, komut satırı aracı, günlük kayıtları ve emoji adları Türkçe kalır |
-| GL9 | Tanıtım sayfası | bekliyor |  |
+| GL9 | Tanıtım sayfası | bekliyor | Sayfa `docs/index.html` içinde hazır. Tanıtım videosu ve sayfanın yayına açılması kaldı |
 | GL12 | winget ile kurulum | bekliyor | Paket tanımını üreten `araclar/winget.ps1` hazır. İlk sürüm yayımlanınca winget deposuna gönderilecek |
