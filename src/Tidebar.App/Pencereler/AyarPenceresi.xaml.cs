@@ -126,6 +126,13 @@ public partial class AyarPenceresi : Window
             MessageBox.Show(this, "Bu kayıt okunamadı, ayarların değişmedi.", "Tidebar", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
+    private void Sozler_Click(object s, RoutedEventArgs e)
+    {
+        var k = Tidebar.Core.Yollar.Varsayilan.SarkiSozleri;
+        System.IO.Directory.CreateDirectory(k);
+        DockAlani.DockEkleri.Ac(k);
+    }
+
     private void Studyo_Click(object s, RoutedEventArgs e) => Gorsel.TemaStudyosu.Goster(Model.Baglam);
 
     private void PanikSec_Click(object s, RoutedEventArgs e)

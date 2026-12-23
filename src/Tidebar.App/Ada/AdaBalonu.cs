@@ -13,7 +13,7 @@ namespace Tidebar.App.Ada;
 /// <summary>Aynı anda iki iş varsa adanın yanında kopup duran ikinci küçük hap. Ada büyüyünce geri çekilir.</summary>
 internal sealed class AdaBalonu : KatmanPenceresi
 {
-    private const double UstBosluk = 8, Yukseklik = 34, EnGenis = 190, AdaYarisi = 66, Ara = 8, Pay = 6;
+    private const double UstBosluk = 8, Yukseklik = 34, EnGenis = 190, Ara = 8, Pay = 6;
     private readonly Baglam _baglam;
     private readonly TextBlock _yazi = new() { Boy = 13, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly Yay _acik = new(0, sertlik: 240, sonum: 22, esik: 0.002);
@@ -34,6 +34,7 @@ internal sealed class AdaBalonu : KatmanPenceresi
         Govde.MouseLeftButtonUp += (_, _) => _eylem?.Invoke();
         baglam.HapDegisti += Yenile;
         baglam.Ayarlar.Degisti += Tasi;
+        baglam.HapEniDegisti += Tasi;
         Yerles();
         Yenile();
     }
@@ -44,7 +45,7 @@ internal sealed class AdaBalonu : KatmanPenceresi
         {
             var o = Ekran.Olcek;
             var (orta, ust) = AdaPenceresi.Konum(Ekran, _baglam.Ayarlar.Simdiki);
-            var sol = orta + (int)((AdaYarisi - Yukseklik) * o);
+            var sol = orta + (int)((_baglam.HapEni / 2 - Yukseklik) * o);
             return new Dikdortgen(sol, ust, sol + (int)Math.Ceiling((EnGenis + Yukseklik + Ara + Pay) * o), ust + (int)Math.Ceiling((Yukseklik + UstBosluk + Pay) * o));
         }
     }
@@ -53,6 +54,7 @@ internal sealed class AdaBalonu : KatmanPenceresi
     {
         _baglam.HapDegisti -= Yenile;
         _baglam.Ayarlar.Degisti -= Tasi;
+        _baglam.HapEniDegisti -= Tasi;
         base.OnClosed(e);
     }
 

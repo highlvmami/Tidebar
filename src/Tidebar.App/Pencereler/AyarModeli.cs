@@ -69,6 +69,14 @@ public sealed class AyarModeli : Bildiren, IDisposable
     public string YaziBoyuYazisi => $"%{YaziBoyu:0}";
     public int Yogunluk { get => (int)_depo.Simdiki.Yogunluk; set { if (value >= 0) _depo.Degistir(a => a.Yogunluk = (Yogunluk)value); } }
 
+    public IReadOnlyList<string> HapEkleri { get; } = [.. Ada.HapEkleri.Secenekler.Select(s => s.Ad)];
+    public int HapEki
+    {
+        get => Math.Max(0, Ada.HapEkleri.Secenekler.ToList().FindIndex(s => s.Kimlik == _depo.Simdiki.HapEki));
+        set { if (value >= 0) _depo.Degistir(a => a.HapEki = Ada.HapEkleri.Secenekler[value].Kimlik); }
+    }
+    public int SaatYuzu { get => (int)_depo.Simdiki.SaatYuzu; set { if (value >= 0) _depo.Degistir(a => a.SaatYuzu = (SaatYuzu)value); } }
+
     private const string KomutYok = "Kapalı";
     public Baglam Baglam { get; }
     public IReadOnlyList<string> SaatListesi { get; } = [.. Enumerable.Range(0, 24).Select(s => $"{s:00}.00")];

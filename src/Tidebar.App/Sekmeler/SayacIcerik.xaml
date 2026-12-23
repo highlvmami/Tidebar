@@ -1,11 +1,12 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.SayacIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:g="clr-namespace:Tidebar.App.Gorsel"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.Resources>
         <Style x:Key="Tur" TargetType="RadioButton" BasedOn="{StaticResource SekmeDugmesi}">
             <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
             <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
-            <Setter Property="Width" Value="98" />
+            <Setter Property="Width" Value="76" />
         </Style>
         <Style x:Key="Kucuk" TargetType="Button" BasedOn="{StaticResource Dugme}">
             <Setter Property="Padding" Value="12,5" />
@@ -13,12 +14,15 @@
             <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
         </Style>
     </UserControl.Resources>
+    <Grid>
+    <g:SuDolumu x:Name="Su" />
     <StackPanel VerticalAlignment="Center">
         <StackPanel x:Name="Turler" Orientation="Horizontal" HorizontalAlignment="Center">
             <RadioButton Content="Pomodoro" Style="{StaticResource Tur}" Tag="Pomodoro" Checked="TurTikla" />
             <RadioButton Content="Geri sayım" Style="{StaticResource Tur}" Tag="GeriSayim" Checked="TurTikla" />
             <RadioButton Content="Kronometre" Style="{StaticResource Tur}" Tag="Kronometre" Checked="TurTikla" />
             <RadioButton x:Name="AlarmTuru" Content="Alarm" Style="{StaticResource Tur}" Checked="AlarmTuruTikla" />
+            <RadioButton x:Name="AdliTuru" Content="Sayaçlar" Style="{StaticResource Tur}" Checked="AdliTuruTikla" />
         </StackPanel>
         <StackPanel x:Name="AlarmAlani" Visibility="Collapsed" Height="118">
             <TextBlock x:Name="AlarmDurumu" FontSize="{DynamicResource YaziNormal}" HorizontalAlignment="Center" Margin="0,16,0,12" />
@@ -28,6 +32,13 @@
                 <Button x:Name="AlarmKapat" Content="Kapat" Style="{StaticResource Kucuk}" Click="AlarmKapatTikla" />
             </StackPanel>
         </StackPanel>
+        <DockPanel x:Name="AdliAlani" Visibility="Collapsed" Height="118" Margin="22,8,22,0">
+            <Grid DockPanel.Dock="Top">
+                <TextBox x:Name="AdliMetin" Style="{StaticResource Kutu}" MaxLength="60" KeyDown="AdliTusu" AutomationProperties.Name="Yeni sayaç, örneğin çay 5" />
+                <TextBlock x:Name="AdliIpucu" Text="Adı ve süresi, örneğin çay 5" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False" Opacity="0.72" FontSize="{DynamicResource YaziKucuk}" />
+            </Grid>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,6,0,0"><StackPanel x:Name="AdliListe" /></ScrollViewer>
+        </DockPanel>
         <StackPanel x:Name="SayacAlani" Height="118">
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0">
             <Button x:Name="Azalt" Style="{StaticResource SimgeDugmesi}" Click="AzaltTikla" AutomationProperties.Name="Bir dakika azalt">
@@ -46,4 +57,5 @@
         </StackPanel>
         </StackPanel>
     </StackPanel>
+    </Grid>
 </UserControl>

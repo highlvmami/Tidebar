@@ -6,6 +6,17 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Adada özet sayfası: hava, sıradaki ders, çalan şarkı ve bugünün işi. Ada artık bu sayfayla açılır.
+- Adanın sekmeleri gruplara ayrıldı, seçili sekme adını da yazar.
+- Kapalı adada saatin yanına hava, pil, sıradaki ders veya tarih eklenebilir. Adaya sağ tıklayınca kısa menü açılır.
+- Müzik kartı yenilendi: kapağın renginde zemin, plak gibi dönen kapak, çalarken dalgalanan ilerleme çizgisi. Söz klasörüne koyduğun .lrc dosyaları şarkıyla birlikte akar.
+- Ders zili: dersten 10 dakika önce haber verir, ders sürerken adanın altında ince bir çizgi dolar.
+- Aynı anda birkaç adlı sayaç: "çay 5" yazman yeter. Pomodoro ilerledikçe sekme suyla dolar.
+- Hareketli hava kartı, gün doğumu ve batımı yayı, ayın evresi.
+- Neyi kaçırdım listesi: sen bilgisayarın başında değilken adadan geçen iletiler.
+- Sistem sekmesinde son bir dakikanın işlemci ve internet grafikleri.
+- Dünya saatleri ve beş saat yüzü: rakamlı, ibreli, yazıyla, ikili ve kum saati.
+- Metni adaya sürükleyince yapılacaklara ekleme, not alma, QR yapma ve çevirme düğmeleri çıkar.
 - Yeni ayarlar penceresi: solda bölümler, bütün ayarlarda arama, küçük masaüstü resimleriyle tema galerisi ve fareyle üstüne gelince canlanan özellik kartları.
 - Tidebar'ın kendi simgeleri. Seçili sekmenin simgesi dolu olur.
 - Beş yeni tema: Gün Batımı, Orman, Mürekkep, Lavanta ve Kâğıt. İstersen bütün tema duvar kâğıdının renginden üretilir.
@@ -17,7 +28,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Pencerelerin başlık çubuğu ve gölgeleri de temaya uyar.
 - Adada müzik sekmesi: çalan şarkı, kapağı, oynatma düğmeleri ve ilerleme çubuğu. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır.
 - Adada ses sekmesi: genel ses, ekran parlaklığı ve ses çalan her uygulamanın ayrı düzeyi.
-- Adada sistem sekmesi: işlemci, bellek, ekran kartı ve internet kullanımı. Yalnızca sekme açıkken ölçer.
+- Adada sistem sekmesi: işlemci, bellek, ekran kartı ve internet kullanımı.
 - Adada sayaç sekmesi: pomodoro, geri sayım, kronometre ve saatli alarm. Çalışırken kalan süre adada saatin yerinde görünür ve güncelleme kurulmaz.
 - Adada notlar sekmesi: yapılacaklar, hızlı not ve sınavlara kalan gün.
 - Adada takvim sekmesi: ay görünümü ve Notlar'a eklediğin yaklaşan günler.

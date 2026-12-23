@@ -59,6 +59,37 @@ public sealed unsafe partial class SistemOlcer : IDisposable
         if (_sorgu != 0) _ = PdhCloseQuery(_sorgu);
     }
 
+    /// <summary>Yalnızca ağ hızı. Kartı seçip saklar, her ölçümde bütün kartları taramaz.</summary>
+    public sealed class AgOlcer
+    {
+        private NetworkInterface? _kart;
+        private long _secim, _inen, _giden, _an;
+
+        public (double Inen, double Giden) Oku()
+        {
+            var an = Environment.TickCount64;
+            try
+            {
+                if (_kart is null || an - _secim > 60_000)
+                {
+                    var yeni = NetworkInterface.GetAllNetworkInterfaces()
+                        .Where(k => k.OperationalStatus == OperationalStatus.Up && k.NetworkInterfaceType is not (NetworkInterfaceType.Loopback or NetworkInterfaceType.Tunnel) && k.GetIPProperties().GatewayAddresses.Count > 0)
+                        .MaxBy(k => k.GetIPStatistics().BytesReceived);
+                    if (yeni?.Id != _kart?.Id) _an = 0;
+                    (_kart, _secim) = (yeni, an);
+                }
+                if (_kart is null) return default;
+                var s = _kart.GetIPStatistics();
+                var sn = _an == 0 ? 0 : (an - _an) / 1000.0;
+                var sonuc = sn > 0 ? (Math.Max(0, (s.BytesReceived - _inen) / sn), Math.Max(0, (s.BytesSent - _giden) / sn)) : (0.0, 0.0);
+                (_inen, _giden, _an) = (s.BytesReceived, s.BytesSent, an);
+                return sonuc;
+            }
+            // Kart tam o anda çıkarıldı.
+            catch (NetworkInformationException) { (_kart, _an) = (null, 0); return default; }
+        }
+    }
+
     private (double Inen, double Giden) AgHizi()
     {
         var an = Environment.TickCount64;

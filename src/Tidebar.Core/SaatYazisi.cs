@@ -1,0 +1,29 @@
+namespace Tidebar.Core;
+
+public enum SaatYuzu { Dijital, Ibreli, Yazili, Ikili, KumSaati }
+
+/// <summary>Saatin başka biçimlerde söylenişi.</summary>
+public static class SaatYazisi
+{
+    private static readonly string[] Yalin = ["on iki", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on", "on bir"];
+    private static readonly string[] Belirtme = ["on ikiyi", "biri", "ikiyi", "üçü", "dördü", "beşi", "altıyı", "yediyi", "sekizi", "dokuzu", "onu", "on biri"];
+    private static readonly string[] Yonelme = ["on ikiye", "bire", "ikiye", "üçe", "dörde", "beşe", "altıya", "yediye", "sekize", "dokuza", "ona", "on bire"];
+    private static readonly string[] Dakikalar = ["", "beş", "on", "çeyrek", "yirmi", "yirmi beş"];
+
+    /// <summary>"üçü çeyrek geçiyor", "dörde on var", "yarım". En yakın beş dakikaya yuvarlar.</summary>
+    public static string Yazili(TimeOnly t)
+    {
+        var d = (int)Math.Round((t.Hour * 60 + t.Minute) / 5.0, MidpointRounding.AwayFromZero) * 5 % 1440;
+        var (s, dk) = (d / 60 % 12, d % 60);
+        return dk switch
+        {
+            0 => $"saat {Yalin[s]}",
+            30 => d / 60 == 0 || s == 0 ? "yarım" : $"{Yalin[s]} buçuk",
+            < 30 => $"{Belirtme[s]} {Dakikalar[dk / 5]} geçiyor",
+            _ => $"{Yonelme[(s + 1) % 12]} {Dakikalar[(60 - dk) / 5]} var",
+        };
+    }
+
+    /// <summary>Her basamak ayrı sütundur, sütunda en alttaki kutu 1, üstündekiler 2, 4 ve 8.</summary>
+    public static IReadOnlyList<int> Ikili(TimeOnly t) => [t.Hour / 10, t.Hour % 10, t.Minute / 10, t.Minute % 10];
+}

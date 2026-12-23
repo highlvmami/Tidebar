@@ -13,6 +13,7 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
 
     private bool _bekleyen;
     private bool _durdu;
+    private bool _gruplu;
 
     public void Baslat()
     {
@@ -20,6 +21,8 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
         _balonlar.Baslat();
         _adalar.Baslat();
         baglam.SekmelerDegisti += SekmelerDegisti;
+        _gruplu = baglam.Bayrak("ada-grup");
+        baglam.BayrakDegisti += BayrakDegisti;
         baglam.AdaIletisi += Goster;
     }
 
@@ -27,9 +30,17 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
     {
         _durdu = true;
         baglam.SekmelerDegisti -= SekmelerDegisti;
+        baglam.BayrakDegisti -= BayrakDegisti;
         baglam.AdaIletisi -= Goster;
         _adalar.Dispose();
         _balonlar.Dispose();
+    }
+
+    private void BayrakDegisti()
+    {
+        if (_gruplu == baglam.Bayrak("ada-grup")) return;
+        _gruplu = !_gruplu;
+        SekmelerDegisti();
     }
 
     /// <summary>Açılışta birçok modül art arda sekme ekler; hepsi için ada bir kez kurulur.</summary>

@@ -209,6 +209,39 @@
                     </StackPanel>
                     <StackPanel Tag="ada">
                         <TextBlock Text="Dinamik ada" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding HapEkleri, Mode=OneWay}" SelectedIndex="{Binding HapEki}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="Saatin yanında göster" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Saatin yanında göster" />
+                                    <TextBlock Text="Kapalı adada saatin yanında duran kısa bilgi." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding SaatYuzu}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="Saat yüzü">
+                                    <ComboBoxItem Content="Rakamlı" />
+                                    <ComboBoxItem Content="İbreli" />
+                                    <ComboBoxItem Content="Yazıyla" />
+                                    <ComboBoxItem Content="İkili" />
+                                    <ComboBoxItem Content="Kum saati" />
+                                </ComboBox>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Saat yüzü" />
+                                    <TextBlock Text="Saat sekmesinde saate tıklayarak da değişir." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Klasörü aç" Style="{StaticResource KucukDugme}" Click="Sozler_Click" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Şarkı sözleri" />
+                                    <TextBlock Text="Bu klasöre 'Sanatçı - Şarkı.lrc' dosyası koyarsan sözler müzik sekmesinde akar. Tidebar internetten söz indirmez." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
                         <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
                     </StackPanel>
                     <StackPanel Tag="dock">

@@ -151,7 +151,7 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
     }
 
     /// <summary>Kapağın en canlı rengi; koyu camda okunsun diye parlaklığı yükseltilir.</summary>
-    private static SolidColorBrush? Canli(BitmapSource kapak)
+    internal static SolidColorBrush? Canli(BitmapSource kapak)
     {
         var kucuk = new FormatConvertedBitmap(new TransformedBitmap(kapak, new ScaleTransform(16.0 / kapak.PixelWidth, 16.0 / kapak.PixelHeight)), PixelFormats.Bgr32, null, 0);
         var p = new byte[kucuk.PixelWidth * kucuk.PixelHeight * 4];

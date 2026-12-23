@@ -102,5 +102,11 @@ public sealed class Ayarlar
     /// <summary>Adanın ekranın üstünden uzaklığı, ekran boyuna oranı.</summary>
     public double AdaDikey { get; set; }
 
+    /// <summary>Kapalı adada saatin yanında ne yazsın: hava, pil, ders veya tarih. Boşsa yalnızca saat.</summary>
+    public string HapEki { get; set; } = "";
+    public SaatYuzu SaatYuzu { get; set; }
+    /// <summary>Dünya saatleri sekmesindeki şehirler.</summary>
+    public List<string> DunyaSehirleri { get; set; } = ["Londra", "New York", "Tokyo"];
+
     public List<string> AdaSekmeSirasi { get; set; } = [];
 }

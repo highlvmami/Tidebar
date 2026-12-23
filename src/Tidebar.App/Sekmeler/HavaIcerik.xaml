@@ -1,6 +1,9 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.HavaIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:s="clr-namespace:Tidebar.App.Sekmeler"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+    <s:HavaSahnesi x:Name="Sahne" Visibility="{Binding Visibility, ElementName=Tahmin}" />
     <Grid Margin="22,10,18,2">
         <DockPanel x:Name="Arama" Visibility="Collapsed">
             <DockPanel DockPanel.Dock="Top" Margin="0,4,0,0">
@@ -29,7 +32,9 @@
                     <TextBlock x:Name="Yer" FontSize="{DynamicResource YaziKucuk}" MaxWidth="200" TextTrimming="CharacterEllipsis" />
                 </Button>
             </DockPanel>
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <DockPanel DockPanel.Dock="Top">
+            <s:GunesYayi x:Name="Yay" DockPanel.Dock="Right" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal">
                 <TextBlock x:Name="Simge" FontFamily="Segoe UI Emoji" FontSize="34" VerticalAlignment="Center" />
                 <TextBlock x:Name="Derece" FontSize="{DynamicResource YaziBuyuk}" FontWeight="SemiBold" Margin="12,0,14,0" VerticalAlignment="Center" />
                 <StackPanel VerticalAlignment="Center">
@@ -37,7 +42,9 @@
                     <TextBlock x:Name="Ayrinti" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" />
                 </StackPanel>
             </StackPanel>
+            </DockPanel>
             <UniformGrid x:Name="Gunler" Rows="1" Margin="0,8,0,2" />
         </DockPanel>
+    </Grid>
     </Grid>
 </UserControl>

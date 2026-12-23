@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -11,31 +10,15 @@ namespace Tidebar.App.Ada;
 /// <summary>Adanın her zaman duran sekmeleri ve modüllerin eklediği sekmeler.</summary>
 internal static class TemelSekmeler
 {
-    private static readonly CultureInfo Turkce = CultureInfo.GetCultureInfo("tr-TR");
-
     public static IReadOnlyList<AdaSekmesi> Olustur(Baglam baglam) =>
     [
-        new("saat", "Saat", "\uE823", SaatIcerigi),
-        .. baglam.Sekmeler,
+        // Özet açıksa ada onunla açılır.
+        .. baglam.Sekmeler.Where(s => s.Kimlik == "ozet"),
+        new("saat", "Saat", "\uE823", () => new SaatIcerigi(baglam)),
+        .. baglam.Sekmeler.Where(s => s.Kimlik != "ozet"),
         new("hizli", "Hızlı işlemler", "\uE945", () => HizliIcerik(baglam)),
         new("hakkinda", "Hakkında", "\uE946", HakkindaIcerigi),
     ];
-
-    private static StackPanel SaatIcerigi()
-    {
-        var saat = new TextBlock { Boy = 46, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center };
-        var tarih = new TextBlock { Boy = 14, Opacity = 0.85, HorizontalAlignment = HorizontalAlignment.Center };
-        void Yenile()
-        {
-            var n = DateTime.Now;
-            saat.Text = n.ToString("HH:mm", Turkce);
-            tarih.Text = n.ToString("d MMMM yyyy, dddd", Turkce);
-        }
-        var panel = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { saat, tarih } };
-        panel.Loaded += (_, _) => Saat.Dakika += Yenile;
-        panel.Unloaded += (_, _) => Saat.Dakika -= Yenile;
-        return panel;
-    }
 
     private static StackPanel HizliIcerik(Baglam baglam)
     {

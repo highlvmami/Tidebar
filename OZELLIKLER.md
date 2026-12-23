@@ -303,25 +303,25 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | T20 | Sıvı cam kenarı | yapıldı | Işık halkası olarak. Arkadaki görüntüyü gerçekten bükmek ekran yakalama gerektirdiği için yapılmadı |
 | T21 | Haber gelince dönen ışık | yapıldı |  |
 | T22 | Çöken ve yaylanan düğmeler | yapıldı |  |
-| AD1 | Özet sayfası | bekliyor |  |
-| AD2 | Sekme çubuğu düzeni ve seçili sekmenin adı | bekliyor |  |
-| AD3 | Sekme grupları | bekliyor |  |
-| AD4 | Hapta ne görüneceğini seçme | bekliyor |  |
-| AD5 | Hapa sağ tık menüsü | bekliyor |  |
-| AD6 | Yeni müzik kartı | bekliyor |  |
-| AD7 | Dalgalı ilerleme çubuğu | bekliyor |  |
-| AD8 | Senkronlu şarkı sözleri | bekliyor |  |
-| AD9 | Suyla dolan pomodoro | bekliyor |  |
-| AD10 | Ders zili | bekliyor |  |
-| AD11 | Neyi kaçırdım listesi | bekliyor |  |
-| AD12 | Son dakikanın işlemci ve ağ grafikleri | bekliyor |  |
-| AD13 | Hareketli hava kartı | bekliyor |  |
-| AD14 | Gün doğumu, batımı ve ay evresi | bekliyor |  |
-| AD15 | Aynı anda birkaç adlı sayaç | bekliyor |  |
-| AD16 | Adaya metin bırakma | bekliyor |  |
-| AD17 | Saat yüzleri | bekliyor |  |
-| AD18 | Windows bildirimleri | bekliyor |  |
-| AD19 | Dünya saatleri | bekliyor |  |
+| AD1 | Özet sayfası | yapıldı | Hava, sıradaki ders, çalan şarkı ve bugünün işi; ada bu sayfayla açılır |
+| AD2 | Sekme çubuğu düzeni ve seçili sekmenin adı | yapıldı |  |
+| AD3 | Sekme grupları | yapıldı | Beş grup. "Gruplu sekmeler" kapatılınca hepsi yan yana durur |
+| AD4 | Hapta ne görüneceğini seçme | yapıldı | Hava, pil, sıradaki ders veya tarih |
+| AD5 | Hapa sağ tık menüsü | yapıldı | Müzik, ses, sayaç, ekran görüntüsü, ayarlar ve saatin yanındaki bilgi |
+| AD6 | Yeni müzik kartı | yapıldı | Kapağın renginde zemin, plak gibi dönen kapak |
+| AD7 | Dalgalı ilerleme çubuğu | yapıldı |  |
+| AD8 | Senkronlu şarkı sözleri | yapıldı | Kullanıcının koyduğu .lrc dosyalarından. İnternetten söz indirmek kaynağın koşulları onaylanmadan eklenmedi |
+| AD9 | Suyla dolan pomodoro | yapıldı |  |
+| AD10 | Ders zili | yapıldı | 10 dakika önce haber, ders sürerken adanın altında ince çizgi |
+| AD11 | Neyi kaçırdım listesi | yapıldı | Son 30 ileti, yalnızca bellekte |
+| AD12 | Son dakikanın işlemci ve ağ grafikleri | yapıldı |  |
+| AD13 | Hareketli hava kartı | yapıldı |  |
+| AD14 | Gün doğumu, batımı ve ay evresi | yapıldı | Ay evresi hesaplanır, birkaç saat yanılabilir |
+| AD15 | Aynı anda birkaç adlı sayaç | yapıldı | "çay 5" yazınca başlar, en çok 12 sayaç |
+| AD16 | Adaya metin bırakma | yapıldı | Yapılacak, not, QR ve çeviri. Metin yalnızca düğmeye basınca gider |
+| AD17 | Saat yüzleri | yapıldı | Rakamlı, ibreli, yazıyla, ikili, kum saati |
+| AD18 | Windows bildirimleri | yapılamıyor | Windows yalnızca imzalı paket kimliği olan uygulamaya bildirimleri okutur. İmza sertifikası gerekir, satın alınmadı |
+| AD19 | Dünya saatleri | yapıldı | 66 şehir, internete bağlanmaz |
 | DK1 | Dock solda veya sağda | bekliyor |  |
 | DK2 | Dock ayraçları | bekliyor |  |
 | DK3 | Dock widget'ları | bekliyor |  |

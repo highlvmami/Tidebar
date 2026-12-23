@@ -25,6 +25,9 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     public string YapayZekaGunlugu => Path.Combine(yerelKok, "yapay-zeka-gunlugu.json");
     public string ClaudeLimitleri => Path.Combine(yerelKok, "claude-limitleri.json");
     public string SayacDurumu => Path.Combine(yerelKok, "sayac.json");
+    public string AdliSayaclar => Path.Combine(yerelKok, "adli-sayaclar.json");
+    /// <summary>Kullanıcının koyduğu .lrc şarkı sözleri.</summary>
+    public string SarkiSozleri => Path.Combine(ayarKoku, "sozler");
     public string Notlar => Path.Combine(ayarKoku, "notlar.json");
     public string DockKullanimi => Path.Combine(yerelKok, "dock-kullanim.json");
     public string IkonPaketleri => Path.Combine(ayarKoku, "ikonlar");

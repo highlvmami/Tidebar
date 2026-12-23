@@ -16,7 +16,7 @@ public sealed class ModulResmi : Border
     // Ön ekle biten kural uzunluğuna göre seçilir; ilk uyan geçerlidir.
     private static readonly (string Kural, string Simge, Tur Hareket)[] Kurallar =
     [
-        ("ada-nokta", "\uEB42", Tur.Buyu), ("ada-hareket", "\uEB42", Tur.Zipla), ("ada", "\uEB42", Tur.Buyu), ("muzik", "\uE8D6", Tur.Salla), ("dalga", "\uE8D6", Tur.Zipla), ("hava", "\uE753", Tur.Kay),
+        ("ada-nokta", "\uEB42", Tur.Buyu), ("ada-grup", "\uE8FD", Tur.Buyu), ("ada-metin", "\uE8C9", Tur.Zipla), ("ozet", "\uE80F", Tur.Buyu), ("ders-zili", "\uEA8F", Tur.Salla), ("kacirdim", "\uE81C", Tur.Don), ("dunya", "\uE774", Tur.Don), ("ada-hareket", "\uEB42", Tur.Zipla), ("ada", "\uEB42", Tur.Buyu), ("muzik", "\uE8D6", Tur.Salla), ("dalga", "\uE8D6", Tur.Zipla), ("hava", "\uE753", Tur.Kay),
         ("pil", "\uE83F", Tur.Nabiz), ("takvim", "\uE787", Tur.Zipla), ("notlar", "\uE70B", Tur.Salla), ("sayac", "\uE823", Tur.Don), ("hesap", "\uE8EF", Tur.Nabiz), ("ceviri", "\uE8C1", Tur.Kay),
         ("qr", "\uED14", Tur.Nabiz), ("kamera", "\uE722", Tur.Nabiz), ("mikrofon", "\uE720", Tur.Nabiz), ("kullanim", "\uE722", Tur.Nabiz), ("pano", "\uE77F", Tur.Zipla), ("raf", "\uE8B7", Tur.Zipla), ("sistem", "\uE9D9", Tur.Nabiz),
         ("usb", "\uE88E", Tur.Kay), ("indir", "\uE896", Tur.Zipla), ("klavye", "\uE765", Tur.Zipla), ("mola", "\uE823", Tur.Salla), ("baglanti", "\uE701", Tur.Nabiz), ("bellek", "\uE9D9", Tur.Nabiz),

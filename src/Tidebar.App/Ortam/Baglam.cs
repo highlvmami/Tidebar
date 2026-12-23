@@ -11,6 +11,10 @@ namespace Tidebar.App.Ortam;
 /// <summary>Adada süren iş. Eylem verilirse tıklanabilir.</summary>
 public sealed record HapIsi(string Kimlik, string Yazi, Action? Eylem);
 
+/// <summary>Adadan geçmiş ileti.</summary>
+/// <param name="Kacti">Bilgisayarın başında değilken veya tam ekran bir uygulama varken geldi ve henüz görülmedi.</param>
+public sealed record GecenIleti(AdaIletisi Ileti, DateTime An, bool Kacti);
+
 /// <summary>Modüllerin ortak kullandığı hizmetler.</summary>
 public sealed class Baglam : IDisposable
 {
@@ -133,7 +137,7 @@ public sealed class Baglam : IDisposable
 
     private readonly List<AdaSekmesi> _sekmeler = [];
     // Birden çok iş sürüyorsa bu sıradaki ilk iş adanın kendisinde görünür.
-    private static readonly string[] HapOnceligi = ["sayac", "baglanti", "indirme", "github"];
+    private static readonly string[] HapOnceligi = ["sayac", "sayac-ad", "baglanti", "indirme", "github"];
     private readonly List<HapIsi> _hap = [];
     private bool _adaSade = true;
 
@@ -183,8 +187,41 @@ public sealed class Baglam : IDisposable
     public event Action<double?, System.Windows.Media.Brush?>? Dalga;
     public void DalgaYaz(double? tepe, System.Windows.Media.Brush? renk) => Dalga?.Invoke(tepe, renk);
 
+    /// <summary>Kapalı adanın genişliği. Saatin yanına bilgi eklenince büyür, ikinci hap ona göre yer değiştirir.</summary>
+    public double HapEni { get; private set; } = 132;
+    public event Action? HapEniDegisti;
+    public void HapEniYaz(double en) { if (Math.Abs(HapEni - en) < 0.5) return; HapEni = en; HapEniDegisti?.Invoke(); }
+
+    /// <summary>Süren dersin geçen kısmı, adanın altındaki ince çizgi. Ders yoksa null.</summary>
+    public double? Cizgi { get; private set; }
+    public event Action? CizgiDegisti;
+    public void CizgiYaz(double? oran) { if (Cizgi == oran) return; Cizgi = oran; CizgiDegisti?.Invoke(); }
+
+    /// <summary>Adayı istenen sekmede açar.</summary>
+    public event Action<string>? SekmeIstendi;
+    public void SekmeIste(string kimlik) => SekmeIstendi?.Invoke(kimlik);
+
+    private const int EnCokIleti = 30;
+    private readonly List<GecenIleti> _iletiler = [];
+    /// <summary>Son iletiler, eskiden yeniye. Diske yazılmaz.</summary>
+    public IReadOnlyList<GecenIleti> Iletiler => _iletiler;
+    public event Action? IletilerDegisti;
+    public void IletileriTemizle() { _iletiler.Clear(); IletilerDegisti?.Invoke(); }
+    public void IletileriGordu() { for (var i = 0; i < _iletiler.Count; i++) _iletiler[i] = _iletiler[i] with { Kacti = false }; IletilerDegisti?.Invoke(); }
+
+    // Düzey göstergeleri ve kopyalanan metinden çıkan öneriler tutulmaz; öneride kullanıcının metni yazar.
+    private void IletiyiTut(AdaIletisi i)
+    {
+        if (i.Oran is not null || i.Eylem is not null) return;
+        if (_iletiler.Count >= EnCokIleti) _iletiler.RemoveAt(0);
+        _iletiler.Add(new GecenIleti(i, DateTime.Now, Izleyici.TamEkran != 0 || KullanimDurumu.Bosta > TimeSpan.FromMinutes(1)));
+        IletilerDegisti?.Invoke();
+    }
+
     /// <summary>Çalışan pomodoro veya geri sayım varken güncelleme kurulmaz.</summary>
     public bool GeriSayimVar { get; set; }
+    /// <summary>Sayacı başlatır veya duraklatır. Modül kapalıysa null.</summary>
+    public Action? SayacCevir { get; set; }
 
     /// <summary>Adada gösterilecek kısa ileti. Ada kapalıysa kimse dinlemez.</summary>
     public event Action<AdaIletisi>? AdaIletisi;
@@ -195,6 +232,7 @@ public sealed class Baglam : IDisposable
     public bool AdadaGoster(AdaIletisi ileti)
     {
         AdaIletisi?.Invoke(ileti);
+        IletiyiTut(ileti);
         if (ileti.Oran is null) Gorunum.SesCal(ileti.Basarili switch { true => SesTuru.Basari, false => SesTuru.Hata, _ => SesTuru.Tik });
         return AdaIletisi is not null;
     }

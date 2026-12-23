@@ -121,14 +121,18 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="Govde" Height="32" Margin="3,0" CornerRadius="{DynamicResource KoseHap}" Background="#01FFFFFF">
-                        <!-- Seçilince ince çizgili simge solar, dolu biçimi yerine gelir. -->
-                        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border x:Name="Govde" Height="32" Margin="3,0" CornerRadius="{DynamicResource KoseHap}" Background="#01FFFFFF" Padding="7,0">
+                        <!-- Seçilince ince çizgili simge solar, dolu biçimi yerine gelir ve adı yazılır. -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Grid>
                             <TextBlock x:Name="Simge" Opacity="0.75" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
                             <TextBlock x:Name="Dolu" Opacity="0" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DoluSimge}}" RenderTransformOrigin="0.5,0.5">
                                 <TextBlock.RenderTransform><ScaleTransform /></TextBlock.RenderTransform>
                             </TextBlock>
                         </Grid>
+                        <TextBlock x:Name="Ad" Text="{Binding Path=(g:Etiket.Metin), RelativeSource={RelativeSource TemplatedParent}}" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="{DynamicResource YaziKucuk}" FontWeight="SemiBold"
+                                   Margin="7,0,2,0" MaxWidth="96" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Visibility="Collapsed" />
+                        </StackPanel>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -137,6 +141,7 @@
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Govde" Property="Background" Value="{StaticResource Ortu38}" />
                             <Setter TargetName="Dolu" Property="Foreground" Value="{StaticResource Vurgu}" />
+                            <Setter TargetName="Ad" Property="Visibility" Value="Visible" />
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -155,6 +160,9 @@
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="g:Etiket.Metin" Value="">
+                            <Setter TargetName="Ad" Property="Visibility" Value="Collapsed" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

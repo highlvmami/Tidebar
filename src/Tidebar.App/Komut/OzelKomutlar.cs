@@ -39,6 +39,7 @@ internal static class OzelKomutlar
         yield return new("muzik", "Müziği çal veya duraklat", "\uE768", () => Kabuk.MedyaTusu(0xB3), Aramada: true);
         yield return new("muzik-sonraki", "Sonraki şarkı", "\uE893", () => Kabuk.MedyaTusu(0xB0), Aramada: true);
         yield return new("muzik-onceki", "Önceki şarkı", "\uE892", () => Kabuk.MedyaTusu(0xB1), Aramada: true);
+        foreach (var s in b.Sekmeler) yield return new("sekme:" + s.Kimlik, $"Adada aç: {s.Ad}", s.Simge, () => b.SekmeIste(s.Kimlik));
         foreach (var p in b.Yan.Veri.Profiller) yield return new("profil:" + p.Ad, $"Profil: {p.Ad}", "\uE77B", () => { foreach (var k in p.Komutlar) if (!k.StartsWith("profil:")) b.KomutCalistir(k); b.AdadaGoster($"{p.Ad} profili açıldı"); });
     }
 
