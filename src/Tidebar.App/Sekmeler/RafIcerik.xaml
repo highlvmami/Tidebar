@@ -4,7 +4,7 @@
     <DockPanel Margin="16,10,10,4">
         <DockPanel DockPanel.Dock="Top" Margin="8,0,8,4">
             <Button x:Name="Bosalt" DockPanel.Dock="Right" Content="Rafı boşalt" Style="{StaticResource KucukDugme}" Click="BosaltTikla" />
-            <TextBlock x:Name="Durum" FontSize="12.5" Opacity="0.85" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="Durum" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
         </DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
             <ItemsControl x:Name="Liste" Focusable="False">
@@ -26,7 +26,7 @@
                             </Button.ContextMenu>
                             <StackPanel HorizontalAlignment="Center">
                                 <Image Source="{Binding Resim}" Width="32" Height="32" />
-                                <TextBlock Text="{Binding Ad}" FontSize="11.5" Margin="0,4,0,0" MaxWidth="80" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" />
+                                <TextBlock Text="{Binding Ad}" FontSize="{DynamicResource YaziKucuk}" Margin="0,4,0,0" MaxWidth="80" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </DataTemplate>

@@ -1,0 +1,91 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using Tidebar.App.Gorsel;
+using Tidebar.Core.Modul;
+using Tidebar.Render;
+
+namespace Tidebar.App.Pencereler;
+
+/// <summary>Modül kartının canlı simgesi. Fare kartın üstündeyken özelliğin ne yaptığını anlatan küçük bir hareket oynar, sonra durur.</summary>
+public sealed class ModulResmi : Border
+{
+    private enum Tur { Nabiz, Zipla, Don, Kay, Buyu, Salla }
+
+    // Ön ekle biten kural uzunluğuna göre seçilir; ilk uyan geçerlidir.
+    private static readonly (string Kural, string Simge, Tur Hareket)[] Kurallar =
+    [
+        ("ada-nokta", "\uEB42", Tur.Buyu), ("ada-hareket", "\uEB42", Tur.Zipla), ("ada", "\uEB42", Tur.Buyu), ("muzik", "\uE8D6", Tur.Salla), ("dalga", "\uE8D6", Tur.Zipla), ("hava", "\uE753", Tur.Kay),
+        ("pil", "\uE83F", Tur.Nabiz), ("takvim", "\uE787", Tur.Zipla), ("notlar", "\uE70B", Tur.Salla), ("sayac", "\uE823", Tur.Don), ("hesap", "\uE8EF", Tur.Nabiz), ("ceviri", "\uE8C1", Tur.Kay),
+        ("qr", "\uED14", Tur.Nabiz), ("kamera", "\uE722", Tur.Nabiz), ("mikrofon", "\uE720", Tur.Nabiz), ("kullanim", "\uE722", Tur.Nabiz), ("pano", "\uE77F", Tur.Zipla), ("raf", "\uE8B7", Tur.Zipla), ("sistem", "\uE9D9", Tur.Nabiz),
+        ("usb", "\uE88E", Tur.Kay), ("indir", "\uE896", Tur.Zipla), ("klavye", "\uE765", Tur.Zipla), ("mola", "\uE823", Tur.Salla), ("baglanti", "\uE701", Tur.Nabiz), ("bellek", "\uE9D9", Tur.Nabiz),
+        ("dock-cop", "\uE74D", Tur.Salla), ("dock-indirilen", "\uE896", Tur.Zipla), ("dock-muzik", "\uE8D6", Tur.Salla), ("dock-saat", "\uE823", Tur.Don), ("dock", "\uE7F4", Tur.Zipla),
+        ("sag-ses", "\uE767", Tur.Nabiz), ("sag-not", "\uE70B", Tur.Salla), ("sag-sohbet", "\uE8BD", Tur.Zipla), ("sag-", "\uE8A0", Tur.Kay), ("sol-kod", "\uE943", Tur.Nabiz), ("sol-dosya", "\uE8B7", Tur.Zipla), ("sol-", "\uE8A0", Tur.Kay),
+        ("yapay", "\uE8BD", Tur.Nabiz), ("arama", "\uE721", Tur.Salla), ("baslat", "\uE8FC", Tur.Buyu), ("harfler", "\uE765", Tur.Zipla), ("pencere", "\uE78A", Tur.Kay), ("kose", "\uE78A", Tur.Buyu), ("odak", "\uE9F5", Tur.Nabiz),
+        ("ses", "\uE767", Tur.Nabiz), ("ekran-goruntu", "\uE722", Tur.Nabiz), ("ekran-kayit", "\uE722", Tur.Nabiz), ("ekran-renk", "\uE790", Tur.Don), ("ekran", "\uE7F4", Tur.Buyu), ("gorunmez", "\uE72E", Tur.Nabiz), ("panik", "\uE72E", Tur.Salla),
+        ("tema", "\uE790", Tur.Don), ("gorsel", "\uE790", Tur.Nabiz), ("cam", "\uE790", Tur.Nabiz), ("isik", "\uEA80", Tur.Nabiz), ("renk", "\uE790", Tur.Don), ("imlec", "\uE8B0", Tur.Kay), ("fare", "\uE8B0", Tur.Kay), ("masaustu", "\uE7F4", Tur.Buyu),
+        ("oyun", "\uE7FC", Tur.Salla), ("yercekimi", "\uE74B", Tur.Zipla), ("konami", "\uE7FC", Tur.Zipla), ("kusme", "\uE76E", Tur.Salla), ("ruh", "\uE76E", Tur.Zipla), ("rozet", "\uE734", Tur.Don), ("github", "\uE943", Tur.Don),
+        ("telefon", "\uE8EA", Tur.Salla), ("gorev", "\uE7F4", Tur.Kay), ("bekleme", "\uE823", Tur.Nabiz), ("istatistik", "\uE9D9", Tur.Zipla), ("sunucular", "\uE943", Tur.Nabiz), ("oneri", "\uEA80", Tur.Nabiz), ("dusuk", "\uE83F", Tur.Nabiz),
+        ("", "\uE713", Tur.Don),
+    ];
+
+    private readonly TextBlock _simge = new() { FontSize = 17, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, RenderTransformOrigin = new Point(0.5, 0.5) };
+    private Tur _tur;
+    private FrameworkElement? _kart;
+
+    public ModulResmi()
+    {
+        (Width, Height, VerticalAlignment, CornerRadius, ClipToBounds) = (36, 36, VerticalAlignment.Center, new CornerRadius(10), true);
+        SetResourceReference(BackgroundProperty, "Ortu1A");
+        _simge.SetResourceReference(TextBlock.FontFamilyProperty, "Simgeler");
+        _simge.SetResourceReference(TextBlock.ForegroundProperty, "Vurgu");
+        Child = _simge;
+        Loaded += (_, _) =>
+        {
+            // Fare simgenin değil bütün kartın üstüne gelince oynasın.
+            _kart = Parent is FrameworkElement { Parent: FrameworkElement k } ? k : this;
+            _kart.MouseEnter -= Oyna;
+            _kart.MouseEnter += Oyna;
+        };
+        Unloaded += (_, _) => { if (_kart is not null) _kart.MouseEnter -= Oyna; };
+    }
+
+    public static readonly DependencyProperty KimlikProperty = DependencyProperty.Register(nameof(Kimlik), typeof(string), typeof(ModulResmi), new PropertyMetadata("", (d, e) => ((ModulResmi)d).Sec((string)e.NewValue)));
+    public string Kimlik { get => (string)GetValue(KimlikProperty); set => SetValue(KimlikProperty, value); }
+
+    private void Sec(string k)
+    {
+        var (_, simge, tur) = Kurallar.First(x => k.StartsWith(x.Kural, StringComparison.Ordinal));
+        (_simge.Text, _tur) = (simge, tur);
+    }
+
+    private void Oyna(object? s, EventArgs e)
+    {
+        if (AnimasyonMotoru.HareketAzalt || !Oynayabilir) return;
+        var (olcek, don, kay) = (new ScaleTransform(1, 1), new RotateTransform(), new TranslateTransform());
+        _simge.RenderTransform = new TransformGroup { Children = { olcek, don, kay } };
+        switch (_tur)
+        {
+            case Tur.Don: don.BeginAnimation(RotateTransform.AngleProperty, Kare(700, 0, 360)); break;
+            case Tur.Salla: don.BeginAnimation(RotateTransform.AngleProperty, Kare(620, 0, 16, -13, 8, -4, 0)); break;
+            case Tur.Zipla: kay.BeginAnimation(TranslateTransform.YProperty, Kare(620, 0, -7, 0, -3, 0)); break;
+            case Tur.Kay: kay.BeginAnimation(TranslateTransform.XProperty, Kare(620, 0, 8, -6, 0)); break;
+            default:
+                var a = _tur == Tur.Buyu ? Kare(560, 1, 0.55, 1.18, 1) : Kare(700, 1, 1.2, 1, 1.12, 1);
+                olcek.BeginAnimation(ScaleTransform.ScaleXProperty, a);
+                olcek.BeginAnimation(ScaleTransform.ScaleYProperty, a);
+                break;
+        }
+    }
+
+    private DateTime _son;
+    private bool Oynayabilir { get { var s = DateTime.UtcNow; if (s - _son < TimeSpan.FromMilliseconds(700)) return false; _son = s; return true; } }
+
+    private static DoubleAnimationUsingKeyFrames Kare(int ms, params double[] degerler)
+    {
+        var a = new DoubleAnimationUsingKeyFrames { Duration = TimeSpan.FromMilliseconds(ms), FillBehavior = FillBehavior.Stop };
+        for (var i = 0; i < degerler.Length; i++) a.KeyFrames.Add(new EasingDoubleKeyFrame(degerler[i], KeyTime.FromPercent((double)i / (degerler.Length - 1)), Hareket.Gelis));
+        return a;
+    }
+}

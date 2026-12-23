@@ -8,6 +8,7 @@ using Tidebar.App.Ortam;
 using Tidebar.Core;
 using Tidebar.Core.Modul;
 using Tidebar.Native;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Yan;
 
@@ -70,7 +71,7 @@ internal sealed class YapiskanPencere : Window
         Left = Math.Clamp(n.X, SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenLeft + SystemParameters.VirtualScreenWidth - 80);
         Top = Math.Clamp(n.Y, SystemParameters.VirtualScreenTop, SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight - 80);
         var koyu = new SolidColorBrush(Color.FromRgb(40, 40, 40));
-        var kutu = new TextBox { Text = n.Metin, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), FontSize = 14, Foreground = koyu, CaretBrush = koyu, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(8, 2, 8, 8) };
+        var kutu = new TextBox { Text = n.Metin, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Boy = 14, Foreground = koyu, CaretBrush = koyu, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(8, 2, 8, 8) };
         System.Windows.Automation.AutomationProperties.SetName(kutu, "Yapışkan not");
         var gecikme = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
         gecikme.Tick += (_, _) => { gecikme.Stop(); (n.X, n.Y, n.En, n.Boy, n.Metin) = (Left, Top, Width, Height, kutu.Text); kaydet(); };
@@ -78,7 +79,7 @@ internal sealed class YapiskanPencere : Window
         kutu.TextChanged += (_, _) => Planla();
         LocationChanged += (_, _) => { if (IsLoaded) Planla(); };
         SizeChanged += (_, _) => { if (IsLoaded) Planla(); };
-        var govde = new Border { CornerRadius = new CornerRadius(10), Background = new SolidColorBrush(Renkler[n.Renk % Renkler.Length]) };
+        var govde = new Border { Kose = 10, Background = new SolidColorBrush(Renkler[n.Renk % Renkler.Length]) };
         var silinecek = false;
         var kapat = Arayuz.Simge("\uE74D", "Notu sil", () =>
         {

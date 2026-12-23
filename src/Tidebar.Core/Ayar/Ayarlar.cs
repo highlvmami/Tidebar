@@ -51,6 +51,10 @@ public sealed class Ayarlar
     public string Tema { get; set; } = "Deniz";
     public List<Tema> OzelTemalar { get; set; } = [];
 
+    /// <summary>Tidebar yazılarının büyüklüğü, 1 normal. Windows'un ölçeğine ek olarak uygulanır.</summary>
+    public double YaziBoyu { get; set; } = 1;
+    public Yogunluk Yogunluk { get; set; } = Yogunluk.Normal;
+
     /// <summary>Gece saatleri: koyu tema, sesin kısılması.</summary>
     public int GeceBas { get; set; } = 21;
     public int GeceBit { get; set; } = 7;

@@ -5,6 +5,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Tidebar.Native;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.EkranArac;
 
@@ -20,8 +21,8 @@ internal sealed class AlanSecici : Window
     private readonly Canvas _karartmaAlani = new() { IsHitTestVisible = false };
     private readonly Border _cerceve = new() { BorderThickness = new Thickness(1.5), IsHitTestVisible = false, Visibility = Visibility.Collapsed, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
     private readonly Border _etiket;
-    private readonly TextBlock _yazi = new() { FontSize = 13, Foreground = Brushes.White };
-    private readonly Border _ornek = new() { Width = 22, Height = 22, CornerRadius = new CornerRadius(6), Margin = new Thickness(0, 0, 8, 0), Visibility = Visibility.Collapsed };
+    private readonly TextBlock _yazi = new() { Boy = 13, Foreground = Brushes.White };
+    private readonly Border _ornek = new() { Width = 22, Height = 22, Kose = 6, Margin = new Thickness(0, 0, 8, 0), Visibility = Visibility.Collapsed };
     private Point? _bas;
 
     public AlanSecici(bool renk)
@@ -37,7 +38,7 @@ internal sealed class AlanSecici : Window
         Title = renk ? "Tidebar renk seçici" : "Tidebar alan seçimi";
         var (en, boy) = (_ekran.Alan.Genislik / _ekran.Olcek, _ekran.Alan.Yukseklik / _ekran.Olcek);
         _cerceve.BorderBrush = Yan.Arayuz.Kaynak<Brush>("Vurgu");
-        _etiket = new Border { Background = Yan.Arayuz.Kaynak<Brush>("Zemin"), CornerRadius = new CornerRadius(9), Padding = new Thickness(10, 6, 10, 6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, IsHitTestVisible = false, Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { _ornek, _yazi } } };
+        _etiket = new Border { Background = Yan.Arayuz.Kaynak<Brush>("Zemin"), Kose = 9, Padding = new Thickness(10, 6, 10, 6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, IsHitTestVisible = false, Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { _ornek, _yazi } } };
         _yazi.Text = renk ? "Bir renge tıkla, Esc vazgeçer" : "Alanı sürükleyerek seç, Esc vazgeçer";
         _etiket.Margin = new Thickness(en / 2 - 130, 40, 0, 0);
         foreach (var k in _karartma) { k.Fill = new SolidColorBrush(Color.FromArgb(110, 0, 0, 0)); _karartmaAlani.Children.Add(k); }

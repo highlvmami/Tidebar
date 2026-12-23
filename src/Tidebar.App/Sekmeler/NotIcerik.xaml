@@ -1,10 +1,11 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.NotIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:g="clr-namespace:Tidebar.App.Gorsel"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.Resources>
         <Style x:Key="Tur" TargetType="RadioButton" BasedOn="{StaticResource SekmeDugmesi}">
             <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
-            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
             <Setter Property="Width" Value="104" />
         </Style>
     </UserControl.Resources>
@@ -25,7 +26,7 @@
                     <TextBox x:Name="YeniIs" Style="{StaticResource Kutu}" MaxLength="200" KeyDown="IsTusu" AutomationProperties.Name="Yeni iş" />
                 </DockPanel>
                 <Grid>
-                    <TextBlock x:Name="IsYok" Text="Yapılacak iş yok" FontSize="13" Opacity="0.8" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <g:Bos Sikisik="True" x:Name="IsYok" Simge="&#xE73E;" Metin="Yapılacak iş yok" Dugme="İlk işi ekle" Tikla="IlkIs" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                         <ItemsControl x:Name="Isler" Focusable="False" Margin="0,0,6,0">
                             <ItemsControl.ItemTemplate>
@@ -37,7 +38,7 @@
                                         <Button Style="{StaticResource SatirDugmesi}" Click="IsTikla" AutomationProperties.Name="{Binding Metin}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock x:Name="Isaret" Style="{StaticResource Simge}" FontSize="15" Text="&#xEA3A;" Margin="0,0,8,0" />
-                                                <TextBlock x:Name="Yazi" Text="{Binding Metin}" FontSize="13" MaxWidth="300" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock x:Name="Yazi" Text="{Binding Metin}" FontSize="{DynamicResource YaziNormal}" MaxWidth="300" TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
                                         </Button>
                                     </DockPanel>
@@ -63,7 +64,7 @@
                     <TextBox x:Name="GunAdi" Style="{StaticResource Kutu}" MaxLength="200" KeyDown="GunTusu" ToolTip="Dersin veya sınavın adı" AutomationProperties.Name="Dersin veya sınavın adı" />
                 </DockPanel>
                 <Grid>
-                    <TextBlock x:Name="GunYok" Text="Alta sınavın adını ve tarihini yaz, örneğin 15.06" FontSize="13" Opacity="0.8" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <g:Bos Sikisik="True" x:Name="GunYok" Simge="&#xE787;" Metin="Sınavının adını ve tarihini yaz, örneğin 15.06" Dugme="İlk günü ekle" Tikla="IlkGun" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                         <ItemsControl x:Name="Gunler" Focusable="False" Margin="0,0,6,0">
                             <ItemsControl.ItemTemplate>
@@ -72,9 +73,9 @@
                                         <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="GunSilTikla" AutomationProperties.Name="Günü sil">
                                             <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE711;" />
                                         </Button>
-                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Kalan}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,8,0" />
-                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Tarih}" FontSize="12" Opacity="0.8" VerticalAlignment="Center" />
-                                        <TextBlock Text="{Binding Ad}" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="8,0" />
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Kalan}" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,8,0" />
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Tarih}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Ad}" FontSize="{DynamicResource YaziNormal}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="8,0" />
                                     </DockPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

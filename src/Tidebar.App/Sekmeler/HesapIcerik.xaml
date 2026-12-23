@@ -2,13 +2,13 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel Margin="24,0" VerticalAlignment="Center">
-        <TextBox x:Name="Yazi" Style="{StaticResource Kutu}" FontSize="17" MaxLength="200" TextChanged="YaziDegisti" KeyDown="Tus" AutomationProperties.Name="İşlem" />
+        <TextBox x:Name="Yazi" Style="{StaticResource Kutu}" FontSize="{DynamicResource YaziOrta}" MaxLength="200" TextChanged="YaziDegisti" KeyDown="Tus" AutomationProperties.Name="İşlem" />
         <DockPanel Margin="4,8,0,6">
             <Button x:Name="Kopyala" DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Click="KopyalaTikla" AutomationProperties.Name="Sonucu kopyala" ToolTip="Sonucu kopyala">
                 <TextBlock Style="{StaticResource Simge}" Text="&#xE8C8;" />
             </Button>
-            <TextBlock x:Name="Sonuc" FontSize="28" FontWeight="SemiBold" Height="38" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock x:Name="Sonuc" FontSize="{DynamicResource YaziBuyuk}" FontWeight="SemiBold" Height="38" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite" />
         </DockPanel>
-        <TextBlock x:Name="Aciklama" FontSize="12" Opacity="0.85" TextWrapping="Wrap" />
+        <TextBlock x:Name="Aciklama" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" TextWrapping="Wrap" />
     </StackPanel>
 </UserControl>

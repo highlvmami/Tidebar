@@ -34,7 +34,7 @@ public static class UygulamaArama
         return ad.Contains(aranan, StringComparison.Ordinal) ? 1 : 0;
     }
 
-    private static string Sadelestir(string s)
+    internal static string Sadelestir(string s)
     {
         var sonuc = new StringBuilder(s.Length);
         foreach (var c in s.Normalize(NormalizationForm.FormD))

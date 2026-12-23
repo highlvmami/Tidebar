@@ -18,6 +18,7 @@ public abstract class Bildiren : INotifyPropertyChanged
 
 public sealed class ModulSatiri(ModulYoneticisi yonetici, ModulTanimi tanim) : Bildiren
 {
+    public string Kimlik => tanim.Kimlik;
     public string Ad => tanim.Ad;
     public string Aciklama => tanim.Aciklama;
 
@@ -61,15 +62,16 @@ public sealed class AyarModeli : Bildiren, IDisposable
     }
 
     private readonly IReadOnlyList<ModulSatiri> _moduller;
-    private string _arama = "";
-    public string ModulArama { get => _arama; set { _arama = value; Bildir(nameof(Moduller)); } }
-    public IReadOnlyList<ModulSatiri> Moduller => _arama.Trim().Length == 0 ? _moduller : UygulamaArama.Ara(_moduller, _arama, m => m.Ad);
+    /// <summary>Ayar penceresinin o bölümündeki modüller.</summary>
+    public IReadOnlyList<ModulSatiri> Grup(string bolum) => [.. _moduller.Where(m => ModulGruplari.Bul(m.Kimlik) == bolum)];
+
+    public double YaziBoyu { get => Math.Round(_depo.Simdiki.YaziBoyu * 100); set { _depo.Degistir(a => a.YaziBoyu = Olcek.YaziCarpani(value / 100)); Bildir(); Bildir(nameof(YaziBoyuYazisi)); } }
+    public string YaziBoyuYazisi => $"%{YaziBoyu:0}";
+    public int Yogunluk { get => (int)_depo.Simdiki.Yogunluk; set { if (value >= 0) _depo.Degistir(a => a.Yogunluk = (Yogunluk)value); } }
 
     private const string KomutYok = "Kapalı";
     public Baglam Baglam { get; }
     public IReadOnlyList<string> SaatListesi { get; } = [.. Enumerable.Range(0, 24).Select(s => $"{s:00}.00")];
-    public IReadOnlyList<string> Temalar => [.. Core.Tema.Hazir.Select(t => t.Ad), .. _depo.Simdiki.OzelTemalar.Select(t => t.Ad)];
-    public string Tema { get => _depo.Simdiki.Tema; set { if (value is not null) _depo.Degistir(a => a.Tema = value); } }
     public IReadOnlyList<string> SesPaketleri { get; } = ["Su", "Ahşap", "Retro"];
     public int SesPaketi { get => _depo.Simdiki.SesPaketi; set { _depo.Degistir(a => a.SesPaketi = value); Bildir(); Sesler.Cal(Tidebar.Core.SesTuru.Rozet, paket: (Tidebar.Core.SesPaketi)value); } }
     public string PanikDosyasi { get => _depo.Simdiki.PanikDosyasi; set { _depo.Degistir(a => a.PanikDosyasi = value?.Trim() ?? ""); Bildir(); } }
@@ -218,5 +220,5 @@ public sealed class AyarModeli : Bildiren, IDisposable
 
     private void AyarDegisti() => Bildir("");
 
-    private void Yenile() { foreach (var m in Moduller) m.Yenile(); }
+    private void Yenile() { foreach (var m in _moduller) m.Yenile(); }
 }

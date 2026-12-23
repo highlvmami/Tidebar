@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using Tidebar.Native;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.DockAlani;
 
@@ -42,7 +43,7 @@ internal sealed class OnizlemePenceresi : Window
             satir.Children.Add(new StackPanel
             {
                 Width = En, Margin = new Thickness(0, 0, Ara, 0),
-                Children = { new DockPanel { Height = Ust, Children = { kapat, new TextBlock { Text = p.Baslik, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center } } }, d },
+                Children = { new DockPanel { Height = Ust, Children = { kapat, new TextBlock { Text = p.Baslik, Boy = 12, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center } } }, d },
             });
         }
         Content = satir;

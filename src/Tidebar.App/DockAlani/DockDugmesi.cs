@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using Tidebar.Core;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.DockAlani;
 
@@ -48,7 +49,7 @@ internal sealed class DockDugmesi : Button
     /// <summary>Simgeli düğmede yazıyı ve büyüklüğü değiştirir (çöp kutusu doldukça şişer).</summary>
     public void SimgeYaz(string simge, string ad, double sisme = 1)
     {
-        if (_simge is not null) { _simge.Text = simge; _simge.FontSize = 22 * sisme; }
+        if (_simge is not null) { _simge.Text = simge; _simge.Boy = 22 * sisme; }
         AdAyarla(ad);
     }
 
@@ -75,7 +76,7 @@ internal sealed class DockDugmesi : Button
     {
         var izgara = new System.Windows.Controls.Primitives.UniformGrid { Rows = 2, Columns = 2, Margin = new Thickness(5) };
         foreach (var i in ikonlar.Take(4)) izgara.Children.Add(new Image { Source = i, Margin = new Thickness(1.5) });
-        return new DockDugmesi(kimlik, ad, boyut, new Border { Child = izgara, CornerRadius = new CornerRadius(11), Background = Gorsel.Palet.OrtuFircasi(60), Margin = new Thickness(2, 2, 2, AltPay) });
+        return new DockDugmesi(kimlik, ad, boyut, new Border { Child = izgara, Kose = 11, Background = Gorsel.Palet.OrtuFircasi(60), Margin = new Thickness(2, 2, 2, AltPay) });
     }
 
     /// <param name="simge">Windows simge yazı tipindeki karakter. null ise dört noktalı Başlat simgesi çizilir.</param>
@@ -90,7 +91,7 @@ internal sealed class DockDugmesi : Button
         }
         var yazi = new TextBlock
         {
-            Text = simge, FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 22,
+            Text = simge, FontFamily = (FontFamily)Application.Current.FindResource("Simgeler"), FontSize = 22,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
         };
         return new DockDugmesi(kimlik, ad, boyut, new Viewbox { Child = new Grid { Width = 46, Height = 46, Children = { yazi } }, Margin = new Thickness(0, 0, 0, AltPay) }) { _simge = yazi };

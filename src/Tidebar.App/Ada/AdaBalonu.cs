@@ -6,6 +6,7 @@ using Tidebar.App.Ortam;
 using Tidebar.Core;
 using Tidebar.Native;
 using Tidebar.Render;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Ada;
 
@@ -14,7 +15,7 @@ internal sealed class AdaBalonu : KatmanPenceresi
 {
     private const double UstBosluk = 8, Yukseklik = 34, EnGenis = 190, AdaYarisi = 66, Ara = 8, Pay = 6;
     private readonly Baglam _baglam;
-    private readonly TextBlock _yazi = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly TextBlock _yazi = new() { Boy = 13, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly Yay _acik = new(0, sertlik: 240, sonum: 22, esik: 0.002);
     private readonly Yay _en = new(Yukseklik);
     /// <summary>Adayla arasındaki boyun: 1 kalın, 0 kopmuş.</summary>

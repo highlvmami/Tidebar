@@ -79,4 +79,7 @@ internal sealed partial class NotIcerik : UserControl
     private void GunEkleTikla(object s, RoutedEventArgs e) => GunEkle();
     private void GunTusu(object s, KeyEventArgs e) { if (e.Key == Key.Enter) GunEkle(); }
     private void GunSilTikla(object s, RoutedEventArgs e) { _notlar.GunSil(Oge<GunSatiri>(s).Gun); Yaz(); }
+
+    private void IlkIs(object? s, EventArgs e) => YeniIs.Focus();
+    private void IlkGun(object? s, EventArgs e) => GunAdi.Focus();
 }

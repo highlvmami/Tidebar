@@ -5,7 +5,6 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="Gorunur" />
         <SolidColorBrush x:Key="Ustunde" Color="{StaticResource Ortu22}" />
-        <FontFamily x:Key="Simgeler">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
         <Style x:Key="Duz" TargetType="Button">
             <Setter Property="FocusVisualStyle" Value="{StaticResource OdakCizgisi}" />
@@ -15,7 +14,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="G" Background="#01000000" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="G" Background="#01000000" CornerRadius="{DynamicResource KoseOrta}" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -35,7 +34,7 @@
 
         <DataTemplate x:Key="Ikon">
             <Grid>
-                <Border Background="{StaticResource Ortu22}" CornerRadius="6" Visibility="{Binding IkonYok, Converter={StaticResource Gorunur}}">
+                <Border Background="{StaticResource Ortu22}" CornerRadius="{DynamicResource KoseKucuk}" Visibility="{Binding IkonYok, Converter={StaticResource Gorunur}}">
                     <TextBlock Text="{Binding BasHarf}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
                 </Border>
                 <Image Source="{Binding Ikon}" RenderOptions.BitmapScalingMode="HighQuality" />
@@ -43,22 +42,22 @@
         </DataTemplate>
 
         <DataTemplate DataType="{x:Type y:HarfBasligi}">
-            <TextBlock Text="{Binding Ad}" Margin="12,12,0,4" FontSize="12" FontWeight="SemiBold" Opacity="0.7" />
+            <TextBlock Text="{Binding Ad}" Margin="12,12,0,4" FontSize="{DynamicResource YaziKucuk}" FontWeight="SemiBold" Opacity="0.7" />
         </DataTemplate>
         <DataTemplate DataType="{x:Type y:Uygulama}">
             <StackPanel Orientation="Horizontal" Margin="10,6">
                 <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Ikon}" Width="28" Height="28" Focusable="False" />
-                <TextBlock Text="{Binding Ad}" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="14" />
+                <TextBlock Text="{Binding Ad}" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource YaziNormal}" />
             </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
 
     <DockPanel Margin="20">
-        <Border DockPanel.Dock="Top" Background="{StaticResource Ortu26}" CornerRadius="12" Padding="14,0" Height="44">
+        <Border DockPanel.Dock="Top" Background="{StaticResource Ortu26}" CornerRadius="{DynamicResource KoseOrta}" Padding="14,0" Height="44">
             <DockPanel>
                 <TextBlock Text="&#xE721;" FontFamily="{StaticResource Simgeler}" FontSize="16" VerticalAlignment="Center" Opacity="0.8" />
                 <Grid Margin="12,0,0,0">
-                    <TextBlock Text="Uygulama ara" FontSize="15" VerticalAlignment="Center" Opacity="0.7" IsHitTestVisible="False">
+                    <TextBlock Text="Uygulama ara" FontSize="{DynamicResource YaziOrta}" VerticalAlignment="Center" Opacity="0.7" IsHitTestVisible="False">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -70,7 +69,7 @@
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
-                    <TextBox x:Name="Arama" AutomationProperties.Name="Uygulama ara" FontSize="15"
+                    <TextBox x:Name="Arama" AutomationProperties.Name="Uygulama ara" FontSize="{DynamicResource YaziOrta}"
                              Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
                              CaretBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
                              TextChanged="AramaDegisti" PreviewKeyDown="AramaTusu">
@@ -104,7 +103,7 @@
         </DockPanel>
 
         <StackPanel x:Name="SabitAlani" DockPanel.Dock="Top" Margin="0,16,0,0">
-            <TextBlock Text="Sabitlenenler" FontSize="13" FontWeight="SemiBold" Opacity="0.8" Margin="12,0,0,6" />
+            <TextBlock Text="Sabitlenenler" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" Opacity="0.8" Margin="12,0,0,6" />
             <ItemsControl x:Name="Sabitler" Focusable="False">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -116,7 +115,7 @@
                         <Button Style="{StaticResource Duz}" Padding="6,10" Click="SabitTiklandi" MouseRightButtonUp="SagTik" AutomationProperties.Name="{Binding Ad}">
                             <StackPanel Width="80">
                                 <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Ikon}" Width="36" Height="36" Focusable="False" />
-                                <TextBlock Text="{Binding Ad}" FontSize="12" Margin="0,8,0,0" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Ad}" FontSize="{DynamicResource YaziKucuk}" Margin="0,8,0,0" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </Button>
                     </DataTemplate>
@@ -124,7 +123,7 @@
             </ItemsControl>
         </StackPanel>
 
-        <TextBlock x:Name="ListeBasligi" DockPanel.Dock="Top" FontSize="13" FontWeight="SemiBold" Opacity="0.8" Margin="12,16,0,4" />
+        <TextBlock x:Name="ListeBasligi" DockPanel.Dock="Top" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" Opacity="0.8" Margin="12,16,0,4" />
         <Grid>
             <ListBox x:Name="Liste" AutomationProperties.Name="Uygulamalar" Background="Transparent" BorderThickness="0" Focusable="False"
                      Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
@@ -139,7 +138,7 @@
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="ListBoxItem">
-                                    <Border x:Name="G" Background="#01000000" CornerRadius="10" Margin="0,0,8,0">
+                                    <Border x:Name="G" Background="#01000000" CornerRadius="{DynamicResource KoseOrta}" Margin="0,0,8,0">
                                         <ContentPresenter />
                                     </Border>
                                     <ControlTemplate.Triggers>
@@ -162,7 +161,7 @@
                 </ListBox.ItemContainerStyle>
             </ListBox>
             <StackPanel x:Name="Bulunamadi" VerticalAlignment="Center" Visibility="Collapsed">
-                <TextBlock x:Name="BulunamadiYazisi" HorizontalAlignment="Center" FontSize="14" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="BulunamadiYazisi" HorizontalAlignment="Center" FontSize="{DynamicResource YaziNormal}" Opacity="0.8" TextTrimming="CharacterEllipsis" />
                 <Button Style="{StaticResource Duz}" Content="Dosyalarda ara" HorizontalAlignment="Center" Margin="0,8,0,0" Click="DosyalardaAra" />
             </StackPanel>
         </Grid>

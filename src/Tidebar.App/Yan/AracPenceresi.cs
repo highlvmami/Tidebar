@@ -15,11 +15,13 @@ internal abstract class AracPenceresi : Window
 
     protected AracPenceresi(string ad, double en, double boy)
     {
-        (Title, Width, Height, MinWidth, MinHeight, WindowStartupLocation, FontSize) = (ad, en, boy, 380, 320, WindowStartupLocation.CenterScreen, 13);
+        (Title, Width, Height, MinWidth, MinHeight, WindowStartupLocation) = (ad, en, boy, 380, 320, WindowStartupLocation.CenterScreen);
+        Olcu.Yazi(this, 13);
         SetResourceReference(BackgroundProperty, "Zemin");
         SetResourceReference(ForegroundProperty, "Metin");
         SetBinding(FontFamilyProperty, new System.Windows.Data.Binding(nameof(Palet.Yazi)) { Source = Palet.Tek });
-        SourceInitialized += (_, _) => Pencere.KoyuBaslik(new WindowInteropHelper(this).Handle);
+        BaslikCubugu.Bagla(this);
+        Hareket.SiraylaGetir(Liste);
         PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) Close(); };
         Content = Kaydir(Liste);
         Closed += (_, _) => Acik.Remove(GetType());

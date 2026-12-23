@@ -8,6 +8,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Tidebar.Core;
 using Tidebar.Core.Ayar;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Sekmeler;
 
@@ -68,9 +69,9 @@ internal sealed partial class HavaIcerik : UserControl
         {
             var (s, a) = HavaProtokolu.Kod(g.Kod);
             var kutu = new StackPanel { ToolTip = g.Yagis is { } y ? $"{a}, yağış ihtimali %{y}" : a };
-            kutu.Children.Add(new TextBlock { Text = g.Tarih == DateOnly.FromDateTime(DateTime.Now) ? "Bugün" : g.Tarih.ToString("ddd", Tr), FontSize = 11.5, Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center });
+            kutu.Children.Add(new TextBlock { Text = g.Tarih == DateOnly.FromDateTime(DateTime.Now) ? "Bugün" : g.Tarih.ToString("ddd", Tr), Boy = 11.5, Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center });
             kutu.Children.Add(new TextBlock { Text = s, FontFamily = new FontFamily("Segoe UI Emoji"), FontSize = 18, Margin = new Thickness(0, 2, 0, 2), HorizontalAlignment = HorizontalAlignment.Center });
-            kutu.Children.Add(new TextBlock { Text = $"{Tam(g.EnYuksek)}° / {Tam(g.EnDusuk)}°", FontSize = 11.5, HorizontalAlignment = HorizontalAlignment.Center });
+            kutu.Children.Add(new TextBlock { Text = $"{Tam(g.EnYuksek)}° / {Tam(g.EnDusuk)}°", Boy = 11.5, HorizontalAlignment = HorizontalAlignment.Center });
             Gunler.Children.Add(kutu);
         }
     }

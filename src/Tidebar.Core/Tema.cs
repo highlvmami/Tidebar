@@ -15,7 +15,61 @@ public sealed record Tema(string Ad, string Zemin, string Kart, string Kenar, st
         new("Neon", "#0B0518", "#170A2E", "#7B2FF7", "#F6EFFF", "#C2A8E8", "#FF3DCB", "#FFD23F", Cam: 0.74),
         new("Pixel", "#1B2A1B", "#263B26", "#5E8C4A", "#E9F5D8", "#B3CC9B", "#A6E22E", "#FFB84D", Cam: 0.92, Kose: 0, Yazi: "Lucida Console, Consolas"),
         new("Retro", "#2B1D12", "#3A2819", "#8A6238", "#FBE9C6", "#D3B58A", "#FF9F45", "#FFD166", Cam: 0.9, Kose: 0.35, Yazi: "Georgia, Segoe UI"),
+        new("Gün Batımı", "#2A1020", "#3A1830", "#8A4560", "#FFEFE6", "#E0B3B0", "#FF8A5B", "#FFD166", Cam: 0.76),
+        new("Orman", "#10201A", "#182D24", "#4A7A5E", "#EAF5EC", "#A9C7B2", "#7BD88F", "#F2C14E", Cam: 0.76),
+        new("Mürekkep", "#0E1030", "#171A42", "#4B52A0", "#ECEEFF", "#AEB4E0", "#8FA2FF", "#FFC078", Cam: 0.76),
+        new("Lavanta", "#F5F1FB", "#FFFFFF", "#C4B5DD", "#2A1E40", "#5F5178", "#6B3FC0", "#9A4B00", Cam: 0.82, Kose: 1.2),
+        new("Kâğıt", "#F8F3E8", "#FFFDF7", "#CDBFA3", "#2E2618", "#655A45", "#8A4B12", "#A33A1E", Cam: 0.9, Kose: 0.5, Yazi: "Sitka Text, Georgia, Segoe UI"),
     ];
+
+    /// <summary>Tek renkten bütün tema: zemin, kart ve kenar o rengin koyu veya açık tonlarıdır. Yazılar her tonda okunur kalır.</summary>
+    public static Tema Renkten(string ad, string renk, bool acik)
+    {
+        var (ton, doygun) = Ton(renk);
+        var d = Math.Min(doygun, 0.6);
+        var t = acik
+            ? new Tema(ad, Hsl(ton, d * 0.7, 0.955), "#FFFFFF", Hsl(ton, d * 0.6, 0.76), Hsl(ton, d * 0.7, 0.12), Hsl(ton, d * 0.35, 0.34), renk, "#9A4B00", Cam: 0.84)
+            : new Tema(ad, Hsl(ton, d, 0.095), Hsl(ton, d, 0.145), Hsl(ton, d * 0.75, 0.36), Hsl(ton, d * 0.8, 0.95), Hsl(ton, d * 0.45, 0.75), renk, "#FFC078", Cam: 0.76);
+        return t.VurguIle(renk);
+    }
+
+    private static (double Ton, double Doygunluk) Ton(string renk)
+    {
+        var (r, g, b) = Renk(renk) ?? default;
+        double en = Math.Max(r, Math.Max(g, b)), az = Math.Min(r, Math.Min(g, b)), f = en - az;
+        if (f == 0) return (0, 0);
+        var h = en == r ? 60 * ((g - b) / f % 6) : en == g ? 60 * ((b - r) / f + 2) : 60 * ((r - g) / f + 4);
+        return (h < 0 ? h + 360 : h, f / en);
+    }
+
+    private static string Hsl(double h, double s, double l)
+    {
+        double K(double n) { var k = (n + h / 30) % 12; return l - s * Math.Min(l, 1 - l) * Math.Max(-1, Math.Min(Math.Min(k - 3, 9 - k), 1)); }
+        return Hex((int)Math.Round(K(0) * 255), (int)Math.Round(K(8) * 255), (int)Math.Round(K(4) * 255));
+    }
+
+    /// <summary>Camın kendi rengi, zeminden biraz koyudur; açık temada zeminin kendisidir.</summary>
+    public (byte R, byte G, byte B) CamRengi
+    {
+        get
+        {
+            var (r, g, b) = Renk(Zemin) ?? default;
+            var k = AcikMi ? 1 : 0.78;
+            return ((byte)(r * k), (byte)(g * k), (byte)(b * k));
+        }
+    }
+
+    /// <summary>Camın arkasındaki parlaklığa göre gereken en az doluluk: ikinci yazı rengi bile 4,5 karşıtlıkta kalır.</summary>
+    /// <param name="arka">Arkadaki yüzeyin gri değeri, 0 siyah, 1 beyaz.</param>
+    public double GerekenCam(double arka)
+    {
+        var (r, g, b) = CamRengi;
+        var a = Math.Clamp(arka, 0, 1) * 255;
+        for (var d = Cam; d < 0.97; d += 0.01)
+            if (Karsitlik(Hex(K(r, d), K(g, d), K(b, d)), Soluk) >= 4.5) return d;
+        return Math.Max(Cam, 0.97);
+        int K(byte renk, double d) => (int)Math.Round(renk * d + a * (1 - d));
+    }
 
     public static (byte R, byte G, byte B)? Renk(string? s) =>
         s is { Length: 7 } && s[0] == '#' && int.TryParse(s.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var n)

@@ -4,6 +4,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using Tidebar.App.Ortam;
 using Tidebar.Core;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Ada;
 
@@ -22,8 +23,8 @@ internal static class TemelSekmeler
 
     private static StackPanel SaatIcerigi()
     {
-        var saat = new TextBlock { FontSize = 46, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center };
-        var tarih = new TextBlock { FontSize = 14, Opacity = 0.85, HorizontalAlignment = HorizontalAlignment.Center };
+        var saat = new TextBlock { Boy = 46, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center };
+        var tarih = new TextBlock { Boy = 14, Opacity = 0.85, HorizontalAlignment = HorizontalAlignment.Center };
         void Yenile()
         {
             var n = DateTime.Now;
@@ -68,9 +69,9 @@ internal static class TemelSekmeler
         HorizontalAlignment = HorizontalAlignment.Center,
         Children =
         {
-            new TextBlock { Text = $"{UygulamaBilgisi.Ad} {UygulamaBilgisi.Surum}", FontSize = 20, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center },
+            new TextBlock { Text = $"{UygulamaBilgisi.Ad} {UygulamaBilgisi.Surum}", Boy = 20, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center },
             new TextBlock { Text = "Acil çıkış: Ctrl+Alt+Shift+Q", Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center },
-            new TextBlock { Text = "MIT lisansı © 2026 Muhammet Oruçoğlu", FontSize = 12, Opacity = 0.8, Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center },
+            new TextBlock { Text = "MIT lisansı © 2026 Muhammet Oruçoğlu", Boy = 12, Opacity = 0.8, Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center },
         },
     };
 }

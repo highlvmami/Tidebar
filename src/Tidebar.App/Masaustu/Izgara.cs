@@ -111,7 +111,7 @@ internal sealed class IzgaraModulu(Baglam baglam) : IModul
         var tuval = new Canvas();
         _kutular = [.. _alanlar.Select(a =>
         {
-            var b = new Border { CornerRadius = new CornerRadius(14), BorderThickness = new Thickness(2), BorderBrush = Renk(200), Background = Renk(40), Width = a.Genislik / ekran.Olcek, Height = a.Yukseklik / ekran.Olcek };
+            var b = new Border { Kose = 14, BorderThickness = new Thickness(2), BorderBrush = Renk(200), Background = Renk(40), Width = a.Genislik / ekran.Olcek, Height = a.Yukseklik / ekran.Olcek };
             Canvas.SetLeft(b, (a.Sol - ekran.Alan.Sol) / ekran.Olcek);
             Canvas.SetTop(b, (a.Ust - ekran.Alan.Ust) / ekran.Olcek);
             tuval.Children.Add(b);

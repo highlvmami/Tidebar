@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using Tidebar.Render;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Ada;
 
@@ -47,7 +48,7 @@ internal sealed class DonenYazi : StackPanel
 
     private static void Yaz(Grid hucre, char c, bool don)
     {
-        var yeni = new TextBlock { Text = c == ' ' ? "\u00A0" : c.ToString(), FontSize = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
+        var yeni = new TextBlock { Text = c == ' ' ? "\u00A0" : c.ToString(), Boy = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
         var eski = hucre.Children.Count > 0 ? (TextBlock)hucre.Children[^1] : null;
         hucre.Children.Clear();
         hucre.Children.Add(yeni);

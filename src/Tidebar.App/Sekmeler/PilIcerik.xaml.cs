@@ -73,4 +73,6 @@ internal sealed partial class PilIcerik : UserControl
         try { Process.Start(new ProcessStartInfo("ms-settings:powersleep") { UseShellExecute = true })?.Dispose(); }
         catch (Win32Exception) { Kabuk.WindowsTusu('I'); }
     }
+
+    private void BluetoothAc(object? s, EventArgs e) => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ms-settings:bluetooth") { UseShellExecute = true })?.Dispose();
 }

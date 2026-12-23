@@ -63,6 +63,10 @@ public abstract class KatmanPenceresi : Window
     /// <summary>Pencerenin ekrandaki yeri, fiziksel piksel.</summary>
     protected abstract Dikdortgen Yer { get; }
 
+    /// <summary>Gölgenin yayılması, kayması ve koyuluğu. Üç basamak vardır: ada ve dock, paneller, küçük kutular.</summary>
+    private protected virtual (double Bulanik, double Kayma, double Koyuluk) Derinlik => (18, 4, 0.34);
+    private protected static readonly (double, double, double) PanelDerinligi = (30, 8, 0.42), KucukDerinlik = (10, 2, 0.28);
+
     /// <summary>Klavye odağı alan pencerelerde true.</summary>
     protected virtual bool Odaklanir => false;
 
@@ -78,6 +82,7 @@ public abstract class KatmanPenceresi : Window
             _gizli = value;
             Visibility = value ? Visibility.Hidden : Visibility.Visible;
             _cam?.Goster(!value);
+            if (!value) IsikOlc();
         }
     }
 
@@ -132,35 +137,69 @@ public abstract class KatmanPenceresi : Window
         Pencere.EnUsteYerlestir(p, y.Sol, y.Ust, y.Genislik, y.Yukseklik);
         Pencere.EnUsteYerlestir(p, y.Sol, y.Ust, y.Genislik, y.Yukseklik);
         GorunumUygula();
+        _gorunum.OrtamDegisti += IsikOlc;
+        Dispatcher.InvokeAsync(IsikOlc, System.Windows.Threading.DispatcherPriority.Background);
     }
 
     protected override void OnClosed(EventArgs e)
     {
         _gorunum.Degisti -= GorunumUygula;
         _gorunum.SusDegisti -= SusUygula;
+        _gorunum.OrtamDegisti -= IsikOlc;
         Palet.Tek.Degisti -= PaletDegisti;
         base.OnClosed(e);
         _cam?.Dispose();
         _cam = null;
     }
 
-    private void SusUygula() => _sus.BayraklariUygula(_gorunum.Bayrak);
+    private void SusUygula()
+    {
+        _sus.BayraklariUygula(_gorunum.Bayrak);
+        KenarUygula();
+        IsikOlc();
+    }
+
+    /// <summary>Kenarda bir tur dönen ışık: yeni bir şey geldi.</summary>
+    protected void IsikDondur() { if (_gorunum.Bayrak("isik-donus") && !AnimasyonMotoru.HareketAzalt && !_gizli) _sus.IsikDondur(); }
+
+    private void KenarUygula()
+    {
+        if (_cam is null) return;
+        var v = Palet.Tek.Vurgu;
+        _cam.Kenar(Ekran.Olcek, _gorunum.Bayrak("gorsel-kirilma") ? Windows.UI.Color.FromArgb(150, 255, 255, 255) : null, Windows.UI.Color.FromArgb(38, v.R, v.G, v.B));
+    }
+
+    /// <summary>Camın doluluğunu arkadaki parlaklığa göre ayarlar.</summary>
+    private void IsikOlc()
+    {
+        if (_cam is null || _sekil.Width <= 0 || !IsLoaded) return;
+        double? isik = null;
+        if (_gorunum.Bayrak("cam-okunur"))
+        {
+            var (y, o) = (Yer, Ekran.Olcek);
+            var (sol, ust) = (y.Sol + (int)(_sekil.X * o), y.Ust + (int)(_sekil.Y * o));
+            isik = ArkaIsik.Bak(new Dikdortgen(sol, ust, sol + (int)(_sekil.Width * o), ust + (int)(_sekil.Height * o)), Ekran.Alan, Palet.Tek.Tema.AcikMi);
+        }
+        if (_isik == isik) return;
+        _isik = isik;
+        _cam.Renk = CamRengi;
+    }
+    private double? _isik;
 
     private void PaletDegisti()
     {
-        if (_cam is not null) _cam.Renk = CamRengi;
+        if (_cam is not null) { _cam.Renk = CamRengi; KenarUygula(); }
         if (!_sekil.IsEmpty && _sekil.Width > 0) SekilAyarla(_sekil.X, _sekil.Y, _sekil.Width, _sekil.Height, _sonKose);
         GorunumUygula();
     }
 
-    private static Windows.UI.Color CamRengi
+    private Windows.UI.Color CamRengi
     {
         get
         {
-            var (t, z) = (Palet.Tek.Tema, Palet.Tek.Zemin);
-            // Cam, zeminden biraz koyudur; açık temada zeminin kendisi.
-            var k = t.AcikMi ? 1 : 0.78;
-            return Windows.UI.Color.FromArgb((byte)(t.Cam * 255), (byte)(z.R * k), (byte)(z.G * k), (byte)(z.B * k));
+            var t = Palet.Tek.Tema;
+            var (r, g, b) = t.CamRengi;
+            return Windows.UI.Color.FromArgb((byte)((_isik is { } i ? t.GerekenCam(i) : t.Cam) * 255), r, g, b);
         }
     }
 
@@ -172,6 +211,9 @@ public abstract class KatmanPenceresi : Window
         if (_gorunum.CamAcik && _cam is null)
         {
             _cam = new CamKatmani { Renk = CamRengi };
+            var (bulanik, kayma, koyuluk) = Derinlik;
+            _cam.Golge(bulanik * Ekran.Olcek, kayma * Ekran.Olcek, koyuluk);
+            KenarUygula();
             // Sahip olunan pencere her zaman sahibinin üstünde durur, böylece cam hep altta kalır.
             p.Owner = _cam.Tutamac;
             var y = Yer;

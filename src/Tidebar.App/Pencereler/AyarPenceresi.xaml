@@ -1,20 +1,22 @@
 <Window x:Class="Tidebar.App.Pencereler.AyarPenceresi"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Tidebar ayarları" Width="560" Height="620" MinWidth="460" MinHeight="420"
+        xmlns:local="clr-namespace:Tidebar.App.Pencereler"
+        xmlns:g="clr-namespace:Tidebar.App.Gorsel"
+        Title="Tidebar ayarları" Width="860" Height="660" MinWidth="640" MinHeight="440"
         WindowStartupLocation="CenterScreen" Background="{StaticResource Zemin}" Foreground="{StaticResource Metin}"
-        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
+        FontFamily="{Binding Yazi, Source={x:Static g:Palet.Tek}}" FontSize="{DynamicResource YaziNormal}" UseLayoutRounding="True">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="Gorunurluk" />
         <Style x:Key="KartStili" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource Kart}" />
-            <Setter Property="CornerRadius" Value="12" />
-            <Setter Property="Padding" Value="18,14" />
-            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="CornerRadius" Value="{DynamicResource KoseOrta}" />
+            <Setter Property="Padding" Value="{DynamicResource DolguAyar}" />
+            <Setter Property="Margin" Value="{DynamicResource AraKart}" />
         </Style>
         <Style x:Key="Alt" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource SolukMetin}" />
-            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,3,0,0" />
         </Style>
@@ -26,286 +28,391 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+        <Style x:Key="BolumBasligi" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource YaziBaslik}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <DataTemplate x:Key="ModulKarti">
+            <Border Style="{StaticResource KartStili}">
+                <DockPanel>
+                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding Acik}"
+                              AutomationProperties.Name="{Binding Ad, Mode=OneWay}"
+                              AutomationProperties.HelpText="{Binding Aciklama, Mode=OneWay}" />
+                    <local:ModulResmi DockPanel.Dock="Left" Kimlik="{Binding Kimlik, Mode=OneWay}" Margin="0,0,14,0" />
+                    <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Ad, Mode=OneWay}" />
+                        <TextBlock Text="{Binding Aciklama, Mode=OneWay}" Style="{StaticResource Alt}" />
+                        <TextBlock Text="{Binding Durum, Mode=OneWay}" Style="{StaticResource DurumYazisi}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </DataTemplate>
+        <Style x:Key="BolumDugmesi" TargetType="ListBoxItem">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource OdakCizgisi}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding Ad, Mode=OneWay}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Zemin" Background="#01FFFFFF" CornerRadius="{DynamicResource KoseOrta}" Padding="10,8" Margin="0,0,0,2">
+                            <DockPanel>
+                                <TextBlock x:Name="Simge" Text="{Binding Simge, Mode=OneWay}" Style="{StaticResource Simge}" FontSize="16" Width="26" />
+                                <TextBlock Text="{Binding Ad, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Zemin" Property="Background" Value="{StaticResource Ortu1A}" /></Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Zemin" Property="Background" Value="{StaticResource Ortu26}" />
+                                <Setter TargetName="Simge" Property="Foreground" Value="{StaticResource Vurgu}" />
+                                <Setter TargetName="Simge" Property="Text" Value="{Binding Simge, Mode=OneWay, Converter={StaticResource DoluSimge}}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
-    <DockPanel Margin="24,20">
-        <Grid DockPanel.Dock="Bottom" Margin="0,14,0,0">
-            <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" VerticalAlignment="Center" HorizontalAlignment="Left" MouseLeftButtonDown="Surum_Tiklandi" />
-            <Button Content="Tidebar'ı kapat" Style="{StaticResource Dugme}" HorizontalAlignment="Right" Click="Kapat_Click" />
-        </Grid>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,-14,0">
-            <StackPanel Margin="0,0,14,0">
-                <Border Style="{StaticResource KartStili}" BorderBrush="{StaticResource Uyari}" BorderThickness="1"
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="212" /><ColumnDefinition /></Grid.ColumnDefinitions>
+        <DockPanel Margin="16,18,8,16">
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                <TextBox x:Name="Arama" Style="{StaticResource Kutu}" AutomationProperties.Name="Ayarlarda ara" TextChanged="Ara" />
+                <TextBlock x:Name="AramaIpucu" Text="Ayarlarda ara" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{StaticResource SolukMetin}" />
+            </Grid>
+            <StackPanel DockPanel.Dock="Bottom">
+                <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" Margin="4,0,0,8" MouseLeftButtonDown="Surum_Tiklandi" />
+                <Button Content="Tidebar'ı kapat" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Click="Kapat_Click" />
+            </StackPanel>
+            <ListBox x:Name="Bolumler" Background="Transparent" BorderThickness="0" Foreground="{StaticResource Metin}" ItemContainerStyle="{StaticResource BolumDugmesi}" SelectionChanged="BolumSecildi"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Ayar bölümleri" Margin="0,0,0,8" />
+        </DockPanel>
+        <DockPanel Grid.Column="1" Margin="12,18,8,0">
+            <Border DockPanel.Dock="Top" Style="{StaticResource KartStili}" BorderBrush="{StaticResource Uyari}" BorderThickness="1"
                         Visibility="{Binding GuvenliMod, Mode=OneWay, Converter={StaticResource Gorunurluk}}">
                     <TextBlock TextWrapping="Wrap" Text="Tidebar üst üste çöktüğü için güvenli modda açıldı. Son açtığın modülü kapatıp Tidebar'ı yeniden başlat." />
                 </Border>
-                <TextBlock Text="Genel" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10" />
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding WindowsIleBasla}"
-                                  AutomationProperties.Name="Windows ile başlat" />
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Windows ile başlat" />
-                            <TextBlock Text="Oturum açınca Tidebar kendiliğinden gelir." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <TextBlock Text="Acil çıkış: Ctrl+Alt+Shift+Q" />
-                        <TextBlock Text="Tidebar'ı hemen kapatır ve görev çubuğunu geri getirir. Arayüz donsa bile çalışır." Style="{StaticResource Alt}" />
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding TumEkranlar}" AutomationProperties.Name="Bütün ekranlarda göster" />
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Bütün ekranlarda göster" />
-                            <TextBlock Text="Kapalıyken ada ve dock yalnızca ana ekranda durur." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding HareketAzalt}" AutomationProperties.Name="Hareketi azalt" />
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Hareketi azalt" />
-                            <TextBlock Text="Animasyonları kapatır. Windows'ta animasyonlar kapalıysa zaten uygulanır." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <TextBlock Text="Oyun koruması" />
-                        <TextBlock Text="Valorant, CS2, Fortnite gibi hile korumalı bir oyun açılınca riskli modüller kapanır. Listede olmayan oyunların adını virgülle ayırarak yaz (örnek: oyun.exe)." Style="{StaticResource Alt}" />
-                        <TextBox Text="{Binding EkOyunlar, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Ek oyunlar" Margin="0,10,0,0" Style="{StaticResource Kutu}" />
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding DockGizlenme}" Width="210" VerticalAlignment="Center" AutomationProperties.Name="Dock ne zaman gizlensin">
-                            <ComboBoxItem Content="Üstüne pencere gelince" />
-                            <ComboBoxItem Content="Her zaman" />
-                            <ComboBoxItem Content="Hiçbir zaman" />
-                        </ComboBox>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Dock ne zaman gizlensin" />
-                            <TextBlock Text="Gizliyken imleci ekranın alt kenarına götürünce geri gelir." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <TextBlock Text="Dock'un büyümesi" />
-                        <TextBlock Text="Kaydırırken dock'ta dene. Sönüm azaldıkça ikonlar daha çok yaylanır." Style="{StaticResource Alt}" />
-                        <DockPanel Margin="0,6,0,0"><TextBlock Text="En büyük ikon" Width="120" VerticalAlignment="Center" /><Slider Minimum="46" Maximum="100" Value="{Binding DockEnBuyuk, Delay=120}" AutomationProperties.Name="Dock En büyük ikon" /></DockPanel>
-                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Etki alanı" Width="120" VerticalAlignment="Center" /><Slider Minimum="60" Maximum="400" Value="{Binding DockYaricap, Delay=120}" AutomationProperties.Name="Dock Etki alanı" /></DockPanel>
-                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Yay sertliği" Width="120" VerticalAlignment="Center" /><Slider Minimum="80" Maximum="900" Value="{Binding DockSertlik, Delay=120}" AutomationProperties.Name="Dock Yay sertliği" /></DockPanel>
-                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Sönüm" Width="120" VerticalAlignment="Center" /><Slider Minimum="8" Maximum="80" Value="{Binding DockSonum, Delay=120}" AutomationProperties.Name="Dock Sönüm" /></DockPanel>
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <TextBlock Text="İkon paketi" />
-                        <TextBlock Text="Klasörün içine bir paket klasörü aç, resimlere programın adını ver (örnek: chrome.png)." Style="{StaticResource Alt}" />
-                        <DockPanel Margin="0,10,0,0">
-                            <Button DockPanel.Dock="Right" Content="Klasörü aç" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="IkonKlasoru" />
-                            <ComboBox ItemsSource="{Binding IkonPaketleri, Mode=OneWay}" SelectedItem="{Binding IkonPaketi}" AutomationProperties.Name="İkon paketi" />
-                        </DockPanel>
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <TextBlock Text="GitHub Actions takibi" />
-                        <TextBlock Text="Herkese açık deponu sahip/depo biçiminde yaz. Çalışma bitince adada haber verir. Boş bırakırsan GitHub'a bağlanmaz. Gizli depolar izlenemez." Style="{StaticResource Alt}" />
-                        <TextBox Text="{Binding GithubDeposu, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="İzlenecek GitHub deposu" Margin="0,10,0,0" Style="{StaticResource Kutu}" />
-                    </StackPanel>
-                </Border>
-                <TextBlock Text="Görünüm ve masaüstü" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                            <ComboBox ItemsSource="{Binding Temalar, Mode=OneWay}" SelectedItem="{Binding Tema}" Width="130" AutomationProperties.Name="Tema" />
-                            <Button Content="Stüdyo" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="Studyo_Click" />
-                        </StackPanel>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Tema" />
-                            <TextBlock Text="Renkleri, camı ve köşeleri stüdyoda canlı değiştir." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                            <ComboBox ItemsSource="{Binding SaatListesi, Mode=OneWay}" SelectedIndex="{Binding GeceBas}" Width="80" AutomationProperties.Name="Gece başlangıcı" />
-                            <ComboBox ItemsSource="{Binding SaatListesi, Mode=OneWay}" SelectedIndex="{Binding GeceBit}" Width="80" Margin="8,0,0,0" AutomationProperties.Name="Gece bitişi" />
-                        </StackPanel>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Gece saatleri" />
-                            <TextBlock Text="Saate göre tema ve kısık sesler bu saatlerde uygulanır." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding IzgaraDuzeni}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="Izgara düzeni">
-                            <ComboBoxItem Content="İki yarı" />
-                            <ComboBoxItem Content="Üç sütun" />
-                            <ComboBoxItem Content="Dört köşe" />
-                            <ComboBoxItem Content="Geniş ve iki dar" />
-                        </ComboBox>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Pencere ızgarası" />
-                            <TextBlock Text="Pencereyi sürüklerken Shift'e basınca görünen alanlar." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding ImlecPaketi}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="İmleç paketi">
-                            <ComboBoxItem Content="Temanın rengi" />
-                            <ComboBoxItem Content="Siyah" />
-                            <ComboBoxItem Content="Büyük beyaz" />
-                        </ComboBox>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="İmleç paketi" />
-                            <TextBlock Text="İmleç paketi modülü açıkken uygulanır." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <TextBox DockPanel.Dock="Right" Text="{Binding BeklemeDakika, UpdateSourceTrigger=LostFocus}" Width="60" VerticalAlignment="Center" AutomationProperties.Name="Bekleme ekranı süresi" Style="{StaticResource Kutu}" />
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Bekleme ekranı süresi" />
-                            <TextBlock Text="Bekleme ekranı modülü açıkken, dakika." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding SesPaketleri, Mode=OneWay}" SelectedIndex="{Binding SesPaketi}" Width="130" VerticalAlignment="Center" AutomationProperties.Name="Ses paketi" />
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Ses paketi" />
-                            <TextBlock Text="Etkileşim sesleri açıkken kullanılan tını. Seçince bir örnek çalar." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <TextBlock Text="Panik tuşu" />
-                        <TextBlock Text="Windows+Alt+X basılınca açılacak dosya veya adres, örneğin ders notun. Boş bırakırsan yalnızca pencereler gizlenir." Style="{StaticResource Alt}" />
-                        <DockPanel Margin="0,10,0,0">
-                            <Button DockPanel.Dock="Right" Content="Dosya seç" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="PanikSec_Click" />
-                            <TextBox Text="{Binding PanikDosyasi, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Panik tuşunun açacağı dosya" Style="{StaticResource Kutu}" />
-                        </DockPanel>
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <TextBlock Text="Köşe kısayolları" />
-                        <TextBlock Text="Köşe kısayolları modülü açıkken imleç köşede kısa süre durunca çalışır." Style="{StaticResource Alt}" />
-                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Sol üst" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose0}" AutomationProperties.Name="Sol üst köşe" /></DockPanel>
-                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Sağ üst" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose1}" AutomationProperties.Name="Sağ üst köşe" /></DockPanel>
-                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Sol alt" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose2}" AutomationProperties.Name="Sol alt köşe" /></DockPanel>
-                        <DockPanel Margin="0,6,0,0"><TextBlock Text="Sağ alt" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose3}" AutomationProperties.Name="Sağ alt köşe" /></DockPanel>
-                    </StackPanel>
-                </Border>
-                <TextBlock Text="Modüller" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
-                <TextBox Text="{Binding ModulArama, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Modül ara" ToolTip="Modül ara" Style="{StaticResource Kutu}" Margin="0,0,0,10" Tag="Modül ara" />
-                <ItemsControl ItemsSource="{Binding Moduller}" Focusable="False">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Style="{StaticResource KartStili}">
-                                <DockPanel>
-                                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding Acik}"
-                                              AutomationProperties.Name="{Binding Ad, Mode=OneWay}"
-                                              AutomationProperties.HelpText="{Binding Aciklama, Mode=OneWay}" />
-                                    <StackPanel Margin="0,0,16,0">
-                                        <TextBlock Text="{Binding Ad, Mode=OneWay}" />
-                                        <TextBlock Text="{Binding Aciklama, Mode=OneWay}" Style="{StaticResource Alt}" />
-                                        <TextBlock Text="{Binding Durum, Mode=OneWay}" Style="{StaticResource DurumYazisi}" />
-                                    </StackPanel>
-                                </DockPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <TextBlock Text="Güncelleme" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <DockPanel>
-                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding OtomatikGuncelleme}" AutomationProperties.Name="Otomatik güncelle" />
-                            <StackPanel Margin="0,0,16,0">
-                                <TextBlock Text="Otomatik güncelle" />
-                                <TextBlock Text="GitHub'daki yeni sürümü indirir; bilgisayar boştayken veya sonraki açılışta kurar. Oyun, tam ekran, ekran kaydı ve görüşme sırasında kurmaz." Style="{StaticResource Alt}" />
-                            </StackPanel>
-                        </DockPanel>
-                        <DockPanel Margin="0,12,0,0">
-                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding BetaKanali}" AutomationProperties.Name="Beta sürümlerini de al" />
-                            <StackPanel Margin="0,0,16,0">
-                                <TextBlock Text="Beta sürümlerini de al" />
-                                <TextBlock Text="Yenilikler erken gelir ama hatalı olabilir." Style="{StaticResource Alt}" />
-                            </StackPanel>
-                        </DockPanel>
-                        <TextBlock Text="{Binding GuncellemeDurumu, Mode=OneWay}" Style="{StaticResource DurumYazisi}" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite" />
-                        <WrapPanel Margin="0,10,0,0">
-                            <Button Content="Şimdi kontrol et" Style="{StaticResource Dugme}" Click="Kontrol_Click" Margin="0,0,8,8" IsEnabled="{Binding GuncellemeVar, Mode=OneWay}" />
-                            <Button Content="Şimdi yeniden başlat" Style="{StaticResource Dugme}" Click="Kur_Click" Margin="0,0,8,8" Visibility="{Binding GuncellemeHazir, Mode=OneWay, Converter={StaticResource Gorunurluk}}" />
-                            <Button Content="Bu sürümü atla" Style="{StaticResource Dugme}" Click="Atla_Click" Margin="0,0,8,8" Visibility="{Binding GuncellemeHazir, Mode=OneWay, Converter={StaticResource Gorunurluk}}" />
-                            <Button Content="Sürüm geçmişi" Style="{StaticResource Dugme}" Click="Notlar_Click" Margin="0,0,8,8" />
-                        </WrapPanel>
-                    </StackPanel>
-                </Border>
-                <TextBlock Text="Gelişmiş" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,10" />
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <DockPanel>
-                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding YerelApi}" AutomationProperties.Name="Yerel API ve komut satırı" />
-                            <StackPanel Margin="0,0,16,0">
-                                <TextBlock Text="Yerel API ve komut satırı" />
-                                <TextBlock Text="Bu bilgisayardaki araçlar tidebar komutuyla adaya ileti gönderebilir. Ağa açılmaz, her araç bir kez eşleştirilir." Style="{StaticResource Alt}" />
-                            </StackPanel>
-                        </DockPanel>
-                        <StackPanel Visibility="{Binding YerelApi, Mode=OneWay, Converter={StaticResource Gorunurluk}}">
-                            <TextBlock Text="{Binding EslesmeSayisi, Mode=OneWay}" Style="{StaticResource Alt}" />
-                            <TextBlock Text="{Binding EslesmeYazisi, Mode=OneWay}" Style="{StaticResource DurumYazisi}" />
-                            <WrapPanel Margin="0,10,0,0">
-                                <Button Content="Eşleştirme kodu al" Style="{StaticResource Dugme}" Click="KodUret_Click" Margin="0,0,8,0" />
-                                <Button Content="Eşleşmeleri kaldır" Style="{StaticResource Dugme}" Click="EslesmeleriKaldir_Click" />
-                            </WrapPanel>
-                            <DockPanel Margin="0,14,0,0">
-                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding KomuttanGemini}" AutomationProperties.Name="Araçlar Gemini'ye iş verebilsin" />
+            <ScrollViewer x:Name="Kaydirma" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <StackPanel x:Name="Govde" Margin="0,0,14,20">
+                    <StackPanel Tag="genel">
+                        <TextBlock Text="Genel" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding WindowsIleBasla}"
+                                          AutomationProperties.Name="Windows ile başlat" />
                                 <StackPanel Margin="0,0,16,0">
-                                    <TextBlock Text="Araçlar Gemini'ye iş verebilsin" />
-                                    <TextBlock Text="Eşleşmiş araçlar, örneğin Claude Code, tidebar gemini komutuyla basit işleri Gemini'ye gönderir. Gönderilen metni o araç seçer, her iş günlükte görünür." Style="{StaticResource Alt}" />
+                                    <TextBlock Text="Windows ile başlat" />
+                                    <TextBlock Text="Oturum açınca Tidebar kendiliğinden gelir." Style="{StaticResource Alt}" />
                                 </StackPanel>
                             </DockPanel>
-                        </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="Acil çıkış: Ctrl+Alt+Shift+Q" />
+                                <TextBlock Text="Tidebar'ı hemen kapatır ve görev çubuğunu geri getirir. Arayüz donsa bile çalışır." Style="{StaticResource Alt}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding TumEkranlar}" AutomationProperties.Name="Bütün ekranlarda göster" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Bütün ekranlarda göster" />
+                                    <TextBlock Text="Kapalıyken ada ve dock yalnızca ana ekranda durur." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
                     </StackPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Content="Yedekle" Style="{StaticResource KucukDugme}" Click="Yedekle_Click" />
-                            <Button Content="Geri yükle" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="YedekKur_Click" />
+                    <StackPanel Tag="gorunum">
+                        <TextBlock Text="Görünüm" Style="{StaticResource BolumBasligi}" />
+                        <StackPanel>
+                            <TextBlock Text="Tema" Margin="0,0,0,8" />
+                            <local:TemaGalerisi x:Name="Galeri" Margin="0,0,-10,12" />
                         </StackPanel>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Yedekleme" />
-                            <TextBlock Text="Ayarları ve yan panellerdeki kayıtları tek dosyaya koyar. API anahtarı yedeğe girmez." Style="{StaticResource Alt}" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource KartStili}">
-                    <StackPanel>
-                        <TextBlock Text="Ayar geçmişi" />
-                        <TextBlock Text="Son 20 ayar değişikliği saklanır. Bir zamanı seçersen ayarlar o andaki hâline döner, bunu da geri alabilirsin." Style="{StaticResource Alt}" />
-                        <DockPanel Margin="0,10,0,0">
-                            <Button DockPanel.Dock="Right" Content="Bu hâle dön" Style="{StaticResource Dugme}" Click="GecmiseDon_Click" Margin="8,0,0,0" />
-                            <ComboBox ItemsSource="{Binding Gecmis, Mode=OneWay}" SelectedItem="{Binding SeciliGecmis}" ItemStringFormat="d MMMM yyyy HH:mm:ss" Language="tr-TR" VerticalContentAlignment="Center" AutomationProperties.Name="Ayar geçmişi" />
-                        </DockPanel>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Stüdyoyu aç" Style="{StaticResource KucukDugme}" Click="Studyo_Click" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Kendi temanı yap" />
+                                    <TextBlock Text="Renkleri, camı ve köşeleri stüdyoda canlı değiştir." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding YaziBoyuYazisi, Mode=OneWay}" Foreground="{StaticResource SolukMetin}" />
+                                    <TextBlock Text="Yazı boyu" />
+                                </DockPanel>
+                                <TextBlock Text="Yalnızca Tidebar'ın yazıları büyür, Windows'un ölçeği değişmez." Style="{StaticResource Alt}" />
+                                <Slider Minimum="90" Maximum="140" Value="{Binding YaziBoyu, Delay=150}" Margin="0,6,0,0" SmallChange="5" LargeChange="10" TickFrequency="5" IsSnapToTickEnabled="True" AutomationProperties.Name="Yazı boyu" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding Yogunluk}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="Satır aralığı">
+                                    <ComboBoxItem Content="Sıkışık" />
+                                    <ComboBoxItem Content="Normal" />
+                                    <ComboBoxItem Content="Ferah" />
+                                </ComboBox>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Satır aralığı" />
+                                    <TextBlock Text="Listelerdeki satırların ve kartların boşluğu." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding HareketAzalt}" AutomationProperties.Name="Hareketi azalt" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Hareketi azalt" />
+                                    <TextBlock Text="Animasyonları kapatır. Windows'ta animasyonlar kapalıysa zaten uygulanır." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ComboBox ItemsSource="{Binding SaatListesi, Mode=OneWay}" SelectedIndex="{Binding GeceBas}" Width="80" AutomationProperties.Name="Gece başlangıcı" />
+                                    <ComboBox ItemsSource="{Binding SaatListesi, Mode=OneWay}" SelectedIndex="{Binding GeceBit}" Width="80" Margin="8,0,0,0" AutomationProperties.Name="Gece bitişi" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Gece saatleri" />
+                                    <TextBlock Text="Saate göre tema ve kısık sesler bu saatlerde uygulanır." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding ImlecPaketi}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="İmleç paketi">
+                                    <ComboBoxItem Content="Temanın rengi" />
+                                    <ComboBoxItem Content="Siyah" />
+                                    <ComboBoxItem Content="Büyük beyaz" />
+                                </ComboBox>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="İmleç paketi" />
+                                    <TextBlock Text="İmleç paketi modülü açıkken uygulanır." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <TextBox DockPanel.Dock="Right" Text="{Binding BeklemeDakika, UpdateSourceTrigger=LostFocus}" Width="60" VerticalAlignment="Center" AutomationProperties.Name="Bekleme ekranı süresi" Style="{StaticResource Kutu}" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Bekleme ekranı süresi" />
+                                    <TextBlock Text="Bekleme ekranı modülü açıkken, dakika." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
                     </StackPanel>
-                </Border>
-            </StackPanel>
-        </ScrollViewer>
-    </DockPanel>
+                    <StackPanel Tag="ada">
+                        <TextBlock Text="Dinamik ada" Style="{StaticResource BolumBasligi}" />
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="dock">
+                        <TextBlock Text="Dock" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding DockGizlenme}" Width="210" VerticalAlignment="Center" AutomationProperties.Name="Dock ne zaman gizlensin">
+                                    <ComboBoxItem Content="Üstüne pencere gelince" />
+                                    <ComboBoxItem Content="Her zaman" />
+                                    <ComboBoxItem Content="Hiçbir zaman" />
+                                </ComboBox>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Dock ne zaman gizlensin" />
+                                    <TextBlock Text="Gizliyken imleci ekranın alt kenarına götürünce geri gelir." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="Dock'un büyümesi" />
+                                <TextBlock Text="Kaydırırken dock'ta dene. Sönüm azaldıkça ikonlar daha çok yaylanır." Style="{StaticResource Alt}" />
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="En büyük ikon" Width="120" VerticalAlignment="Center" /><Slider Minimum="46" Maximum="100" Value="{Binding DockEnBuyuk, Delay=120}" AutomationProperties.Name="Dock En büyük ikon" /></DockPanel>
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="Etki alanı" Width="120" VerticalAlignment="Center" /><Slider Minimum="60" Maximum="400" Value="{Binding DockYaricap, Delay=120}" AutomationProperties.Name="Dock Etki alanı" /></DockPanel>
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="Yay sertliği" Width="120" VerticalAlignment="Center" /><Slider Minimum="80" Maximum="900" Value="{Binding DockSertlik, Delay=120}" AutomationProperties.Name="Dock Yay sertliği" /></DockPanel>
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="Sönüm" Width="120" VerticalAlignment="Center" /><Slider Minimum="8" Maximum="80" Value="{Binding DockSonum, Delay=120}" AutomationProperties.Name="Dock Sönüm" /></DockPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="İkon paketi" />
+                                <TextBlock Text="Klasörün içine bir paket klasörü aç, resimlere programın adını ver (örnek: chrome.png)." Style="{StaticResource Alt}" />
+                                <DockPanel Margin="0,10,0,0">
+                                    <Button DockPanel.Dock="Right" Content="Klasörü aç" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="IkonKlasoru" />
+                                    <ComboBox ItemsSource="{Binding IkonPaketleri, Mode=OneWay}" SelectedItem="{Binding IkonPaketi}" AutomationProperties.Name="İkon paketi" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="panel">
+                        <TextBlock Text="Yan paneller" Style="{StaticResource BolumBasligi}" />
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="baslat">
+                        <TextBlock Text="Başlat ve arama" Style="{StaticResource BolumBasligi}" />
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="pencere">
+                        <TextBlock Text="Pencereler" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding IzgaraDuzeni}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="Izgara düzeni">
+                                    <ComboBoxItem Content="İki yarı" />
+                                    <ComboBoxItem Content="Üç sütun" />
+                                    <ComboBoxItem Content="Dört köşe" />
+                                    <ComboBoxItem Content="Geniş ve iki dar" />
+                                </ComboBox>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Pencere ızgarası" />
+                                    <TextBlock Text="Pencereyi sürüklerken Shift'e basınca görünen alanlar." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="Köşe kısayolları" />
+                                <TextBlock Text="Köşe kısayolları modülü açıkken imleç köşede kısa süre durunca çalışır." Style="{StaticResource Alt}" />
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="Sol üst" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose0}" AutomationProperties.Name="Sol üst köşe" /></DockPanel>
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="Sağ üst" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose1}" AutomationProperties.Name="Sağ üst köşe" /></DockPanel>
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="Sol alt" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose2}" AutomationProperties.Name="Sol alt köşe" /></DockPanel>
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="Sağ alt" Width="120" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding KoseKomutlari, Mode=OneWay}" DisplayMemberPath="Ad" SelectedValuePath="Kimlik" SelectedValue="{Binding Kose3}" AutomationProperties.Name="Sağ alt köşe" /></DockPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="Panik tuşu" />
+                                <TextBlock Text="Windows+Alt+X basılınca açılacak dosya veya adres, örneğin ders notun. Boş bırakırsan yalnızca pencereler gizlenir." Style="{StaticResource Alt}" />
+                                <DockPanel Margin="0,10,0,0">
+                                    <Button DockPanel.Dock="Right" Content="Dosya seç" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="PanikSec_Click" />
+                                    <TextBox Text="{Binding PanikDosyasi, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Panik tuşunun açacağı dosya" Style="{StaticResource Kutu}" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="ses">
+                        <TextBlock Text="Sesler" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding SesPaketleri, Mode=OneWay}" SelectedIndex="{Binding SesPaketi}" Width="130" VerticalAlignment="Center" AutomationProperties.Name="Ses paketi" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Ses paketi" />
+                                    <TextBlock Text="Etkileşim sesleri açıkken kullanılan tını. Seçince bir örnek çalar." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="ekran">
+                        <TextBlock Text="Ekran ve gizlilik" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="Oyun koruması" />
+                                <TextBlock Text="Valorant, CS2, Fortnite gibi hile korumalı bir oyun açılınca riskli modüller kapanır. Listede olmayan oyunların adını virgülle ayırarak yaz (örnek: oyun.exe)." Style="{StaticResource Alt}" />
+                                <TextBox Text="{Binding EkOyunlar, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Ek oyunlar" Margin="0,10,0,0" Style="{StaticResource Kutu}" />
+                            </StackPanel>
+                        </Border>
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="eglence">
+                        <TextBlock Text="Eğlence" Style="{StaticResource BolumBasligi}" />
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="guncelleme">
+                        <TextBlock Text="Güncelleme" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding OtomatikGuncelleme}" AutomationProperties.Name="Otomatik güncelle" />
+                                    <StackPanel Margin="0,0,16,0">
+                                        <TextBlock Text="Otomatik güncelle" />
+                                        <TextBlock Text="GitHub'daki yeni sürümü indirir; bilgisayar boştayken veya sonraki açılışta kurar. Oyun, tam ekran, ekran kaydı ve görüşme sırasında kurmaz." Style="{StaticResource Alt}" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel Margin="0,12,0,0">
+                                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding BetaKanali}" AutomationProperties.Name="Beta sürümlerini de al" />
+                                    <StackPanel Margin="0,0,16,0">
+                                        <TextBlock Text="Beta sürümlerini de al" />
+                                        <TextBlock Text="Yenilikler erken gelir ama hatalı olabilir." Style="{StaticResource Alt}" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <TextBlock Text="{Binding GuncellemeDurumu, Mode=OneWay}" Style="{StaticResource DurumYazisi}" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite" />
+                                <WrapPanel Margin="0,10,0,0">
+                                    <Button Content="Şimdi kontrol et" Style="{StaticResource Dugme}" Click="Kontrol_Click" Margin="0,0,8,8" IsEnabled="{Binding GuncellemeVar, Mode=OneWay}" />
+                                    <Button Content="Şimdi yeniden başlat" Style="{StaticResource Dugme}" Click="Kur_Click" Margin="0,0,8,8" Visibility="{Binding GuncellemeHazir, Mode=OneWay, Converter={StaticResource Gorunurluk}}" />
+                                    <Button Content="Bu sürümü atla" Style="{StaticResource Dugme}" Click="Atla_Click" Margin="0,0,8,8" Visibility="{Binding GuncellemeHazir, Mode=OneWay, Converter={StaticResource Gorunurluk}}" />
+                                    <Button Content="Sürüm geçmişi" Style="{StaticResource Dugme}" Click="Notlar_Click" Margin="0,0,8,8" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <StackPanel Tag="gelismis">
+                        <TextBlock Text="Gelişmiş" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="GitHub Actions takibi" />
+                                <TextBlock Text="Herkese açık deponu sahip/depo biçiminde yaz. Çalışma bitince adada haber verir. Boş bırakırsan GitHub'a bağlanmaz. Gizli depolar izlenemez." Style="{StaticResource Alt}" />
+                                <TextBox Text="{Binding GithubDeposu, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="İzlenecek GitHub deposu" Margin="0,10,0,0" Style="{StaticResource Kutu}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding YerelApi}" AutomationProperties.Name="Yerel API ve komut satırı" />
+                                    <StackPanel Margin="0,0,16,0">
+                                        <TextBlock Text="Yerel API ve komut satırı" />
+                                        <TextBlock Text="Bu bilgisayardaki araçlar tidebar komutuyla adaya ileti gönderebilir. Ağa açılmaz, her araç bir kez eşleştirilir." Style="{StaticResource Alt}" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <StackPanel Visibility="{Binding YerelApi, Mode=OneWay, Converter={StaticResource Gorunurluk}}">
+                                    <TextBlock Text="{Binding EslesmeSayisi, Mode=OneWay}" Style="{StaticResource Alt}" />
+                                    <TextBlock Text="{Binding EslesmeYazisi, Mode=OneWay}" Style="{StaticResource DurumYazisi}" />
+                                    <WrapPanel Margin="0,10,0,0">
+                                        <Button Content="Eşleştirme kodu al" Style="{StaticResource Dugme}" Click="KodUret_Click" Margin="0,0,8,0" />
+                                        <Button Content="Eşleşmeleri kaldır" Style="{StaticResource Dugme}" Click="EslesmeleriKaldir_Click" />
+                                    </WrapPanel>
+                                    <DockPanel Margin="0,14,0,0">
+                                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding KomuttanGemini}" AutomationProperties.Name="Araçlar Gemini'ye iş verebilsin" />
+                                        <StackPanel Margin="0,0,16,0">
+                                            <TextBlock Text="Araçlar Gemini'ye iş verebilsin" />
+                                            <TextBlock Text="Eşleşmiş araçlar, örneğin Claude Code, tidebar gemini komutuyla basit işleri Gemini'ye gönderir. Gönderilen metni o araç seçer, her iş günlükte görünür." Style="{StaticResource Alt}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Yedekle" Style="{StaticResource KucukDugme}" Click="Yedekle_Click" />
+                                    <Button Content="Geri yükle" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="YedekKur_Click" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Yedekleme" />
+                                    <TextBlock Text="Ayarları ve yan panellerdeki kayıtları tek dosyaya koyar. API anahtarı yedeğe girmez." Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="Ayar geçmişi" />
+                                <TextBlock Text="Son 20 ayar değişikliği saklanır. Bir zamanı seçersen ayarlar o andaki hâline döner, bunu da geri alabilirsin." Style="{StaticResource Alt}" />
+                                <DockPanel Margin="0,10,0,0">
+                                    <Button DockPanel.Dock="Right" Content="Bu hâle dön" Style="{StaticResource Dugme}" Click="GecmiseDon_Click" Margin="8,0,0,0" />
+                                    <ComboBox ItemsSource="{Binding Gecmis, Mode=OneWay}" SelectedItem="{Binding SeciliGecmis}" ItemStringFormat="d MMMM yyyy HH:mm:ss" Language="tr-TR" VerticalContentAlignment="Center" AutomationProperties.Name="Ayar geçmişi" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
+                    <g:Bos x:Name="Bulunamadi" Simge="&#xE721;" Dugme="Aramayı temizle" Tikla="AramayiTemizle" Margin="0,60,0,0" Visibility="Collapsed" />
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
 </Window>

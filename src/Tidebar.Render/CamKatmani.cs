@@ -28,29 +28,108 @@ public sealed partial class CamKatmani : IDisposable
 
     public CamKatmani()
     {
-        var c = CompositorAl();
-        _pencere = CreateWindowExW(
-            WS_EX_NOREDIRECTIONBITMAP | WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
-            "Static", null, WS_POPUP, 0, 0, 1, 1, 0, 0, 0, 0);
-        if (_pencere == 0) throw new System.ComponentModel.Win32Exception(Marshal.GetLastPInvokeError());
-        SetLayeredWindowAttributes(_pencere, 0, 255, LWA_ALPHA);
+        _pencere = BosPencere(out _kok, out _hedef);
+        var c = _kok.Compositor;
         var acik = 1;
         Marshal.ThrowExceptionForHR(DwmSetWindowAttribute(_pencere, DWMWA_USE_HOSTBACKDROPBRUSH, ref acik, sizeof(int)));
 
-        var arayuz = c.As<ICompositorDesktopInterop>();
-        Marshal.ThrowExceptionForHR(arayuz.CreateDesktopWindowTarget(_pencere, false, out var ham));
-        _hedef = DesktopWindowTarget.FromAbi(ham);
-        Marshal.Release(ham);
-
         _sekil = c.CreateRoundedRectangleGeometry();
         _renk = c.CreateColorBrush();
-        _kok = c.CreateContainerVisual();
-        _kok.RelativeSizeAdjustment = Vector2.One;
         _kok.Children.InsertAtTop(Parca(c, _sekil));
-        _hedef.Root = _kok;
     }
 
-    public Color Renk { set => _renk.Color = value; }
+    /// <summary>Tıklamayı geçiren, içine çizim yapılacak boş pencere.</summary>
+    internal static nint BosPencere(out ContainerVisual kok, out DesktopWindowTarget hedef)
+    {
+        var c = CompositorAl();
+        var p = CreateWindowExW(
+            WS_EX_NOREDIRECTIONBITMAP | WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
+            "Static", null, WS_POPUP, 0, 0, 1, 1, 0, 0, 0, 0);
+        if (p == 0) throw new System.ComponentModel.Win32Exception(Marshal.GetLastPInvokeError());
+        SetLayeredWindowAttributes(p, 0, 255, LWA_ALPHA);
+        Marshal.ThrowExceptionForHR(c.As<ICompositorDesktopInterop>().CreateDesktopWindowTarget(p, false, out var ham));
+        hedef = DesktopWindowTarget.FromAbi(ham);
+        Marshal.Release(ham);
+        kok = c.CreateContainerVisual();
+        kok.RelativeSizeAdjustment = Vector2.One;
+        hedef.Root = kok;
+        return p;
+    }
+
+    internal static void PencereyiGoster(nint p, int x, int y, int genislik, int yukseklik)
+    {
+        SetWindowPos(p, 0, x, y, genislik, yukseklik, SWP_NOACTIVATE | SWP_NOZORDER);
+        ShowWindow(p, SW_SHOWNA);
+    }
+
+    internal static void PencereyiKapat(nint p) => DestroyWindow(p);
+
+    /// <summary>Camın arkasına yumuşak gölge koyar. Cam opak bir yansıma çizdiği için gölge yalnızca dışarıda görünür.</summary>
+    public void Golge(double bulanik, double kayma, double koyuluk)
+    {
+        if (_golge is not null) return;
+        var c = _kok.Compositor;
+        var dolgu = c.CreateSpriteShape(_sekil);
+        dolgu.FillBrush = c.CreateColorBrush(Color.FromArgb(255, 0, 0, 0));
+        var sekil = c.CreateShapeVisual();
+        sekil.RelativeSizeAdjustment = Vector2.One;
+        sekil.Shapes.Add(dolgu);
+        var golge = c.CreateDropShadow();
+        (golge.BlurRadius, golge.Offset, golge.Opacity, golge.Color) = ((float)bulanik, new Vector3(0, (float)kayma, 0), (float)koyuluk, Color.FromArgb(255, 0, 0, 0));
+        golge.SourcePolicy = CompositionDropShadowSourcePolicy.InheritFromVisualContent;
+        _golge = c.CreateLayerVisual();
+        _golge.RelativeSizeAdjustment = Vector2.One;
+        _golge.Shadow = golge;
+        _golge.Children.InsertAtTop(sekil);
+        _kok.Children.InsertAtBottom(_golge);
+    }
+    private LayerVisual? _golge;
+
+    /// <summary>Kenarda ışığın büküldüğü ince halka. Ekran kartında çizilir, durağanken iş yapmaz. null kaldırır.</summary>
+    public void Kenar(double kalinlik, Color? isik, Color soluk)
+    {
+        if (_kenar is not null) { _kok.Children.Remove(_kenar); _kenar.Dispose(); _kenar = null; }
+        if (isik is not { } i) return;
+        var c = _kok.Compositor;
+        _kenar = c.CreateShapeVisual();
+        _kenar.RelativeSizeAdjustment = Vector2.One;
+        // Dıştaki geniş ve soluk, içteki ince ve parlak çizgi birlikte kalın bir cam kenarı gibi durur.
+        foreach (var (k, renk) in ((double, Color)[])[(kalinlik * 6, soluk), (kalinlik * 3, soluk), (kalinlik * 2, i)])
+        {
+            var f = c.CreateLinearGradientBrush();
+            (f.StartPoint, f.EndPoint) = (Vector2.Zero, Vector2.One);
+            f.ColorStops.Add(c.CreateColorGradientStop(0, renk));
+            f.ColorStops.Add(c.CreateColorGradientStop(0.35f, Color.FromArgb((byte)(renk.A / 5), renk.R, renk.G, renk.B)));
+            f.ColorStops.Add(c.CreateColorGradientStop(0.65f, Color.FromArgb((byte)(renk.A / 8), renk.R, renk.G, renk.B)));
+            f.ColorStops.Add(c.CreateColorGradientStop(1, Color.FromArgb((byte)(renk.A * 3 / 4), renk.R, renk.G, renk.B)));
+            var s = c.CreateSpriteShape(_sekil);
+            (s.StrokeBrush, s.StrokeThickness) = (f, (float)k);
+            _kenar.Shapes.Add(s);
+        }
+        // Çizginin yarısı dışarı taşar; şeklin içine kırpılır.
+        _kenar.Clip = c.CreateGeometricClip(_sekil);
+        _kok.Children.InsertAtTop(_kenar);
+    }
+    private ShapeVisual? _kenar;
+
+    private Color? _sonRenk;
+    /// <summary>İlkinden sonraki renkler yumuşakça geçer.</summary>
+    public Color Renk
+    {
+        set
+        {
+            if (_sonRenk == value) return;
+            if (_sonRenk is null) _renk.Color = value;
+            else
+            {
+                var a = _kok.Compositor.CreateColorKeyFrameAnimation();
+                a.InsertKeyFrame(1, value);
+                a.Duration = TimeSpan.FromMilliseconds(260);
+                _renk.StartAnimation("Color", a);
+            }
+            _sonRenk = value;
+        }
+    }
 
     /// <summary>İçeriği çizen pencerenin sahibi olarak verilir; böylece cam her zaman onun altında kalır.</summary>
     public nint Tutamac => _pencere;

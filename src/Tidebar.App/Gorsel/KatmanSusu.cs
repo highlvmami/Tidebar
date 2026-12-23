@@ -50,6 +50,26 @@ internal sealed class KatmanSusu : Grid
         Clip = new RectangleGeometry(new Rect(0, 0, r.Width, r.Height), kose, kose);
     }
 
+    /// <summary>Kenarda bir tur atan ışık. Çizgi parçası çevre boyunca kayar, arkasında solan bir iz bırakır.</summary>
+    public void IsikDondur()
+    {
+        if (_isik is not null) { Children.Remove(_isik); _isik = null; }
+        var kose = _kenar.CornerRadius.TopLeft;
+        var cevre = Math.Max(1, 2 * (Width + Height) - (8 - 2 * Math.PI) * kose);
+        var g = new Grid { IsHitTestVisible = false };
+        foreach (var (kalin, uzun, saydam) in ((double, double, double)[])[(7, 0.2, 0.22), (4, 0.14, 0.4), (2.4, 0.09, 1)])
+        {
+            var c = new Rectangle { RadiusX = kose, RadiusY = kose, StrokeThickness = kalin, Opacity = saydam, StrokeDashCap = PenLineCap.Round, StrokeDashArray = [cevre * uzun / kalin, cevre / kalin], Stroke = new SolidColorBrush(Palet.Tek.Vurgu) };
+            c.BeginAnimation(Shape.StrokeDashOffsetProperty, new DoubleAnimation(cevre * uzun / kalin, -cevre * (1 - uzun) / kalin, TimeSpan.FromMilliseconds(1300)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut } });
+            g.Children.Add(c);
+        }
+        var sol = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(260)) { BeginTime = TimeSpan.FromMilliseconds(1100) };
+        sol.Completed += (_, _) => { Children.Remove(g); if (_isik == g) _isik = null; };
+        g.BeginAnimation(OpacityProperty, sol);
+        Children.Add(_isik = g);
+    }
+    private Grid? _isik;
+
     public void Imlec(Point? n)
     {
         if (n is not { } p || !_bayrak("gorsel-leke")) { _leke.Visibility = Visibility.Collapsed; return; }

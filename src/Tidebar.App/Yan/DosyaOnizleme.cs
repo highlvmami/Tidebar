@@ -7,6 +7,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Tidebar.App.DockAlani;
 using Tidebar.Native;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Yan;
 
@@ -25,7 +26,7 @@ internal sealed class DosyaOnizleme : Window
         Background = Arayuz.Kaynak<Brush>("Zemin");
         Foreground = Arayuz.Kaynak<Brush>("Metin");
         Content = Icerik(dosya);
-        SourceInitialized += (_, _) => Pencere.KoyuBaslik(new WindowInteropHelper(this).Handle);
+        Gorsel.BaslikCubugu.Bagla(this);
         PreviewKeyDown += (_, e) => { if (e.Key is Key.Space or Key.Escape) { e.Handled = true; Close(); } };
         Loaded += (_, _) => Activate();
     }
@@ -54,7 +55,7 @@ internal sealed class DosyaOnizleme : Window
                 using var o = new StreamReader(dosya, detectEncodingFromByteOrderMarks: true);
                 var t = new char[EnFazlaMetin];
                 var n = o.ReadBlock(t, 0, t.Length);
-                return new TextBox { Text = new string(t, 0, n) + (n == t.Length ? "\n..." : ""), IsReadOnly = true, Background = Brushes.Transparent, Foreground = Foreground, BorderThickness = new Thickness(0), Padding = new Thickness(14), FontFamily = new FontFamily("Cascadia Mono, Consolas"), FontSize = 13, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto };
+                return new TextBox { Text = new string(t, 0, n) + (n == t.Length ? "\n..." : ""), IsReadOnly = true, Background = Brushes.Transparent, Foreground = Foreground, BorderThickness = new Thickness(0), Padding = new Thickness(14), FontFamily = new FontFamily("Cascadia Mono, Consolas"), Boy = 13, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto };
             }
         }
         catch (Exception h) when (h is IOException or UnauthorizedAccessException or NotSupportedException or FileFormatException or System.Runtime.InteropServices.COMException) { }

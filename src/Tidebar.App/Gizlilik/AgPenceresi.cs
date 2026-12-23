@@ -50,7 +50,7 @@ internal class AgPenceresi : AracPenceresi
             UIElement[] sagda = _sunucular ? [Dugme("Tarayıcıda aç", () => DockEkleri.Ac($"http://localhost:{s.Kapi}")), .. Durdurulabilir(s.Pid) ? (UIElement[])[Dugme("Durdur", () => Durdur(s.Pid, s.Kapi))] : []] : [];
             Liste.Children.Add(Kart(Satir(s.Ad, s.Alt, null, null, sagda)));
         }
-        if (satirlar.Count == 0) Liste.Children.Add(Uzun(_sunucular ? "Bekleyen sunucu yok." : "Açık bağlantı yok.", 13));
+        if (satirlar.Count == 0) Liste.Children.Add(new Gorsel.Bos(_sunucular ? "\uE943" : "\uE701", _sunucular ? "Bekleyen sunucu yok. Bir geliştirme sunucusu başlatınca burada görünür." : "Açık bağlantı yok."));
     }
 
     /// <summary>Windows'un kendi hizmetleri ve erişilemeyen süreçler durdurulmaz.</summary>

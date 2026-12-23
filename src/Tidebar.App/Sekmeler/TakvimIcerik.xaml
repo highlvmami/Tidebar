@@ -10,23 +10,23 @@
                 <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="SonrakiTikla" AutomationProperties.Name="Sonraki ay">
                     <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE76C;" />
                 </Button>
-                <TextBlock x:Name="Ay" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock x:Name="Ay" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </DockPanel>
             <UniformGrid x:Name="Izgara" Columns="7" Height="146" />
         </StackPanel>
         <StackPanel Margin="18,6,0,0">
-            <TextBlock Text="Yaklaşanlar" FontSize="13" FontWeight="SemiBold" />
+            <TextBlock Text="Yaklaşanlar" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" />
             <ItemsControl x:Name="Yaklasan" Focusable="False" Margin="0,6,0,0">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Margin="0,0,0,6">
-                            <TextBlock Text="{Binding Ad}" FontSize="12.5" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Text="{Binding Zaman}" FontSize="11.5" Opacity="0.8" />
+                            <TextBlock Text="{Binding Ad}" FontSize="{DynamicResource YaziKucuk}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding Zaman}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" />
                         </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <TextBlock x:Name="Yok" Text="Sınavları Notlar sekmesinden ekleyebilirsin" FontSize="12" Opacity="0.8" TextWrapping="Wrap" />
+            <TextBlock x:Name="Yok" Text="Sınavları Notlar sekmesinden ekleyebilirsin" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" TextWrapping="Wrap" />
         </StackPanel>
     </DockPanel>
 </UserControl>

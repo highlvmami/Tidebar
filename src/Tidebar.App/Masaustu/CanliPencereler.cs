@@ -101,7 +101,7 @@ internal sealed class CanliKutu : Window
         SetResourceReference(ForegroundProperty, "Metin");
         Title = "Tidebar canlı pencereler";
         var liste = new StackPanel { Margin = new Thickness(Ara, 0, Ara, 0) };
-        if (pencereler.Count == 0) liste.Children.Add(new TextBlock { Text = "Arkada pencere yok", Margin = new Thickness(4, 10, 0, 0) });
+        if (pencereler.Count == 0) liste.Children.Add(new Gorsel.Bos("\uE78A", "Arkada pencere yok"));
         foreach (var p in pencereler)
         {
             var kapat = Simge("\uE711", sagda ? "Kutuyu kapat" : "İstifi kapat", sagda ? () => Ac(p) : Close, 22);

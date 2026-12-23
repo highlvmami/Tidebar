@@ -40,7 +40,7 @@ internal sealed class TemaStudyosu : Window
         SetResourceReference(BackgroundProperty, "Zemin");
         SetResourceReference(ForegroundProperty, "Metin");
         SetBinding(FontFamilyProperty, new System.Windows.Data.Binding(nameof(Palet.Yazi)) { Source = Palet.Tek });
-        SourceInitialized += (_, _) => Pencere.KoyuBaslik(new WindowInteropHelper(this).Handle);
+        BaslikCubugu.Bagla(this);
         var g = new Grid { Margin = new Thickness(20) };
         g.ColumnDefinitions.Add(new() { Width = new GridLength(210) });
         g.ColumnDefinitions.Add(new());
@@ -59,7 +59,7 @@ internal sealed class TemaStudyosu : Window
         foreach (var t in Tema.Hazir.Concat(_baglam.Ayarlar.Simdiki.OzelTemalar))
         {
             var ozel = !Tema.Hazir.Contains(t);
-            var renkler = Yatay([.. ((string[])[t.Zemin, t.Kart, t.Vurgu, t.Metin]).Select(r => new Border { Width = 14, Height = 14, CornerRadius = new CornerRadius(7), Margin = new Thickness(0, 0, 3, 0), Background = Firca(r), BorderThickness = new Thickness(1), BorderBrush = Kaynak<Brush>("Kenar") })]);
+            var renkler = Yatay([.. ((string[])[t.Zemin, t.Kart, t.Vurgu, t.Metin]).Select(r => new Border { Width = 14, Height = 14, Kose = 7, Margin = new Thickness(0, 0, 3, 0), Background = Firca(r), BorderThickness = new Thickness(1), BorderBrush = Kaynak<Brush>("Kenar") })]);
             var satir = new Button { Style = Kaynak<Style>("SatirDugmesi"), HorizontalContentAlignment = HorizontalAlignment.Stretch, Content = Dikey(Yazi(t.Ad, 13.5, kalin: t.Ad == _baglam.Ayarlar.Simdiki.Tema), renkler), Margin = new Thickness(0, 0, 0, 6) };
             renkler.Margin = new Thickness(0, 4, 0, 0);
             AutomationProperties.SetName(satir, t.Ad);
@@ -100,7 +100,7 @@ internal sealed class TemaStudyosu : Window
 
     private void Renk(string ad, Func<Tema, string> al, Func<Tema, string, Tema> yaz)
     {
-        var ornek = new Border { Width = 28, Height = 28, CornerRadius = new CornerRadius(8), Background = Firca(al(_tema)), BorderThickness = new Thickness(1), BorderBrush = Kaynak<Brush>("Kenar"), Margin = new Thickness(0, 0, 10, 0) };
+        var ornek = new Border { Width = 28, Height = 28, Kose = 8, Background = Firca(al(_tema)), BorderThickness = new Thickness(1), BorderBrush = Kaynak<Brush>("Kenar"), Margin = new Thickness(0, 0, 10, 0) };
         var kutu = Kutu($"{ad} rengi, #RRGGBB");
         (kutu.Text, kutu.Width, kutu.MaxLength, kutu.Margin) = (al(_tema), 96, 7, new Thickness(0, 0, 10, 0));
         var ton = new Slider { Minimum = 0, Maximum = 359, Width = 104, VerticalAlignment = VerticalAlignment.Center, Value = Hsv(al(_tema)).H, ToolTip = "Ton" };

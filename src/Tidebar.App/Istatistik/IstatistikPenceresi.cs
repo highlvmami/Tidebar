@@ -79,7 +79,7 @@ internal sealed class IstatistikPenceresi : AracPenceresi
     private void Karne(DateOnly bugun, List<GunKaydi> gunler, int toplam, int puan)
     {
         Liste.Children.Add(Yazi($"{bugun:MMMM yyyy} karnesi", 24, kalin: true));
-        if (gunler.Count == 0) { Liste.Children.Add(Uzun("Bu ay henüz kayıt yok.", 13)); return; }
+        if (gunler.Count == 0) { Liste.Children.Add(new Gorsel.Bos("\uE9D9", "Bu ay henüz kayıt yok. Bilgisayarı kullandıkça karne kendiliğinden dolar.")); return; }
         var ort = toplam / gunler.Count;
         var yol = gunler.Sum(g => g.FareMetre);
         // Notlar kesin ölçü değildir, biraz şaka içindir.

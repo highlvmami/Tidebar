@@ -69,6 +69,7 @@ internal sealed class TemaHizmeti : IDisposable
         baglam.BayrakDegisti += Yenile;
         baglam.Izleyici.Tiklandi += PencereyeBak;
         _tik.Tick += (_, _) => Yenile();
+        System.Windows.Application.Current.Dispatcher.InvokeAsync(async () => { await Task.Delay(4000); _hazir = true; });
         _tik.Start();
         Yenile();
     }
@@ -90,11 +91,27 @@ internal sealed class TemaHizmeti : IDisposable
         var t = _deneme ?? Bul(_baglam.Bayrak("tema-saat") && !Zamanli.Arada(DateTime.Now.Hour, a.GeceBas, a.GeceBit) ? "Açık" : a.Tema, a.OzelTemalar);
         if (_deneme is null)
         {
+            if (_baglam.Bayrak("tema-duvar-tam") && DuvarRengi() is { } tam) t = Tema.Renkten(t.Ad, tam, t.AcikMi) with { Kose = t.Kose, Yazi = t.Yazi };
             if (_baglam.Bayrak("tema-mevsim")) t = t.VurguIle(Zamanli.Mevsim(DateOnly.FromDateTime(DateTime.Now)).Renk);
             if (_baglam.Bayrak("tema-duvar") && DuvarRengi() is { } d) t = t.VurguIle(d);
             if (_baglam.Bayrak("tema-pencere") && _pencereRengi is { } p) t = t.VurguIle(p);
         }
-        if (t != Palet.Tek.Tema) Palet.Tek.Uygula(t);
+        Olcu.Uygula(t.Kose, a.YaziBoyu, a.Yogunluk);
+        if (t == Palet.Tek.Tema) return;
+        var dalga = _hazir && _deneme is null && !_denendi && _baglam.Bayrak("tema-dalga") && !_baglam.Bayrak("dusuk-kaynak") && !Tidebar.Render.AnimasyonMotoru.HareketAzalt && t.Zemin != Palet.Tek.Tema.Zemin;
+        _denendi = _deneme is not null;
+        Palet.Tek.Uygula(t);
+        if (dalga) Dalgalan(t);
+    }
+
+    /// <summary>Modüller açılırken gelen ilk renkler dalga çıkarmasın.</summary>
+    private bool _hazir, _denendi;
+
+    private void Dalgalan(Tema t)
+    {
+        if (Ekran.Hepsi().FirstOrDefault(e => e.Ana) is not { } e || Tema.Renk(t.Vurgu) is not { } v) return;
+        var (orta, ust) = Ada.AdaPenceresi.Konum(e, _baglam.Ayarlar.Simdiki);
+        Tidebar.Render.DalgaKatmani.Yay(e.Alan.Sol, e.Alan.Ust, e.Alan.Genislik, e.Alan.Yukseklik, orta - e.Alan.Sol, ust - e.Alan.Ust + 25 * e.Olcek, Windows.UI.Color.FromArgb(255, v.R, v.G, v.B));
     }
 
     public static Tema Bul(string ad, IEnumerable<Tema> ozel) => ozel.FirstOrDefault(t => t.Ad == ad && t.Gecerli) ?? Tema.Hazir.FirstOrDefault(t => t.Ad == ad) ?? Tema.Hazir[0];

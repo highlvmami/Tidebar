@@ -81,7 +81,7 @@ internal sealed class KutuModulu : IModul
         {
             var z = new System.Windows.Media.SolidColorBrush { Opacity = 0.82 };
             System.Windows.Data.BindingOperations.SetBinding(z, System.Windows.Media.SolidColorBrush.ColorProperty, new System.Windows.Data.Binding(nameof(Palet.Zemin)) { Source = Palet.Tek });
-            return new Border { Child = ic, Background = z, CornerRadius = new CornerRadius(14), Padding = new Thickness(12, 10, 6, 8), Margin = new Thickness(0, 0, 0, 10) };
+            return new Border { Child = ic, Background = z, Kose = 14, Padding = new Thickness(12, 10, 6, 8), Margin = new Thickness(0, 0, 0, 10) };
         }
     }
 }

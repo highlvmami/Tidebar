@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Yan;
 
@@ -13,7 +14,7 @@ internal static class Arayuz
 
     public static TextBlock Yazi(string metin, double boyut = 13, bool soluk = false, bool kalin = false) => new()
     {
-        Text = metin, FontSize = boyut, Opacity = soluk ? 0.72 : 1, FontWeight = kalin ? FontWeights.SemiBold : FontWeights.Normal,
+        Text = metin, Boy = boyut, Opacity = soluk ? 0.72 : 1, FontWeight = kalin ? FontWeights.SemiBold : FontWeights.Normal,
         TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center,
     };
 
@@ -50,7 +51,7 @@ internal static class Arayuz
         if (!string.IsNullOrEmpty(alt)) yazi.Children.Add(Yazi(alt, 11.5, soluk: true));
         ic.Children.Add(yazi);
         FrameworkElement govde;
-        if (yap is null) govde = new Border { Child = ic, Padding = new Thickness(8, 5, 8, 5) };
+        if (yap is null) { var b = new Border { Child = ic }; b.SetResourceReference(Border.PaddingProperty, "DolguSatir"); govde = b; }
         else
         {
             var d = new Button { Content = ic, Style = Kaynak<Style>("SatirDugmesi"), HorizontalContentAlignment = HorizontalAlignment.Stretch };
@@ -66,7 +67,7 @@ internal static class Arayuz
 
     public static TextBox Kutu(string ipucu, Action<TextBox>? enter = null, bool cokSatir = false)
     {
-        var k = new TextBox { Style = Kaynak<Style>("Kutu"), Margin = new Thickness(0, 0, 0, 6), FontSize = 13 };
+        var k = new TextBox { Style = Kaynak<Style>("Kutu"), Margin = new Thickness(0, 0, 0, 6), Boy = 13 };
         AutomationProperties.SetName(k, ipucu);
         k.ToolTip = ipucu;
         if (cokSatir) (k.AcceptsReturn, k.TextWrapping, k.VerticalContentAlignment, k.MinHeight) = (true, TextWrapping.Wrap, VerticalAlignment.Top, 70);
@@ -77,7 +78,7 @@ internal static class Arayuz
     /// <summary>Boşken içinde ipucu yazan kutu.</summary>
     public static Grid Ipuclu(TextBox k, string ipucu)
     {
-        var y = Yazi(ipucu, k.FontSize - 0.5, soluk: true);
+        var y = Yazi(ipucu, 13, soluk: true);
         (y.IsHitTestVisible, y.Margin) = (false, new Thickness(k.Margin.Left + 12, k.Margin.Top, k.Margin.Right + 8, k.Margin.Bottom));
         void Bak() => y.Visibility = k.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         k.TextChanged += (_, _) => Bak();
@@ -87,7 +88,7 @@ internal static class Arayuz
 
     public static ScrollViewer Kaydir(UIElement ic) => new() { Content = ic, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false, Padding = new Thickness(0, 0, 6, 0) };
 
-    public static Border Kart(UIElement ic) => new() { Child = ic, CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 9, 12, 9), Margin = new Thickness(0, 0, 0, 8), Background = Gorsel.Palet.OrtuFircasi(26) };
+    public static Border Kart(UIElement ic) => new() { Child = ic, Style = Kaynak<Style>("KartKutusu") };
 
     public static StackPanel Yatay(params UIElement[] ogeler) { var p = new StackPanel { Orientation = Orientation.Horizontal }; foreach (var o in ogeler) p.Children.Add(o); return p; }
     public static WrapPanel Sarmal(params UIElement[] ogeler) { var p = new WrapPanel(); foreach (var o in ogeler) p.Children.Add(o); return p; }

@@ -9,6 +9,7 @@ using Tidebar.App.Ortam;
 using Tidebar.Core;
 using Tidebar.Native;
 using Tidebar.Render;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Ada;
 
@@ -17,7 +18,9 @@ internal sealed class AdaPenceresi : KatmanPenceresi
 {
     private const double CubukEni = 110, Pay = 24, UstBosluk = 8;
     private static readonly Size Hap = new(132, 34), Kart = new(440, 232), Panel = new(640, 420), Nokta = new(16, 16);
-    private static readonly System.Windows.Media.Brush Yesil = System.Windows.Media.Brushes.LightGreen, Kirmizi = System.Windows.Media.Brushes.Salmon;
+    private static readonly System.Windows.Media.Brush Yesil = System.Windows.Media.Brushes.LightGreen, Kirmizi = System.Windows.Media.Brushes.Salmon,
+        Mavi = Firca(0x7C, 0xC4, 0xFF), Turuncu = Firca(0xFF, 0xB0, 0x4D);
+    private static System.Windows.Media.SolidColorBrush Firca(byte r, byte g, byte b) { var f = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(r, g, b)); f.Freeze(); return f; }
     private static readonly TimeSpan IletiSuresi = TimeSpan.FromSeconds(5), GostergeSuresi = TimeSpan.FromSeconds(1.8);
 
     private readonly Baglam _baglam;
@@ -31,10 +34,10 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private readonly System.Windows.Media.TranslateTransform _kayma = new();
     private int _sekmeYeri = -1;
     private long _sonTekerlek;
-    private readonly TextBlock _ileti = new() { FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly TextBlock _ileti = new() { Boy = 14, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _iletiSimgesi = new() { Style = (Style)Application.Current.FindResource("Simge"), FontSize = 16, Margin = new Thickness(0, 0, 10, 0) };
-    private readonly Border _dolu = new() { HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(3), Background = (System.Windows.Media.Brush)Application.Current.FindResource("Vurgu") };
-    private readonly Border _cubuk = new() { Width = CubukEni, Height = 6, CornerRadius = new CornerRadius(3), Margin = new Thickness(0, 0, 10, 0), Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x33, 255, 255, 255)) };
+    private readonly Border _dolu = new() { HorizontalAlignment = HorizontalAlignment.Left, Kose = 3, Background = (System.Windows.Media.Brush)Application.Current.FindResource("Vurgu") };
+    private readonly Border _cubuk = new() { Width = CubukEni, Height = 6, Kose = 3, Margin = new Thickness(0, 0, 10, 0), Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x33, 255, 255, 255)) };
     private readonly StackPanel _iletiSatiri;
     private readonly Grid _hapIcerik;
     private readonly DockPanel _kartIcerik;
@@ -266,7 +269,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _ileti.Text = ileti.Metin;
         _eylem = ileti.Eylem;
         _iletiSimgesi.ClearValue(TextBlock.ForegroundProperty);
-        if (ileti.Basarili is { } iyi) _iletiSimgesi.Foreground = iyi ? Yesil : Kirmizi;
+        if (ileti.Basarili is { } iyi) _iletiSimgesi.Foreground = _baglam.Bayrak("renk-koru") ? iyi ? Mavi : Turuncu : iyi ? Yesil : Kirmizi;
         if (ileti.Basarili == false && !AnimasyonMotoru.HareketAzalt) _x.Durt(700);
         Govde.Cursor = _eylem is null || _buyuk ? null : Cursors.Hand;
         if (_eylem is not null && !_buyuk) _gecikme.Stop();
@@ -286,6 +289,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _iletiSonu.Interval = ileti.Oran is null ? IletiSuresi : GostergeSuresi;
         _iletiSonu.Start();
         Hedefle();
+        // Düzey göstergeleri sık gelir; onlarda ışık dönmez.
+        if (ileti.Oran is null) Dispatcher.InvokeAsync(IsikDondur, DispatcherPriority.Background);
     }
 
     protected override void OnClosed(EventArgs e)
@@ -383,14 +388,16 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _sekmeYeri = yer;
         if (!_icerikler.TryGetValue(s.Kimlik, out var icerik)) _icerikler[s.Kimlik] = icerik = s.Olustur();
         _naz.Stop();
-        if (_buyuk && _baglam.KusmeKalan > 0) Nazlan(icerik); else _sekmeIcerigi.Content = icerik;
+        if (_buyuk && _baglam.KusmeKalan > 0) { Nazlan(icerik); return; }
+        _sekmeIcerigi.Content = icerik;
+        if (_buyuk) Dispatcher.InvokeAsync(() => Hareket.SiraylaGetir(icerik), DispatcherPriority.Loaded);
     }
 
     /// <summary>Küsen ada sekmeyi biraz bekletip açar.</summary>
     private void Nazlan(FrameworkElement icerik)
     {
         var kalan = --_baglam.KusmeKalan;
-        _sekmeIcerigi.Content = new TextBlock { Text = kalan switch { 0 => "Neyse, barıştık.", 1 => "Peki, ama kırıldım.", _ => "Günlerdir uğramadın. Hıh." }, FontSize = 17, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        _sekmeIcerigi.Content = new TextBlock { Text = kalan switch { 0 => "Neyse, barıştık.", 1 => "Peki, ama kırıldım.", _ => "Günlerdir uğramadın. Hıh." }, Boy = 17, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         if (!AnimasyonMotoru.HareketAzalt) { _x.Durt(kalan == 0 ? 200 : 600); AnimasyonMotoru.Baslat(_kare, "ada"); }
         _naz.Tag = icerik;
         _naz.Start();
@@ -502,7 +509,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         // Yazı yazarken veya sağ tık menüsü açıkken de kapanma.
         if (_gecikme.Tag is false && (Mouse.LeftButton == MouseButtonState.Pressed || Mouse.Captured is not null || _yaziliyor)) { _gecikme.Start(); return; }
         _buyuk = _gecikme.Tag is true;
-        if (_buyuk) { OncekiniTut(); _baglam.AdaAcildiBildir(); } else _panel = false;
+        if (_buyuk) { OncekiniTut(); _baglam.AdaAcildiBildir(); if (_sekmeIcerigi.Content is FrameworkElement ic) Dispatcher.InvokeAsync(() => Hareket.SiraylaGetir(ic), DispatcherPriority.Loaded); } else _panel = false;
         Hedefle();
     }
 
@@ -517,6 +524,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         (_en.Hedef, _boy.Hedef) = (b.Width, b.Height);
         _kose.Hedef = _buyuk ? _panel ? 36 : 30 : b.Height / 2;
         _acik.Hedef = _buyuk ? 1 : 0;
+        foreach (var y in (Yay[])[_en, _boy, _kose]) Hareket.Ayarla(y, _buyuk || _iletiSatiri.Visibility == Visibility.Visible);
+        (_acik.Sertlik, _acik.Sonum) = _buyuk ? (260, 30) : (520, 44);
         if (AnimasyonMotoru.HareketAzalt)
         {
             foreach (var y in (Yay[])[_en, _boy, _kose, _acik, _x, _y]) y.Atla(y.Hedef);

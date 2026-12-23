@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid Margin="16,10,10,4">
-        <TextBlock x:Name="Bos" Text="Ses çıkışı bulunamadı" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+        <TextBlock x:Name="Bos" Text="Ses çıkışı bulunamadı" FontSize="{DynamicResource YaziNormal}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
             <ItemsControl x:Name="Satirlar" Focusable="False" Margin="0,0,8,0">
                 <ItemsControl.ItemTemplate>
@@ -12,8 +12,8 @@
                                     ToolTip="{Binding Ipucu}" AutomationProperties.Name="{Binding Ipucu}">
                                 <TextBlock Style="{StaticResource Simge}" Text="{Binding Simge}" />
                             </Button>
-                            <TextBlock Text="{Binding Ad}" Width="104" Margin="4,0,8,0" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding Yazi}" Width="42" TextAlignment="Right" FontSize="12.5" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Ad}" Width="104" Margin="4,0,8,0" FontSize="{DynamicResource YaziNormal}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding Yazi}" Width="42" TextAlignment="Right" FontSize="{DynamicResource YaziKucuk}" VerticalAlignment="Center" />
                             <Slider Value="{Binding Duzey}" AutomationProperties.Name="{Binding Ad}" />
                         </DockPanel>
                     </DataTemplate>

@@ -39,10 +39,14 @@ public static partial class Pencere
     }
 
     /// <summary>Başlık çubuğunu koyu yapar. Desteklenmeyen Windows sürümünde etkisizdir.</summary>
-    public static void KoyuBaslik(nint p)
+    /// <summary>Başlık çubuğunu, kenar çizgisini ve başlık yazısını verilen renklere boyar. Renkler 0xBBGGRR. Windows 10'da yalnızca koyu veya açık olur.</summary>
+    public static void BaslikRengi(nint p, bool koyu, int zemin, int yazi, int kenar)
     {
-        var acik = 1;
-        _ = DwmSetWindowAttribute(p, 20, ref acik, sizeof(int));
+        var k = koyu ? 1 : 0;
+        _ = DwmSetWindowAttribute(p, 20, ref k, sizeof(int));
+        _ = DwmSetWindowAttribute(p, 35, ref zemin, sizeof(int));
+        _ = DwmSetWindowAttribute(p, 36, ref yazi, sizeof(int));
+        _ = DwmSetWindowAttribute(p, 34, ref kenar, sizeof(int));
     }
 
     [LibraryImport("user32.dll")] private static partial nint GetForegroundWindow();

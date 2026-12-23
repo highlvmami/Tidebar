@@ -24,6 +24,8 @@
   <ItemGroup>
     <PackageReference Include="QRCoder" Version="1.10.0" />
     <PackageReference Include="Velopack" Version="1.2.161" />
+    <!-- Kendi simgelerimiz; araclar/simge-yazitipi.py üretir. -->
+    <Resource Include="Gorsel\TidebarSimge.ttf" />
     <EmbeddedResource Include="..\..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
   </ItemGroup>
   <!-- Yalnızca güncelleme denemesi: dotnet publish -p:YerelGuncelleme=true -->

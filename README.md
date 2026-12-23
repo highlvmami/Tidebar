@@ -25,7 +25,7 @@
 - **Yan paneller:** uygulamalar, dosyalar, projeler, ders programı, boyutlandırılan pano, sohbet, yapışkan notlar, ekran araçları
 - **Arama ve komut kutusu:** uygulama ve dosya bulur, "parlaklığı 40 yap" veya "ders modunu aç" gibi komutları anlar
 - **Kurallar ve profiller:** saate, Wi-Fi'ye, kulaklığa, uygulamaya veya pile göre komut çalıştırır
-- **Görünüm:** altı tema, tema stüdyosu, pencere ızgarası, odak modu, bekleme ekranı
+- **Görünüm:** on bir tema, tema galerisi ve stüdyosu, kendi simgeleri, pencere ızgarası, odak modu, bekleme ekranı
 - **Eklentiler:** bir klasör ve küçük bir JSON dosyasıyla kendi komutların
 - **Modüler yapı:** her özellik ayarlardan tek tek açılıp kapatılır, kapalı olan çalışmaz
 - **Oyun güvenliği:** hile korumalı bir oyun açılınca riskli modüller kapanır; hiçbir sürece müdahale edilmez

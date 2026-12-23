@@ -5,16 +5,16 @@
         <BooleanToVisibilityConverter x:Key="Gorunur" />
         <Style x:Key="KartStili" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource Ortu1A}" />
-            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="CornerRadius" Value="{DynamicResource KoseBuyuk}" />
             <Setter Property="Padding" Value="14,12" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
         <Style x:Key="Baslik" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontSize" Value="{DynamicResource YaziOrta}" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style x:Key="Alt" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
             <Setter Property="Opacity" Value="0.8" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,4,0,0" />
@@ -22,7 +22,7 @@
         <Style x:Key="Kucuk" TargetType="Button" BasedOn="{StaticResource Dugme}">
             <Setter Property="Padding" Value="10,6" />
             <Setter Property="Margin" Value="0,8,8,0" />
-            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
         </Style>
         <Style TargetType="ProgressBar">
             <Setter Property="Height" Value="6" />
@@ -31,8 +31,8 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
                         <Grid>
-                            <Border x:Name="PART_Track" Background="{StaticResource Ortu33}" CornerRadius="3" />
-                            <Border x:Name="PART_Indicator" Background="{StaticResource Vurgu}" CornerRadius="3" HorizontalAlignment="Left" />
+                            <Border x:Name="PART_Track" Background="{StaticResource Ortu33}" CornerRadius="{DynamicResource KoseHapKucuk}" />
+                            <Border x:Name="PART_Indicator" Background="{StaticResource Vurgu}" CornerRadius="{DynamicResource KoseHapKucuk}" HorizontalAlignment="Left" />
                         </Grid>
                     </ControlTemplate>
                 </Setter.Value>
@@ -55,15 +55,15 @@
                     <TextBlock Text="{Binding ClaudeBugun}" Style="{StaticResource Alt}" />
                     <StackPanel Visibility="{Binding BesSaatVar, Converter={StaticResource Gorunur}}" Margin="0,8,0,0">
                         <DockPanel>
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding BesSaatYazisi}" FontSize="12" />
-                            <TextBlock Text="5 saatlik limit" FontSize="12" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding BesSaatYazisi}" FontSize="{DynamicResource YaziKucuk}" />
+                            <TextBlock Text="5 saatlik limit" FontSize="{DynamicResource YaziKucuk}" />
                         </DockPanel>
                         <ProgressBar Value="{Binding BesSaatKalan, Mode=OneWay}" AutomationProperties.Name="5 saatlik limitten kalan" />
                     </StackPanel>
                     <StackPanel Visibility="{Binding HaftaVar, Converter={StaticResource Gorunur}}" Margin="0,8,0,0">
                         <DockPanel>
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding HaftaYazisi}" FontSize="12" />
-                            <TextBlock Text="Haftalık limit" FontSize="12" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding HaftaYazisi}" FontSize="{DynamicResource YaziKucuk}" />
+                            <TextBlock Text="Haftalık limit" FontSize="{DynamicResource YaziKucuk}" />
                         </DockPanel>
                         <ProgressBar Value="{Binding HaftaKalan, Mode=OneWay}" AutomationProperties.Name="Haftalık limitten kalan" />
                     </StackPanel>
@@ -79,7 +79,7 @@
             <Border Style="{StaticResource KartStili}">
                 <StackPanel>
                     <DockPanel>
-                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="12" Visibility="{Binding AnahtarVar, Converter={StaticResource Gorunur}}">
+                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="{DynamicResource YaziKucuk}" Visibility="{Binding AnahtarVar, Converter={StaticResource Gorunur}}">
                             <Hyperlink Click="AnahtarSil" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}">Anahtarı sil</Hyperlink>
                         </TextBlock>
                         <TextBlock Text="Gemini" Style="{StaticResource Baslik}" />
@@ -129,11 +129,11 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <DockPanel Margin="0,6,0,0">
-                                    <TextBlock Text="{Binding Saat}" Width="48" FontSize="12" Opacity="0.7" />
-                                    <TextBlock Text="{Binding Kim}" Width="52" FontSize="12" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Saat}" Width="48" FontSize="{DynamicResource YaziKucuk}" Opacity="0.7" />
+                                    <TextBlock Text="{Binding Kim}" Width="52" FontSize="{DynamicResource YaziKucuk}" FontWeight="SemiBold" />
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Is}" FontSize="12.5" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding Ayrinti}" FontSize="11.5" Opacity="0.75" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Is}" FontSize="{DynamicResource YaziKucuk}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Ayrinti}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.75" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </DockPanel>
                             </DataTemplate>

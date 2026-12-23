@@ -25,6 +25,7 @@ public sealed class Baglam : IDisposable
         Gorunum.Bayrak = Bayrak;
         BayrakDegisti += Gorunum.BayraklarDegisti;
         Izleyici = new OrtamIzleyici(() => Oyunlar.Liste(ayarlar.Simdiki.EkOyunlar));
+        Izleyici.Tiklandi += Gorunum.OrtamBildir;
         KomutKaynaklari.Add(() => Komut.TemelKomutlar.Liste(this));
         KomutKaynaklari.Add(() => Komut.OzelKomutlar.Liste(this));
         Tema = new Gorsel.TemaHizmeti(this);

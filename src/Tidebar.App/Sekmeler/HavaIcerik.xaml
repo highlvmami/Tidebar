@@ -7,13 +7,13 @@
                 <Button DockPanel.Dock="Right" Content="Ara" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="AraTikla" />
                 <TextBox x:Name="Sehir" Style="{StaticResource Kutu}" MaxLength="80" KeyDown="SehirTusu" AutomationProperties.Name="Şehir" />
             </DockPanel>
-            <TextBlock x:Name="AramaDurumu" DockPanel.Dock="Top" FontSize="12" Opacity="0.85" TextWrapping="Wrap" Margin="2,6,0,2" />
+            <TextBlock x:Name="AramaDurumu" DockPanel.Dock="Top" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" TextWrapping="Wrap" Margin="2,6,0,2" />
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                 <ItemsControl x:Name="Sonuclar" Focusable="False">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Button Style="{StaticResource SatirDugmesi}" Click="SehirSecildi">
-                                <TextBlock Text="{Binding Ad}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Ad}" FontSize="{DynamicResource YaziNormal}" TextTrimming="CharacterEllipsis" />
                             </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -23,18 +23,18 @@
         <DockPanel x:Name="Tahmin" Visibility="Collapsed">
             <DockPanel DockPanel.Dock="Bottom">
                 <Button DockPanel.Dock="Right" Style="{StaticResource SatirDugmesi}" Click="KaynakTikla">
-                    <TextBlock Text="Veri: Open-Meteo.com" FontSize="11" Opacity="0.8" TextDecorations="Underline" />
+                    <TextBlock Text="Veri: Open-Meteo.com" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" TextDecorations="Underline" />
                 </Button>
                 <Button Style="{StaticResource SatirDugmesi}" HorizontalAlignment="Left" Margin="-8,0,0,0" Click="DegistirTikla" ToolTip="Şehri değiştir">
-                    <TextBlock x:Name="Yer" FontSize="12" MaxWidth="200" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="Yer" FontSize="{DynamicResource YaziKucuk}" MaxWidth="200" TextTrimming="CharacterEllipsis" />
                 </Button>
             </DockPanel>
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                 <TextBlock x:Name="Simge" FontFamily="Segoe UI Emoji" FontSize="34" VerticalAlignment="Center" />
-                <TextBlock x:Name="Derece" FontSize="34" FontWeight="SemiBold" Margin="12,0,14,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="Derece" FontSize="{DynamicResource YaziBuyuk}" FontWeight="SemiBold" Margin="12,0,14,0" VerticalAlignment="Center" />
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="Durum" FontSize="14" FontWeight="SemiBold" />
-                    <TextBlock x:Name="Ayrinti" FontSize="12" Opacity="0.85" />
+                    <TextBlock x:Name="Durum" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" />
+                    <TextBlock x:Name="Ayrinti" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" />
                 </StackPanel>
             </StackPanel>
             <UniformGrid x:Name="Gunler" Rows="1" Margin="0,8,0,2" />

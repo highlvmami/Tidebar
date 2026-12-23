@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Tidebar.Core;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Sekmeler;
 
@@ -29,19 +30,19 @@ internal sealed partial class TakvimIcerik : UserControl
         Ay.Text = _ay.ToString("MMMM yyyy", Tr);
         Izgara.Children.Clear();
         foreach (var g in (string[])["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"])
-            Izgara.Children.Add(new TextBlock { Text = g, FontSize = 11, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+            Izgara.Children.Add(new TextBlock { Text = g, Boy = 11, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
         var ilk = _ay.AddDays(-(((int)_ay.DayOfWeek + 6) % 7));
         for (var i = 0; i < 42; i++)
         {
             var g = ilk.AddDays(i);
             var not = _notlar.Gunler.Where(n => n.Tarih == g).Select(n => n.Ad).ToList();
-            var yazi = new TextBlock { Text = g.Day.ToString(Tr), FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            var yazi = new TextBlock { Text = g.Day.ToString(Tr), Boy = 12, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             if (not.Count > 0) yazi.FontWeight = FontWeights.Bold;
             if (g == bugun) yazi.Foreground = (Brush)FindResource("Zemin");
             Izgara.Children.Add(new Border
             {
                 Child = yazi,
-                Width = 22, Height = 20, CornerRadius = new CornerRadius(7),
+                Width = 22, Height = 20, Kose = 7,
                 Opacity = g.Month == _ay.Month ? 1 : 0.4,
                 Background = g == bugun ? (Brush)FindResource("Vurgu") : Brushes.Transparent,
                 BorderThickness = new Thickness(not.Count > 0 ? 1 : 0),

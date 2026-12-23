@@ -42,7 +42,7 @@ internal sealed class IndirilenPenceresi : AracPenceresi
         var geri = Dugme($"Son taşımayı geri al ({_d.GeriAlinabilir})", () => { var (n, k) = _d.GeriAl(); Yaz($"{n} dosya eski yerine döndü." + (k > 0 ? $" {k} dosyanın eski yeri dolu veya dosya açık." : "")); });
         geri.IsEnabled = _d.GeriAlinabilir > 0;
         Liste.Children.Add(Sarmal(tasi, geri));
-        if (plan.Count == 0) Liste.Children.Add(Uzun("Taşınacak dosya yok, klasör zaten düzenli.", 13));
+        if (plan.Count == 0) Liste.Children.Add(new Gorsel.Bos("\uE73E", "Taşınacak dosya yok, klasör zaten düzenli."));
         foreach (var g in plan.GroupBy(p => Path.GetFileName(Path.GetDirectoryName(p.Hedef)!)).OrderBy(g => g.Key))
         {
             Liste.Children.Add(Baslik($"{g.Key} ({g.Count()})"));

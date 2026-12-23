@@ -91,6 +91,7 @@ internal sealed class YanPanel : KatmanPenceresi
                 if (!_acik.TryGetValue(s.Kimlik, out var i)) _acik[s.Kimlik] = i = s.Olustur();
                 (_icerik.Content, ad.Text) = (i, s.Ad);
                 secildi(s.Kimlik);
+                Dispatcher.InvokeAsync(() => Gorsel.Hareket.SiraylaGetir(i), System.Windows.Threading.DispatcherPriority.Loaded);
             };
             serit.Children.Add(d);
         }
@@ -111,6 +112,7 @@ internal sealed class YanPanel : KatmanPenceresi
     }
 
     protected override bool Odaklanir => true;
+    private protected override (double, double, double) Derinlik => PanelDerinligi;
 
     protected override Dikdortgen Yer
     {

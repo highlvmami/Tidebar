@@ -6,6 +6,15 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Yeni ayarlar penceresi: solda bölümler, bütün ayarlarda arama, küçük masaüstü resimleriyle tema galerisi ve fareyle üstüne gelince canlanan özellik kartları.
+- Tidebar'ın kendi simgeleri. Seçili sekmenin simgesi dolu olur.
+- Beş yeni tema: Gün Batımı, Orman, Mürekkep, Lavanta ve Kâğıt. İstersen bütün tema duvar kâğıdının renginden üretilir.
+- Yalnızca Tidebar'ı etkileyen yazı boyu ve satır aralığı ayarı.
+- Tema değişince adadan ekrana yayılan dalga, adaya haber gelince kenarında dönen ışık, basınca çöken düğmeler ve sırayla gelen satırlar. "Hareketi azalt" açıkken hepsi durur.
+- Okunaklı cam: arkası parlakken cam koyulaşır, yazılar hep okunur. Ekran görüntüsü alınmaz.
+- Boş listelerde ne yapacağını söyleyen küçük resimler.
+- Renk körü dostu renkler: açık anahtarlarda onay çizgisi, istersen başarı ve hata mavi ve turuncu.
+- Pencerelerin başlık çubuğu ve gölgeleri de temaya uyar.
 - Adada müzik sekmesi: çalan şarkı, kapağı, oynatma düğmeleri ve ilerleme çubuğu. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır.
 - Adada ses sekmesi: genel ses, ekran parlaklığı ve ses çalan her uygulamanın ayrı düzeyi.
 - Adada sistem sekmesi: işlemci, bellek, ekran kartı ve internet kullanımı. Yalnızca sekme açıkken ölçer.

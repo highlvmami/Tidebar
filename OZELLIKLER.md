@@ -276,3 +276,94 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | K08 | Konami koduyla ters dönen arayüz | yapıldı | Yalnızca Tidebar'ın kendi pencereleri döner |
 | K09 | Yer çekimi modu | yapıldı | İkonların kopyaları ayrı bir ekranda düşer, gerçek masaüstüne dokunulmaz |
 | K10 | Aylık bilgisayar karnesi | yapıldı | Ekran süresi penceresinde |
+
+## Aşama 7: Tasarım ve ikinci tur
+
+| Kod | Özellik | Durum | Not |
+|---|---|---|---|
+| T1 | Tek yazı ölçeği | yapıldı | Altı basamak |
+| T2 | Tek köşe ve boşluk ölçeği | yapıldı |  |
+| T3 | Üç basamaklı gölge | yapıldı | Ada ve dock, paneller, menüler |
+| T4 | Boş listelerde resim ve düğme | yapıldı |  |
+| T5 | Parlak zeminde kendini koyulaştıran cam | yapıldı | Ekran görüntüsü almaz. Arkada pencere varsa en kötü durum, yoksa duvar kâğıdının o bölgesi esas alınır |
+| T6 | Ortak hareket dili | yapıldı | Kapanış açılıştan kısa |
+| T7 | Satırların sırayla gelmesi | yapıldı |  |
+| T8 | Tidebar'ın kendi simgeleri | yapıldı | 109 simge, araclar/simge-yazitipi.py üretir |
+| T9 | Seçili sekmede dolu simge | yapıldı |  |
+| T10 | Temalı başlık çubuğu | yapıldı | Windows 10'da yalnızca koyu veya açık olur |
+| T11 | Küçük masaüstü resimli tema galerisi | yapıldı |  |
+| T12 | Bölümlü ve aramalı ayarlar | yapıldı |  |
+| T13 | Canlı modül kartları | yapıldı | Fare üstüne gelince oynar |
+| T14 | Sıkışık, normal ve ferah aralık | yapıldı |  |
+| T15 | Tidebar'a özel yazı boyu | yapıldı | %90 ile %140 arası |
+| T16 | Beş yeni tema | yapıldı |  |
+| T17 | Bütün tema duvar kâğıdından | yapıldı | Varsayılan kapalı |
+| T18 | Tema dalgası | yapıldı |  |
+| T19 | Renk körü dostu durumlar | yapıldı | Anahtarlarda onay çizgisi, isteğe bağlı mavi turuncu |
+| T20 | Sıvı cam kenarı | yapıldı | Işık halkası olarak. Arkadaki görüntüyü gerçekten bükmek ekran yakalama gerektirdiği için yapılmadı |
+| T21 | Haber gelince dönen ışık | yapıldı |  |
+| T22 | Çöken ve yaylanan düğmeler | yapıldı |  |
+| AD1 | Özet sayfası | bekliyor |  |
+| AD2 | Sekme çubuğu düzeni ve seçili sekmenin adı | bekliyor |  |
+| AD3 | Sekme grupları | bekliyor |  |
+| AD4 | Hapta ne görüneceğini seçme | bekliyor |  |
+| AD5 | Hapa sağ tık menüsü | bekliyor |  |
+| AD6 | Yeni müzik kartı | bekliyor |  |
+| AD7 | Dalgalı ilerleme çubuğu | bekliyor |  |
+| AD8 | Senkronlu şarkı sözleri | bekliyor |  |
+| AD9 | Suyla dolan pomodoro | bekliyor |  |
+| AD10 | Ders zili | bekliyor |  |
+| AD11 | Neyi kaçırdım listesi | bekliyor |  |
+| AD12 | Son dakikanın işlemci ve ağ grafikleri | bekliyor |  |
+| AD13 | Hareketli hava kartı | bekliyor |  |
+| AD14 | Gün doğumu, batımı ve ay evresi | bekliyor |  |
+| AD15 | Aynı anda birkaç adlı sayaç | bekliyor |  |
+| AD16 | Adaya metin bırakma | bekliyor |  |
+| AD17 | Saat yüzleri | bekliyor |  |
+| AD18 | Windows bildirimleri | bekliyor |  |
+| AD19 | Dünya saatleri | bekliyor |  |
+| DK1 | Dock solda veya sağda | bekliyor |  |
+| DK2 | Dock ayraçları | bekliyor |  |
+| DK3 | Dock widget'ları | bekliyor |  |
+| DK4 | Dock profilleri | bekliyor |  |
+| DK5 | Dock klasörleri | bekliyor |  |
+| DK6 | Orta tık ve tekerlek | bekliyor |  |
+| DK7 | Dock zemini seçenekleri | bekliyor |  |
+| DK8 | Çalışıyor işareti seçenekleri | bekliyor |  |
+| DK9 | Tek renk ikonlar | bekliyor |  |
+| DK10 | Klasörün yelpaze veya ızgara açılması | bekliyor |  |
+| DK11 | İkonda uygulama sesi | bekliyor |  |
+| DK12 | Su yüzeyi | bekliyor |  |
+| DK13 | Dosya yaklaşınca açılan çöp kutusu | bekliyor |  |
+| BA1 | Aramada önizleme bölmesi | bekliyor |  |
+| BA3 | Emoji ve sembol bulma | bekliyor |  |
+| BA4 | Web kısayolları | bekliyor |  |
+| BA5 | Döviz | bekliyor |  |
+| BA6 | Zincirleme komutlar | bekliyor |  |
+| BA7 | Öğrenen sıralama | bekliyor |  |
+| BA8 | Windows ayar sayfaları | bekliyor |  |
+| BA9 | Başlat düzenleri | bekliyor |  |
+| BA10 | Başlat grupları | bekliyor |  |
+| BA11 | Kendi komutların | bekliyor |  |
+| PL1 | Masaüstü widget'ları | bekliyor |  |
+| PL2 | Widget galerisi ve boyutları | bekliyor |  |
+| PL6 | Kanban | bekliyor |  |
+| PL7 | Biçimli ve aranabilir notlar | bekliyor |  |
+| PL8 | Çizim tahtası | bekliyor |  |
+| PL13 | GitHub katkı haritası ve son depolar | bekliyor |  |
+| PL14 | İzleme ve okuma listesi | bekliyor |  |
+| PL15 | Kendi ortam sesi karışımın | bekliyor |  |
+| PN1 | Kendi pencere ızgaranı çizme | bekliyor |  |
+| PN2 | Hep üstte tutma | bekliyor |  |
+| PN3 | Pencere saydamlığı | bekliyor |  |
+| PN4 | Odak bekçisi | bekliyor |  |
+| PN5 | Odak raporu | bekliyor |  |
+| PN6 | Tek tuşla sahne | bekliyor |  |
+| PN7 | Aramada açık pencereler | bekliyor |  |
+| PN8 | Her ekrana ayrı dock | bekliyor |  |
+| GL1 | Hafif mod düğmesi | bekliyor |  |
+| GL2 | Bellek diyeti | bekliyor |  |
+| GL3 | Sağlık sayfası | bekliyor |  |
+| GL8 | İngilizce arayüz | bekliyor |  |
+| GL9 | Tanıtım sayfası | bekliyor |  |
+| GL12 | winget ile kurulum | bekliyor |  |

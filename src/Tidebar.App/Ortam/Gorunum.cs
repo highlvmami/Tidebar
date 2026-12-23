@@ -29,6 +29,9 @@ public sealed class Gorunum : IDisposable
     /// <summary>Baglam'daki aç/kapat seçenekleri. Pencereler Baglam'ı bilmeden bakabilsin diye buradadır.</summary>
     public Func<string, bool> Bayrak { get; set; } = _ => false;
     public event Action? SusDegisti;
+    /// <summary>Pencereler oynamış olabilir; cam arkasına yeniden bakar. İki saniyede bir gelir.</summary>
+    public event Action? OrtamDegisti;
+    public void OrtamBildir() => OrtamDegisti?.Invoke();
     public void BayraklarDegisti() { SusDegisti?.Invoke(); Yenile(); }
 
     /// <summary>Etkileşim sesleri açıksa çalar. Yön -1 sol, 1 sağ.</summary>

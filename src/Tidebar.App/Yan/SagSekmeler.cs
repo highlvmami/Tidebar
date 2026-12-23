@@ -11,6 +11,7 @@ using Tidebar.Core;
 using Tidebar.Core.YapayZeka;
 using Tidebar.Native;
 using static Tidebar.App.Yan.Arayuz;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Yan;
 
@@ -91,7 +92,7 @@ internal sealed partial class YanSekmeler
                 return p;
             case "gun":
                 return baglam.Notlar.Gunler.FirstOrDefault(g => g.Tarih >= bugun) is { } yakin
-                    ? Dikey(Yazi(Notlar.Kalan(yakin.Tarih, bugun), 20, kalin: true), Yazi(yakin.Ad, 12, soluk: true)) : Uzun("Yaklaşan gün yok", soluk: true);
+                    ? Dikey(Yazi(Notlar.Kalan(yakin.Tarih, bugun), 20, kalin: true), Yazi(yakin.Ad, 12, soluk: true)) : Uzun("Yaklaşan gün yok. Adanın notlar sekmesinden ekle.", soluk: true);
             case "is":
                 var isler = new StackPanel();
                 void IsYaz()
@@ -103,7 +104,7 @@ internal sealed partial class YanSekmeler
                         k.Checked += (_, _) => { baglam.Notlar.IsCevir(i); Dispatcher.CurrentDispatcher.InvokeAsync(IsYaz); };
                         isler.Children.Add(k);
                     }
-                    if (isler.Children.Count == 0) isler.Children.Add(Uzun("Yapılacak iş yok", soluk: true));
+                    if (isler.Children.Count == 0) isler.Children.Add(Uzun("Yapılacak iş yok, keyfine bak.", soluk: true));
                 }
                 IsYaz();
                 return Kaydir(isler);
@@ -159,7 +160,7 @@ internal sealed partial class YanSekmeler
             if (_konusma.Count == 0) liste.Children.Add(Uzun(baglam.Gemini.AnahtarVar ? "Yazdığın ve seçtiğin metinler Gemini'ye gider. Konuşma diske yazılmaz." : "Önce Claude ve Gemini panelinden Gemini anahtarını ekle.", soluk: true));
             foreach (var (ben, metin) in _konusma)
             {
-                var k = new TextBox { Text = metin, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Foreground = Kaynak<Brush>("Metin"), FontSize = 13 };
+                var k = new TextBox { Text = metin, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Foreground = Kaynak<Brush>("Metin"), Boy = 13 };
                 var b = Kart(k);
                 (b.HorizontalAlignment, b.MaxWidth) = (ben ? HorizontalAlignment.Right : HorizontalAlignment.Left, 320);
                 if (ben) b.Background = new SolidColorBrush(Color.FromArgb(60, 94, 234, 212));
@@ -234,7 +235,7 @@ internal sealed partial class YanSekmeler
                 {
                     var g = bugun.AddDays(-i);
                     var dolu = a.Gunler.Contains(g);
-                    var d = new Button { Style = Kaynak<Style>("SimgeDugmesi"), Width = 40, Height = 34, ToolTip = g.ToString("d MMMM dddd"), Content = new Border { Width = 34, Height = 28, CornerRadius = new CornerRadius(8), Background = dolu ? Kaynak<Brush>("Vurgu") : Gorsel.Palet.OrtuFircasi(36), Child = new TextBlock { Text = g.ToString("ddd"), FontSize = 11, Foreground = dolu ? Kaynak<Brush>("Zemin") : Kaynak<Brush>("Metin"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } } };
+                    var d = new Button { Style = Kaynak<Style>("SimgeDugmesi"), Width = 40, Height = 34, ToolTip = g.ToString("d MMMM dddd"), Content = new Border { Width = 34, Height = 28, Kose = 8, Background = dolu ? Kaynak<Brush>("Vurgu") : Gorsel.Palet.OrtuFircasi(36), Child = new TextBlock { Text = g.ToString("ddd"), Boy = 11, Foreground = dolu ? Kaynak<Brush>("Zemin") : Kaynak<Brush>("Metin"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } } };
                     System.Windows.Automation.AutomationProperties.SetName(d, $"{a.Ad}, {g:d MMMM}{(dolu ? ", yapıldı" : "")}");
                     d.Click += (_, _) => { D.Degistir(_ => a.Cevir(g)); baglam.OlayBildir("aliskanlik"); Yaz(); };
                     gunler.Children.Add(d);

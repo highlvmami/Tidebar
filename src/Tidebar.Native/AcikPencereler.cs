@@ -96,6 +96,22 @@ public sealed unsafe partial class AcikPencereler : IDisposable
             && r.Sol < alan.Sag && r.Sag > alan.Sol && r.Ust < alan.Alt && r.Alt > alan.Ust;
     }
 
+    /// <summary>Alanın altında Tidebar'a ait olmayan görünür bir pencere var mı.</summary>
+    public static bool PencereVarMi(Dikdortgen alan)
+    {
+        var l = new List<nint>();
+        var g = GCHandle.Alloc(l);
+        try { EnumWindows(&Topla, GCHandle.ToIntPtr(g)); }
+        finally { g.Free(); }
+        foreach (var p in l)
+        {
+            if (!GorevCubugundaGorunur(p) || IsIconic(p) || !GetWindowRect(p, out var r) || r.Sol >= alan.Sag || r.Sag <= alan.Sol || r.Ust >= alan.Alt || r.Alt <= alan.Ust) continue;
+            GetWindowThreadProcessId(p, out var pid);
+            if (pid != Environment.ProcessId) return true;
+        }
+        return false;
+    }
+
     [UnmanagedCallersOnly]
     private static void OlayGeldi(nint kanca, uint olay, nint pencere, int nesne, int cocuk, uint ip, uint zaman)
     {

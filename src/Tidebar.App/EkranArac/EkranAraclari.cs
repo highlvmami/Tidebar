@@ -15,6 +15,7 @@ using Windows.Media.Core;
 using Windows.Media.MediaProperties;
 using Windows.Media.Ocr;
 using Windows.Media.Transcoding;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.EkranArac;
 
@@ -155,7 +156,7 @@ internal sealed class KayitGostergesi : Window
         (WindowStyle, ResizeMode, AllowsTransparency, Background, ShowInTaskbar, ShowActivated, Topmost) = (WindowStyle.None, ResizeMode.NoResize, true, null, false, false, true);
         WindowStartupLocation = WindowStartupLocation.Manual;
         Title = "Tidebar ekran kaydı";
-        var yazi = new TextBlock { Foreground = Brushes.White, FontSize = 13, FontWeight = FontWeights.SemiBold, Text = "● Kaydı durdur 0:00" };
+        var yazi = new TextBlock { Foreground = Brushes.White, Boy = 13, FontWeight = FontWeights.SemiBold, Text = "● Kaydı durdur 0:00" };
         var d = new Button { Content = yazi, Style = Yan.Arayuz.Kaynak<Style>("KucukDugme"), Background = new SolidColorBrush(Color.FromRgb(190, 30, 45)), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
         System.Windows.Automation.AutomationProperties.SetName(d, "Kaydı durdur");
         d.Click += (_, _) => dur();

@@ -8,6 +8,7 @@ using Tidebar.App.Ortam;
 using Tidebar.Core;
 using Tidebar.Core.Modul;
 using Tidebar.Native;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Komut;
 
@@ -83,8 +84,8 @@ internal sealed class HarfModulu(Baglam baglam) : IModul
         var kutular = new List<Border>();
         foreach (var ((_, y), h) in l.Zip(harfler))
         {
-            var yazi = new TextBlock { Text = h.ToUpperInvariant(), FontSize = 12, FontWeight = FontWeights.Bold, Foreground = Brushes.Black };
-            var b = new Border { Child = yazi, Background = new SolidColorBrush(Color.FromRgb(255, 214, 102)), CornerRadius = new CornerRadius(4), Padding = new Thickness(4, 0, 4, 1) };
+            var yazi = new TextBlock { Text = h.ToUpperInvariant(), Boy = 12, FontWeight = FontWeights.Bold, Foreground = Brushes.Black };
+            var b = new Border { Child = yazi, Background = new SolidColorBrush(Color.FromRgb(255, 214, 102)), Kose = 4, Padding = new Thickness(4, 0, 4, 1) };
             Canvas.SetLeft(b, (y.X - a.Sol) / o);
             Canvas.SetTop(b, (y.Y - a.Ust) / o);
             tuval.Children.Add(b);

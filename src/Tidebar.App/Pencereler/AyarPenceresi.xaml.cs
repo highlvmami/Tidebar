@@ -1,6 +1,7 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Interop;
+using Tidebar.Core;
 using Tidebar.Native;
 
 namespace Tidebar.App.Pencereler;
@@ -11,13 +12,91 @@ public partial class AyarPenceresi : Window
     {
         InitializeComponent();
         DataContext = model;
+        Gorsel.BaslikCubugu.Bagla(this);
         Closed += (_, _) => model.Dispose();
+        Galeri.Bagla(model.Baglam);
+        Bolumler.ItemsSource = _bolumler;
+        foreach (var b in Govde.Children.OfType<StackPanel>()) if (Moduller(b) is { } l) l.ItemsSource = model.Grup((string)b.Tag);
+        Bolumler.SelectedIndex = 0;
+        PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control) { Arama.Focus(); Arama.SelectAll(); e.Handled = true; }
+            else if (e.Key == Key.Escape && Arama.Text.Length > 0) { Arama.Clear(); e.Handled = true; }
+        };
     }
 
-    protected override void OnSourceInitialized(EventArgs e)
+    public sealed record Bolum(string Kimlik, string Simge, string Ad);
+    private static readonly Bolum[] _bolumler =
+    [
+        new("genel", "\uE713", "Genel"), new("gorunum", "\uE790", "Görünüm"), new("ada", "\uEB42", "Dinamik ada"), new("dock", "\uE7F4", "Dock"),
+        new("panel", "\uE8A0", "Yan paneller"), new("baslat", "\uE721", "Başlat ve arama"), new("pencere", "\uE78A", "Pencereler"), new("ses", "\uE767", "Sesler"),
+        new("ekran", "\uE72E", "Ekran ve gizlilik"), new("eglence", "\uE7FC", "Eğlence"), new("guncelleme", "\uE896", "Güncelleme"), new("gelismis", "\uE943", "Gelişmiş"),
+    ];
+
+    private static ItemsControl? Moduller(StackPanel bolum) => bolum.Children.OfType<ItemsControl>().FirstOrDefault(i => i.Tag is "moduller");
+
+    public void BolumAc(string kimlik) => Bolumler.SelectedItem = _bolumler.First(b => b.Kimlik == kimlik);
+
+    private void BolumSecildi(object s, SelectionChangedEventArgs e)
     {
-        base.OnSourceInitialized(e);
-        Pencere.KoyuBaslik(new WindowInteropHelper(this).Handle);
+        if (Bolumler.SelectedItem is not Bolum b) return;
+        if (Arama.Text.Length > 0) { Arama.Clear(); return; } // Temizlenince seçili bölüm gösterilir.
+        BolumuGoster(b);
+    }
+
+    private void BolumuGoster(Bolum b)
+    {
+        foreach (var p in Govde.Children.OfType<StackPanel>().Where(p => p != Bulunamadi))
+        {
+            p.Visibility = (string)p.Tag == b.Kimlik ? Visibility.Visible : Visibility.Collapsed;
+            if (p.Visibility == Visibility.Visible) { Kaydirma.ScrollToTop(); Gorsel.Hareket.SiraylaGetir(p); }
+        }
+        Bulunamadi.Visibility = Visibility.Collapsed;
+    }
+
+    private void AramayiTemizle(object? s, EventArgs e) => Arama.Clear();
+
+    /// <summary>Bütün bölümlerdeki kartlara ve modüllere birlikte bakar.</summary>
+    private void Ara(object s, TextChangedEventArgs e)
+    {
+        AramaIpucu.Visibility = Arama.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var a = Arama.Text.Trim();
+        var sonuc = 0;
+        foreach (var p in Govde.Children.OfType<StackPanel>().Where(p => p != Bulunamadi))
+        {
+            var bulunan = 0;
+            foreach (FrameworkElement k in p.Children)
+            {
+                if (k is ItemsControl { Tag: "moduller" } l)
+                {
+                    var hepsi = Model.Grup((string)p.Tag);
+                    var uyan = a.Length == 0 ? hepsi : [.. hepsi.Where(m => AyarArama.Uyar(a, m.Ad, m.Aciklama))];
+                    if (l.ItemsSource is not IReadOnlyList<ModulSatiri> eski || !eski.SequenceEqual(uyan)) l.ItemsSource = uyan;
+                    bulunan += a.Length == 0 ? 0 : uyan.Count;
+                }
+                else if (k is TextBlock) continue;
+                else
+                {
+                    var uyar = a.Length == 0 || AyarArama.Uyar(a, [.. Metinler(k)]);
+                    k.Visibility = uyar ? Visibility.Visible : Visibility.Collapsed;
+                    if (uyar) bulunan++;
+                }
+            }
+            p.Visibility = a.Length > 0 && bulunan > 0 ? Visibility.Visible : Visibility.Collapsed;
+            sonuc += bulunan;
+        }
+        if (a.Length == 0) { if (Bolumler.SelectedItem is Bolum b) BolumuGoster(b); return; }
+        Bulunamadi.Metin = $"\"{a}\" için bir ayar yok";
+        Bulunamadi.Visibility = sonuc == 0 ? Visibility.Visible : Visibility.Collapsed;
+        Kaydirma.ScrollToTop();
+    }
+
+    private static IEnumerable<string> Metinler(DependencyObject kok)
+    {
+        if (kok is TextBlock t) yield return t.Text;
+        if (kok is ContentControl { Content: string m }) yield return m;
+        if (System.Windows.Automation.AutomationProperties.GetName(kok) is { Length: > 0 } ad) yield return ad;
+        foreach (var c in LogicalTreeHelper.GetChildren(kok).OfType<DependencyObject>()) foreach (var x in Metinler(c)) yield return x;
     }
 
     /// <summary>Gizli geliştirici ekranı: sürüm yazısına beş kez tıklamak.</summary>

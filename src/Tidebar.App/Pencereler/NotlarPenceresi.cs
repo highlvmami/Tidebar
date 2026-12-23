@@ -6,6 +6,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using Tidebar.Core.Guncelleme;
 using Tidebar.Native;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Pencereler;
 
@@ -31,12 +32,13 @@ internal sealed class NotlarPenceresi : Window
         Background = (Brush)FindResource("Zemin");
         Foreground = (Brush)FindResource("Metin");
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
-        FontSize = 14;
+        Olcu.Yazi(this, 13);
+        BaslikCubugu.Bagla(this);
         UseLayoutRounding = true;
 
         var liste = new StackPanel { Margin = new Thickness(24, 20, 24, 20) };
         Ekle(baslik, 22, FontWeights.SemiBold, new Thickness(0, 0, 0, 12));
-        if (notlar.Count == 0) Ekle("Henüz yayımlanmış sürüm notu yok.", 14, FontWeights.Normal, default);
+        if (notlar.Count == 0) liste.Children.Add(new Bos("\uE70B", "Henüz yayımlanmış sürüm notu yok."));
         foreach (var n in notlar)
         {
             Ekle($"{n.Surum}   {n.Tarih}", 16, FontWeights.SemiBold, new Thickness(0, 10, 0, 4));
@@ -54,13 +56,8 @@ internal sealed class NotlarPenceresi : Window
 
         void Ekle(string metin, double boyut, FontWeight kalinlik, Thickness bosluk, string renk = "Metin") => liste.Children.Add(new TextBlock
         {
-            Text = metin, FontSize = boyut, FontWeight = kalinlik, Margin = bosluk, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)FindResource(renk),
+            Text = metin, Boy = boyut, FontWeight = kalinlik, Margin = bosluk, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)FindResource(renk),
         });
     }
 
-    protected override void OnSourceInitialized(EventArgs e)
-    {
-        base.OnSourceInitialized(e);
-        Pencere.KoyuBaslik(new WindowInteropHelper(this).Handle);
-    }
 }

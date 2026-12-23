@@ -36,6 +36,7 @@ public partial class App : Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        Gorsel.Hareket.BasmayiKur();
         _ayarlariAc = new EventWaitHandle(false, EventResetMode.AutoReset, BekciProtokolu.AyarlariAcOlayi);
         _kilit = new Mutex(true, BekciProtokolu.UygulamaKilidi, out var ilk);
         if (!ilk)

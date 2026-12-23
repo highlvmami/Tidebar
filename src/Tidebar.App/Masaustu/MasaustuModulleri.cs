@@ -29,6 +29,11 @@ internal static class MasaustuModulleri
             new("masaustu-kutu", "Masaüstü kutuları", "Masaüstündeki öğeleri türüne göre kutularda gösterir. Dosyaları taşımaz.", false, ModulEtiketi.Yok, () => new KutuModulu()),
             Bayrak("tema-saat", "Saate göre açık ve koyu tema", "Gündüz açık tema, gece seçtiğin tema.", false),
             Bayrak("tema-duvar", "Renk duvar kâğıdından", "Vurgu rengini duvar kâğıdından alır.", false),
+            Bayrak("tema-duvar-tam", "Bütün tema duvar kâğıdından", "Zemin, kart ve yazı renklerini de duvar kâğıdından üretir. Seçtiğin tema açıksa açık, koyuysa koyu olur.", false),
+            Bayrak("tema-dalga", "Tema dalgası", "Tema değişince adadan bütün ekrana bir dalga yayılır.", true),
+            Bayrak("cam-okunur", "Okunaklı cam", "Arkası parlakken cam kendini koyulaştırır, yazılar hep okunur. Ekran görüntüsü almaz.", true),
+            Bayrak("isik-donus", "Haber ışığı", "Adaya yeni bir haber gelince kenarında bir ışık döner.", true),
+            Bayrak("renk-koru", "Renk körü dostu renkler", "Başarı ve hata yeşil kırmızı yerine mavi turuncu olur.", false),
             Bayrak("tema-pencere", "Renk öndeki pencereden", "Vurgu rengini öndeki uygulamanın ikonundan alır.", false),
             Bayrak("tema-mevsim", "Mevsim ve özel gün renkleri", "Vurgu rengi mevsime ve bayramlara göre değişir.", false),
             Bayrak("gorsel-leke", "İmlecin altında ışık", "Cam yüzeylerde imleci izleyen hafif ışık.", true),
@@ -65,7 +70,7 @@ internal static class MasaustuModulleri
     {
         string? sonuc = null;
         var p = new Window { Title = "Tidebar", SizeToContent = SizeToContent.Height, Width = 360, ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterScreen, Topmost = true, Background = Kaynak<Brush>("Zemin"), Foreground = Kaynak<Brush>("Metin") };
-        p.SourceInitialized += (_, _) => Pencere.KoyuBaslik(new System.Windows.Interop.WindowInteropHelper(p).Handle);
+        Gorsel.BaslikCubugu.Bagla(p);
         void Tamam(TextBox k) { if (k.Text.Trim().Length > 0) { sonuc = k.Text.Trim(); p.Close(); } }
         var kutu = Kutu(soru, Tamam);
         (kutu.Text, kutu.MaxLength) = (ilk, 40);

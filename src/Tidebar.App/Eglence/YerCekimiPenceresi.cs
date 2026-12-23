@@ -9,6 +9,7 @@ using Tidebar.Core;
 using Tidebar.Native;
 using Tidebar.Render;
 using static Tidebar.App.Yan.Arayuz;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Eglence;
 
@@ -47,7 +48,7 @@ internal sealed class YerCekimiPenceresi : Window
         foreach (var (yol, i) in dosyalar.Select((y, i) => (y, i)))
         {
             var c = new Cisim(R + 8 + i / satir * SutunEn, R + 8 + i % satir * SatirBoy, R) { Vx = Random.Shared.Next(-160, 220), Vy = Random.Shared.Next(-300, 60) };
-            var ad = new TextBlock { Text = Path.GetFileNameWithoutExtension(yol), FontSize = 11, MaxWidth = 78, TextTrimming = TextTrimming.CharacterEllipsis, HorizontalAlignment = HorizontalAlignment.Center };
+            var ad = new TextBlock { Text = Path.GetFileNameWithoutExtension(yol), Boy = 11, MaxWidth = 78, TextTrimming = TextTrimming.CharacterEllipsis, HorizontalAlignment = HorizontalAlignment.Center };
             var (a, t) = (new RotateTransform(), new TranslateTransform());
             var o = new Grid
             {
@@ -64,7 +65,7 @@ internal sealed class YerCekimiPenceresi : Window
         yazi.HorizontalAlignment = HorizontalAlignment.Center;
         var cik = Dugme("Masaüstüne dön", Close);
         cik.HorizontalAlignment = HorizontalAlignment.Center;
-        Content = new Grid { Children = { tuval, new Border { Child = Dikey(yazi, cik), Background = new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), CornerRadius = new CornerRadius(14), Padding = new Thickness(16, 10, 10, 6), Margin = new Thickness(0, 60, 0, 0), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top } } };
+        Content = new Grid { Children = { tuval, new Border { Child = Dikey(yazi, cik), Background = new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), Kose = 14, Padding = new Thickness(16, 10, 10, 6), Margin = new Thickness(0, 60, 0, 0), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top } } };
         ((StackPanel)((Border)((Grid)Content).Children[1]).Child).Children.OfType<Button>().First().Margin = new Thickness(0, 8, 0, 4);
 
         MouseMove += (_, m) => Surukle(m.GetPosition(this));

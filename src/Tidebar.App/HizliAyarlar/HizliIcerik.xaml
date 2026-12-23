@@ -10,7 +10,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Zemin" Background="{StaticResource Ortu1A}" CornerRadius="14" Padding="14,11">
+                        <Border x:Name="Zemin" Background="{StaticResource Ortu1A}" CornerRadius="{DynamicResource KoseBuyuk}" Padding="14,11">
                             <ContentPresenter />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -28,8 +28,8 @@
         </Style>
         <DataTemplate x:Key="KaroIcerigi">
             <StackPanel>
-                <TextBlock Text="{Binding Ad}" FontWeight="SemiBold" FontSize="14" />
-                <TextBlock Text="{Binding Ayrinti}" FontSize="12" Opacity="0.85" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                <TextBlock Text="{Binding Ad}" FontWeight="SemiBold" FontSize="{DynamicResource YaziNormal}" />
+                <TextBlock Text="{Binding Ayrinti}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
             </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
@@ -42,16 +42,16 @@
                     Click="RadyoTikla" Visibility="{Binding Var, Converter={StaticResource Gorunur}}" AutomationProperties.Name="Bluetooth" AutomationProperties.HelpText="{Binding Ayrinti}" />
         </UniformGrid>
 
-        <Border Background="{StaticResource Ortu1A}" CornerRadius="14" Padding="10,8" Margin="0,0,0,12">
+        <Border Background="{StaticResource Ortu1A}" CornerRadius="{DynamicResource KoseBuyuk}" Padding="10,8" Margin="0,0,0,12">
             <StackPanel>
                 <DockPanel Visibility="{Binding SesVar, Converter={StaticResource Gorunur}}">
                     <Button DockPanel.Dock="Left" Style="{StaticResource SimgeDugmesi}" Click="SessizTikla" ToolTip="{Binding SesIpucu}" AutomationProperties.Name="{Binding SesIpucu}">
                         <TextBlock Style="{StaticResource Simge}" Text="{Binding SesSimgesi}" />
                     </Button>
-                    <TextBlock DockPanel.Dock="Right" Text="{Binding SesYazisi}" Width="42" TextAlignment="Right" FontSize="12.5" VerticalAlignment="Center" />
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding SesYazisi}" Width="42" TextAlignment="Right" FontSize="{DynamicResource YaziKucuk}" VerticalAlignment="Center" />
                     <Slider x:Name="SesKaydirici" Value="{Binding SesDuzeyi}" Margin="6,0,0,0" AutomationProperties.Name="Ses düzeyi" />
                 </DockPanel>
-                <TextBlock Text="Ses çıkışı bulunamadı" FontSize="12.5" Margin="6,8">
+                <TextBlock Text="Ses çıkışı bulunamadı" FontSize="{DynamicResource YaziKucuk}" Margin="6,8">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="Visibility" Value="Collapsed" />
@@ -65,7 +65,7 @@
                 </TextBlock>
                 <DockPanel Visibility="{Binding ParlaklikVar, Converter={StaticResource Gorunur}}" Margin="0,4,0,0">
                     <TextBlock DockPanel.Dock="Left" Style="{StaticResource Simge}" Text="&#xE706;" Width="36" TextAlignment="Center" />
-                    <TextBlock DockPanel.Dock="Right" Text="{Binding ParlaklikYazisi}" Width="42" TextAlignment="Right" FontSize="12.5" VerticalAlignment="Center" />
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding ParlaklikYazisi}" Width="42" TextAlignment="Right" FontSize="{DynamicResource YaziKucuk}" VerticalAlignment="Center" />
                     <Slider x:Name="ParlaklikKaydirici" Value="{Binding ParlaklikDuzeyi}" Margin="6,0,0,0" AutomationProperties.Name="Parlaklık" />
                 </DockPanel>
             </StackPanel>
@@ -76,7 +76,7 @@
                 <Style TargetType="Button" BasedOn="{StaticResource Dugme}">
                     <Setter Property="Padding" Value="10,6" />
                     <Setter Property="Margin" Value="0,0,8,8" />
-                    <Setter Property="FontSize" Value="12.5" />
+                    <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
                 </Style>
             </WrapPanel.Resources>
             <Button Content="Wi-Fi ağları" Tag="ms-availablenetworks:" Click="BaglantiTikla" />
@@ -85,6 +85,6 @@
             <Button Content="Gece ışığı" Tag="ms-settings:nightlight" Click="BaglantiTikla" />
             <Button Content="Windows'un paneli" Click="WindowsTikla" />
         </WrapPanel>
-        <TextBlock Text="{Binding PilYazisi}" FontSize="12.5" Opacity="0.85" Visibility="{Binding PilVar, Converter={StaticResource Gorunur}}" />
+        <TextBlock Text="{Binding PilYazisi}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" Visibility="{Binding PilVar, Converter={StaticResource Gorunur}}" />
     </StackPanel>
 </UserControl>

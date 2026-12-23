@@ -8,21 +8,21 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
-                        <Border x:Name="PART_Track" Background="{StaticResource Ortu33}" CornerRadius="4">
-                            <Border x:Name="PART_Indicator" Background="{StaticResource Vurgu}" CornerRadius="4" HorizontalAlignment="Left" />
+                        <Border x:Name="PART_Track" Background="{StaticResource Ortu33}" CornerRadius="{DynamicResource KoseHapKucuk}">
+                            <Border x:Name="PART_Indicator" Background="{StaticResource Vurgu}" CornerRadius="{DynamicResource KoseHapKucuk}" HorizontalAlignment="Left" />
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
         <Style x:Key="Baslik" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontSize" Value="{DynamicResource YaziNormal}" />
             <Setter Property="Width" Value="84" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="DockPanel.Dock" Value="Left" />
         </Style>
         <Style x:Key="Deger" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
             <Setter Property="Width" Value="100" />
             <Setter Property="TextAlignment" Value="Right" />
             <Setter Property="VerticalAlignment" Value="Center" />
@@ -47,7 +47,7 @@
         </DockPanel>
         <DockPanel>
             <TextBlock Text="İnternet" Style="{StaticResource Baslik}" />
-            <TextBlock x:Name="AgYazi" FontSize="12.5" VerticalAlignment="Center" TextAlignment="Right" />
+            <TextBlock x:Name="AgYazi" FontSize="{DynamicResource YaziKucuk}" VerticalAlignment="Center" TextAlignment="Right" />
         </DockPanel>
     </UniformGrid>
 </UserControl>

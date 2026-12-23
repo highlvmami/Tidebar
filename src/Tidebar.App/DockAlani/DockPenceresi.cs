@@ -10,6 +10,7 @@ using Tidebar.Core;
 using Tidebar.Core.Ayar;
 using Tidebar.Native;
 using Tidebar.Render;
+using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.DockAlani;
 
@@ -26,7 +27,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private readonly List<DockDugmesi> _dugmeler = [];
     private readonly Rectangle _serit = new() { Height = KenarSeridi, Fill = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)) };
     private readonly Border _etiket;
-    private readonly TextBlock _etiketYazisi = new() { FontSize = 13 };
+    private readonly TextBlock _etiketYazisi = new() { Boy = 13 };
     private readonly Yay _kayma = new(0, sertlik: 300, sonum: 32);
     private readonly DispatcherTimer _gizlenme = new() { Interval = TimeSpan.FromMilliseconds(450) };
     private readonly Func<double, bool> _kare;
@@ -54,7 +55,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         {
             Child = _etiketYazisi,
             Padding = new Thickness(10, 5, 10, 6),
-            CornerRadius = new CornerRadius(8),
+            Kose = 8,
             Background = new SolidColorBrush(Color.FromArgb(240, 9, 28, 41)),
             Visibility = Visibility.Collapsed,
             IsHitTestVisible = false,
