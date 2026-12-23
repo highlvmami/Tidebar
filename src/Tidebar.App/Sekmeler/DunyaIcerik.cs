@@ -53,7 +53,7 @@ internal sealed class DunyaIcerik : DockPanel
             sayi++;
             var gece = z.Saat.Hour is < 6 or >= 20;
             var simge = new TextBlock { Text = gece ? "\uE708" : "\uE706", Style = Kaynak<Style>("Simge"), FontSize = 14, Margin = new Thickness(0, 0, 10, 0), ToolTip = gece ? Dil.C("Orada gece") : Dil.C("Orada gündüz") };
-            simge.SetResourceReference(TextBlock.ForegroundProperty, gece ? Dil.C("Metin") : "Uyari");
+            simge.SetResourceReference(TextBlock.ForegroundProperty, gece ? "Metin" : "Uyari");
             _liste.Children.Add(Satir(s.Gorunen, z.Fark, null, null, simge, Yazi(z.Saat.ToString("HH:mm"), 20, kalin: true),
                 Simge("\uE711", Dil.B($"Kaldır: {s.Gorunen}"), () => { _b.Ayarlar.Degistir(a => a.DunyaSehirleri = [.. a.DunyaSehirleri.Where(x => x != ad)]); Yaz(); }, 26)));
         }

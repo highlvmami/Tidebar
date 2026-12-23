@@ -185,7 +185,7 @@ internal sealed class BeklemePenceresi : Window
     private void Kare()
     {
         var s = DateTime.Now;
-        (_saat.Text, _gun.Text) = (s.ToString("HH.mm"), s.ToString("d MMMM dddd"));
+        (_saat.Text, _gun.Text) = (s.ToString("HH.mm"), s.ToString(Dil.GunBicimi));
         if (AnimasyonMotoru.HareketAzalt) return;
         _t += 0.066;
         for (var i = 0; i < 3; i++) (_dalgalar[i].X, _dalgalar[i].Y) = (180 * Math.Sin(_t * 0.11 * (i + 1)), 8 * Math.Sin(_t * 0.5 + i));

@@ -427,7 +427,7 @@ Kaydırdıkça bütün Tidebar'da görünür. Kaydetmeden kapatırsan eski hâli
 Kart	Card
 Kenar	Border
 Yazı	Text
-İkinci yazı	Secondary text
+İkinci yazı	Dim text
 Uyarı	Warning
 Camın doluluğu	Glass opacity
 Köşe yuvarlaklığı	Corner roundness
@@ -1776,3 +1776,10 @@ Bilgisayara göndermek istediğin dosyaları seç.	Choose the files you want to 
 "gönderildi"	"sent"
 ": %"+Math.floor(100*e.loaded/e.total)	": "+Math.floor(100*e.loaded/e.total)+"%"
 : gönderilemedi	: could not be sent
+Aramayı temizle	Clear search
+Çalan bir şey yok. Bir şarkı veya video başlat, burada görünsün.	Nothing is playing. Start a song or video and it appears here.
+İlk işi ekle	Add the first task
+Sınavının adını ve tarihini yaz, örneğin 15.06	Type the name and date of your exam, for example 15.06
+İlk günü ekle	Add the first day
+Pilini bildiren bağlı Bluetooth aygıtı yok	No connected Bluetooth device reports its battery
+Bluetooth ayarlarını aç	Open Bluetooth settings

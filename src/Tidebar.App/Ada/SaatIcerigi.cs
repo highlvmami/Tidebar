@@ -112,7 +112,7 @@ internal sealed class SaatIcerigi : StackPanel
         return (sutunlar, () =>
         {
             var d = SaatYazisi.Ikili(TimeOnly.FromDateTime(DateTime.Now));
-            for (var s = 0; s < 4; s++) for (var i = 0; i < kutular[s].Length; i++) kutular[s][i].SetResourceReference(Border.BackgroundProperty, (d[s] >> i & 1) == 1 ? Dil.C("Vurgu") : "Ortu26");
+            for (var s = 0; s < 4; s++) for (var i = 0; i < kutular[s].Length; i++) kutular[s][i].SetResourceReference(Border.BackgroundProperty, (d[s] >> i & 1) == 1 ? "Vurgu" : "Ortu26");
         });
     }
 

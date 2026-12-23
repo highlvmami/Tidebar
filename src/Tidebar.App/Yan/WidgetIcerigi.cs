@@ -29,7 +29,7 @@ internal static class WidgetIcerigi
             case "saat":
                 var (saat, gun) = (Yazi("", genis ? 30 : 22, kalin: true), Yazi("", 12, soluk: true));
                 var s = Dikey(saat, gun);
-                Periyodik(s, TimeSpan.FromSeconds(1), () => (saat.Text, gun.Text) = (DateTime.Now.ToString("HH:mm"), DateTime.Now.ToString("d MMMM dddd")));
+                Periyodik(s, TimeSpan.FromSeconds(1), () => (saat.Text, gun.Text) = (DateTime.Now.ToString("HH:mm"), DateTime.Now.ToString(Dil.GunBicimi)));
                 return s;
             case "sistem":
                 var (cpu, ram) = (Yazi(Dil.C("İşlemci"), 13), Yazi(Dil.C("Bellek"), 13));

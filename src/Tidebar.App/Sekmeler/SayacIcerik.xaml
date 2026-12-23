@@ -6,7 +6,7 @@
         <Style x:Key="Tur" TargetType="RadioButton" BasedOn="{StaticResource SekmeDugmesi}">
             <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
             <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
-            <Setter Property="Width" Value="76" />
+            <Setter Property="Width" Value="82" />
         </Style>
         <Style x:Key="Kucuk" TargetType="Button" BasedOn="{StaticResource Dugme}">
             <Setter Property="Padding" Value="12,5" />

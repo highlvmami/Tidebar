@@ -11,7 +11,7 @@
             </StackPanel>
         </DockPanel>
         <Grid>
-            <g:Bos Sikisik="True" x:Name="AygitYok" Simge="&#xE702;" Metin="Pilini bildiren bağlı Bluetooth aygıtı yok" Dugme="Bluetooth ayarlarını aç" Tikla="BluetoothAc" />
+            <g:Bos Sikisik="True" x:Name="AygitYok" Simge="&#xE702;" Metin="{g:Dil 'Pilini bildiren bağlı Bluetooth aygıtı yok'}" Dugme="{g:Dil 'Bluetooth ayarlarını aç'}" Tikla="BluetoothAc" />
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                 <ItemsControl x:Name="Aygitlar" Focusable="False" Margin="0,0,6,0">
                     <ItemsControl.ItemTemplate>

@@ -124,7 +124,7 @@ internal sealed class DockEkleri : IDisposable
         {
             case "saat":
                 var s = DateTime.Now;
-                d.KutuYaz(s.ToString("HH:mm"), s.ToString("d MMM", Tr), s.ToString("d MMMM dddd", Tr));
+                d.KutuYaz(s.ToString("HH:mm"), s.ToString("d MMM", Tr), s.ToString(Dil.GunBicimi, Tr));
                 break;
             case "hava":
                 if (_baglam.Ayarlar.Simdiki.HavaKonumu is null) d.KutuYaz("\uE753", Dil.C("Seç"), Dil.C("Hava durumu için şehir seç"), simge: true);

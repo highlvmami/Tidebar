@@ -277,7 +277,7 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
                 liste.Children.Add(Kart(Dikey(Yazi(s.Ders.Ad, 16, kalin: true), Yazi(s.Suruyor ? Dil.B($"Şu an sürüyor, {s.Ders.Bit:HH:mm} biter") : $"{(kalan.TotalHours < 24 ? Dil.B($"{(int)kalan.TotalHours} sa {kalan.Minutes} dk sonra") : s.Bas.ToString("dddd HH:mm"))} {s.Ders.Yer}", 12.5, soluk: true))));
             }
             foreach (var g in baglam.Notlar.Gunler.Where(g => g.Tarih >= DateOnly.FromDateTime(simdi)).Take(4))
-                liste.Children.Add(Satir(g.Ad, g.Tarih.ToString("d MMMM dddd"), null, null, Yazi(Notlar.Kalan(g.Tarih, DateOnly.FromDateTime(simdi)), 13, kalin: true)));
+                liste.Children.Add(Satir(g.Ad, g.Tarih.ToString(Dil.GunBicimi), null, null, Yazi(Notlar.Kalan(g.Tarih, DateOnly.FromDateTime(simdi)), 13, kalin: true)));
             if (baglam.Notlar.Gunler.Count == 0) liste.Children.Add(Uzun(Dil.C("Sınav günlerini adadaki Takvim sekmesinden ekleyince burada geri sayar."), soluk: true));
             foreach (var gun in D.Veri.Dersler.GroupBy(d => ((int)d.Gun + 6) % 7).OrderBy(g => g.Key))
             {

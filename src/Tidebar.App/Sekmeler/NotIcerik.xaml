@@ -26,7 +26,7 @@
                     <TextBox x:Name="YeniIs" Style="{StaticResource Kutu}" MaxLength="200" KeyDown="IsTusu" AutomationProperties.Name="{g:Dil 'Yeni iş'}" />
                 </DockPanel>
                 <Grid>
-                    <g:Bos Sikisik="True" x:Name="IsYok" Simge="&#xE73E;" Metin="Yapılacak iş yok" Dugme="İlk işi ekle" Tikla="IlkIs" />
+                    <g:Bos Sikisik="True" x:Name="IsYok" Simge="&#xE73E;" Metin="{g:Dil 'Yapılacak iş yok'}" Dugme="{g:Dil 'İlk işi ekle'}" Tikla="IlkIs" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                         <ItemsControl x:Name="Isler" Focusable="False" Margin="0,0,6,0">
                             <ItemsControl.ItemTemplate>
@@ -64,7 +64,7 @@
                     <TextBox x:Name="GunAdi" Style="{StaticResource Kutu}" MaxLength="200" KeyDown="GunTusu" ToolTip="{g:Dil 'Dersin veya sınavın adı'}" AutomationProperties.Name="{g:Dil 'Dersin veya sınavın adı'}" />
                 </DockPanel>
                 <Grid>
-                    <g:Bos Sikisik="True" x:Name="GunYok" Simge="&#xE787;" Metin="Sınavının adını ve tarihini yaz, örneğin 15.06" Dugme="İlk günü ekle" Tikla="IlkGun" />
+                    <g:Bos Sikisik="True" x:Name="GunYok" Simge="&#xE787;" Metin="{g:Dil 'Sınavının adını ve tarihini yaz, örneğin 15.06'}" Dugme="{g:Dil 'İlk günü ekle'}" Tikla="IlkGun" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                         <ItemsControl x:Name="Gunler" Focusable="False" Margin="0,0,6,0">
                             <ItemsControl.ItemTemplate>

@@ -41,7 +41,7 @@ internal sealed class KacirdimIcerik : DockPanel
         void Ekle(GecenIleti i)
         {
             var s = new TextBlock { Text = i.Ileti.Simge ?? "\uE7E7", Style = Kaynak<Style>("Simge"), FontSize = 15, Margin = new Thickness(0, 0, 10, 0) };
-            s.SetResourceReference(TextBlock.ForegroundProperty, i.Ileti.Basarili == false ? "Uyari" : Dil.C("Vurgu"));
+            s.SetResourceReference(TextBlock.ForegroundProperty, i.Ileti.Basarili == false ? "Uyari" : "Vurgu");
             var saat = Yazi(i.An.ToString("HH:mm"), 12, soluk: true);
             var satir = new DockPanel { Margin = new Thickness(6, 4, 6, 4), Children = { s, saat, Uzun(i.Ileti.Metin, 13) } };
             SetDock(saat, Dock.Right);

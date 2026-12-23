@@ -11,6 +11,8 @@ public static class Dil
     private static FrozenDictionary<string, string>? s_sozluk;
 
     public static CultureInfo Kultur { get; private set; } = CultureInfo.GetCultureInfo("tr-TR");
+    /// <summary>Haftanın günüyle tarih: 23 Aralık Çarşamba, Wednesday, 23 December.</summary>
+    public static string GunBicimi => Ingilizce ? "dddd, d MMMM" : "d MMMM dddd";
     public static bool Ingilizce => s_sozluk is not null;
 
     /// <summary>Pencereler kurulmadan önce bir kez çağrılır; dil çalışırken değişmez.</summary>
