@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 
 namespace Tidebar.Core.YapayZeka;
 
@@ -25,6 +26,43 @@ public sealed record ClaudeLimitleri(DateTime Okundu, LimitPenceresi? BesSaat, L
         static LimitPenceresi? Al(JsonNode? n) =>
             n?["used_percentage"] is { } y && n["resets_at"] is { } s
                 ? new(y.GetValue<double>(), DateTimeOffset.FromUnixTimeSeconds((long)s.GetValue<double>()).LocalDateTime) : null;
+    }
+
+    /// <summary>"claude -p /usage" çıktısından limitleri alır.</summary>
+    /// <returns>Yerel: komut modele gitmeden yanıtlandıysa true, modele gittiyse false, anlaşılmadıysa null.</returns>
+    public static (bool? Yerel, ClaudeLimitleri? Limit) KullanimdanOku(string json, DateTime simdi)
+    {
+        try
+        {
+            var n = JsonNode.Parse(json);
+            if ((string?)n?["local_command"] != "usage") return (n?["num_turns"]?.GetValue<int>() > 0 ? false : null, null);
+            var metin = (string?)n["result"] ?? "";
+            var l = new ClaudeLimitleri(simdi, Al("Current session"), Al("Current week (all models)"));
+            return (true, l is { BesSaat: null, Hafta: null } ? null : l);
+
+            LimitPenceresi? Al(string ad)
+            {
+                var m = Regex.Match(metin, $@"^{Regex.Escape(ad)}: (\d+(?:\.\d+)?)% used.*?resets (.+?) \((.+?)\)", RegexOptions.Multiline);
+                return m.Success && Zaman(m.Groups[2].Value, m.Groups[3].Value, simdi) is { } z ? new(double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), z) : null;
+            }
+        }
+        catch (Exception h) when (h is JsonException or InvalidOperationException or FormatException) { return (null, null); }
+    }
+
+    /// <summary>"Dec 23, 2:10pm" veya "2:10pm" yazısını bu bilgisayarın saatine çevirir. Yıl yazmaz, en yakın gelecek alınır.</summary>
+    private static DateTime? Zaman(string yazi, string dilim, DateTime simdi)
+    {
+        if (!TimeZoneInfo.TryFindSystemTimeZoneById(dilim, out var d)) return null;
+        var orada = TimeZoneInfo.ConvertTime(simdi, TimeZoneInfo.Local, d);
+        var gunlu = yazi.Contains(',');
+        foreach (var yil in (int[])[orada.Year, orada.Year + 1])
+        {
+            var tam = gunlu ? $"{yil} {yazi}" : $"{orada.ToString("yyyy MMM d", CultureInfo.InvariantCulture)}, {yazi}";
+            if (!DateTime.TryParseExact(tam, ["yyyy MMM d, h:mmtt", "yyyy MMM d, htt"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var z)) return null;
+            if (!gunlu && z < orada) z = z.AddDays(1);
+            if (z > orada.AddDays(-1)) return TimeZoneInfo.ConvertTime(z, d, TimeZoneInfo.Local);
+        }
+        return null;
     }
 
     /// <summary>Süresi geçen pencere sıfırlanmıştır, eski yüzde gösterilmez.</summary>

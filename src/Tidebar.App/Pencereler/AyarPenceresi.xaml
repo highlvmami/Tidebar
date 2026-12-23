@@ -289,6 +289,7 @@
                             <StackPanel>
                                 <TextBlock Text="{g:Dil 'Dock\'un büyümesi'}" />
                                 <TextBlock Text="{g:Dil 'Kaydırırken dock\'ta dene. Sönüm azaldıkça ikonlar daha çok yaylanır.'}" Style="{StaticResource Alt}" />
+                                <DockPanel Margin="0,6,0,0"><TextBlock Text="{g:Dil 'Dock boyu'}" Width="120" VerticalAlignment="Center" /><Slider Minimum="28" Maximum="56" Value="{Binding DockBoyu, Delay=120}" AutomationProperties.Name="{g:Dil 'Dock boyu'}" /></DockPanel>
                                 <DockPanel Margin="0,6,0,0"><TextBlock Text="{g:Dil 'En büyük ikon'}" Width="120" VerticalAlignment="Center" /><Slider Minimum="46" Maximum="100" Value="{Binding DockEnBuyuk, Delay=120}" AutomationProperties.Name="{g:Dil 'Dock En büyük ikon'}" /></DockPanel>
                                 <DockPanel Margin="0,6,0,0"><TextBlock Text="{g:Dil 'Etki alanı'}" Width="120" VerticalAlignment="Center" /><Slider Minimum="60" Maximum="400" Value="{Binding DockYaricap, Delay=120}" AutomationProperties.Name="{g:Dil 'Dock Etki alanı'}" /></DockPanel>
                                 <DockPanel Margin="0,6,0,0"><TextBlock Text="{g:Dil 'Yay sertliği'}" Width="120" VerticalAlignment="Center" /><Slider Minimum="80" Maximum="900" Value="{Binding DockSertlik, Delay=120}" AutomationProperties.Name="{g:Dil 'Dock Yay sertliği'}" /></DockPanel>

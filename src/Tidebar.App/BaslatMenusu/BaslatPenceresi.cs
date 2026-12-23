@@ -11,7 +11,7 @@ namespace Tidebar.App.BaslatMenusu;
 /// <summary>Dock'un üstünde açılan başlat menüsü. Her açılışta oluşturulur, odağı kaybedince kapanır.</summary>
 internal sealed class BaslatPenceresi : KatmanPenceresi
 {
-    private const double DarEn = 660, IzgaraEni = 860, EnBoy = 680, DockPayi = 88, UstPay = 60, KoseCapi = 24, IlkBoy = 120;
+    private const double DarEn = 660, IzgaraEni = 860, EnBoy = 680, UstPay = 60, KoseCapi = 24, IlkBoy = 120;
 
     private readonly BaslatIcerigi _icerik;
     private readonly Yay _acilma;
@@ -49,7 +49,7 @@ internal sealed class BaslatPenceresi : KatmanPenceresi
     }
 
     /// <summary>Alttaki dock'a bırakılan yer.</summary>
-    private double Pay => _baglam.Ayarlar.Simdiki.DockKenar == DockKenar.Alt ? DockPayi : 16;
+    private double Pay => _baglam.Ayarlar.Simdiki.DockKenar == DockKenar.Alt ? DockAlani.DockPenceresi.Pay(_baglam.Ayarlar.Simdiki) : 16;
 
     private void DuzenDegisti(BaslatGorunumu g)
     {

@@ -12,8 +12,9 @@ namespace Tidebar.App.HizliAyarlar;
 /// <summary>Sağ altta açılan hızlı ayarlar. Her açılışta oluşturulur, odağı kaybedince kapanır.</summary>
 internal sealed class HizliPencere : KatmanPenceresi
 {
-    private const double Genislik = 380, EnBoy = 500, DockPayi = 88, KenarPayi = 12, KoseCapi = 22, IlkBoy = 80;
+    private const double Genislik = 380, EnBoy = 500, KenarPayi = 12, KoseCapi = 22, IlkBoy = 80;
 
+    private readonly double _dockPayi;
     private readonly HizliIcerik _icerik;
     private readonly Yay _acilma = new(IlkBoy, sertlik: 380, sonum: 36);
     private readonly DispatcherTimer _yenileme = new() { Interval = TimeSpan.FromSeconds(2) };
@@ -21,6 +22,7 @@ internal sealed class HizliPencere : KatmanPenceresi
 
     public HizliPencere(Ekran ekran, Baglam baglam) : base(ekran, baglam.Gorunum)
     {
+        _dockPayi = DockAlani.DockPenceresi.Pay(baglam.Ayarlar.Simdiki);
         Title = Dil.C("Tidebar hızlı ayarlar");
         AutomationProperties.SetName(this, Dil.C("Hızlı ayarlar paneli"));
         _icerik = new HizliIcerik(baglam, Kapan) { Width = Genislik - 2 };
@@ -43,7 +45,7 @@ internal sealed class HizliPencere : KatmanPenceresi
         {
             var o = Ekran.Olcek;
             var sag = Ekran.CalismaAlani.Sag - (int)(KenarPayi * o);
-            var alt = Ekran.CalismaAlani.Alt - (int)(DockPayi * o);
+            var alt = Ekran.CalismaAlani.Alt - (int)(_dockPayi * o);
             return new Dikdortgen(sag - (int)(Genislik * o), alt - (int)(EnBoy * o), sag, alt);
         }
     }

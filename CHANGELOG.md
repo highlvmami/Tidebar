@@ -6,6 +6,8 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Sağ üstteki Claude ve Gemini menüsü artık 5 saatlik ve haftalık limitten ne kadar kaldığını büyük sayılarla gösterir. Menüyü açmadan da görebilirsin: kenardaki kulp kalan kadar doludur, imleci üstüne getirince yüzdeler çıkar.
+- Dock küçüldü ve sıkılaştı. Boyunu ayarlardaki **Dock boyu** kaydırıcısıyla seçebilirsin; büyüme etkisi ve üstünde açılan paneller boya uyar.
 - Müzik artık bir pikapta çalar: şarkının kapağı plağın üstünde döner, iğne çalınca iner, şarkı ilerledikçe içeri kayar, durunca kalkar. Kapalı adada da küçük bir pikap döner.
 - Tidebar yönetimi: ekranın küçük bir çiziminden yer seçip neyin nerede görüneceğini belirlersin. Ada, dock, yan panel ve hızlı ayar öğeleri sürüklenerek sıralanır, panel sekmeleri iki panel arasında taşınır. Her değişiklik geri alınabilir, yerleşimini adıyla kaydedebilirsin.
 - Dock artık solda veya sağda da durabilir. Ayraç, saat, hava, pil ve çalan şarkı eklenebilir; ders, kod ve oyun için ayrı dock düzenleri var.

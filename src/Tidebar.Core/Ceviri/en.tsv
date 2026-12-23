@@ -1222,7 +1222,7 @@ Claude Code'da başka bir durum satırı kullanıyorsun, ona dokunulmadı. Limit
 Claude Code ayar dosyası okunamadı, limitler görünmüyor.	The Claude Code settings file could not be read, the limits are not shown.
 Bağlı. Limitler, terminalde açılan Claude Code ilk yanıtını verince görünür.	Connected. The limits appear after Claude Code, opened in a terminal, gives its first answer.
 Son bilgi: {0}	Last update: {0}
-%{0:0} kaldı, {1} sıfırlanır	{0:0}% left, resets {1}
+{0} sıfırlanır	resets {0}
 {0:0.#} milyon	{0:0.#} million
 {0:0.#} bin	{0:0.#}k
 Tidebar yapay zekâ kulpu	Tidebar AI handle
@@ -1823,3 +1823,10 @@ Yazılımcı	Developer
 Yalnızca en gerekli sekmeler.	Only the essential tabs.
 Dersler, notlar, sayaç ve kelimeler önde.	Classes, notes, timer and vocabulary come first.
 Projeler, kod parçacıkları, GitHub ve sistem önde.	Projects, snippets, GitHub and system come first.
+5 saatlik limit: %{0:0} kaldı	5-hour limit: {0:0}% left
+Haftalık limit: %{0:0} kaldı	Weekly limit: {0:0}% left
+kaldı	left
+5 saat	5 hours
+hafta	week
+Dock boyu	Dock size
+Kalan limit Claude Code'dan soruluyor. Görünmezse terminalde bir kez claude yazıp giriş yap.	Asking Claude Code for the remaining limit. If it does not appear, run claude once in a terminal and sign in.

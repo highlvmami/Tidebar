@@ -98,6 +98,8 @@ public sealed class Ayarlar
 
     /// <summary>Büyüme eğrisi: en büyük ikon, etki yarıçapı (piksel), yay sertliği ve sönümü.</summary>
     public int DockEnBuyuk { get; set; } = 76;
+    /// <summary>Dock ikonunun imleç uzaktayken boyu.</summary>
+    public int DockBoyu { get; set; } = 36;
     public int DockYaricap { get; set; } = 150;
     public int DockSertlik { get; set; } = 420;
     public int DockSonum { get; set; } = 36;

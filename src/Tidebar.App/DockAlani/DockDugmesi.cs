@@ -48,6 +48,7 @@ internal sealed class DockDugmesi : Button
 
     /// <summary>Noktanın kapladığı alt boşluk; ikon bunun üstünde durur.</summary>
     public const double AltPay = 9;
+    private const double SimgeBoyu = 25;
 
     private TextBlock? _simge;
     private FrameworkElement? _golge, _yansima, _toz;
@@ -57,7 +58,7 @@ internal sealed class DockDugmesi : Button
     /// <summary>Simgeli düğmede yazıyı ve büyüklüğü değiştirir (çöp kutusu doldukça şişer).</summary>
     public void SimgeYaz(string simge, string ad, double sisme = 1)
     {
-        if (_simge is not null) { _simge.Text = simge; _simge.Boy = 22 * sisme; }
+        if (_simge is not null) { _simge.Text = simge; _simge.Boy = SimgeBoyu * sisme; }
         AdAyarla(ad);
     }
 
@@ -150,7 +151,7 @@ internal sealed class DockDugmesi : Button
         var sis = new ScaleTransform(1, 1, 23, 24);
         var govde = new Path { Data = Geometry.Parse("M13.5,17.5 L15.4,35.6 Q15.7,38 18,38 L28,38 Q30.3,38 30.6,35.6 L32.5,17.5 M20,22.5 L20.7,33 M26,22.5 L25.3,33") };
         var kapak = new Path { Data = Geometry.Parse("M11.5,14 L34.5,14 M18.8,14 L18.8,11 Q18.8,9 20.8,9 L25.2,9 Q27.2,9 27.2,11 L27.2,14"), RenderTransform = don };
-        var d = new DockDugmesi(kimlik, Dil.C("Çöp kutusu"), boyut, new Viewbox { Margin = new Thickness(0, 0, 0, AltPay), Child = new Canvas { Width = 46, Height = 46, RenderTransform = sis, Children = { govde, kapak } } }) { _kapak = don, _sis = sis };
+        var d = new DockDugmesi(kimlik, Dil.C("Çöp kutusu"), boyut, new Viewbox { Margin = new Thickness(3, 3, 3, AltPay + 3), Child = new Canvas { Width = 46, Height = 46, RenderTransform = sis, Children = { govde, kapak } } }) { _kapak = don, _sis = sis };
         foreach (var p in (Path[])[govde, kapak])
         {
             (p.StrokeThickness, p.StrokeStartLineCap, p.StrokeEndLineCap, p.StrokeLineJoin) = (2.2, PenLineCap.Round, PenLineCap.Round, PenLineJoin.Round);
@@ -192,7 +193,7 @@ internal sealed class DockDugmesi : Button
         }
         var yazi = new TextBlock
         {
-            Text = simge, FontFamily = (FontFamily)Application.Current.FindResource("Simgeler"), FontSize = 22,
+            Text = simge, FontFamily = (FontFamily)Application.Current.FindResource("Simgeler"), FontSize = SimgeBoyu,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
         };
         return new DockDugmesi(kimlik, ad, boyut, new Viewbox { Child = new Grid { Width = 46, Height = 46, Children = { yazi } }, Margin = new Thickness(0, 0, 0, AltPay) }) { _simge = yazi };

@@ -97,6 +97,21 @@ public sealed class YapayZekaTestleri : IDisposable
     }
 
     [Fact]
+    public void Kullanim_komutunun_ciktisi_okunur_modele_giden_yanit_ayirt_edilir()
+    {
+        var simdi = new DateTime(2026, 12, 31, 12, 0, 0);
+        var dilim = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
+        var (yerel, l) = ClaudeLimitleri.KullanimdanOku("""{"num_turns":0,"local_command":"usage","result":"x\n\nCurrent session: 90% used · 4h 9m of 5h · resets Dec 31, 11:10pm (Europe/Istanbul)\nCurrent week (all models): 55.5% used · day 5 of 7 · resets Jan 2, 8pm (Europe/Istanbul)\n"}""", simdi);
+        Assert.True(yerel);
+        Assert.Equal(90, l!.BesSaat!.Yuzde);
+        Assert.Equal(TimeZoneInfo.ConvertTime(new DateTime(2026, 12, 31, 23, 10, 0), dilim, TimeZoneInfo.Local), l.BesSaat.Sifirlanma);
+        Assert.Equal(55.5, l.Hafta!.Yuzde);
+        Assert.Equal(TimeZoneInfo.ConvertTime(new DateTime(2027, 1, 2, 20, 0, 0), dilim, TimeZoneInfo.Local), l.Hafta.Sifirlanma);
+        Assert.Equal((false, null), ClaudeLimitleri.KullanimdanOku("""{"num_turns":1,"result":"merhaba"}""", simdi));
+        Assert.Equal((null, null), ClaudeLimitleri.KullanimdanOku("bozuk", simdi));
+    }
+
+    [Fact]
     public void Claude_bagi_diger_ayarlari_korur_baska_satiri_ezmez()
     {
         var ayar = Yol("settings.json");

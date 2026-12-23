@@ -12,6 +12,7 @@ internal sealed record GunlukSatiri(string Saat, string Kim, string Is, string A
 internal sealed class PanelModeli : Bildiren
 {
     private const int EnFazlaSatir = 40;
+    private const double AzSinir = 20;
     private static readonly CultureInfo Tr = Dil.Kultur;
     private static readonly string ClaudeKlasoru = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude");
 
@@ -32,8 +33,15 @@ internal sealed class PanelModeli : Bildiren
     public LimitPenceresi? Hafta { get; private set; }
     public bool BesSaatVar => BesSaat is not null;
     public bool HaftaVar => Hafta is not null;
+    public bool LimitVar => BesSaatVar || HaftaVar;
+    public string BesSaatYuzde => $"%{BesSaatKalan:0}";
+    public string HaftaYuzde => $"%{HaftaKalan:0}";
+    public bool BesSaatAz => BesSaat is not null && BesSaatKalan <= AzSinir;
+    public bool HaftaAz => Hafta is not null && HaftaKalan <= AzSinir;
     public string BesSaatYazisi => Yaz(BesSaat);
     public string HaftaYazisi => Yaz(Hafta);
+    /// <summary>Kulpta ve ipucunda görünen tek satır.</summary>
+    public string Ozet => string.Join("\n", new[] { BesSaatVar ? Dil.B($"5 saatlik limit: %{BesSaatKalan:0} kaldı") : "", HaftaVar ? Dil.B($"Haftalık limit: %{HaftaKalan:0} kaldı") : "" }.Where(x => x.Length > 0));
     public double BesSaatKalan => Kalan(BesSaat);
     public double HaftaKalan => Kalan(Hafta);
     public string LimitNotu { get; private set; } = "";
@@ -55,8 +63,26 @@ internal sealed class PanelModeli : Bildiren
     public IReadOnlyList<GunlukSatiri> Gunluk { get; private set; } = [];
     public bool GunlukBos => _okundu && Gunluk.Count == 0;
 
+    /// <summary>Yalnızca limitleri tazeler; oturum kayıtlarına bakmaz.</summary>
+    public async Task LimitYenile()
+    {
+        LimitleriOku();
+        Bildir("");
+        if (!await ClaudeSorgu.Oku()) return;
+        LimitleriOku();
+        Bildir("");
+    }
+
+    /// <summary>Son sorudan sonra bu bilgisayarda Claude Code çalıştı mı.</summary>
+    public Task<bool> ClaudeCalisti(DateTime beri) => Task.Run(() =>
+    {
+        try { return _claude.Var && Directory.EnumerateFiles(Path.Combine(ClaudeKlasoru, "projects"), "*.jsonl", new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true }).Any(f => File.GetLastWriteTime(f) > beri); }
+        catch (IOException) { return false; }
+    });
+
     public async Task Yenile()
     {
+        _ = LimitYenile();
         if (_okunuyor) return;
         _okunuyor = true;
         try
@@ -133,14 +159,13 @@ internal sealed class PanelModeli : Bildiren
         BesSaat = l?.BesSaat;
         Hafta = l?.Hafta;
         var bag = _bag.Durum();
-        Baglanabilir = _claude.Var && bag == ClaudeBagDurumu.Yok;
-        LimitNotu = bag switch
+        Baglanabilir = _claude.Var && bag == ClaudeBagDurumu.Yok && !ClaudeSorgu.Var;
+        LimitNotu = LimitVar ? Dil.B($"Son bilgi: {kayit!.Okundu.ToString("d MMM HH:mm", Tr)}") : ClaudeSorgu.Var ? Dil.C("Kalan limit Claude Code'dan soruluyor. Görünmezse terminalde bir kez claude yazıp giriş yap.") : bag switch
         {
             ClaudeBagDurumu.Yok => Dil.C("Üyelik limitinden ne kadar kaldığını görmek için Claude Code'a bağla. Ayar dosyasına bir durum satırı ekler, önce yedek alır."),
             ClaudeBagDurumu.BaskaSatirVar => Dil.C("Claude Code'da başka bir durum satırı kullanıyorsun, ona dokunulmadı. Limitler bu yüzden görünmüyor."),
             ClaudeBagDurumu.Okunamadi => Dil.C("Claude Code ayar dosyası okunamadı, limitler görünmüyor."),
-            _ when l is null or { BesSaat: null, Hafta: null } => Dil.C("Bağlı. Limitler, terminalde açılan Claude Code ilk yanıtını verince görünür."),
-            _ => Dil.B($"Son bilgi: {kayit!.Okundu.ToString("d MMM HH:mm", Tr)}"),
+            _ => Dil.C("Bağlı. Limitler, terminalde açılan Claude Code ilk yanıtını verince görünür."),
         };
     }
 
@@ -155,7 +180,7 @@ internal sealed class PanelModeli : Bildiren
     private static string Saat(DateTime z) => z.ToString(z.Date == DateTime.Today ? "HH:mm" : "d MMM", Tr);
 
     private static string Yaz(LimitPenceresi? l) =>
-        l is null ? "" : Dil.B($"%{Kalan(l):0} kaldı, {(l.Sifirlanma.Date == DateTime.Today ? l.Sifirlanma.ToString("HH:mm", Tr) : l.Sifirlanma.ToString("d MMM HH:mm", Tr))} sıfırlanır");
+        l is null ? "" : Dil.B($"{(l.Sifirlanma.Date == DateTime.Today ? l.Sifirlanma.ToString("HH:mm", Tr) : l.Sifirlanma.ToString("d MMM HH:mm", Tr))} sıfırlanır");
 
     private static double Kalan(LimitPenceresi? l) => l is null ? 0 : Math.Clamp(100 - l.Yuzde, 0, 100);
 

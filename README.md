@@ -103,7 +103,7 @@ type notlar.txt | tidebar gemini "Özetle" -
 
 Sağ kenarın üstündeki ince kulpa tıklayınca açılır.
 
-- **Claude:** Claude Code'un bu bilgisayardaki oturum kayıtlarından bugünkü token sayılarını ve oturum başlıklarını okur, hiçbir yere göndermez. **Claude Code'a bağla** düğmesi `~/.claude/settings.json` dosyasına bir durum satırı ekler; böylece 5 saatlik ve haftalık limitten kalan görünür. Önce yedek alınır, var olan durum satırına dokunulmaz.
+- **Claude:** Claude Code'un bu bilgisayardaki oturum kayıtlarından bugünkü token sayılarını ve oturum başlıklarını okur, hiçbir yere göndermez. 5 saatlik ve haftalık limitten kalanı, bilgisayarında kurulu Claude Code'un kendi `/usage` komutuna sorar; bu komut token harcamaz. Kalan miktar sağ kenardaki kulpta da görünür. Komut yoksa **Claude Code'a bağla** düğmesi `~/.claude/settings.json` dosyasına bir durum satırı ekler, önce yedek alır ve var olan satıra dokunmaz.
 - **Gemini:** [Google AI Studio](https://aistudio.google.com/app/apikey)'dan aldığın kendi API anahtarınla çalışır. Gemini üyeliğinin kotası buradan okunamaz ve kullanılmaz; panel yalnızca Tidebar üzerinden yapılan istekleri sayar.
 - **Günlük:** işin türünü, zamanını ve token sayısını tutar. Gönderdiğin metin ve gelen yanıt kaydedilmez.
 

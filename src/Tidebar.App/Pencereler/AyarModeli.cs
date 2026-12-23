@@ -154,6 +154,7 @@ public sealed class AyarModeli : Bildiren, IDisposable
     public IReadOnlyList<string> DockAcilimlari => DockAlani.DockMenusu.Acilimlar;
     public IReadOnlyList<string> DockProfilleri { get; } = [.. DockDuzeni.HazirProfiller.Select(p => Dil.C(p))];
     public int DockProfili { get => Math.Max(0, DockDuzeni.HazirProfiller.ToList().IndexOf(_depo.Simdiki.DockProfili)); set { if (value >= 0) _depo.Degistir(a => DockDuzeni.ProfilSec(a, DockDuzeni.HazirProfiller[value])); Bildir(); } }
+    public double DockBoyu { get => _depo.Simdiki.DockBoyu; set { _depo.Degistir(a => a.DockBoyu = (int)value); Bildir(); } }
     public double DockEnBuyuk { get => _depo.Simdiki.DockEnBuyuk; set { _depo.Degistir(a => a.DockEnBuyuk = (int)value); Bildir(); } }
     public double DockYaricap { get => _depo.Simdiki.DockYaricap; set { _depo.Degistir(a => a.DockYaricap = (int)value); Bildir(); } }
     public double DockSertlik { get => _depo.Simdiki.DockSertlik; set { _depo.Degistir(a => a.DockSertlik = (int)value); Bildir(); } }

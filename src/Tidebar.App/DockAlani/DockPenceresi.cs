@@ -17,7 +17,14 @@ namespace Tidebar.App.DockAlani;
 /// <summary>Alttaki dock. İmleç yaklaşınca ikonlar dalga gibi büyür, üstüne pencere gelince aşağı çekilir.</summary>
 internal sealed class DockPenceresi : KatmanPenceresi
 {
-    private const double TamBoy = 46, YanPay = 12, GovdeBoyu = 64, AltBosluk = 10, KenarSeridi = 3, AyracEni = 14;
+    private const double YanPay = 10, AltBosluk = 8, KenarSeridi = 3, AyracEni = 12, IkonPayi = 17;
+    /// <summary>"En büyük ikon" ayarı bu boydaki dock'a göre yazılır; dock küçülünce büyüme de küçülür.</summary>
+    private const double OlcuBoyu = 46;
+    private double TamBoy => _bicim.Boy;
+    private double GovdeBoyu => TamBoy + IkonPayi;
+    private static double Boyu(Ayarlar a) => Math.Clamp(a.DockBoyu, 28, 56);
+    /// <summary>Dock'un üstünde açılan panellerin ekran kenarından uzaklığı.</summary>
+    public static double Pay(Ayarlar a) => Boyu(a) + IkonPayi + AltBosluk + 14;
     /// <summary>Üstüne bırakılınca klasör olan orta kısmın yarı eni.</summary>
     private const double KlasorPayi = 14;
     private const string BaslatKimligi = "*baslat", HizliKimligi = "*hizli";
@@ -40,11 +47,11 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private readonly SuDolumu _su = new() { Visibility = Visibility.Collapsed };
     private readonly Yay _sallanti = new(0, sertlik: 60, sonum: 15);
     private double _faz;
-    private readonly record struct Bicim(string Paket, Color? Renk, DockKenar Kenar, DockZemini Zemin, DockGosterge Gosterge);
+    private readonly record struct Bicim(string Paket, Color? Renk, DockKenar Kenar, DockZemini Zemin, DockGosterge Gosterge, double Boy);
     private (int EnBuyuk, int Yaricap, int Sertlik, int Sonum) _egri;
     private Bicim _bicim;
     /// <summary>İkonun imleç uzaktayken boyu. Dock ekrana sığmazsa küçülür.</summary>
-    private double _normal = TamBoy;
+    private double _normal;
     private DockDugmesi? _tutulan, _hedef;
     private Point _tutmaYeri;
     private bool _surukleniyor;
@@ -154,13 +161,13 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private (int, int, int, int) Egri()
     {
         var a = _baglam.Ayarlar.Simdiki;
-        return (Math.Clamp(a.DockEnBuyuk, 46, 100), Math.Clamp(a.DockYaricap, 60, 400), Math.Clamp(a.DockSertlik, 80, 900), Math.Clamp(a.DockSonum, 8, 80));
+        return ((int)(Math.Clamp(a.DockEnBuyuk, 46, 100) * Boyu(a) / OlcuBoyu), Math.Clamp(a.DockYaricap, 60, 400), Math.Clamp(a.DockSertlik, 80, 900), Math.Clamp(a.DockSonum, 8, 80));
     }
 
     private Bicim BicimAl()
     {
         var a = _baglam.Ayarlar.Simdiki;
-        return new(a.IkonPaketi, _baglam.Bayrak("dock-tekrenk") ? Palet.Tek.Vurgu : null, a.DockKenar, a.DockZemini, a.DockGosterge);
+        return new(a.IkonPaketi, _baglam.Bayrak("dock-tekrenk") ? Palet.Tek.Vurgu : null, a.DockKenar, a.DockZemini, a.DockGosterge, Boyu(a));
     }
 
     private void AyarDegisti()
@@ -170,7 +177,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         _egri = egri;
         if (bicim != _bicim)
         {
-            var yerDegisti = bicim.Kenar != _bicim.Kenar;
+            var yerDegisti = bicim.Kenar != _bicim.Kenar || bicim.Boy != _bicim.Boy;
             _bicim = bicim;
             // İkonlar ve işaretler baştan çizilir.
             foreach (var d in _dugmeler) _tuval.Children.Remove(d);
@@ -292,7 +299,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         else Kabuk.WindowsTusu();
     }
 
-    private static DockDugmesi Simge(string kimlik, string ad, string? simge, Action tikla)
+    private DockDugmesi Simge(string kimlik, string ad, string? simge, Action tikla)
     {
         var d = DockDugmesi.Simgeli(kimlik, ad, simge, TamBoy);
         d.Click += (_, _) => tikla();
@@ -669,7 +676,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var sollar = DockYerlesimi.SolKenarlar(boyutlar, Aralik, Eksen / 2);
         var k = _kayma.Deger;
         // İkonların kenara bakan yüzü.
-        var taban = AltBosluk + (Dikey ? (GovdeBoyu - _normal) / 2 : 4);
+        var taban = AltBosluk + (Dikey ? (GovdeBoyu - _normal) / 2 : 3);
         for (var i = 0; i < _dugmeler.Count; i++)
         {
             var d = _dugmeler[i];
