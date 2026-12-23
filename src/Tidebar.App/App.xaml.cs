@@ -82,6 +82,9 @@ public partial class App : Application
         _moduller.Uygula();
         if (_guncelleyici.BildirimiAl() is { } bildirim) MessageBox.Show(bildirim, "Tidebar", MessageBoxButton.OK, MessageBoxImage.Warning);
         YenilikleriGoster(depo, _baglam);
+#if DENEME_KOPYASI
+        DenemeKomutlari.Baslat(_baglam);
+#endif
     }
 
     /// <summary>Güncellemeden sonraki ilk açılışta bir kez.</summary>

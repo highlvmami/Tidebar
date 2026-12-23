@@ -19,6 +19,13 @@ public static class UygulamaArama
             .Select(x => x.Oge)];
     }
 
+    /// <summary>Yalnızca adı aynı olan veya sözcük başından tutan en iyi sonuç; tahminle yanlış şey açılmasın.</summary>
+    public static T? EnIyi<T>(IEnumerable<T> liste, string aranan, Func<T, string> ad) where T : class
+    {
+        var a = Sadelestir(aranan).Trim();
+        return a.Length < 2 ? null : liste.Select(o => (Oge: o, Puan: Puan(Sadelestir(ad(o)), a))).Where(x => x.Puan >= 3).OrderByDescending(x => x.Puan).ThenBy(x => ad(x.Oge).Length).Select(x => x.Oge).FirstOrDefault();
+    }
+
     /// <summary>Listede altında toplanacağı harf. Harfle başlamayanlar "#" altındadır.</summary>
     public static string Harf(string ad) =>
         ad.Length > 0 && char.IsLetter(ad[0]) ? ad[..1].ToUpper(CultureInfo.GetCultureInfo("tr-TR")) : "#";

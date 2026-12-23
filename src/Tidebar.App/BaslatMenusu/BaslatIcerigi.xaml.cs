@@ -14,15 +14,39 @@ internal sealed record HarfBasligi(string Ad)
     public bool BaslikMi => true;
 }
 
+/// <summary>Izgara görünümünde yan yana duran karolar.</summary>
+internal sealed record KaroSatiri(IReadOnlyList<Uygulama> Ogeler)
+{
+    public string Ad => "";
+    public bool Karo => true;
+    // Satırın kendisi seçilmez, tıklama karolara geçer.
+    public bool BaslikMi => false;
+}
+
+/// <summary>Sabitlenenler arasındaki grup; ilk dört ikonu gösterir.</summary>
+internal sealed record BaslatGrubu(string Ad, string Yol, IReadOnlyList<Uygulama> Ogeler)
+{
+    public bool GrupMu => true;
+    public bool IkonYok => false;
+    public object? Ikon => null;
+    public string BasHarf => "";
+    public IEnumerable<Uygulama> Ilkler => Ogeler.Take(4);
+}
+
 internal sealed partial class BaslatIcerigi : UserControl
 {
+    private const double KaroEni = 100;
+    private readonly Action<BaslatGorunumu> _duzenDegisti;
+    private double _en;
     private readonly Baglam _baglam;
     private readonly UygulamaDeposu _depo;
     private readonly Action _kapat;
     private Action? _onaylanacak;
 
-    public BaslatIcerigi(Baglam baglam, UygulamaDeposu depo, Action kapat)
+    /// <param name="en">İçerik için kullanılabilir genişlik; ızgaranın sütun sayısını belirler.</param>
+    public BaslatIcerigi(Baglam baglam, UygulamaDeposu depo, Action kapat, double en, Action<BaslatGorunumu> duzenDegisti)
     {
+        (_en, _duzenDegisti) = (en, duzenDegisti);
         _baglam = baglam;
         _depo = depo;
         _kapat = kapat;
@@ -33,11 +57,25 @@ internal sealed partial class BaslatIcerigi : UserControl
     }
 
     public void Odaklan() => Arama.Focus();
+    public void EnDegisti(double en) { _en = en; Doldur(); }
+
+    private BaslatGorunumu Duzen => _baglam.Ayarlar.Simdiki.BaslatGorunumu;
+
+    private void DuzenSec(object s, RoutedEventArgs e)
+    {
+        var d = Enum.Parse<BaslatGorunumu>((string)((FrameworkElement)s).Tag);
+        if (d == Duzen) return;
+        _baglam.Ayarlar.Degistir(a => a.BaslatGorunumu = d);
+        _duzenDegisti(d);
+        Arama.Focus();
+    }
 
     private void Doldur()
     {
         var araniyor = !string.IsNullOrWhiteSpace(Arama.Text);
-        var sabitler = araniyor ? [] : SabitleriBul();
+        foreach (var d in (Button[])[DuzenListe, DuzenIzgara, DuzenTam]) d.Opacity = (string)d.Tag == Duzen.ToString() ? 1 : 0.5;
+        var sutun = Math.Max(3, (int)((_en - 60) / KaroEni));
+        List<object> sabitler = araniyor ? [] : SabitleriBul();
         Sabitler.ItemsSource = sabitler;
         SabitAlani.Visibility = sabitler.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         ListeBasligi.Text = araniyor ? "Sonuçlar" : "Bütün uygulamalar";
@@ -49,7 +87,8 @@ internal sealed partial class BaslatIcerigi : UserControl
             foreach (var g in _depo.Uygulamalar.GroupBy(u => UygulamaArama.Harf(u.Ad)))
             {
                 liste.Add(new HarfBasligi(g.Key));
-                liste.AddRange(g);
+                if (Duzen == BaslatGorunumu.Liste) liste.AddRange(g);
+                else liste.AddRange(g.Chunk(sutun).Select(c => new KaroSatiri(c)));
             }
         }
         Liste.ItemsSource = liste;
@@ -59,11 +98,12 @@ internal sealed partial class BaslatIcerigi : UserControl
         Bulunamadi.Visibility = araniyor && liste.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private List<Uygulama> SabitleriBul()
+    private List<object> SabitleriBul()
     {
         var yollar = _depo.Uygulamalar.DistinctBy(u => u.Yol, StringComparer.OrdinalIgnoreCase).ToDictionary(u => u.Yol, StringComparer.OrdinalIgnoreCase);
         // Kaldırılmış uygulama görünmez ama ayarda kalır, yeniden kurulursa geri gelir.
-        return [.. _baglam.Ayarlar.Simdiki.BaslatSabitleri.Select(s => yollar.GetValueOrDefault(s.Yol)).OfType<Uygulama>()];
+        return [.. _baglam.Ayarlar.Simdiki.BaslatSabitleri.Select(s => BaslatDuzeni.GrupBul(_baglam.Ayarlar.Simdiki, s.Yol) is { } g
+            ? new BaslatGrubu(g.Ad, s.Yol, [.. g.Uygulamalar.Select(u => yollar.GetValueOrDefault(u.Yol)).OfType<Uygulama>()]) : (object?)yollar.GetValueOrDefault(s.Yol)).OfType<object>()];
     }
 
     private void AramaDegisti(object s, TextChangedEventArgs e) => Doldur();
@@ -100,10 +140,71 @@ internal sealed partial class BaslatIcerigi : UserControl
         if (((FrameworkElement)s).DataContext is Uygulama u) { e.Handled = true; Ac(u); }
     }
 
-    private void SabitTiklandi(object s, RoutedEventArgs e) => Ac((Uygulama)((FrameworkElement)s).DataContext);
+    private void SabitTiklandi(object s, RoutedEventArgs e)
+    {
+        var e2 = (FrameworkElement)s;
+        if (e2.DataContext is Uygulama u) Ac(u);
+        else if (e2.DataContext is BaslatGrubu g)
+            DockAlani.DockAcilimi.Ac(e2, g.Ad, [.. g.Ogeler.Select(o => new DockAlani.AcilimOgesi(o.Ad, o.Ikon, () => Ac(o)))], DockAcilim.Izgara, DockKenar.Alt, () => { },
+                ad => { _baglam.Ayarlar.Degistir(a => BaslatDuzeni.AdDegistir(a, g.Ad, ad)); Doldur(); });
+    }
+
+    private const string Suruklenen = "tidebar-sabit";
+    private Point? _basilan;
+
+    private void KaroBasildi(object s, MouseButtonEventArgs e) => _basilan = e.GetPosition(this);
+
+    private void KaroSuruklendi(object s, MouseEventArgs e)
+    {
+        if (_basilan is not { } b || e.LeftButton != MouseButtonState.Pressed || (e.GetPosition(this) - b).Length < 6) return;
+        _basilan = null;
+        if (KaroYolu(s) is { } yol) DragDrop.DoDragDrop((DependencyObject)s, new DataObject(Suruklenen, yol), DragDropEffects.Move);
+    }
+
+    private static string? KaroYolu(object s) => ((FrameworkElement)s).DataContext switch { Uygulama u => u.Yol, BaslatGrubu g => g.Yol, _ => null };
+
+    /// <returns>-1 önüne, 1 arkasına, 0 üstüne: grup.</returns>
+    private static int Bolge(object s, DragEventArgs e)
+    {
+        var k = (FrameworkElement)s;
+        var x = e.GetPosition(k).X / k.ActualWidth;
+        return x < 0.28 ? -1 : x > 0.72 ? 1 : 0;
+    }
+
+    private static Border? Isaret(object s) => ((s as Button)?.Content as Grid)?.Children[1] as Border;
+
+    private void KaroUstunde(object s, DragEventArgs e)
+    {
+        e.Handled = true;
+        var var = e.Data.GetData(Suruklenen) is string yol && yol != KaroYolu(s);
+        e.Effects = var ? DragDropEffects.Move : DragDropEffects.None;
+        if (var && Isaret(s) is { } i) i.BorderThickness = Bolge(s, e) switch { -1 => new Thickness(3, 0, 0, 0), 1 => new Thickness(0, 0, 3, 0), _ => new Thickness(2) };
+    }
+
+    private void KaroBirakildi(object s, DragEventArgs e) { if (Isaret(s) is { } i) i.BorderThickness = default; }
+
+    private void KaroyaBirakildi(object s, DragEventArgs e)
+    {
+        e.Handled = true;
+        KaroBirakildi(s, e);
+        if (e.Data.GetData(Suruklenen) is not string yol || KaroYolu(s) is not { } hedef) return;
+        var b = Bolge(s, e);
+        _baglam.Ayarlar.Degistir(a => { if (b != 0 || !BaslatDuzeni.Birlestir(a, yol, hedef)) BaslatDuzeni.Tasi(a, yol, hedef, arkasina: b > 0); });
+        Dispatcher.InvokeAsync(Doldur);
+    }
 
     private void SagTik(object s, MouseButtonEventArgs e)
     {
+        if (((FrameworkElement)s).DataContext is BaslatGrubu g)
+        {
+            e.Handled = true;
+            var gm = new ContextMenu { PlacementTarget = (UIElement)s };
+            foreach (var o in g.Ogeler) DockAlani.DockEkleri.Ekle(gm, $"Gruptan çıkar: {o.Ad}", () => { _baglam.Ayarlar.Degistir(a => BaslatDuzeni.Cikar(a, g.Ad, o.Yol)); Doldur(); });
+            gm.Items.Add(new Separator());
+            DockAlani.DockEkleri.Ekle(gm, "Grubu dağıt", () => { _baglam.Ayarlar.Degistir(a => BaslatDuzeni.Dagit(a, g.Ad)); Doldur(); });
+            gm.IsOpen = true;
+            return;
+        }
         if (((FrameworkElement)s).DataContext is not Uygulama u) return;
         e.Handled = true;
         var sabit = _baglam.Ayarlar.Simdiki.BaslatSabitleri.Any(x => Ayni(x.Yol, u.Yol));

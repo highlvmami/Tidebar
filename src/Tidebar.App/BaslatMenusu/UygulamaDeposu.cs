@@ -21,6 +21,7 @@ internal sealed class Uygulama(string ad, string yol, UygulamaDeposu depo) : INo
     public string Yol { get; } = yol;
     public string BasHarf => Ad.Length > 0 ? Ad[..1].ToUpper() : "?";
     public bool BaslikMi => false;
+    public bool GrupMu => false;
 
     public ImageSource? Ikon
     {
@@ -103,6 +104,9 @@ internal sealed class UygulamaDeposu : IDisposable
         }
         finally { Kabuk.DeleteObject(bmp); }
     });
+
+    /// <summary>Kabuk isteyen işi ikon işçisinde çalıştırır.</summary>
+    public void Iste(Action i) => Ekle(i);
 
     /// <returns>Açılamadıysa false.</returns>
     public static bool Ac(string dosya, string arguman = "")

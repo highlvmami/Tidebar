@@ -17,9 +17,11 @@ internal static class HapEkleri
 
     /// <param name="yenile">Hava sonradan gelince yeniden yazmak için.</param>
     /// <returns>Simge ve yazı; gösterecek bir şey yoksa null.</returns>
-    public static (string Simge, string Yazi)? Al(Baglam b, Action yenile)
+    public static (string Simge, string Yazi)? Al(Baglam b, Action yenile) => Al(b, b.Ayarlar.Simdiki.HapEki, yenile);
+
+    public static (string Simge, string Yazi)? Al(Baglam b, string kimlik, Action yenile)
     {
-        switch (b.Ayarlar.Simdiki.HapEki)
+        switch (kimlik)
         {
             case "hava":
                 if (b.Ayarlar.Simdiki.HavaKonumu is not null) _ = Tazele();

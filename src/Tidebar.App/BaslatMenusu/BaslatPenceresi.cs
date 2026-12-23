@@ -11,19 +11,22 @@ namespace Tidebar.App.BaslatMenusu;
 /// <summary>Dock'un üstünde açılan başlat menüsü. Her açılışta oluşturulur, odağı kaybedince kapanır.</summary>
 internal sealed class BaslatPenceresi : KatmanPenceresi
 {
-    private const double Genislik = 660, EnBoy = 680, DockPayi = 88, UstPay = 60, KoseCapi = 24, IlkBoy = 120;
+    private const double DarEn = 660, IzgaraEni = 860, EnBoy = 680, DockPayi = 88, UstPay = 60, KoseCapi = 24, IlkBoy = 120;
 
     private readonly BaslatIcerigi _icerik;
     private readonly Yay _acilma;
-    private readonly double _boy;
+    private double _boy, _en;
+    private bool _tam;
+    private readonly Baglam _baglam;
     private bool _kapandi;
 
     public BaslatPenceresi(Ekran ekran, Baglam baglam, UygulamaDeposu depo) : base(ekran, baglam.Gorunum)
     {
         Title = "Tidebar başlat menüsü";
         AutomationProperties.SetName(this, "Başlat menüsü");
-        _boy = Math.Min(EnBoy, (ekran.CalismaAlani.Alt - ekran.CalismaAlani.Ust) / ekran.Olcek - DockPayi - UstPay);
-        _icerik = new BaslatIcerigi(baglam, depo, Kapan) { Height = _boy, VerticalAlignment = VerticalAlignment.Top };
+        _baglam = baglam;
+        Olc(baglam.Ayarlar.Simdiki.BaslatGorunumu);
+        _icerik = new BaslatIcerigi(baglam, depo, Kapan, IcerikEni, DuzenDegisti) { Height = _boy, Width = IcerikEni, VerticalAlignment = VerticalAlignment.Top };
         Govde.Child = _icerik;
         Govde.ClipToBounds = true;
         _acilma = new Yay(IlkBoy, sertlik: 380, sonum: 36) { Hedef = _boy };
@@ -35,6 +38,30 @@ internal sealed class BaslatPenceresi : KatmanPenceresi
         Loaded += (_, _) => _icerik.Odaklan();
     }
 
+    // Tam ekranda satırlar göz takip edemeyecek kadar uzamasın.
+    private double IcerikEni => Math.Min(_en, 1160);
+
+    private void Olc(BaslatGorunumu g)
+    {
+        var (en, boy) = (Ekran.CalismaAlani.Genislik / Ekran.Olcek, (Ekran.CalismaAlani.Alt - Ekran.CalismaAlani.Ust) / Ekran.Olcek - Pay);
+        _tam = g == BaslatGorunumu.TamEkran;
+        (_en, _boy) = _tam ? (en - 32, boy - 16) : (Math.Min(g == BaslatGorunumu.Izgara ? IzgaraEni : DarEn, en - 32), Math.Min(EnBoy, boy - UstPay));
+    }
+
+    /// <summary>Alttaki dock'a bırakılan yer.</summary>
+    private double Pay => _baglam.Ayarlar.Simdiki.DockKenar == DockKenar.Alt ? DockPayi : 16;
+
+    private void DuzenDegisti(BaslatGorunumu g)
+    {
+        Olc(g);
+        (_icerik.Width, _icerik.Height) = (IcerikEni, _boy);
+        _icerik.EnDegisti(IcerikEni);
+        _acilma.Hedef = _boy;
+        _acilma.Atla(_boy);
+        Tasi();
+        Yerles();
+    }
+
     protected override bool Odaklanir => true;
 
     protected override Dikdortgen Yer
@@ -43,8 +70,8 @@ internal sealed class BaslatPenceresi : KatmanPenceresi
         {
             var o = Ekran.Olcek;
             var orta = (Ekran.Alan.Sol + Ekran.Alan.Sag) / 2;
-            var alt = Ekran.CalismaAlani.Alt - (int)(DockPayi * o);
-            var yari = (int)(Genislik * o / 2);
+            var alt = Ekran.CalismaAlani.Alt - (int)(Pay * o);
+            var yari = (int)(_en * o / 2);
             return new Dikdortgen(orta - yari, alt - (int)Math.Ceiling(_boy * o), orta + yari, alt);
         }
     }
@@ -75,6 +102,6 @@ internal sealed class BaslatPenceresi : KatmanPenceresi
     private void Yerles()
     {
         var b = Math.Min(_acilma.Deger, _boy);
-        SekilAyarla(0, _boy - b, Genislik, b, KoseCapi);
+        SekilAyarla(0, _boy - b, _en, b, KoseCapi);
     }
 }

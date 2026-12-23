@@ -31,6 +31,7 @@ internal sealed class DockListesi : IDisposable
         baglam.Ayarlar.Degisti += Planla;
         baglam.BayrakDegisti += BayraklaraBak;
         _hale.Tick += (_, _) => HaleOlc();
+        _sesTik.Tick += (_, _) => SeseBak();
         BayraklaraBak();
         Yenile();
     }
@@ -45,6 +46,7 @@ internal sealed class DockListesi : IDisposable
         _baglam.Ayarlar.Degisti -= Planla;
         _baglam.BayrakDegisti -= BayraklaraBak;
         _hale.Stop();
+        _sesTik.Stop();
         _birikme.Stop();
         _pencereler.Dispose();
     }
@@ -57,12 +59,63 @@ internal sealed class DockListesi : IDisposable
     private readonly Dictionary<string, double> _yuk = new(StringComparer.OrdinalIgnoreCase);
     public event Action? YukDegisti;
 
+    private readonly DispatcherTimer _sesTik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(3) };
+    private Dictionary<string, SesOturumu> _sesler = [];
+    private bool _sesBakiyor;
+
+    /// <summary>Şu an ses çalan uygulamanın oturumu.</summary>
+    public SesOturumu? Sesi(DockOgesi oge) => oge.Pencereler.Count > 0 ? _sesler.GetValueOrDefault(Path.GetFileNameWithoutExtension(oge.Yol).ToLowerInvariant()) : null;
+
+    /// <summary>Ses oturumlarına arka planda bakar, dock'un karesini bekletmez.</summary>
+    private async void SeseBak()
+    {
+        if (_sesBakiyor) return;
+        _sesBakiyor = true;
+        try
+        {
+            var l = await Task.Run(Ses.Uygulamalar);
+            if (!_sesTik.IsEnabled) return;
+            var yeni = l.Where(o => o.Surec.Length > 0 && (o.Caliyor || o.Sessiz)).ToDictionary(o => o.Surec.ToLowerInvariant());
+            if (yeni.Count == _sesler.Count && yeni.All(y => _sesler.TryGetValue(y.Key, out var e) && e == y.Value)) return;
+            _sesler = yeni;
+            YukDegisti?.Invoke();
+        }
+        catch (System.Runtime.InteropServices.COMException) { } // Ses aygıtı o anda değişti.
+        finally { _sesBakiyor = false; }
+    }
+
+    public void Sustur(DockOgesi oge)
+    {
+        if (Sesi(oge) is not { } s) return;
+        Ses.UygulamaSessiz(s.Surec, !s.Sessiz);
+        SeseBak();
+    }
+
+    /// <returns>Yeni düzey, 0-1.</returns>
+    public double? SesiAyarla(DockOgesi oge, double fark)
+    {
+        if (Sesi(oge) is not { } s) return null;
+        var d = Math.Round(Math.Clamp(s.Duzey + fark, 0, 1), 2);
+        Ses.UygulamaDuzeyi(s.Surec, d);
+        _sesler[s.Surec.ToLowerInvariant()] = s with { Duzey = d };
+        return d;
+    }
+
+    /// <summary>Uygulamanın pencerelerini sırayla öne getirir.</summary>
+    public static void PencereGez(DockOgesi oge, int yon)
+    {
+        if (DockDuzeni.SonrakiPencere(oge.Pencereler.Select(p => p.Tutamac), AcikPencereler.Ondeki(), yon) is var p and not 0) AcikPencereler.OneGetir(p);
+    }
+
     public bool Tozlu(DockOgesi oge) => _baglam.Bayrak("dock-toz") && oge.Pencereler.Count == 0 && _kullanim.Tozlu(oge.Yol, DateTime.Now);
 
     private void BayraklaraBak()
     {
         _hale.IsEnabled = _baglam.Bayrak("dock-hale");
         if (!_hale.IsEnabled) { _yuk.Clear(); _islemci.Clear(); YukDegisti?.Invoke(); }
+        _sesTik.IsEnabled = _baglam.Bayrak("dock-ses");
+        if (_sesTik.IsEnabled) SeseBak();
+        else if (_sesler.Count > 0) { _sesler = []; YukDegisti?.Invoke(); }
         Planla();
     }
 
@@ -156,7 +209,7 @@ internal sealed class DockListesi : IDisposable
         var gruplar = _pencereler.Listele().GroupBy(p => p.Yol, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
         var liste = new List<DockOgesi>();
         IEnumerable<SabitUygulama> sabitler = SabitDeposu.Al(_baglam.Ayarlar);
-        if (_baglam.Bayrak("dock-saat")) sabitler = _kullanim.Sirala(sabitler, s => s.Yol, DateTime.Now);
+        if (_baglam.Bayrak("dock-saat")) sabitler = _kullanim.Sirala(sabitler.Where(s => !DockDuzeni.Ayrac(s.Yol)), s => s.Yol, DateTime.Now);
         foreach (var s in sabitler)
         {
             gruplar.Remove(s.Yol, out var acik);

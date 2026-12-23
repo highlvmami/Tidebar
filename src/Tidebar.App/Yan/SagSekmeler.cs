@@ -21,17 +21,14 @@ internal sealed partial class YanSekmeler
     [
         new("sag-widget", "\uF246", "Pano", Widgetlar),
         new("sag-sohbet", "\uE8BD", "Yapay zekâ sohbeti", Sohbet),
-        new("sag-not", "\uE70B", "Yapışkan notlar", YapiskanNotlar),
+        new("sag-not", "\uE70B", "Notlar ve çizim", YapiskanNotlar),
         new("sag-aliskanlik", "\uE9D5", "Alışkanlıklar", Aliskanliklar),
         new("sag-kelime", "\uE8C1", "İngilizce kelimeler", KelimeSekmesi),
         new("sag-ses", "\uE767", "Ortam sesleri", OrtamSesleri),
         new("sag-ekran", "\uE7F4", "Ekran araçları", EkranAraclari),
     ];
 
-    private static readonly (string Tur, string Ad)[] WidgetTurleri =
-        [("saat", "Saat"), ("sistem", "Sistem"), ("gun", "Yaklaşan gün"), ("is", "Yapılacaklar"), ("kelime", "Kelime"), ("doviz", "Döviz"), ("aliskanlik", "Alışkanlıklar"), ("ders", "Sıradaki ders")];
-
-    private FrameworkElement Widgetlar()
+        private FrameworkElement Widgetlar()
     {
         const double Sutun = 178, Satir = 84;
         var alan = new WrapPanel { Width = Sutun * 2 + 2 };
@@ -40,7 +37,7 @@ internal sealed partial class YanSekmeler
             alan.Children.Clear();
             foreach (var w in D.Veri.Widgetlar.ToList())
             {
-                var kart = Kart(Widget(w.Tur, w));
+                var kart = Kart(WidgetIcerigi.Olustur(baglam, w.Tur, w.En == 2));
                 (kart.Width, kart.Height, kart.Margin) = (Sutun * w.En - 8, Satir * w.Boy - 8, new Thickness(0, 0, 8, 8));
                 var tutamac = new Thumb { Width = 18, Height = 18, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 10, 10), Cursor = System.Windows.Input.Cursors.SizeNWSE, ToolTip = "Boyutlandırmak için çek" };
                 tutamac.Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse("<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'><Grid Background='Transparent'><Path Data='M4,14 L14,4 M9,14 L14,9' Stroke='#88FFFFFF' StrokeThickness='1.5' /></Grid></ControlTemplate>");
@@ -55,7 +52,7 @@ internal sealed partial class YanSekmeler
                 g.ContextMenu = m;
                 alan.Children.Add(g);
             }
-            var eklenebilir = WidgetTurleri.Where(t => !D.Veri.Widgetlar.Exists(w => w.Tur == t.Tur)).ToList();
+            var eklenebilir = WidgetIcerigi.Turler.Where(t => !D.Veri.Widgetlar.Exists(w => w.Tur == t.Tur)).ToList();
             if (eklenebilir.Count == 0) return;
             alan.Children.Add(Dugme("Ekle", () =>
             {
@@ -71,80 +68,6 @@ internal sealed partial class YanSekmeler
         }
         Yaz();
         return Kaydir(alan);
-    }
-
-    private FrameworkElement Widget(string tur, WidgetYeri w)
-    {
-        var bugun = DateOnly.FromDateTime(DateTime.Now);
-        switch (tur)
-        {
-            case "saat":
-                var (saat, gun) = (Yazi("", w.En == 2 ? 30 : 22, kalin: true), Yazi("", 12, soluk: true));
-                var s = Dikey(saat, gun);
-                Periyodik(s, TimeSpan.FromSeconds(1), () => (saat.Text, gun.Text) = (DateTime.Now.ToString("HH:mm"), DateTime.Now.ToString("d MMMM dddd")));
-                return s;
-            case "sistem":
-                var (cpu, ram) = (Yazi("İşlemci", 13), Yazi("Bellek", 13));
-                var p = Dikey(cpu, ram);
-                SistemOlcer? olcer = null;
-                p.Unloaded += (_, _) => { olcer?.Dispose(); olcer = null; };
-                Periyodik(p, TimeSpan.FromSeconds(2), () => { var o = (olcer ??= new SistemOlcer()).Oku(); (cpu.Text, ram.Text) = (o.Cpu is { } c ? $"İşlemci %{c:0}" : "İşlemci ölçülüyor", $"Bellek %{100.0 * o.BellekDolu / Math.Max(1, o.BellekToplam):0}"); });
-                return p;
-            case "gun":
-                return baglam.Notlar.Gunler.FirstOrDefault(g => g.Tarih >= bugun) is { } yakin
-                    ? Dikey(Yazi(Notlar.Kalan(yakin.Tarih, bugun), 20, kalin: true), Yazi(yakin.Ad, 12, soluk: true)) : Uzun("Yaklaşan gün yok. Adanın notlar sekmesinden ekle.", soluk: true);
-            case "is":
-                var isler = new StackPanel();
-                void IsYaz()
-                {
-                    isler.Children.Clear();
-                    foreach (var i in baglam.Notlar.Isler.Where(i => !i.Bitti))
-                    {
-                        var k = new CheckBox { Content = Uzun(i.Metin), Foreground = Kaynak<Brush>("Metin"), Margin = new Thickness(0, 0, 0, 5), VerticalContentAlignment = VerticalAlignment.Center };
-                        k.Checked += (_, _) => { baglam.Notlar.IsCevir(i); Dispatcher.CurrentDispatcher.InvokeAsync(IsYaz); };
-                        isler.Children.Add(k);
-                    }
-                    if (isler.Children.Count == 0) isler.Children.Add(Uzun("Yapılacak iş yok, keyfine bak.", soluk: true));
-                }
-                IsYaz();
-                return Kaydir(isler);
-            case "kelime":
-                var kel = Kelimeler.Gunun(bugun)[0];
-                return Dikey(Yazi(kel.Ingilizce, 17, kalin: true), Uzun($"{kel.Turkce}. {kel.Ornek}", 12, soluk: true));
-            case "doviz":
-                var kurlar = Uzun("Yükleniyor...", 12.5);
-                kurlar.Loaded += async (_, _) => kurlar.Text = await Kurlar();
-                return kurlar;
-            case "aliskanlik":
-                return Kaydir(Dikey([.. D.Veri.Aliskanliklar.Select(a => Yazi($"{(a.Gunler.Contains(bugun) ? "✓" : "○")} {a.Ad}")), .. D.Veri.Aliskanliklar.Count == 0 ? [Uzun("Alışkanlık eklenmedi", soluk: true)] : Array.Empty<UIElement>()]));
-            case "ders":
-                return DersProgrami.Siradaki(D.Veri.Dersler, DateTime.Now) is { } d ? Dikey(Yazi(d.Ders.Ad, 15, kalin: true), Yazi($"{(d.Suruyor ? "Sürüyor, bitiş" : d.Bas.ToString("dddd"))} {(d.Suruyor ? d.Ders.Bit : d.Ders.Bas):HH:mm}", 12, soluk: true)) : Uzun("Ders eklenmedi", soluk: true);
-            default: return Yazi("");
-        }
-    }
-
-    /// <summary>Öğe ekrandayken çağrılır, gidince durur.</summary>
-    private static void Periyodik(FrameworkElement e, TimeSpan aralik, Action i)
-    {
-        var t = new DispatcherTimer(DispatcherPriority.Background) { Interval = aralik };
-        t.Tick += (_, _) => i();
-        e.Loaded += (_, _) => { i(); t.Start(); };
-        e.Unloaded += (_, _) => t.Stop();
-    }
-
-    private static readonly HttpClient Istemci = new() { Timeout = TimeSpan.FromSeconds(12), MaxResponseContentBufferSize = 100_000 };
-    private static (string Metin, DateTime An)? s_kur;
-    private static async Task<string> Kurlar()
-    {
-        if (s_kur is { } k && DateTime.UtcNow - k.An < TimeSpan.FromHours(3)) return k.Metin;
-        try
-        {
-            if (Doviz.Oku(await Istemci.GetStringAsync(Doviz.Adres)) is not { } d) return "Kurlar okunamadı";
-            var m = string.Join("\n", d.Kurlar.Select(x => $"{x.Kod} {x.Lira:0.00} TL"));
-            s_kur = (m, DateTime.UtcNow);
-            return m;
-        }
-        catch (Exception h) when (h is HttpRequestException or TaskCanceledException or IOException) { return "Kurlar alınamadı"; }
     }
 
     private readonly List<(bool Ben, string Metin)> _konusma = [];
@@ -212,7 +135,11 @@ internal sealed partial class YanSekmeler
         void Yaz()
         {
             liste.Children.Clear();
-            liste.Children.Add(Dugme("Yeni yapışkan not", () => { baglam.YapiskanEkle?.Invoke(); Yaz(); }));
+            liste.Children.Add(Sarmal(
+                Dugme("Yeni yapışkan not", () => { baglam.YapiskanEkle?.Invoke(); Yaz(); }),
+                Dugme("Not defteri", () => { panel()?.Kapan(); baglam.KomutCalistir("defter"); }),
+                Dugme("Kanban", () => { panel()?.Kapan(); baglam.KomutCalistir("kanban"); }),
+                Dugme("Çizim tahtası", () => { panel()?.Kapan(); baglam.KomutCalistir("cizim"); })));
             foreach (var n in D.Veri.YapiskanNotlar)
                 liste.Children.Add(Satir(n.Metin.Trim() is { Length: > 0 } m ? m.Split('\n')[0] : "Boş not", null, () => { baglam.YapiskanGoster?.Invoke(n); panel()?.Kapan(); }));
             liste.Children.Add(Uzun("Notlar masaüstünde durur, sürükleyip boyutlandırabilirsin.", soluk: true));
@@ -270,22 +197,44 @@ internal sealed partial class YanSekmeler
         return Kaydir(liste);
     }
 
-    private static double s_ortamDuzeyi = 0.4;
     private FrameworkElement OrtamSesleri()
     {
         var liste = new StackPanel();
+        var ad = Kutu("Karışımın adı");
         void Yaz()
         {
             liste.Children.Clear();
-            foreach (var (t, ad) in ((OrtamSesi, string)[])[(OrtamSesi.Yagmur, "Yağmur"), (OrtamSesi.Dalga, "Deniz"), (OrtamSesi.Ruzgar, "Rüzgâr"), (OrtamSesi.Ugultu, "Derin uğultu"), (OrtamSesi.BeyazGurultu, "Beyaz gürültü")])
-                liste.Children.Add(Satir(ad, Sesler.Ortam == t ? "Çalıyor" : null, () => { _ = Sesler.OrtamCal(Sesler.Ortam == t ? null : t, s_ortamDuzeyi); Yaz(); }, null, Yazi(Sesler.Ortam == t ? "■" : "▶", 14)));
-            var d = new Slider { Maximum = 1, Value = s_ortamDuzeyi, SmallChange = 0.02, LargeChange = 0.1, Margin = new Thickness(8, 10, 8, 0) };
-            System.Windows.Automation.AutomationProperties.SetName(d, "Ortam sesi düzeyi");
-            d.ValueChanged += (_, e) => Sesler.OrtamDuzeyi(s_ortamDuzeyi = e.NewValue);
-            liste.Children.Add(d);
+            foreach (var (t, isim) in ((OrtamSesi, string)[])[(OrtamSesi.Yagmur, "Yağmur"), (OrtamSesi.Dalga, "Deniz"), (OrtamSesi.Ruzgar, "Rüzgâr"), (OrtamSesi.Ugultu, "Derin uğultu"), (OrtamSesi.BeyazGurultu, "Beyaz gürültü")])
+            {
+                var d = new Slider { Maximum = 1, Value = Sesler.OrtamDuzeyi(t), SmallChange = 0.02, LargeChange = 0.1, Width = 190, VerticalAlignment = VerticalAlignment.Center, IsMoveToPointEnabled = true };
+                System.Windows.Automation.AutomationProperties.SetName(d, $"{isim} düzeyi");
+                d.ValueChanged += (_, e) => Sesler.OrtamAyarla(t, e.NewValue);
+                liste.Children.Add(Satir(isim, null, null, null, d));
+            }
+            liste.Children.Add(Uzun("Birden çok sesi açıp düzeylerini ayarla, sonra karışımı kaydet.", soluk: true));
+            liste.Children.Add(Dugme("Hepsini sustur", () => { Sesler.OrtamSustur(); Yaz(); }));
+            var kaydet = Dugme("Kaydet", Kaydet);
+            DockPanel.SetDock(kaydet, Dock.Right);
+            liste.Children.Add(Baslik("Karışımların"));
+            foreach (var k in D.Veri.Karisimlar)
+                liste.Children.Add(Satir(k.Ad, string.Join(", ", k.Duzeyler.Select(x => $"{SesAdi(x.Key)} %{x.Value * 100:0}")), () => { Sesler.OrtamKur(k.Duzeyler); Yaz(); }, null,
+                    Simge("\uE711", $"Sil: {k.Ad}", () => { D.Degistir(v => v.Karisimlar.Remove(k)); Yaz(); }, 26)));
+            (ad.Parent as Panel)?.Children.Clear();
+            liste.Children.Add(new DockPanel { Margin = new Thickness(0, 8, 0, 0), Children = { kaydet, Ipuclu(ad, "Karışımın adı") } });
         }
-        Yaz();
+        void Kaydet()
+        {
+            var duzeyler = Sesler.OrtamDuzeyleri;
+            if (duzeyler.Count == 0) { baglam.AdadaGoster("Önce en az bir sesi aç"); return; }
+            var isim = ad.Text.Trim() is { Length: > 0 } a ? a : $"Karışım {D.Veri.Karisimlar.Count + 1}";
+            D.Degistir(v => { v.Karisimlar.RemoveAll(k => k.Ad == isim); v.Karisimlar.Add(new SesKarisimi { Ad = isim, Duzeyler = duzeyler }); });
+            ad.Clear();
+            Yaz();
+        }
+        liste.Loaded += (_, _) => Yaz();
         return Kaydir(liste);
+
+        static string SesAdi(OrtamSesi s) => s switch { OrtamSesi.Yagmur => "yağmur", OrtamSesi.Dalga => "deniz", OrtamSesi.Ruzgar => "rüzgâr", OrtamSesi.Ugultu => "uğultu", _ => "gürültü" };
     }
 
     private FrameworkElement EkranAraclari()

@@ -29,6 +29,8 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
         new("sol-proje", "\uE943", "Projeler", Projeler),
         new("sol-ders", "\uE7BE", "Dersler", Dersler),
         new("sol-kod", "\uE8C8", "Kod parçacıkları", Parcaciklar),
+        new("sol-github", "\uE774", "GitHub", Github),
+        new("sol-liste", "\uE8FD", "İzleme ve okuma listesi", IzlemeListesi),
     ];
 
     public void Dispose() => _uygulamalar?.Dispose();

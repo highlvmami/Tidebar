@@ -80,7 +80,7 @@ internal sealed class HavaSahnesi : Canvas
         var olcek = 0.8 + i % 3 * 0.35;
         var g = Geometry.Parse("M22,44 C8,44 4,34 8,27 C10,20 18,19 21,20 C23,8 36,2 47,7 C54,10 57,15 58,20 C70,16 80,24 78,33 C77,40 71,44 64,44 Z");
         var kay = new TranslateTransform();
-        var p = new Path { Data = g, Opacity = _kod >= 3 ? 0.11 : 0.15, RenderTransform = new TransformGroup { Children = { new ScaleTransform(olcek, olcek), kay } } };
+        var p = new Path { Data = g, Opacity = _kod >= 3 ? 0.08 : 0.12, RenderTransform = new TransformGroup { Children = { new ScaleTransform(olcek, olcek), kay } } };
         p.SetResourceReference(Shape.FillProperty, "Metin");
         Dongu(kay, TranslateTransform.XProperty, -110, ActualWidth + 20, 45 + i * 13, (i + 0.55) / toplam);
         if (Durgun) kay.X = ActualWidth * (i + 0.4) / toplam;

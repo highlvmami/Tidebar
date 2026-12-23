@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using Tidebar.Core;
+using Tidebar.Core.Ayar;
 using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.DockAlani;
@@ -12,12 +13,9 @@ namespace Tidebar.App.DockAlani;
 /// <summary>Dock'taki tek düğme. Boyutunu yayı belirler, yerini dock penceresi ayarlar.</summary>
 internal sealed class DockDugmesi : Button
 {
-    private static readonly ControlTemplate BosSablon = SablonOlustur();
-    private readonly Rectangle _nokta = new()
-    {
-        Height = 4, RadiusX = 2, RadiusY = 2, VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center,
-        Visibility = Visibility.Collapsed,
-    };
+    internal static readonly ControlTemplate BosSablon = SablonOlustur();
+    private readonly StackPanel _gosterge = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center, IsHitTestVisible = false };
+    private (int, bool, DockGosterge)? _gostergeHali;
 
     private DockDugmesi(string kimlik, string ad, double boyut, UIElement gorsel)
     {
@@ -27,8 +25,7 @@ internal sealed class DockDugmesi : Button
         Focusable = false;
         SetBinding(ForegroundProperty, new System.Windows.Data.Binding(nameof(Foreground)) { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(Window), 1) });
         Cursor = Cursors.Hand;
-        _nokta.SetBinding(Shape.FillProperty, new System.Windows.Data.Binding(nameof(Foreground)) { Source = this });
-        Content = new Grid { Background = Brushes.Transparent, Children = { _hale, gorsel, _nokta } };
+        Content = _kok = new Grid { Background = Brushes.Transparent, Children = { _hale, gorsel, _gosterge } };
         RenderTransform = _zipla;
         AdAyarla(ad);
     }
@@ -37,6 +34,17 @@ internal sealed class DockDugmesi : Button
     public string Ad { get; private set; } = "";
     public Yay Boyut { get; }
     public DockOgesi? Oge { get; private set; }
+
+    /// <summary>Enin boya oranı; saat gibi bilgi kutuları ikondan geniştir.</summary>
+    public double Oran { get; private init; } = 1;
+    public bool Ayrac { get; private init; }
+    /// <summary>Klasör düğmesinde klasörün kendisi.</summary>
+    public DockKlasoru? Klasoru { get; private init; }
+    /// <summary>Sıra değişince eski yerinden yenisine kayması.</summary>
+    public Yay Kay { get; } = new(0, sertlik: 380, sonum: 32);
+    private readonly Grid _kok;
+    private Border? _baloncuk, _ses;
+    private TextBlock? _sesSimgesi;
 
     /// <summary>Noktanın kapladığı alt boşluk; ikon bunun üstünde durur.</summary>
     public const double AltPay = 9;
@@ -72,11 +80,104 @@ internal sealed class DockDugmesi : Button
         _zipla.BeginAnimation(TranslateTransform.YProperty, a);
     }
 
-    public static DockDugmesi Klasor(string kimlik, string ad, IEnumerable<ImageSource?> ikonlar, double boyut)
+    /// <summary>İkonun arkasındaki ayrı baloncuk.</summary>
+    public void Baloncuk(bool acik)
+    {
+        if (acik == _baloncuk is not null || Ayrac) return;
+        if (!acik) { _kok.Children.Remove(_baloncuk); _baloncuk = null; return; }
+        _baloncuk = new Border { Margin = new Thickness(-4, -4, -4, AltPay - 4), Kose = 15, Opacity = 0.86, BorderThickness = new Thickness(1) };
+        _baloncuk.SetResourceReference(Border.BackgroundProperty, "Zemin");
+        _baloncuk.SetResourceReference(Border.BorderBrushProperty, "Ortu33");
+        _kok.Children.Insert(0, _baloncuk);
+    }
+
+    /// <summary>Ses çalan uygulamanın köşesindeki hoparlör. Tıklayınca susar, üstünde tekerlek sesi ayarlar.</summary>
+    public void SesYaz(bool var, bool sessiz, Action sustur)
+    {
+        if (!var) { if (_ses is not null) { _kok.Children.Remove(_ses); _ses = null; } return; }
+        if (_ses is null)
+        {
+            _sesSimgesi = new TextBlock { FontFamily = (FontFamily)Application.Current.FindResource("Simgeler"), FontSize = 11, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            _sesSimgesi.SetResourceReference(TextBlock.ForegroundProperty, "Metin");
+            _ses = new Border { Width = 20, Height = 20, CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, -4, -4, 0), Child = _sesSimgesi, ToolTip = "Tıkla: sustur. Tekerlek: sesini ayarla." };
+            _ses.SetResourceReference(Border.BackgroundProperty, "Zemin");
+            _ses.SetResourceReference(Border.BorderBrushProperty, "Vurgu");
+            _ses.PreviewMouseLeftButtonDown += (_, e) => { e.Handled = true; sustur(); };
+            _kok.Children.Add(_ses);
+        }
+        _sesSimgesi!.Text = sessiz ? "\uE74F" : "\uE767";
+    }
+
+    public bool SesUstunde => _ses?.IsMouseOver == true;
+
+    public static DockDugmesi AyracYap(string kimlik)
+    {
+        var cizgi = new Rectangle { Width = 2, RadiusX = 1, RadiusY = 1, Margin = new Thickness(0, 6, 0, AltPay + 6), HorizontalAlignment = HorizontalAlignment.Center };
+        cizgi.SetResourceReference(Shape.FillProperty, "Ortu38");
+        return new DockDugmesi(kimlik, "Ayraç", 14, cizgi) { Ayrac = true, _cizgi = cizgi };
+    }
+    private Rectangle? _cizgi;
+
+    /// <summary>Yandaki dock'ta ayraç yatay durur.</summary>
+    public void AyracYonu(bool dikey)
+    {
+        if (_cizgi is null) return;
+        (_cizgi.Width, _cizgi.Height, _cizgi.Margin) = dikey ? (double.NaN, 2d, new Thickness(6, 0, 6, 0)) : (2d, double.NaN, new Thickness(0, 6, 0, AltPay + 6));
+        (_cizgi.HorizontalAlignment, _cizgi.VerticalAlignment) = dikey ? (HorizontalAlignment.Stretch, VerticalAlignment.Center) : (HorizontalAlignment.Center, VerticalAlignment.Stretch);
+    }
+
+    /// <summary>Saat, hava, pil ve şarkı kutusu. Yazılar ikonla birlikte büyür.</summary>
+    public static DockDugmesi Kutu(string kimlik, double oran, double boyut)
+    {
+        var ust = new TextBlock { FontSize = 16, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 46 * oran - 8 };
+        var alt = new TextBlock { FontSize = 11, Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 46 * oran - 8 };
+        return new DockDugmesi(kimlik, "", boyut, new Viewbox { StretchDirection = StretchDirection.Both, Margin = new Thickness(0, 0, 0, AltPay), Child = new Grid { Width = 46 * oran, Height = 46, Children = { new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { ust, alt } } } } }) { Oran = oran, _ust = ust, _alt = alt };
+    }
+    private TextBlock? _ust, _alt;
+
+    public void KutuYaz(string ust, string alt, string ad, bool simge = false)
+    {
+        if (_ust is null) return;
+        _ust.FontFamily = simge ? (FontFamily)Application.Current.FindResource("Simgeler") : FontFamily;
+        (_ust.Text, _alt!.Text) = (ust, alt);
+        AdAyarla(ad);
+    }
+
+    /// <summary>Kapağı açılan çöp kutusu.</summary>
+    public static DockDugmesi Cop(string kimlik, double boyut)
+    {
+        var don = new RotateTransform(0, 34.5, 14);
+        var sis = new ScaleTransform(1, 1, 23, 24);
+        var govde = new Path { Data = Geometry.Parse("M13.5,17.5 L15.4,35.6 Q15.7,38 18,38 L28,38 Q30.3,38 30.6,35.6 L32.5,17.5 M20,22.5 L20.7,33 M26,22.5 L25.3,33") };
+        var kapak = new Path { Data = Geometry.Parse("M11.5,14 L34.5,14 M18.8,14 L18.8,11 Q18.8,9 20.8,9 L25.2,9 Q27.2,9 27.2,11 L27.2,14"), RenderTransform = don };
+        var d = new DockDugmesi(kimlik, "Çöp kutusu", boyut, new Viewbox { Margin = new Thickness(0, 0, 0, AltPay), Child = new Canvas { Width = 46, Height = 46, RenderTransform = sis, Children = { govde, kapak } } }) { _kapak = don, _sis = sis };
+        foreach (var p in (Path[])[govde, kapak])
+        {
+            (p.StrokeThickness, p.StrokeStartLineCap, p.StrokeEndLineCap, p.StrokeLineJoin) = (2.2, PenLineCap.Round, PenLineCap.Round, PenLineJoin.Round);
+            p.SetBinding(Shape.StrokeProperty, new System.Windows.Data.Binding(nameof(Foreground)) { Source = d });
+        }
+        return d;
+    }
+    private RotateTransform? _kapak;
+    private ScaleTransform? _sis;
+    private bool _kapakAcik;
+
+    public void CopYaz(string ad, double sisme) { _sis!.ScaleX = _sis.ScaleY = sisme; AdAyarla(ad); }
+
+    public void KapakAc(bool acik)
+    {
+        if (_kapak is null || _kapakAcik == acik) return;
+        _kapakAcik = acik;
+        var hedef = acik ? 38 : 0;
+        if (Tidebar.Render.AnimasyonMotoru.HareketAzalt) { _kapak.BeginAnimation(RotateTransform.AngleProperty, null); _kapak.Angle = hedef; }
+        else _kapak.BeginAnimation(RotateTransform.AngleProperty, new System.Windows.Media.Animation.DoubleAnimation(hedef, TimeSpan.FromMilliseconds(acik ? 260 : 340)) { EasingFunction = acik ? new System.Windows.Media.Animation.BackEase { Amplitude = 0.6 } : new System.Windows.Media.Animation.BounceEase { Bounces = 2, Bounciness = 4 } });
+    }
+
+    public static DockDugmesi Klasor(DockKlasoru klasor, string kimlik, IEnumerable<ImageSource?> ikonlar, double boyut)
     {
         var izgara = new System.Windows.Controls.Primitives.UniformGrid { Rows = 2, Columns = 2, Margin = new Thickness(5) };
         foreach (var i in ikonlar.Take(4)) izgara.Children.Add(new Image { Source = i, Margin = new Thickness(1.5) });
-        return new DockDugmesi(kimlik, ad, boyut, new Border { Child = izgara, Kose = 11, Background = Gorsel.Palet.OrtuFircasi(60), Margin = new Thickness(2, 2, 2, AltPay) });
+        return new DockDugmesi(kimlik, klasor.Ad, boyut, new Border { Child = izgara, Kose = 11, Background = Gorsel.Palet.OrtuFircasi(60), Margin = new Thickness(2, 2, 2, AltPay) }) { Klasoru = klasor };
     }
 
     /// <param name="simge">Windows simge yazı tipindeki karakter. null ise dört noktalı Başlat simgesi çizilir.</param>
@@ -116,18 +217,44 @@ internal sealed class DockDugmesi : Button
         }
         var d = new DockDugmesi(oge.Yol, oge.Ad, boyut, gorsel);
         (d._golge, d._yansima, d._toz) = (golge, yansima, toz);
-        d.Guncelle(oge, onde: false);
+        d.Oge = oge;
         return d;
     }
 
-    public void Guncelle(DockOgesi oge, bool onde)
+    public void Guncelle(DockOgesi oge, bool onde, DockGosterge bicim)
     {
         Oge = oge;
         var acik = oge.Pencereler.Count;
-        _nokta.Visibility = acik > 0 ? Visibility.Visible : Visibility.Collapsed;
-        _nokta.Width = onde ? 16 : acik > 1 ? 9 : 4;
+        if (_gostergeHali != (acik, onde, bicim)) { _gostergeHali = (acik, onde, bicim); GostergeCiz(acik, onde, bicim); }
         AdAyarla(oge.Ad);
         AutomationProperties.SetItemStatus(this, acik == 0 ? "kapalı" : acik == 1 ? "açık" : $"{acik} pencere açık");
+    }
+
+    private void GostergeCiz(int acik, bool onde, DockGosterge bicim)
+    {
+        _gosterge.Children.Clear();
+        if (acik == 0) return;
+        switch (bicim)
+        {
+            case DockGosterge.Cizgi: Ekle(onde ? 30 : 18, 3); break;
+            case DockGosterge.HerPencere:
+                for (var i = 0; i < Math.Min(acik, 5); i++) Ekle(4, 4, onde).Margin = new Thickness(1.5, 0, 1.5, 0);
+                break;
+            case DockGosterge.Isilti:
+                var v = Palet.Tek.Vurgu;
+                _gosterge.Children.Add(new Ellipse { Width = 40, Height = 13, Margin = new Thickness(0, 0, 0, -4), Opacity = onde ? 1 : 0.55, Fill = new RadialGradientBrush(Color.FromArgb(255, v.R, v.G, v.B), Color.FromArgb(0, v.R, v.G, v.B)) });
+                break;
+            default: Ekle(onde ? 16 : acik > 1 ? 9 : 4, 4); break;
+        }
+
+        Rectangle Ekle(double en, double boy, bool vurgulu = false)
+        {
+            var r = new Rectangle { Width = en, Height = boy, RadiusX = boy / 2, RadiusY = boy / 2 };
+            if (vurgulu) r.SetResourceReference(Shape.FillProperty, "Vurgu");
+            else r.SetBinding(Shape.FillProperty, new System.Windows.Data.Binding(nameof(Foreground)) { Source = this });
+            _gosterge.Children.Add(r);
+            return r;
+        }
     }
 
     /// <summary>İkonun biçiminde gri bir tabaka ve köşede örümcek ağı.</summary>

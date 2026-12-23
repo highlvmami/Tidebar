@@ -58,6 +58,11 @@ public sealed class YanVeri
     public List<KodParcacigi> Parcaciklar { get; set; } = [];
     public List<Aliskanlik> Aliskanliklar { get; set; } = [];
     public List<YapiskanNot> YapiskanNotlar { get; set; } = [];
+    public List<KanbanKarti> Kanban { get; set; } = [];
+    public List<ListeOgesi> Listem { get; set; } = [];
+    public List<SesKarisimi> Karisimlar { get; set; } = [];
+    public List<MasaustuWidget> MasaustuWidgetlari { get; set; } = [];
+    public string GithubKullanicisi { get; set; } = "";
     public List<WidgetYeri> Widgetlar { get; set; } =
         [new() { Tur = "saat", En = 2 }, new() { Tur = "sistem" }, new() { Tur = "gun" }, new() { Tur = "is", En = 2, Boy = 2 }, new() { Tur = "kelime", En = 2 }];
 }

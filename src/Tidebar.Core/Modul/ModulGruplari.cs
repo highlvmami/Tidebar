@@ -10,7 +10,7 @@ public static class ModulGruplari
         ["ada"] = ["ada", "ada-", "baglanti", "bellek", "canli", "ceviri", "dalga", "hava", "hesap", "ozet", "ders-zili", "kacirdim", "dunya", "indirme", "kamera", "klavye", "kullanim", "mikrofon", "muzik", "notlar", "oneri", "pano", "pil", "pil-", "qr", "raf", "ses", "sistem", "sayac", "takvim", "usb", "mola"],
         ["dock"] = ["dock", "dock-"],
         ["panel"] = ["sag-", "sol-", "yapay-zeka", "pano-ai"],
-        ["baslat"] = ["arama", "baslat", "harfler"],
+        ["baslat"] = ["arama", "arama-", "baslat", "harfler"],
         ["pencere"] = ["pencere-", "kose", "odak"],
         ["ses"] = ["sesler", "ses-"],
         ["ekran"] = ["ekran-", "gorunmez", "panik", "baglantilar", "sunucular", "pano-parola", "oyun-modu", "istatistik"],

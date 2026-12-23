@@ -255,9 +255,20 @@
                                 </ComboBox>
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Text="Dock ne zaman gizlensin" />
-                                    <TextBlock Text="Gizliyken imleci ekranın alt kenarına götürünce geri gelir." Style="{StaticResource Alt}" />
+                                    <TextBlock Text="Gizliyken imleci dock'un olduğu kenara götürünce geri gelir." Style="{StaticResource Alt}" />
                                 </StackPanel>
                             </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <TextBlock Text="Yer ve görünüş" />
+                                <TextBlock Text="Dock'un boş yerine sağ tıklayınca da aynı seçenekler çıkar. Her profilin kendi uygulamaları olur." Style="{StaticResource Alt}" />
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockProfilleri, Mode=OneWay}" SelectedItem="{Binding DockProfili}" AutomationProperties.Name="Dock profili" /><TextBlock Text="Dock profili" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockKenarlari, Mode=OneWay}" SelectedIndex="{Binding DockKenar}" AutomationProperties.Name="Dock'un yeri" /><TextBlock Text="Dock'un yeri" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockZeminleri, Mode=OneWay}" SelectedIndex="{Binding DockZemini}" AutomationProperties.Name="Zemin" /><TextBlock Text="Zemin" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockGostergeleri, Mode=OneWay}" SelectedIndex="{Binding DockGosterge}" AutomationProperties.Name="Açık uygulama işareti" /><TextBlock Text="Açık uygulama işareti" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockAcilimlari, Mode=OneWay}" SelectedIndex="{Binding DockAcilim}" AutomationProperties.Name="Klasörler nasıl açılsın" /><TextBlock Text="Klasörler nasıl açılsın" VerticalAlignment="Center" /></DockPanel>
+                            </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KartStili}">
                             <StackPanel>

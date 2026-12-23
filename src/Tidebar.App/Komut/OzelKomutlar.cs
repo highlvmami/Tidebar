@@ -4,6 +4,7 @@ using Tidebar.App.Moduller;
 using Tidebar.App.Ortam;
 using Tidebar.App.Otomasyon;
 using Tidebar.App.Yan;
+using Tidebar.Core;
 using Tidebar.Core.Modul;
 using Tidebar.Native;
 
@@ -31,6 +32,10 @@ internal static class OzelKomutlar
         yield return new("istatistik", "Ekran süresi ve karne", "\uE9D2", () => AracPenceresi.Goster(() => new IstatistikPenceresi(b)));
         yield return new("baglantilar", "İnternete bağlı uygulamalar", "\uE774", () => AracPenceresi.Goster(() => new AgPenceresi(false)));
         yield return new("sunucular", "Çalışan sunucular ve kapılar", "\uE968", () => AracPenceresi.Goster(() => new SunucuPenceresi()));
+        yield return new("kanban", "Kanban tahtası", "\uE9D5", () => AracPenceresi.Goster(() => new KanbanPenceresi(b)));
+        yield return new("defter", "Tidebar not defteri", "\uE70B", () => AracPenceresi.Goster(() => new DefterPenceresi()));
+        yield return new("cizim", "Çizim tahtası", "\uE76D", () => AracPenceresi.Goster(() => new CizimPenceresi()));
+        yield return new("widget-galerisi", "Widget galerisi", "\uF246", () => AracPenceresi.Goster(() => new Masaustu.WidgetGalerisi(b)));
         yield return new("rozetler", "Rozetler ve seri", "\uE734", () => AracPenceresi.Goster(() => new Eglence.RozetPenceresi(b)));
         yield return new("yercekimi", "Yer çekimi modu", "\uE74B", () => { Eglence.YerCekimiPenceresi.Ac(Ekran.Hepsi().First(e => e.Ana)); b.OlayBildir("yercekimi"); });
         yield return new("kurulum", "Kurulum sihirbazı", "\uE771", () => AracPenceresi.Goster(() => new Eglence.KurulumPenceresi(b)));
@@ -40,6 +45,7 @@ internal static class OzelKomutlar
         yield return new("muzik-sonraki", "Sonraki şarkı", "\uE893", () => Kabuk.MedyaTusu(0xB0), Aramada: true);
         yield return new("muzik-onceki", "Önceki şarkı", "\uE892", () => Kabuk.MedyaTusu(0xB1), Aramada: true);
         foreach (var s in b.Sekmeler) yield return new("sekme:" + s.Kimlik, $"Adada aç: {s.Ad}", s.Simge, () => b.SekmeIste(s.Kimlik));
+        foreach (var p in DockDuzeni.HazirProfiller) yield return new("dockprofil:" + p, $"Dock profili: {p}", "\uE7F4", () => b.Ayarlar.Degistir(a => DockDuzeni.ProfilSec(a, p)));
         foreach (var p in b.Yan.Veri.Profiller) yield return new("profil:" + p.Ad, $"Profil: {p.Ad}", "\uE77B", () => { foreach (var k in p.Komutlar) if (!k.StartsWith("profil:")) b.KomutCalistir(k); b.AdadaGoster($"{p.Ad} profili açıldı"); });
     }
 

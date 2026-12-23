@@ -27,6 +27,7 @@ internal static class MasaustuModulleri
             new("bekleme", "Bekleme ekranı", "Bilgisayar boştayken saatli bir ekran gösterir. Video, görüşme ve tam ekranda açılmaz.", false, ModulEtiketi.OyundaKapan, () => new BeklemeModulu(b)),
             new("masaustu-ikon", "Masaüstü ikonlarını gizle", "Dosyalara dokunmaz. Tidebar kapanınca ikonlar geri gelir.", false, ModulEtiketi.Yok, () => new IkonGizleModulu()),
             new("masaustu-kutu", "Masaüstü kutuları", "Masaüstündeki öğeleri türüne göre kutularda gösterir. Dosyaları taşımaz.", false, ModulEtiketi.Yok, () => new KutuModulu()),
+            new("masaustu-widget", "Masaüstü widget'ları", "Saat, takvim, hava ve yapılacaklar gibi kutular masaüstünde istediğin yerde durur. Arama kutusundan Widget galerisi ile eklenir.", true, ModulEtiketi.Yok, () => new WidgetModulu(b)),
             Bayrak("tema-saat", "Saate göre açık ve koyu tema", "Gündüz açık tema, gece seçtiğin tema.", false),
             Bayrak("tema-duvar", "Renk duvar kâğıdından", "Vurgu rengini duvar kâğıdından alır.", false),
             Bayrak("tema-duvar-tam", "Bütün tema duvar kâğıdından", "Zemin, kart ve yazı renklerini de duvar kâğıdından üretir. Seçtiğin tema açıksa açık, koyuysa koyu olur.", false),

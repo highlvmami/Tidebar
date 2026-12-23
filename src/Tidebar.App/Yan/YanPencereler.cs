@@ -43,6 +43,27 @@ internal sealed class YanKulp : KatmanPenceresi
         MouseEnter += (_, _) => Yerles(En);
         MouseLeave += (_, _) => Yerles(Dar);
         Yerles(Dar);
+        _ayarlar = baglam.Ayarlar;
+        _dockta = Dockta;
+        _ayarlar.Degisti += AyarDegisti;
+    }
+
+    private readonly Core.Ayar.AyarDeposu _ayarlar;
+    private bool _dockta;
+    /// <summary>Dock da bu kenardaysa kulp yukarı çekilir.</summary>
+    private bool Dockta => _ayarlar?.Simdiki.DockKenar == (_sol ? DockKenar.Sol : DockKenar.Sag);
+
+    private void AyarDegisti()
+    {
+        if (_dockta == Dockta) return;
+        _dockta = Dockta;
+        Tasi();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _ayarlar.Degisti -= AyarDegisti;
+        base.OnClosed(e);
     }
 
     protected override Dikdortgen Yer
@@ -50,7 +71,7 @@ internal sealed class YanKulp : KatmanPenceresi
         get
         {
             var (o, c) = (Ekran.Olcek, Ekran.CalismaAlani);
-            var ust = c.Ust + (int)(c.Yukseklik * 0.42 - Boy * o / 2);
+            var ust = c.Ust + (int)(c.Yukseklik * (Dockta ? 0.06 : 0.42) - Boy * o / 2);
             var en = (int)(En * o);
             return _sol ? new Dikdortgen(c.Sol, ust, c.Sol + en, ust + (int)(Boy * o)) : new Dikdortgen(c.Sag - en, ust, c.Sag, ust + (int)(Boy * o));
         }

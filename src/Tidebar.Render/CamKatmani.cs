@@ -64,26 +64,48 @@ public sealed partial class CamKatmani : IDisposable
 
     internal static void PencereyiKapat(nint p) => DestroyWindow(p);
 
+    private const int GolgeKati = 14;
+
     /// <summary>Camın arkasına yumuşak gölge koyar. Cam opak bir yansıma çizdiği için gölge yalnızca dışarıda görünür.</summary>
+    /// <remarks>İç içe, giderek soluklaşan şekillerden oluşur. Windows'un hazır gölgesi uzun ve hareketli camda yarıda kesiliyor, siyah iz bırakıyordu.</remarks>
     public void Golge(double bulanik, double kayma, double koyuluk)
     {
-        if (_golge is not null) return;
+        if (_golgeKatlari.Count > 0) return;
         var c = _kok.Compositor;
-        var dolgu = c.CreateSpriteShape(_sekil);
-        dolgu.FillBrush = c.CreateColorBrush(Color.FromArgb(255, 0, 0, 0));
-        var sekil = c.CreateShapeVisual();
-        sekil.RelativeSizeAdjustment = Vector2.One;
-        sekil.Shapes.Add(dolgu);
-        var golge = c.CreateDropShadow();
-        (golge.BlurRadius, golge.Offset, golge.Opacity, golge.Color) = ((float)bulanik, new Vector3(0, (float)kayma, 0), (float)koyuluk, Color.FromArgb(255, 0, 0, 0));
-        golge.SourcePolicy = CompositionDropShadowSourcePolicy.InheritFromVisualContent;
-        _golge = c.CreateLayerVisual();
-        _golge.RelativeSizeAdjustment = Vector2.One;
-        _golge.Shadow = golge;
-        _golge.Children.InsertAtTop(sekil);
-        _kok.Children.InsertAtBottom(_golge);
+        var g = c.CreateShapeVisual();
+        g.RelativeSizeAdjustment = Vector2.One;
+        _golgeKaymasi = kayma;
+        // En dıştaki kat en önce çizilir; her kat, kendi halkasındaki toplam koyuluğu tamamlar.
+        double toplam = 0;
+        for (var i = GolgeKati; i >= 1; i--)
+        {
+            var hedef = koyuluk * 0.6 * Math.Pow(1 - (i - 0.5) / GolgeKati, 2);
+            var renk = Color.FromArgb((byte)Math.Round(255 * (1 - (1 - hedef) / (1 - toplam))), 0, 0, 0);
+            if (renk.A == 0) continue;
+            toplam = 1 - (1 - toplam) * (1 - renk.A / 255.0);
+            var sekil = c.CreateRoundedRectangleGeometry();
+            var dolgu = c.CreateSpriteShape(sekil);
+            dolgu.FillBrush = c.CreateColorBrush(renk);
+            g.Shapes.Add(dolgu);
+            _golgeKatlari.Add((sekil, (float)(bulanik * i / GolgeKati)));
+        }
+        _kok.Children.InsertAtBottom(g);
+        GolgeYerlestir();
     }
-    private LayerVisual? _golge;
+    private readonly List<(CompositionRoundedRectangleGeometry Sekil, float Tasma)> _golgeKatlari = [];
+    private double _golgeKaymasi;
+
+    private void GolgeYerlestir()
+    {
+        var (yer, boy) = (_sekil.Offset, _sekil.Size);
+        foreach (var (s, t) in _golgeKatlari)
+        {
+            // Cam gizliyken gölgesi de kalmaz.
+            s.Size = boy.X <= 0 || boy.Y <= 0 ? Vector2.Zero : boy + new Vector2(2 * t);
+            s.Offset = yer + new Vector2(-t, (float)_golgeKaymasi - t);
+            s.CornerRadius = _sekil.CornerRadius + new Vector2(t);
+        }
+    }
 
     /// <summary>Kenarda ışığın büküldüğü ince halka. Ekran kartında çizilir, durağanken iş yapmaz. null kaldırır.</summary>
     public void Kenar(double kalinlik, Color? isik, Color soluk)
@@ -146,6 +168,7 @@ public sealed partial class CamKatmani : IDisposable
         _sekil.Offset = new Vector2((float)x, (float)y);
         _sekil.Size = new Vector2((float)Math.Max(0, genislik), (float)Math.Max(0, yukseklik));
         _sekil.CornerRadius = new Vector2((float)kose);
+        GolgeYerlestir();
     }
 
     /// <summary>İkinci küçük cam parçası. Yalnızca ilk kullanıldığında oluşturulur.</summary>

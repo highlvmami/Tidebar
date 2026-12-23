@@ -78,6 +78,15 @@ public sealed class Ayarlar
 
     public List<DockKlasoru> DockKlasorleri { get; set; } = [];
 
+    public DockKenar DockKenar { get; set; }
+    public DockZemini DockZemini { get; set; }
+    public DockGosterge DockGosterge { get; set; }
+    /// <summary>Klasör ve İndirilenler nasıl açılsın.</summary>
+    public DockAcilim DockAcilim { get; set; } = DockAcilim.Izgara;
+    /// <summary>Etkin dock profili, boşsa "Genel". Etkin profilin içeriği DockSabitleri ve DockKlasorleri'ndedir.</summary>
+    public string DockProfili { get; set; } = "";
+    public List<DockProfili> DockProfilleri { get; set; } = [];
+
     /// <summary>Büyüme eğrisi: en büyük ikon, etki yarıçapı (piksel), yay sertliği ve sönümü.</summary>
     public int DockEnBuyuk { get; set; } = 76;
     public int DockYaricap { get; set; } = 150;
@@ -89,6 +98,11 @@ public sealed class Ayarlar
 
     /// <summary>Başlat menüsünün üstünde duran uygulamalar.</summary>
     public List<SabitUygulama> BaslatSabitleri { get; set; } = [];
+    public List<DockKlasoru> BaslatGruplari { get; set; } = [];
+    public BaslatGorunumu BaslatGorunumu { get; set; }
+
+    /// <summary>Kullanıcının arama kutusu için tanımladığı komutlar.</summary>
+    public List<Arama.KendiKomutu> KendiKomutlari { get; set; } = [];
 
     /// <summary>Hava durumunun gösterileceği şehir. Seçilmediyse internete istek gitmez.</summary>
     public HavaKonumu? HavaKonumu { get; set; }

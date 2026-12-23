@@ -142,6 +142,16 @@ public sealed class AyarModeli : Bildiren, IDisposable
         }
     }
 
+    public int DockKenar { get => (int)_depo.Simdiki.DockKenar; set { _depo.Degistir(a => a.DockKenar = (DockKenar)value); Bildir(); } }
+    public int DockZemini { get => (int)_depo.Simdiki.DockZemini; set { _depo.Degistir(a => a.DockZemini = (DockZemini)value); Bildir(); } }
+    public int DockGosterge { get => (int)_depo.Simdiki.DockGosterge; set { _depo.Degistir(a => a.DockGosterge = (DockGosterge)value); Bildir(); } }
+    public int DockAcilim { get => (int)_depo.Simdiki.DockAcilim; set { _depo.Degistir(a => a.DockAcilim = (DockAcilim)value); Bildir(); } }
+    public IReadOnlyList<string> DockKenarlari => DockAlani.DockMenusu.Kenarlar;
+    public IReadOnlyList<string> DockZeminleri => DockAlani.DockMenusu.Zeminler;
+    public IReadOnlyList<string> DockGostergeleri => DockAlani.DockMenusu.Gostergeler;
+    public IReadOnlyList<string> DockAcilimlari => DockAlani.DockMenusu.Acilimlar;
+    public IReadOnlyList<string> DockProfilleri => DockDuzeni.HazirProfiller;
+    public string DockProfili { get => _depo.Simdiki.DockProfili is { Length: > 0 } p ? p : DockDuzeni.Genel; set { if (value is not null) _depo.Degistir(a => DockDuzeni.ProfilSec(a, value)); Bildir(); } }
     public double DockEnBuyuk { get => _depo.Simdiki.DockEnBuyuk; set { _depo.Degistir(a => a.DockEnBuyuk = (int)value); Bildir(); } }
     public double DockYaricap { get => _depo.Simdiki.DockYaricap; set { _depo.Degistir(a => a.DockYaricap = (int)value); Bildir(); } }
     public double DockSertlik { get => _depo.Simdiki.DockSertlik; set { _depo.Degistir(a => a.DockSertlik = (int)value); Bildir(); } }

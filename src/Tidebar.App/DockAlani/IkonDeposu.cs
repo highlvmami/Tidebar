@@ -20,7 +20,36 @@ internal static class IkonDeposu
         set { if (s_paket == value) return; s_paket = value; Bellek.Clear(); }
     }
 
-    private static ImageSource? Paketten(string yol)
+    private static Color? s_renk;
+
+    /// <summary>Verilirse bütün ikonlar bu rengin tonlarıyla çizilir.</summary>
+    public static Color? TekRenk
+    {
+        get => s_renk;
+        set { if (s_renk == value) return; s_renk = value; Bellek.Clear(); }
+    }
+
+    /// <summary>Parlaklığı korur, rengi atar: koyu yerler rengin koyusu, açık yerler beyaza yakın olur.</summary>
+    private static BitmapSource Boya(BitmapSource ikon, Color renk)
+    {
+        var k = new FormatConvertedBitmap(ikon, PixelFormats.Bgra32, null, 0);
+        var satir = k.PixelWidth * 4;
+        var p = new byte[satir * k.PixelHeight];
+        k.CopyPixels(p, satir, 0);
+        for (var i = 0; i < p.Length; i += 4)
+        {
+            if (p[i + 3] == 0) continue;
+            var isik = (p[i] * 0.11 + p[i + 1] * 0.59 + p[i + 2] * 0.3) / 255;
+            p[i] = Ton(renk.B); p[i + 1] = Ton(renk.G); p[i + 2] = Ton(renk.R);
+
+            byte Ton(byte r) => (byte)(isik < 0.5 ? r * (0.25 + isik * 1.5) : r + (255 - r) * (isik - 0.5) * 1.7);
+        }
+        var s = BitmapSource.Create(k.PixelWidth, k.PixelHeight, 96, 96, PixelFormats.Bgra32, null, p, satir);
+        s.Freeze();
+        return s;
+    }
+
+    private static BitmapSource? Paketten(string yol)
     {
         if (s_paket is null) return null;
         var dosya = System.IO.Path.Combine(s_paket, System.IO.Path.GetFileNameWithoutExtension(yol) + ".png");
@@ -40,13 +69,13 @@ internal static class IkonDeposu
     }
 
     /// <summary>Menüdeki dosyalar için, bellekte tutulmaz.</summary>
-    public static ImageSource? Kucuk(string yol) => Kabuktan(yol, 32);
+    public static ImageSource? Kucuk(string yol, int boyut = 32) => Kabuktan(yol, boyut);
 
     public static ImageSource? Al(string yol)
     {
         if (Bellek.TryGetValue(yol, out var ikon)) return ikon;
-        if (Paketten(yol) is { } ozel) return Bellek[yol] = ozel;
-        return Bellek[yol] = Kabuktan(yol, Boyut);
+        var i = Paketten(yol) ?? Kabuktan(yol, Boyut);
+        return Bellek[yol] = i is not null && s_renk is { } r ? Boya(i, r) : i;
     }
 
     private static BitmapSource? Kabuktan(string yol, int boyut)

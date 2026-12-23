@@ -77,7 +77,7 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
     private static nint TamEkranMonitoru()
     {
         var p = GetForegroundWindow();
-        if (p == 0 || p == GetShellWindow() || IsZoomed(p) && !Kenarliksiz(p)) return 0;
+        if (p == 0 || p == GetShellWindow() || Baslikli(p)) return 0;
         GetWindowThreadProcessId(p, out var pid);
         if (pid == Environment.ProcessId) return 0;
         var ad = stackalloc char[64];
@@ -91,7 +91,8 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
         return 0;
     }
 
-    private static bool Kenarliksiz(nint p) => (GetWindowLongPtrW(p, -16) & 0x00C00000) == 0;
+    // Başlık çubuğu olan pencere ekranı kaplasa da tam ekran değildir; elle büyütülen pencere kenarlarıyla ekranı aşabilir.
+    private static bool Baslikli(nint p) => (GetWindowLongPtrW(p, -16) & 0x00C00000) == 0x00C00000;
 
     /// <summary>Süreç listesinin anlık görüntüsünden yalnızca adlara bakar, hiçbir süreci açmaz.</summary>
     public static bool OyunCalisiyor(IReadOnlySet<string> adlar) => SurecBul((_, ad) => adlar.Contains(ad)) is not null;
@@ -128,7 +129,6 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
 
     [LibraryImport("user32.dll")] private static partial nint GetForegroundWindow();
     [LibraryImport("user32.dll")] private static partial nint GetShellWindow();
-    [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool IsZoomed(nint p);
     [LibraryImport("user32.dll")] private static partial nint GetWindowLongPtrW(nint p, int dizin);
     [LibraryImport("user32.dll")] private static partial uint GetWindowThreadProcessId(nint p, out uint pid);
     [LibraryImport("user32.dll")] private static partial int GetClassNameW(nint p, char* ad, int boy);

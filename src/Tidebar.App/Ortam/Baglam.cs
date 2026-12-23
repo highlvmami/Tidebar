@@ -105,6 +105,8 @@ public sealed class Baglam : IDisposable
     /// <summary>Yan paneli verilen sekmede açar. Modül kapalıysa null.</summary>
     public Action<string?>? SolPanel { get; set; }
     public Action<string?>? SagPanel { get; set; }
+    /// <summary>Masaüstüne kutu ekler. Modül kapalıysa null.</summary>
+    public Action<string, WidgetBoyu>? WidgetEkle { get; set; }
     public Action? YapiskanEkle { get; set; }
     public Action<YapiskanNot>? YapiskanGoster { get; set; }
 

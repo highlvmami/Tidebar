@@ -18,6 +18,8 @@ internal sealed class Medya : IDisposable
     public bool Var => _oturum is not null;
     public bool Caliyor { get; private set; }
     public string Sarki { get; private set; } = "";
+    public string Baslik { get; private set; } = "";
+    public string Sanatci { get; private set; } = "";
 
     public async void Baslat()
     {
@@ -77,8 +79,12 @@ internal sealed class Medya : IDisposable
         try
         {
             Caliyor = o?.GetPlaybackInfo()?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
-            Sarki = "";
-            if (o is not null && await o.TryGetMediaPropertiesAsync() is { } b) Sarki = string.IsNullOrWhiteSpace(b.Artist) ? b.Title : $"{b.Title}, {b.Artist}";
+            Sarki = Baslik = Sanatci = "";
+            if (o is not null && await o.TryGetMediaPropertiesAsync() is { } b)
+            {
+                (Baslik, Sanatci) = (b.Title ?? "", b.Artist?.Trim() ?? "");
+                Sarki = Sanatci.Length == 0 ? Baslik : $"{Baslik}, {Sanatci}";
+            }
         }
         // Oynatıcı tam o anda kapanmış olabilir.
         catch (COMException) { }

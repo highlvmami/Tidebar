@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
+using Tidebar.Core;
 using Tidebar.Native;
 using Tidebar.App.Gorsel;
 
@@ -16,12 +17,13 @@ internal sealed class OnizlemePenceresi : Window
     private readonly List<Onizleme> _onizlemeler = [];
     private readonly IReadOnlyList<AcikPencere> _pencereler;
     private readonly Ekran _ekran;
+    private readonly DockKenar _kenar;
     private readonly (int Orta, int Alt) _yer;
 
-    /// <param name="yer">Fiziksel piksel: yatay orta ve alt kenar.</param>
-    public OnizlemePenceresi(Ekran ekran, IReadOnlyList<AcikPencere> pencereler, (int Orta, int Alt) yer, Action kapan)
+    /// <param name="yer">Fiziksel piksel. Dock alttaysa yatay orta ve alt kenar, yandaysa dock'a bakan kenar ve dikey orta.</param>
+    public OnizlemePenceresi(Ekran ekran, IReadOnlyList<AcikPencere> pencereler, (int Orta, int Alt) yer, DockKenar kenar, Action kapan)
     {
-        (_ekran, _yer, _pencereler) = (ekran, yer, [.. pencereler.Take(EnFazla)]);
+        (_ekran, _yer, _kenar, _pencereler) = (ekran, yer, kenar, [.. pencereler.Take(EnFazla)]);
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
         ShowInTaskbar = ShowActivated = false;
@@ -55,6 +57,12 @@ internal sealed class OnizlemePenceresi : Window
         {
             var o = _ekran.Olcek;
             var en = (int)((_pencereler.Count * (En + Ara) + Ara) * o);
+            if (_kenar != DockKenar.Alt)
+            {
+                var (boy, c) = ((int)((Ust + Boy + Ara) * o), _ekran.CalismaAlani);
+                var (x, y) = (_kenar == DockKenar.Sol ? _yer.Orta : _yer.Orta - en, Math.Clamp(_yer.Alt - boy / 2, c.Ust + 8, Math.Max(c.Ust + 8, c.Alt - boy - 8)));
+                return new Dikdortgen(x, y, x + en, y + boy);
+            }
             var sol = Math.Clamp(_yer.Orta - en / 2, _ekran.Alan.Sol + 8, Math.Max(_ekran.Alan.Sol + 8, _ekran.Alan.Sag - en - 8));
             return new Dikdortgen(sol, _yer.Alt - (int)((Ust + Boy + Ara) * o), sol + en, _yer.Alt);
         }

@@ -322,37 +322,37 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | AD17 | Saat yüzleri | yapıldı | Rakamlı, ibreli, yazıyla, ikili, kum saati |
 | AD18 | Windows bildirimleri | yapılamıyor | Windows yalnızca imzalı paket kimliği olan uygulamaya bildirimleri okutur. İmza sertifikası gerekir, satın alınmadı |
 | AD19 | Dünya saatleri | yapıldı | 66 şehir, internete bağlanmaz |
-| DK1 | Dock solda veya sağda | bekliyor |  |
-| DK2 | Dock ayraçları | bekliyor |  |
-| DK3 | Dock widget'ları | bekliyor |  |
-| DK4 | Dock profilleri | bekliyor |  |
-| DK5 | Dock klasörleri | bekliyor |  |
-| DK6 | Orta tık ve tekerlek | bekliyor |  |
-| DK7 | Dock zemini seçenekleri | bekliyor |  |
-| DK8 | Çalışıyor işareti seçenekleri | bekliyor |  |
-| DK9 | Tek renk ikonlar | bekliyor |  |
-| DK10 | Klasörün yelpaze veya ızgara açılması | bekliyor |  |
-| DK11 | İkonda uygulama sesi | bekliyor |  |
-| DK12 | Su yüzeyi | bekliyor |  |
-| DK13 | Dosya yaklaşınca açılan çöp kutusu | bekliyor |  |
-| BA1 | Aramada önizleme bölmesi | bekliyor |  |
-| BA3 | Emoji ve sembol bulma | bekliyor |  |
-| BA4 | Web kısayolları | bekliyor |  |
-| BA5 | Döviz | bekliyor |  |
-| BA6 | Zincirleme komutlar | bekliyor |  |
-| BA7 | Öğrenen sıralama | bekliyor |  |
-| BA8 | Windows ayar sayfaları | bekliyor |  |
-| BA9 | Başlat düzenleri | bekliyor |  |
-| BA10 | Başlat grupları | bekliyor |  |
-| BA11 | Kendi komutların | bekliyor |  |
-| PL1 | Masaüstü widget'ları | bekliyor |  |
-| PL2 | Widget galerisi ve boyutları | bekliyor |  |
-| PL6 | Kanban | bekliyor |  |
-| PL7 | Biçimli ve aranabilir notlar | bekliyor |  |
-| PL8 | Çizim tahtası | bekliyor |  |
-| PL13 | GitHub katkı haritası ve son depolar | bekliyor |  |
-| PL14 | İzleme ve okuma listesi | bekliyor |  |
-| PL15 | Kendi ortam sesi karışımın | bekliyor |  |
+| DK1 | Dock solda veya sağda | yapıldı |  |
+| DK2 | Dock ayraçları | yapıldı | Sağ tık menüsünden |
+| DK3 | Dock widget'ları | yapıldı | Saat, hava, pil ve çalan şarkı; her biri ayrı kapanır |
+| DK4 | Dock profilleri | yapıldı | Genel, Ders, Kod, Oyun |
+| DK5 | Dock klasörleri | yapıldı | İkonu ikonun üstüne bırakınca klasör olur |
+| DK6 | Orta tık ve tekerlek | yapıldı | Orta tık yeni pencere, tekerlek pencereler arasında gezer |
+| DK7 | Dock zemini seçenekleri | yapıldı | Cam, tek hap, ayrı baloncuklar, zeminsiz |
+| DK8 | Çalışıyor işareti seçenekleri | yapıldı | Nokta, çizgi, ışıltı, her pencereye bir nokta |
+| DK9 | Tek renk ikonlar | yapıldı |  |
+| DK10 | Klasörün yelpaze veya ızgara açılması | yapıldı |  |
+| DK11 | İkonda uygulama sesi | yapıldı | Ses çalan uygulamanın ikonunda rozet, üstünde tekerlekle düzeyi değişir |
+| DK12 | Su yüzeyi | yapıldı | Varsayılan kapalı |
+| DK13 | Dosya yaklaşınca açılan çöp kutusu | yapıldı |  |
+| BA1 | Aramada önizleme bölmesi | yapıldı | Metin, resim, klasör ve belge. Yalnızca buluttaki dosyalar indirilmez |
+| BA3 | Emoji ve sembol bulma | yapıldı | "emoji kalp", "sembol ok" |
+| BA4 | Web kısayolları | yapıldı | "yt lofi", "g hava durumu" |
+| BA5 | Döviz | yapıldı | Günlük kurla, 3 saat saklanır |
+| BA6 | Zincirleme komutlar | yapıldı | "sessiz, sonra yt lofi". Bir parça anlaşılmazsa hiçbiri çalışmaz |
+| BA7 | Öğrenen sıralama | yapıldı | Yalnızca bilgisayarda durur, "arama-unut" ile silinir |
+| BA8 | Windows ayar sayfaları | yapıldı |  |
+| BA9 | Başlat düzenleri | yapıldı | Liste, ızgara, tam ekran |
+| BA10 | Başlat grupları | yapıldı | Kutuyu kutunun üstüne bırakınca grup olur |
+| BA11 | Kendi komutların | yapıldı | Adreste {} varsa yazılan metin oraya gelir |
+| PL1 | Masaüstü widget'ları | yapıldı | Pencerelerin altında durur, ekran paylaşılırken gizlenir |
+| PL2 | Widget galerisi ve boyutları | yapıldı | 10 kutu, üç boy |
+| PL6 | Kanban | yapıldı | Sürükleyerek, menüden veya ok tuşlarıyla |
+| PL7 | Biçimli ve aranabilir notlar | yapıldı | Başlık, madde, iş, alıntı ve kod |
+| PL8 | Çizim tahtası | yapıldı | Çizim kendiliğinden saklanır, PNG olarak kaydedilir |
+| PL13 | GitHub katkı haritası ve son depolar | yapıldı | Oturum istemez, yalnızca herkese açık bilgiler |
+| PL14 | İzleme ve okuma listesi | yapıldı |  |
+| PL15 | Kendi ortam sesi karışımın | yapıldı | Beş ses birlikte çalar, düzeyleri ayrı |
 | PN1 | Kendi pencere ızgaranı çizme | bekliyor |  |
 | PN2 | Hep üstte tutma | bekliyor |  |
 | PN3 | Pencere saydamlığı | bekliyor |  |

@@ -3,7 +3,8 @@ using System.Runtime.InteropServices;
 namespace Tidebar.Native;
 
 /// <param name="Surec">Süreç adı; sistem sesleri için boş.</param>
-public sealed record SesOturumu(string Surec, double Duzey, bool Sessiz);
+/// <param name="Caliyor">Şu an ses akışı açık.</param>
+public sealed record SesOturumu(string Surec, double Duzey, bool Sessiz, bool Caliyor = false);
 
 public static partial class Ses
 {
@@ -11,29 +12,31 @@ public static partial class Ses
     public static List<SesOturumu> Uygulamalar()
     {
         var liste = new List<SesOturumu>();
-        Oturumlar((ad, ses) =>
+        Oturumlar((ad, ses, caliyor) =>
         {
             ses.GetMasterVolume(out var d);
             ses.GetMute(out var m);
             // Tarayıcı gibi uygulamalar birden çok oturum açar; tek satırda gösterilir.
-            if (liste.All(o => o.Surec != ad)) liste.Add(new SesOturumu(ad, d, m != 0));
+            var i = liste.FindIndex(o => o.Surec == ad);
+            if (i < 0) liste.Add(new SesOturumu(ad, d, m != 0, caliyor));
+            else if (caliyor) liste[i] = liste[i] with { Caliyor = true };
         });
         return liste;
     }
 
-    public static void UygulamaDuzeyi(string surec, double duzey) => Oturumlar((ad, ses) =>
+    public static void UygulamaDuzeyi(string surec, double duzey) => Oturumlar((ad, ses, _) =>
     {
         var bos = Guid.Empty;
         if (ad == surec) ses.SetMasterVolume((float)Math.Clamp(duzey, 0, 1), ref bos);
     });
 
-    public static void UygulamaSessiz(string surec, bool sessiz) => Oturumlar((ad, ses) =>
+    public static void UygulamaSessiz(string surec, bool sessiz) => Oturumlar((ad, ses, _) =>
     {
         var bos = Guid.Empty;
         if (ad == surec) ses.SetMute(sessiz ? 1 : 0, ref bos);
     });
 
-    private static void Oturumlar(Action<string, ISimpleAudioVolume> isle) => AygitKullan<bool>(aygit =>
+    private static void Oturumlar(Action<string, ISimpleAudioVolume, bool> isle) => AygitKullan<bool>(aygit =>
     {
         var iid = typeof(IAudioSessionManager2).GUID;
         if (aygit.Activate(ref iid, 1, 0, out var ham) != 0) return false;
@@ -54,7 +57,7 @@ public static partial class Ses
                     var sistem = denetim.IsSystemSoundsSession() == 0;
                     // Birden çok süreçli oturumda hata kodu döner ama kimlik yine geçerlidir.
                     _ = denetim.GetProcessId(out var pid);
-                    if ((sistem ? "" : OrtamIzleyici.SurecAdi(pid)) is { } ad) isle(ad, (ISimpleAudioVolume)oturum);
+                    if ((sistem ? "" : OrtamIzleyici.SurecAdi(pid)) is { } ad) isle(ad, (ISimpleAudioVolume)oturum, durum == 1);
                 }
                 finally { Marshal.ReleaseComObject(oturum); }
             }

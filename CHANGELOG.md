@@ -6,6 +6,17 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Dock artık solda veya sağda da durabilir. Ayraç, saat, hava, pil ve çalan şarkı eklenebilir; ders, kod ve oyun için ayrı dock düzenleri var.
+- Dock'ta bir ikonu ötekinin üstüne bırakınca klasör olur. Klasörler ızgara, yelpaze veya liste olarak açılır.
+- Dock'ta orta tık yeni pencere açar, tekerlek pencereler arasında gezer. Ses çalan uygulamanın ikonunda düzeyi görünür.
+- Dock için dört zemin, dört çalışıyor işareti, tek renk ikonlar, su yüzeyi ve dosya yaklaşınca kapağını açan çöp kutusu.
+- Aramada önizleme, "emoji kalp" ve "sembol ok" gibi aramalar, "yt lofi" gibi web kısayolları, "100 usd" gibi kur hesapları, Windows ayar sayfaları ve açık pencereler.
+- Aramada komutları "sonra" ile zincirleme, kendi komutlarını ekleme ve en çok kullandığını üste getiren sıralama. Alışkanlıkların yalnızca bilgisayarında durur.
+- Başlat menüsünde liste, ızgara ve tam ekran görünüm. Kutuları sürükleyip sıralayabilir veya üst üste bırakıp gruplayabilirsin.
+- Masaüstüne serbestçe yerleştirilen kutular: saat, takvim, hava, yapılacaklar ve altı tane daha. Hepsi widget galerisinde üç boyda.
+- Kanban tahtası, biçimli ve aranabilen not defteri, çizim tahtası.
+- Sol panelde GitHub katkı haritası ve son depolar, izleme ve okuma listesi.
+- Yağmur, deniz ve rüzgâr gibi sesleri karıştırıp kendi karışımını kaydetme.
 - Adada özet sayfası: hava, sıradaki ders, çalan şarkı ve bugünün işi. Ada artık bu sayfayla açılır.
 - Adanın sekmeleri gruplara ayrıldı, seçili sekme adını da yazar.
 - Kapalı adada saatin yanına hava, pil, sıradaki ders veya tarih eklenebilir. Adaya sağ tıklayınca kısa menü açılır.
