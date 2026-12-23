@@ -101,7 +101,7 @@ internal static class ModulListesi
             Dil.C("Yukarıda yazdığın deponun çalışması sürerken adada görünür, bitince haber verir. Depo yazmadıkça ağa bağlanmaz."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new GithubModulu(baglam)),
         new("dalga", Dil.C("Müzik dalgası"),
-            Dil.C("Müzik çalarken adada saatin yanında kapağın renginde çubuklar oynar. Ses kaydedilmez, yalnızca yüksekliği okunur."),
+            Dil.C("Müzik çalarken adada saatin solunda küçük bir pikap döner, sağında kapağın renginde çubuklar oynar. Ses kaydedilmez, yalnızca yüksekliği okunur."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new DalgaModulu(baglam)),
         new("pil-halkasi", Dil.C("Pil çizgisi"),
             Dil.C("Adanın kenarı pil yüzdesi kadar parlar. Pil azalınca rengi değişir."),

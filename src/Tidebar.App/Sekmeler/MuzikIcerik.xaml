@@ -23,7 +23,7 @@
         </Style>
     </UserControl.Resources>
     <Grid>
-    <Border x:Name="Renkli" Opacity="0" IsHitTestVisible="False" />
+    <Border x:Name="Renkli" Opacity="0" CornerRadius="29,29,0,0" IsHitTestVisible="False" />
     <Grid Margin="20,12,20,2">
         <g:Bos Sikisik="True" x:Name="Bos" Simge="&#xE8D6;" Metin="{g:Dil 'Çalan bir şey yok. Bir şarkı veya video başlat, burada görünsün.'}" />
         <DockPanel x:Name="Dolu" Visibility="Collapsed">
@@ -39,15 +39,8 @@
                 <TextBlock x:Name="Soz" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
                 <TextBlock x:Name="SonrakiSoz" FontSize="{DynamicResource YaziKucuk}" Opacity="0.6" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
             </StackPanel>
-            <!-- Kapak plak gibi döner, ortasında delik vardır. -->
-            <Grid x:Name="Plak" DockPanel.Dock="Left" Width="92" Height="92" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
-                <Grid.RenderTransform><RotateTransform x:Name="PlakDonus" /></Grid.RenderTransform>
-                <Ellipse Fill="#FF15171C" />
-                <Ellipse Margin="3" Stroke="#33FFFFFF" StrokeThickness="1" />
-                <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource Simgeler}" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Opacity="0.7" />
-                <Ellipse Margin="6"><Ellipse.Fill><ImageBrush x:Name="Kapak" Stretch="UniformToFill" /></Ellipse.Fill></Ellipse>
-                <Ellipse Width="16" Height="16" Fill="#FF15171C" Stroke="#66FFFFFF" StrokeThickness="1" />
-            </Grid>
+            <!-- Şarkı sözü görününce yer daralır, pikap küçülür. -->
+            <Viewbox DockPanel.Dock="Left" StretchDirection="DownOnly" VerticalAlignment="Center" Margin="0,0,0,4"><g:Pikap x:Name="Plak" /></Viewbox>
             <StackPanel VerticalAlignment="Center" Margin="14,0,0,0">
                 <TextBlock x:Name="Sarki" FontSize="{DynamicResource YaziOrta}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                 <TextBlock x:Name="Sanatci" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" TextTrimming="CharacterEllipsis" Margin="0,2,0,6" />

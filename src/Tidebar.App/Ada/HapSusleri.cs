@@ -37,7 +37,7 @@ internal sealed class PilHalkasi : Grid
     }
 }
 
-/// <summary>Müzik çalarken saatin yanında oynayan çubuklar.</summary>
+/// <summary>Müzik çalarken adanın sağında oynayan çubuklar.</summary>
 internal sealed class DalgaCubuklari : StackPanel
 {
     private const double EnUzun = 16, EnKisa = 3;
@@ -48,7 +48,7 @@ internal sealed class DalgaCubuklari : StackPanel
     public DalgaCubuklari()
     {
         Orientation = Orientation.Horizontal;
-        HorizontalAlignment = HorizontalAlignment.Left;
+        HorizontalAlignment = HorizontalAlignment.Right;
         VerticalAlignment = VerticalAlignment.Center;
         Height = EnUzun;
         IsHitTestVisible = false;

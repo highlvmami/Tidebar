@@ -368,3 +368,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | GL9 | Tanıtım sayfası | bekliyor | Sayfa ve videosu `docs` klasöründe hazır. Yayına açılması kaldı |
 | GL12 | winget ile kurulum | bekliyor | Paket tanımını üreten `araclar/winget.ps1` hazır. İlk sürüm yayımlanınca winget deposuna gönderilecek |
 | YN1 | Tidebar yönetim ekranı | yapıldı | Ayarlardan, dock menüsünden veya aramada "yönetim" ile açılır. Köşeler, hazır yerleşimler ve geri alma da burada |
+| YN16 | Müzik pikabı | yapıldı | Müzik sekmesinde büyük, kapalı adada küçük. Kapağı oynatıcı vermezse nota simgesi görünür |

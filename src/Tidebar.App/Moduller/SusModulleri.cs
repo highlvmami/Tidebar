@@ -145,7 +145,7 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
         {
             if (oturum is null || await oturum.TryGetMediaPropertiesAsync() is not { } b) return;
             var kapak = b.Thumbnail is null ? null : await MuzikIcerik.KapakAl(b.Thumbnail);
-            if (oturum == _oturum) _renk = kapak is null ? null : Canli(kapak);
+            if (oturum == _oturum) (_renk, baglam.CalanKapak) = (kapak is null ? null : Canli(kapak), kapak);
         }
         catch (COMException) { } // Oynatıcı tam o anda kapandı.
     }

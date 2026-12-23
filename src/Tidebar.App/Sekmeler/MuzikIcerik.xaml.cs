@@ -22,7 +22,6 @@ internal sealed partial class MuzikIcerik : UserControl
     private Oturum? _oturum;
     private TimeSpan _sure;
     private int _surum;
-    private System.Windows.Media.Animation.AnimationClock? _donus;
     private IReadOnlyList<SarkiSozu.Satir> _soz = [];
 
     /// <summary>Şu an çalan şarkı, dinlemeye başlamadan bir kez sorar.</summary>
@@ -58,7 +57,7 @@ internal sealed partial class MuzikIcerik : UserControl
     private void Birak()
     {
         _saniye.Stop();
-        Cevir(false);
+        Plak.Don(false);
         if (_yonetici is not null) _yonetici.CurrentSessionChanged -= OturumDegisti;
         OturumuBirak();
     }
@@ -104,7 +103,7 @@ internal sealed partial class MuzikIcerik : UserControl
             Sanatci.Text = b.Artist;
             var kapak = b.Thumbnail is null ? null : await KapakAl(b.Thumbnail);
             if (surum != _surum) return;
-            Kapak.ImageSource = kapak;
+            Plak.Kapak = kapak;
             Boya(kapak);
             var (ad, sanatci) = (b.Title ?? "", b.Artist ?? "");
             var soz = await Task.Run(() => SozOku(sanatci, ad));
@@ -155,20 +154,6 @@ internal sealed partial class MuzikIcerik : UserControl
         Renkli.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(renk is null ? 0 : 0.34, Gorsel.Hareket.Acilis));
     }
 
-    /// <summary>Durunca plak olduğu açıda kalır.</summary>
-    private void Cevir(bool don)
-    {
-        if (!don || Render.AnimasyonMotoru.HareketAzalt) { _donus?.Controller?.Pause(); return; }
-        if (_donus is null)
-        {
-            var a = new System.Windows.Media.Animation.DoubleAnimation(0, 360, TimeSpan.FromSeconds(14)) { RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever };
-            System.Windows.Media.Animation.Timeline.SetDesiredFrameRate(a, 30);
-            _donus = a.CreateClock();
-            PlakDonus.ApplyAnimationClock(System.Windows.Media.RotateTransform.AngleProperty, _donus);
-        }
-        else _donus.Controller?.Resume();
-    }
-
     private void DurumuYaz()
     {
         if (_oturum?.GetPlaybackInfo() is not { } b) return;
@@ -181,7 +166,8 @@ internal sealed partial class MuzikIcerik : UserControl
         Konum.IsEnabled = b.Controls.IsPlaybackPositionEnabled;
         if (caliyor) _saniye.Start(); else _saniye.Stop();
         Cizgi.Caliyor = caliyor;
-        Cevir(caliyor);
+        Plak.Caliyor = caliyor;
+        Plak.Don(caliyor);
         KonumuYaz();
     }
 
@@ -198,7 +184,7 @@ internal sealed partial class MuzikIcerik : UserControl
         if (durum?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing)
             konum += (DateTimeOffset.Now - z.LastUpdatedTime) * (durum.PlaybackRate ?? 1);
         konum = TimeSpan.FromSeconds(Math.Clamp(konum.TotalSeconds, 0, _sure.TotalSeconds));
-        Konum.Value = Cizgi.Oran = konum / _sure;
+        Konum.Value = Cizgi.Oran = Plak.Oran = konum / _sure;
         if (_soz.Count > 0)
         {
             var n = SarkiSozu.Simdiki(_soz, konum);

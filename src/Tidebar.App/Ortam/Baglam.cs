@@ -197,6 +197,8 @@ public sealed class Baglam : IDisposable
 
     /// <summary>Çalan müziğin o anki yüksekliği ve rengi. Müzik yoksa null.</summary>
     public event Action<double?, System.Windows.Media.Brush?>? Dalga;
+    /// <summary>Çalan şarkının kapağı. Oynatıcı vermiyorsa null.</summary>
+    public System.Windows.Media.ImageSource? CalanKapak { get; set; }
     public void DalgaYaz(double? tepe, System.Windows.Media.Brush? renk) => Dalga?.Invoke(tepe, renk);
 
     /// <summary>Kapalı adanın genişliği. Saatin yanına bilgi eklenince büyür, ikinci hap ona göre yer değiştirir.</summary>

@@ -81,7 +81,7 @@ Süren iş ve müzik yokken ada sekiz saniye sonra küçük bir noktaya dönüş
 GitHub Actions takibi	GitHub Actions tracking
 Yukarıda yazdığın deponun çalışması sürerken adada görünür, bitince haber verir. Depo yazmadıkça ağa bağlanmaz.	Shows a running workflow of the repository above in the island and tells you when it finishes. Does not use the network until you enter a repository.
 Müzik dalgası	Music wave
-Müzik çalarken adada saatin yanında kapağın renginde çubuklar oynar. Ses kaydedilmez, yalnızca yüksekliği okunur.	Bars in the cover's colour move next to the clock while music plays. Sound is not recorded, only its level is read.
+Müzik çalarken adada saatin solunda küçük bir pikap döner, sağında kapağın renginde çubuklar oynar. Ses kaydedilmez, yalnızca yüksekliği okunur.	While music plays, a small turntable spins left of the clock and bars in the cover's colour move on its right. Sound is not recorded, only its level is read.
 Pil çizgisi	Battery line
 Adanın kenarı pil yüzdesi kadar parlar. Pil azalınca rengi değişir.	The island's edge glows in proportion to the battery level. The colour changes when it runs low.
 Görüşmede mikrofon düğmesi	Microphone button in calls

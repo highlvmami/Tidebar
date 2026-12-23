@@ -35,7 +35,11 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private readonly Border _cizgi;
     private double _hapEni = Hap.Width;
     private readonly PilHalkasi _halka = new() { Margin = new Thickness(-1) }; // Gövdenin kenar çizgisinin üstüne oturur.
-    private readonly DalgaCubuklari _dalga = new() { Margin = new Thickness(14, 0, 0, 0) };
+    private readonly DalgaCubuklari _dalga = new() { Margin = new Thickness(0, 0, 12, 0) };
+    // Müzik çalarken solda duran küçük pikap. Çubuklarla aynı anda çizilir, ayrıca kare harcamaz.
+    private readonly Pikap _pikap = new(kucuk: true) { Caliyor = true };
+    private readonly Viewbox _pikapKutusu;
+    private const double PikapBoyu = 26, PikapPayi = 46, PlakAdimi = 3.2;
     private readonly AdaYuzu _yuz = new() { Margin = new Thickness(13, 0, 0, 0) };
     private readonly DispatcherTimer _naz = new() { Interval = TimeSpan.FromMilliseconds(900) };
     private readonly System.Windows.Media.TranslateTransform _kayma = new();
@@ -132,7 +136,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         baglam.SekmeIstendi += _sekmeIste;
 
         Govde.ClipToBounds = true;
-        Govde.Child = new Grid { Children = { _halka, _dalga, _yuz, _hapIcerik, _cizgi, _kartIcerik } };
+        _pikapKutusu = new Viewbox { Child = _pikap, Height = PikapBoyu, Margin = new Thickness(9, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
+        Govde.Child = new Grid { Children = { _halka, _dalga, _pikapKutusu, _yuz, _hapIcerik, _cizgi, _kartIcerik } };
         Govde.MouseEnter += (_, _) => Planla(true, 110);
         Govde.MouseLeave += (_, _) => Planla(false, 320);
         Govde.PreviewMouseLeftButtonUp += (_, e) =>
@@ -354,8 +359,11 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private void DalgayiYaz(double? tepe, System.Windows.Media.Brush? renk)
     {
         if (_caliyor != tepe is not null) { _caliyor = tepe is not null; NoktayaBak(); }
-        _dalga.Yaz(_buyuk || _iletiSatiri.Visibility == Visibility.Visible ? null : tepe, renk ?? (System.Windows.Media.Brush)FindResource("Vurgu"));
-        // Uzun yazı çubuklara değmesin.
+        var yer = !_buyuk && _iletiSatiri.Visibility != Visibility.Visible;
+        _dalga.Yaz(yer ? tepe : null, renk ?? (System.Windows.Media.Brush)FindResource("Vurgu"));
+        _pikapKutusu.Visibility = _dalga.Visibility;
+        if (_dalga.Visibility == Visibility.Visible) { _pikap.Kapak = _baglam.CalanKapak; _pikap.Ilerlet(PlakAdimi); }
+        // Uzun yazı pikaba ve çubuklara değmesin.
         YuzuYerlestir();
     }
 
@@ -373,12 +381,12 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     /// <summary>Hap, içindeki yazıya göre genişler. Küçük değişikliklerde yerinden oynamaz.</summary>
     private void HapEniniOlc()
     {
-        var en = Hap.Width;
+        var en = Hap.Width + (_caliyor ? 20 : 0);
         if (_ek.Visibility == Visibility.Visible)
         {
             _saatSatiri.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            // Dalga ve yüz sol kenardadır; ortadaki yazı onlara değmesin diye iki yana da yer bırakılır.
-            en = Math.Max(en, Math.Ceiling((_saatSatiri.DesiredSize.Width + (_saat.Margin.Left > 0 ? 24 : 0)) / 8) * 8 + 30);
+            // Pikap ve yüz sol kenardadır; ortadaki yazı onlara değmesin diye iki yana da yer bırakılır.
+            en = Math.Max(en, Math.Ceiling((_saatSatiri.DesiredSize.Width + (_caliyor ? PikapPayi * 2 - 30 : _saat.Margin.Left > 0 ? 24 : 0)) / 8) * 8 + 30);
         }
         if (en == _hapEni) return;
         _hapEni = en;
@@ -480,7 +488,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     {
         var gorunur = _baglam.Ruh != Ruh.Sakin && !_caliyor && _iletiSatiri.Visibility != Visibility.Visible;
         _yuz.Visibility = gorunur ? Visibility.Visible : Visibility.Collapsed;
-        _saat.Margin = new Thickness(_caliyor || gorunur ? 20 : 0, 0, 0, 0);
+        _saat.Margin = new Thickness(gorunur ? 20 : _caliyor ? 8 : 0, 0, 0, 0);
         HapEniniOlc();
     }
 
@@ -626,7 +634,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     {
         var a = Math.Clamp(_acik.Deger, 0, 1);
         _halka.Opacity = 1 - Math.Min(1, a * 2.5);
-        _hapIcerik.Opacity = _dalga.Opacity = _yuz.Opacity = _cizgi.Opacity = _halka.Opacity * Math.Clamp((_en.Deger - 70) / 50, 0, 1);
+        _hapIcerik.Opacity = _dalga.Opacity = _pikapKutusu.Opacity = _yuz.Opacity = _cizgi.Opacity = _halka.Opacity * Math.Clamp((_en.Deger - 70) / 50, 0, 1);
         _kartIcerik.Opacity = Math.Max(0, a * 1.6 - 0.6);
         _kartIcerik.Visibility = a > 0.02 ? Visibility.Visible : Visibility.Collapsed;
         var kose = Math.Min(_kose.Deger, Math.Min(_en.Deger, _boy.Deger) / 2);
