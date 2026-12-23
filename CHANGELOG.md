@@ -136,3 +136,7 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 - Hızlı ayarlar: dock'taki düğmeyle açılır. Ses ve parlaklığı ayarlayabilir, Wi-Fi ve Bluetooth'u açıp kapatabilir, pil yüzdesini görebilirsin. Modülü kapatırsan düğme Windows'un kendi panelini açar.
 - Paketlerdeki kod önceden derlenir, Tidebar ve panelleri ilk açılışta daha az bekletir.
 - Uzun süren bir Gemini işi artık diğer `tidebar` komutlarını bekletmez.
+
+### Düzeltildi
+
+- Büyük ikonu olmayan uygulamalar dock'ta küçücük ve çerçeveli görünmüyor.

@@ -74,8 +74,17 @@ internal static class IkonDeposu
     public static ImageSource? Al(string yol)
     {
         if (Bellek.TryGetValue(yol, out var ikon)) return ikon;
-        var i = Paketten(yol) ?? Kabuktan(yol, Boyut);
+        var i = Paketten(yol) ?? Buyuk(yol);
         return Bellek[yol] = i is not null && s_renk is { } r ? Boya(i, r) : i;
+    }
+
+    private static BitmapSource? Buyuk(string yol)
+    {
+        if (Kabuktan(yol, Boyut) is not { } i) return null;
+        var k = new FormatConvertedBitmap(i, PixelFormats.Bgra32, null, 0);
+        var p = new byte[k.PixelWidth * 4 * k.PixelHeight];
+        k.CopyPixels(p, k.PixelWidth * 4, 0);
+        return Tidebar.Core.IkonOlcusu.CerceveliMi(p, k.PixelWidth, k.PixelHeight) ? Kabuktan(yol, 48) ?? i : i;
     }
 
     private static BitmapSource? Kabuktan(string yol, int boyut)
