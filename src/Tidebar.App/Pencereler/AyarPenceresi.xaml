@@ -83,6 +83,7 @@
             </Grid>
             <StackPanel DockPanel.Dock="Bottom">
                 <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" Margin="4,0,0,8" MouseLeftButtonDown="Surum_Tiklandi" />
+                <Button Content="{g:Dil 'Yerleşimi yönet'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,8" Click="Yonetim_Click" />
                 <Button Content="{g:Dil 'Sağlık sayfası'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,8" Click="Saglik_Click" />
                 <Button Content="{g:Dil 'Tidebar\'ı kapat'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Click="Kapat_Click" />
             </StackPanel>

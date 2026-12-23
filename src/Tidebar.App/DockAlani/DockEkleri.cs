@@ -36,20 +36,16 @@ internal sealed class DockEkleri : IDisposable
         Bayraklar();
     }
 
-    /// <summary>Uygulamalardan önce gelen düğmeler.</summary>
-    public IEnumerable<string> Bas => _medya?.Var == true && _baglam.Bayrak("dock-muzik") ? [Muzik] : [];
-    public IEnumerable<string> Son
+    /// <summary>Uygulamalardan önce ve sonra gelen düğmeler. Yerlerini ve sıralarını kullanıcı belirler.</summary>
+    public IEnumerable<string> Bas => Gorunen(Yerlesim.Dock(_baglam.Ayarlar.Simdiki).Bas);
+    public IEnumerable<string> Son => Gorunen(Yerlesim.Dock(_baglam.Ayarlar.Simdiki).Son);
+
+    private IEnumerable<string> Gorunen(IEnumerable<string> ekler) => ekler.Where(_baglam.Bayrak).Where(e => e switch
     {
-        get
-        {
-            if (_baglam.Bayrak("dock-w-sarki") && _medya?.Var == true) yield return KutuOneki + "sarki";
-            if (_baglam.Bayrak("dock-w-hava")) yield return KutuOneki + "hava";
-            if (_baglam.Bayrak("dock-w-pil") && Windows.System.Power.PowerManager.BatteryStatus != Windows.System.Power.BatteryStatus.NotPresent) yield return KutuOneki + "pil";
-            if (_baglam.Bayrak("dock-w-saat")) yield return KutuOneki + "saat";
-            if (_baglam.Bayrak("dock-indirilen")) yield return Indirilen;
-            if (_baglam.Bayrak("dock-cop")) yield return Cop;
-        }
-    }
+        "dock-muzik" or "dock-w-sarki" => _medya?.Var == true,
+        "dock-w-pil" => Windows.System.Power.PowerManager.BatteryStatus != Windows.System.Power.BatteryStatus.NotPresent,
+        _ => true,
+    }).Select(e => e switch { "dock-muzik" => Muzik, "dock-indirilen" => Indirilen, "dock-cop" => Cop, _ => KutuOneki + e["dock-w-".Length..] });
 
     public DockDugmesi Olustur(string kimlik, double boyut, Action<ContextMenu, DockDugmesi> menuAc)
     {

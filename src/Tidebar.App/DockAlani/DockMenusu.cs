@@ -23,6 +23,7 @@ internal static class DockMenusu
         Secim(Dil.C("Açık uygulama işareti"), Gostergeler, (int)a.DockGosterge, (x, i) => x.DockGosterge = (DockGosterge)i);
         Secim(Dil.C("Klasörler nasıl açılsın"), Acilimlar, (int)a.DockAcilim, (x, i) => x.DockAcilim = (DockAcilim)i);
         m.Items.Add(new Separator());
+        DockEkleri.Ekle(m, Dil.C("Tidebar yönetimi"), () => b.KomutCalistir("yonetim"));
         DockEkleri.Ekle(m, Dil.C("Tidebar ayarları"), b.AyarlariAc);
         return m;
 

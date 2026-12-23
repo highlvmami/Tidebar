@@ -10,7 +10,15 @@ namespace Tidebar.App.Ada;
 /// <summary>Adanın her zaman duran sekmeleri ve modüllerin eklediği sekmeler.</summary>
 internal static class TemelSekmeler
 {
-    public static IReadOnlyList<AdaSekmesi> Olustur(Baglam baglam) =>
+    public static IReadOnlyList<AdaSekmesi> Olustur(Baglam baglam)
+    {
+        var hepsi = Hepsi(baglam);
+        var gorunen = hepsi.Where(s => !baglam.Ayarlar.Simdiki.AdaGizli.Contains(s.Kimlik)).ToList();
+        // Ada sekmesiz kurulamaz; hepsi kapatılınca saat kalır.
+        return gorunen.Count > 0 ? gorunen : [hepsi.First(s => s.Kimlik == "saat")];
+    }
+
+    private static IReadOnlyList<AdaSekmesi> Hepsi(Baglam baglam) =>
     [
         // Özet açıksa ada onunla açılır.
         .. baglam.Sekmeler.Where(s => s.Kimlik == "ozet"),

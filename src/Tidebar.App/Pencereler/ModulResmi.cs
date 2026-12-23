@@ -54,6 +54,8 @@ public sealed class ModulResmi : Border
     public static readonly DependencyProperty KimlikProperty = DependencyProperty.Register(nameof(Kimlik), typeof(string), typeof(ModulResmi), new PropertyMetadata("", (d, e) => ((ModulResmi)d).Sec((string)e.NewValue)));
     public string Kimlik { get => (string)GetValue(KimlikProperty); set => SetValue(KimlikProperty, value); }
 
+    public static string SimgeBul(string kimlik) => Kurallar.First(x => kimlik.StartsWith(x.Kural, StringComparison.Ordinal)).Simge;
+
     private void Sec(string k)
     {
         var (_, simge, tur) = Kurallar.First(x => k.StartsWith(x.Kural, StringComparison.Ordinal));

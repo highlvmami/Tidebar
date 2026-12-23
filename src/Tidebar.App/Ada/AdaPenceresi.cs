@@ -97,7 +97,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         var cubuk = new SekmeCubugu(Siralama.Uygula(sekmeler, baglam.Ayarlar.Simdiki.AdaSekmeSirasi, s => s.Kimlik), baglam.Bayrak("ada-grup"));
         cubuk.Secildi += s => SekmeSecildi(s, cubuk);
         _sekmeIcerigi.RenderTransform = _kayma;
-        cubuk.SiraDegisti += sira => baglam.Ayarlar.Degistir(a => a.AdaSekmeSirasi = [.. sira]);
+        cubuk.SiraDegisti += sira => baglam.Ayarlar.Degistir(a => a.AdaSekmeSirasi = Yerlesim.SirayiKoru(a.AdaSekmeSirasi, sira));
         // Sekmeler sığmayınca tekerlekle yana kayar.
         var serit = new ScrollViewer
         {

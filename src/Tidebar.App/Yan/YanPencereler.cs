@@ -84,6 +84,8 @@ internal sealed class YanKulp : KatmanPenceresi
 internal sealed class YanPanel : KatmanPenceresi
 {
     private const double Genislik = 400, KenarPayi = 12, Esneme = 70, AltPay = 90, Ust = 40, KoseCapi = 22;
+    /// <summary>Bir satıra sığan sekme.</summary>
+    private const int EnCokSekme = 8;
     private readonly bool _sol;
     private readonly double _boy;
     private readonly Yay _kayma = new(Genislik + KenarPayi, sertlik: 300, sonum: 27) { Hedef = 0 };
@@ -102,7 +104,7 @@ internal sealed class YanPanel : KatmanPenceresi
         AutomationProperties.SetName(this, Title);
         _boy = Math.Min(820, ekran.CalismaAlani.Yukseklik / ekran.Olcek - Ust - AltPay);
         var ad = Arayuz.Yazi("", 15, kalin: true);
-        var serit = new System.Windows.Controls.Primitives.UniformGrid { Rows = 1, Margin = new Thickness(0, 8, 0, 10) };
+        var serit = new System.Windows.Controls.Primitives.UniformGrid { Columns = sekmeler.Count > EnCokSekme ? EnCokSekme : 0, Rows = sekmeler.Count > EnCokSekme ? 0 : 1, Margin = new Thickness(0, 8, 0, 10) };
         foreach (var s in sekmeler)
         {
             var d = new RadioButton { Content = s.Simge, Style = Arayuz.Kaynak<Style>("SekmeDugmesi"), ToolTip = s.Ad, GroupName = "yan" };
@@ -245,7 +247,9 @@ internal sealed class YanPanelModulu(Baglam baglam, bool sol) : Tidebar.Core.Mod
     private void AcKapat(Ekran ekran, double? cekme)
     {
         if (_panel is not null) { _panel.Kapan(); return; }
-        _panel = new YanPanel(ekran, baglam, sol, [.. (sol ? _sekmeler!.Sol : _sekmeler!.Sag).Where(s => baglam.Bayrak(s.Kimlik))], _son, s => _son = s);
+        var (solda, sagda) = Yerlesim.Paneller(baglam.Ayarlar.Simdiki);
+        var hepsi = _sekmeler!.Hepsi;
+        _panel = new YanPanel(ekran, baglam, sol, [.. (sol ? solda : sagda).Where(baglam.Bayrak).Select(k => hepsi.First(s => s.Kimlik == k))], _son, s => _son = s);
         _panel.Closed += (_, _) => _panel = null;
         _panel.Goster(cekme);
     }

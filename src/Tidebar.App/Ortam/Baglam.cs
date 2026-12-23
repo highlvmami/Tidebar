@@ -107,6 +107,12 @@ public sealed class Baglam : IDisposable
     /// <summary>Yan paneli verilen sekmede açar. Modül kapalıysa null.</summary>
     public Action<string?>? SolPanel { get; set; }
     public Action<string?>? SagPanel { get; set; }
+    /// <summary>Yan panel sekmesini, hangi paneldeyse orada açar.</summary>
+    public void PanelSekmesiAc(string sekme) => (Yerlesim.Paneller(Ayarlar.Simdiki).Sol.Contains(sekme) ? SolPanel : SagPanel)?.Invoke(sekme);
+
+    /// <summary>Ayar penceresini verilen bölümde açar.</summary>
+    public Action<string> AyarBolumuAc { get; set; } = _ => { };
+
     /// <summary>Masaüstüne kutu ekler. Modül kapalıysa null.</summary>
     public Action<string, WidgetBoyu>? WidgetEkle { get; set; }
     public Action? YapiskanEkle { get; set; }
@@ -149,6 +155,8 @@ public sealed class Baglam : IDisposable
     public IReadOnlyList<AdaSekmesi> Sekmeler => _sekmeler;
     public event Action? SekmelerDegisti;
     public void SekmeEkle(AdaSekmesi s) { _sekmeler.Add(s); SekmelerDegisti?.Invoke(); }
+    /// <summary>Sekmelerin sırası veya gizliliği değişti, ada yeniden kurulsun.</summary>
+    public void SekmeleriYenile() => SekmelerDegisti?.Invoke();
     public void SekmeCikar(AdaSekmesi s) { if (_sekmeler.Remove(s)) SekmelerDegisti?.Invoke(); }
 
     /// <summary>Kapalı adada saatin yerine geçen yazı, örneğin kalan süre. Yoksa null.</summary>

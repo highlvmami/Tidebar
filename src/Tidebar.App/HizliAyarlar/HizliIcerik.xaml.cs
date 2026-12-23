@@ -17,6 +17,11 @@ internal sealed partial class HizliIcerik : UserControl
         InitializeComponent();
         _kapan = kapan;
         DataContext = _model;
+        var a = b.Ayarlar.Simdiki;
+        var bolumler = Bolumler.Children.OfType<FrameworkElement>().ToDictionary(e => (string)e.Tag);
+        Bolumler.Children.Clear();
+        foreach (var k in Core.Yerlesim.Hizli(a)) if (!a.HizliGizli.Contains(k)) Bolumler.Children.Add(bolumler[k]);
+        if (Bolumler.Children.Count == 0) Bolumler.Children.Add(Yan.Arayuz.Uzun(Dil.C("Bütün bölümler kapalı. Tidebar yönetiminden aç."), soluk: true));
     }
 
     public Task Yenile() => _model.Yenile(SesKaydirici.IsMouseCaptureWithin || ParlaklikKaydirici.IsMouseCaptureWithin);

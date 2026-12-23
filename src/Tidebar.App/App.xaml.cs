@@ -63,6 +63,7 @@ public partial class App : Application
         _moduller = new ModulYoneticisi(ModulListesi.Olustur(_baglam), depo, guvenliMod, _gunluk.Yaz);
 
         _baglam.Moduller = _moduller;
+        _baglam.AyarBolumuAc = bolum => { AyarlariGoster(); _ayarPenceresi!.BolumAc(bolum); };
         _baglam.Olcer = _olcer;
         _baglam.Izleyici.Degisti += () => _moduller.OyunVar = _baglam.Izleyici.OyunVar;
         _baglam.Izleyici.Tik();

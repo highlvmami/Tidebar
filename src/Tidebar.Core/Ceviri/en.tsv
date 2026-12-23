@@ -1783,3 +1783,43 @@ Sınavının adını ve tarihini yaz, örneğin 15.06	Type the name and date of 
 İlk günü ekle	Add the first day
 Pilini bildiren bağlı Bluetooth aygıtı yok	No connected Bluetooth device reports its battery
 Bluetooth ayarlarını aç	Open Bluetooth settings
+Adanın sekmeleri, soldan sağa	Island tabs, left to right
+Adını yaz, Enter ile kaydet	Name it, Enter to save
+Bu bölümün bütün ayarları	All settings for this area
+Buraya bir öğe sürükle.	Drag an item here.
+Bütün ayarlar	All settings
+Bütün bölümler kapalı. Tidebar yönetiminden aç.	Every section is off. Turn them on in Tidebar layout.
+Ctrl ve ok tuşlarıyla taşınır	Move with Ctrl and the arrow keys
+Dock'taki hızlı ayarlar düğmesiyle açılan kartın bölümleri.	The sections of the card opened by the dock's quick settings button.
+En başa al	Move to first
+Geriye al	Move later
+Öne al	Move earlier
+Gruplu sekmeler (sıra grubun içinde geçerli olur)	Grouped tabs (order applies within a group)
+Her sekme iki panelden birinde durabilir. Öteki sütuna sürükleyerek taşı.	Each tab can live in either panel. Drag it to the other column to move it.
+Hızlı ayarların bölümleri, yukarıdan aşağı	Quick settings sections, top to bottom
+Köşe kısayolları: {0}	Hot corners: {0}
+Müzik, saat, pil ve çöp kutusu gibi ekleri uygulamaların önüne veya arkasına koy.	Place extras such as music, clock, battery and the recycle bin before or after your apps.
+Ne zaman gizlensin	When to hide
+Saatin yanında	Next to the clock
+Sekmeleri sürükleyip sırala, istemediğini kapat. İlk sıradaki sekme ada açılınca görünür.	Drag tabs to reorder them and turn off the ones you don't want. The first tab shows when the island opens.
+Tidebar yönetimi	Tidebar layout
+Uygula	Apply
+Uygulamalardan sonra	After apps
+Uygulamalardan önce	Before apps
+Varsayılana dön	Reset to default
+Wi-Fi ve Bluetooth	Wi-Fi and Bluetooth
+Windows kısayolları	Windows shortcuts
+Yerleşim seç	Choose a layout
+Yerleşimi adıyla kaydet	Save the layout with a name
+Yerleşimi yönet	Manage layout
+{0} yerleşimi kaydedildi	{0} layout saved
+{0}, kapalı	{0}, off
+{0} görünsün	Show {0}
+{0} yerleşimi silinsin mi?	Delete the {0} layout?
+İmleç köşede kısa süre durunca seçtiğin komut çalışır.	Rest the pointer in a corner for a moment to run the command you chose.
+Sade	Minimal
+Öğrenci	Student
+Yazılımcı	Developer
+Yalnızca en gerekli sekmeler.	Only the essential tabs.
+Dersler, notlar, sayaç ve kelimeler önde.	Classes, notes, timer and vocabulary come first.
+Projeler, kod parçacıkları, GitHub ve sistem önde.	Projects, snippets, GitHub and system come first.

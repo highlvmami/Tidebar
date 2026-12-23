@@ -17,7 +17,7 @@ namespace Tidebar.App.Yan;
 
 internal sealed partial class YanSekmeler
 {
-    public IReadOnlyList<YanSekme> Sag =>
+    private IReadOnlyList<YanSekme> Sag =>
     [
         new("sag-widget", "\uF246", Dil.C("Pano"), Widgetlar),
         new("sag-sohbet", "\uE8BD", Dil.C("Yapay zekâ sohbeti"), Sohbet),
@@ -265,5 +265,5 @@ internal sealed partial class YanSekmeler
         return Kaydir(liste);
     }
 
-    private readonly Action? _acilacak = () => baglam.SagPanel?.Invoke("sag-sohbet");
+    private readonly Action? _acilacak = () => baglam.PanelSekmesiAc("sag-sohbet");
 }

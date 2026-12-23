@@ -34,17 +34,17 @@
         </DataTemplate>
     </UserControl.Resources>
 
-    <StackPanel Margin="16">
-        <UniformGrid Columns="2" Margin="-4,0,-4,12">
+    <StackPanel x:Name="Bolumler" Margin="16">
+        <UniformGrid Tag="baglanti" Columns="2" Margin="-4,0,-4,12">
             <Button Style="{StaticResource Karo}" Margin="4,0" DataContext="{Binding Wifi}" Content="{Binding}" ContentTemplate="{StaticResource KaroIcerigi}"
                     Click="RadyoTikla" Visibility="{Binding Var, Converter={StaticResource Gorunur}}" AutomationProperties.Name="Wi-Fi" AutomationProperties.HelpText="{Binding Ayrinti}" />
             <Button Style="{StaticResource Karo}" Margin="4,0" DataContext="{Binding Bluetooth}" Content="{Binding}" ContentTemplate="{StaticResource KaroIcerigi}"
                     Click="RadyoTikla" Visibility="{Binding Var, Converter={StaticResource Gorunur}}" AutomationProperties.Name="Bluetooth" AutomationProperties.HelpText="{Binding Ayrinti}" />
         </UniformGrid>
-        <Button Style="{StaticResource Karo}" Margin="0,0,0,12" DataContext="{Binding Hafif}" Content="{Binding}" ContentTemplate="{StaticResource KaroIcerigi}"
+        <Button Tag="hafif" Style="{StaticResource Karo}" Margin="0,0,0,12" DataContext="{Binding Hafif}" Content="{Binding}" ContentTemplate="{StaticResource KaroIcerigi}"
                 Click="HafifTikla" AutomationProperties.Name="{g:Dil 'Hafif mod'}" AutomationProperties.HelpText="{Binding Ayrinti}" ToolTip="{g:Dil 'Süsleri ve camı durdurur, bilgisayar yorulmaz'}" />
 
-        <Border Background="{StaticResource Ortu1A}" CornerRadius="{DynamicResource KoseBuyuk}" Padding="10,8" Margin="0,0,0,12">
+        <Border Tag="ses" Background="{StaticResource Ortu1A}" CornerRadius="{DynamicResource KoseBuyuk}" Padding="10,8" Margin="0,0,0,12">
             <StackPanel>
                 <DockPanel Visibility="{Binding SesVar, Converter={StaticResource Gorunur}}">
                     <Button DockPanel.Dock="Left" Style="{StaticResource SimgeDugmesi}" Click="SessizTikla" ToolTip="{Binding SesIpucu}" AutomationProperties.Name="{Binding SesIpucu}">
@@ -73,7 +73,7 @@
             </StackPanel>
         </Border>
 
-        <WrapPanel Margin="0,0,0,4">
+        <WrapPanel Tag="kisayol" Margin="0,0,0,4">
             <WrapPanel.Resources>
                 <Style TargetType="Button" BasedOn="{StaticResource Dugme}">
                     <Setter Property="Padding" Value="10,6" />
@@ -87,6 +87,6 @@
             <Button Content="{g:Dil 'Gece ışığı'}" Tag="ms-settings:nightlight" Click="BaglantiTikla" />
             <Button Content="{g:Dil 'Windows\'un paneli'}" Click="WindowsTikla" />
         </WrapPanel>
-        <TextBlock Text="{Binding PilYazisi}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" Visibility="{Binding PilVar, Converter={StaticResource Gorunur}}" />
+        <TextBlock Tag="pil" Margin="0,0,0,8" Text="{Binding PilYazisi}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" Visibility="{Binding PilVar, Converter={StaticResource Gorunur}}" />
     </StackPanel>
 </UserControl>

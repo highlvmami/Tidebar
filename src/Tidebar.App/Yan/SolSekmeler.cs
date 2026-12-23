@@ -21,7 +21,10 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
     private UygulamaDeposu? _uygulamalar;
     private Depo<YanVeri> D => baglam.Yan;
 
-    public IReadOnlyList<YanSekme> Sol =>
+    /// <summary>Bütün sekmeler. Hangisinin hangi panelde duracağını yerleşim belirler.</summary>
+    public IReadOnlyList<YanSekme> Hepsi => [.. Sol, .. Sag];
+
+    private IReadOnlyList<YanSekme> Sol =>
     [
         new("sol-uygulama", "\uE71D", Dil.C("Uygulamalar"), Uygulamalar),
         new("sol-dosya", "\uE8B7", Dil.C("Dosyalar"), Dosyalar),

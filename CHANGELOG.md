@@ -6,6 +6,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Tidebar yönetimi: ekranın küçük bir çiziminden yer seçip neyin nerede görüneceğini belirlersin. Ada, dock, yan panel ve hızlı ayar öğeleri sürüklenerek sıralanır, panel sekmeleri iki panel arasında taşınır. Her değişiklik geri alınabilir, yerleşimini adıyla kaydedebilirsin.
 - Dock artık solda veya sağda da durabilir. Ayraç, saat, hava, pil ve çalan şarkı eklenebilir; ders, kod ve oyun için ayrı dock düzenleri var.
 - Dock'ta bir ikonu ötekinin üstüne bırakınca klasör olur. Klasörler ızgara, yelpaze veya liste olarak açılır.
 - Dock'ta orta tık yeni pencere açar, tekerlek pencereler arasında gezer. Ses çalan uygulamanın ikonunda düzeyi görünür.

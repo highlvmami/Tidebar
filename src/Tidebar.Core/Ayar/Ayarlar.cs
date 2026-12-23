@@ -132,4 +132,20 @@ public sealed class Ayarlar
     public List<string> DunyaSehirleri { get; set; } = ["Londra", "New York", "Tokyo"];
 
     public List<string> AdaSekmeSirasi { get; set; } = [];
+    /// <summary>Modülü olmayan sekmelerden (saat, hızlı işlemler, hakkında, eklentiler) gizlenenler.</summary>
+    public List<string> AdaGizli { get; set; } = [];
+
+    /// <summary>Yan panel sekmelerinin yeri ve sırası. Listede olmayan sekme kendi panelinin sonundadır.</summary>
+    public List<string> PanelSol { get; set; } = [];
+    public List<string> PanelSag { get; set; } = [];
+
+    /// <summary>Dock'un müzik, saat ve çöp kutusu gibi eklerinin uygulamalardan önce ve sonra gelenleri.</summary>
+    public List<string> DockEkBas { get; set; } = [];
+    public List<string> DockEkSon { get; set; } = [];
+
+    /// <summary>Hızlı ayarlardaki bölümlerin sırası ve gizlenenleri.</summary>
+    public List<string> HizliSirasi { get; set; } = [];
+    public List<string> HizliGizli { get; set; } = [];
+
+    public List<KayitliYerlesim> Yerlesimler { get; set; } = [];
 }
