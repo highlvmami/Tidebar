@@ -65,14 +65,14 @@ internal sealed class YapiskanPencere : Window
     {
         (WindowStyle, ResizeMode, AllowsTransparency, Background, ShowInTaskbar, ShowActivated) = (WindowStyle.None, ResizeMode.CanResizeWithGrip, true, Brushes.Transparent, false, false);
         WindowStartupLocation = WindowStartupLocation.Manual;
-        Title = "Tidebar yapışkan not";
+        Title = Dil.C("Tidebar yapışkan not");
         // Ekran çözünürlüğü küçüldüyse not ekranın dışında kalmasın.
         (Width, Height) = (Math.Max(140, n.En), Math.Max(110, n.Boy));
         Left = Math.Clamp(n.X, SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenLeft + SystemParameters.VirtualScreenWidth - 80);
         Top = Math.Clamp(n.Y, SystemParameters.VirtualScreenTop, SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight - 80);
         var koyu = new SolidColorBrush(Color.FromRgb(40, 40, 40));
         var kutu = new TextBox { Text = n.Metin, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Boy = 14, Foreground = koyu, CaretBrush = koyu, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(8, 2, 8, 8) };
-        System.Windows.Automation.AutomationProperties.SetName(kutu, "Yapışkan not");
+        System.Windows.Automation.AutomationProperties.SetName(kutu, Dil.C("Yapışkan not"));
         var gecikme = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
         gecikme.Tick += (_, _) => { gecikme.Stop(); (n.X, n.Y, n.En, n.Boy, n.Metin) = (Left, Top, Width, Height, kutu.Text); kaydet(); };
         void Planla() { gecikme.Stop(); gecikme.Start(); }
@@ -81,16 +81,16 @@ internal sealed class YapiskanPencere : Window
         SizeChanged += (_, _) => { if (IsLoaded) Planla(); };
         var govde = new Border { Kose = 10, Background = new SolidColorBrush(Renkler[n.Renk % Renkler.Length]) };
         var silinecek = false;
-        var kapat = Arayuz.Simge("\uE74D", "Notu sil", () =>
+        var kapat = Arayuz.Simge("\uE74D", Dil.C("Notu sil"), () =>
         {
-            if (kutu.Text.Trim().Length > 0 && MessageBox.Show(this, "Bu not silinsin mi? Metni panoya kopyalanır.", "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (kutu.Text.Trim().Length > 0 && MessageBox.Show(this, Dil.C("Bu not silinsin mi? Metni panoya kopyalanır."), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             if (kutu.Text.Trim().Length > 0) Sekmeler.Pano.Yaz(kutu.Text);
             silinecek = true;
             gecikme.Stop();
             sil();
             Close();
         }, 26);
-        var renk = Arayuz.Simge("\uE790", "Rengi değiştir", () => { n.Renk = (n.Renk + 1) % Renkler.Length; govde.Background = new SolidColorBrush(Renkler[n.Renk]); Planla(); }, 26);
+        var renk = Arayuz.Simge("\uE790", Dil.C("Rengi değiştir"), () => { n.Renk = (n.Renk + 1) % Renkler.Length; govde.Background = new SolidColorBrush(Renkler[n.Renk]); Planla(); }, 26);
         Foreground = koyu;
         DockPanel.SetDock(kapat, Dock.Right);
         DockPanel.SetDock(renk, Dock.Right);

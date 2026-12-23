@@ -13,7 +13,7 @@ namespace Tidebar.App.Sekmeler;
 /// <summary>Seçilen şehrin hava durumu. Şehir seçilmeden internete istek gitmez; sekme açılınca en çok yarım saatte bir yenilenir.</summary>
 internal sealed partial class HavaIcerik : UserControl
 {
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo Tr = Dil.Kultur;
     private readonly AyarDeposu _ayarlar;
     private bool _mesgul;
 
@@ -26,14 +26,14 @@ internal sealed partial class HavaIcerik : UserControl
 
     private async Task Yenile()
     {
-        if (_ayarlar.Simdiki.HavaKonumu is not { } yer) { AramayiAc("Şehrini yaz. Yalnızca seçtiğin şehrin konumu Open-Meteo'ya gider."); return; }
+        if (_ayarlar.Simdiki.HavaKonumu is not { } yer) { AramayiAc(Dil.C("Şehrini yaz. Yalnızca seçtiğin şehrin konumu Open-Meteo'ya gider.")); return; }
         if (HavaHizmeti.Elde(_ayarlar) is { } eldeki) Yaz(yer, eldeki);
-        else { Arama.Visibility = Visibility.Collapsed; Tahmin.Visibility = Visibility.Visible; Yer.Text = yer.Ad; Durum.Text = "Yükleniyor..."; Yay.Visibility = Visibility.Collapsed; }
+        else { Arama.Visibility = Visibility.Collapsed; Tahmin.Visibility = Visibility.Visible; Yer.Text = yer.Ad; Durum.Text = Dil.C("Yükleniyor..."); Yay.Visibility = Visibility.Collapsed; }
         var taze = await HavaHizmeti.Tazele(_ayarlar);
         if (_ayarlar.Simdiki.HavaKonumu != yer) return;
-        if (HavaHizmeti.Elde(_ayarlar) is not { } t) { Durum.Text = "Hava durumu alınamadı"; return; }
+        if (HavaHizmeti.Elde(_ayarlar) is not { } t) { Durum.Text = Dil.C("Hava durumu alınamadı"); return; }
         Yaz(yer, t);
-        if (!taze) Ayrinti.Text = $"{HavaHizmeti.Son!.Value.An.ToLocalTime():HH:mm} verisi, yenilenemedi";
+        if (!taze) Ayrinti.Text = Dil.B($"{HavaHizmeti.Son!.Value.An.ToLocalTime():HH:mm} verisi, yenilenemedi");
     }
 
     private void Yaz(HavaKonumu yer, HavaTahmini t)
@@ -43,7 +43,7 @@ internal sealed partial class HavaIcerik : UserControl
         var (simge, ad) = HavaProtokolu.Kod(t.Kod);
         (Simge.Text, Durum.Text, Yer.Text) = (simge, ad, yer.Ad);
         Derece.Text = $"{Tam(t.Sicaklik)}°";
-        Ayrinti.Text = $"Hissedilen {Tam(t.Hissedilen)}°, nem %{t.Nem}";
+        Ayrinti.Text = Dil.B($"Hissedilen {Tam(t.Hissedilen)}°, nem %{t.Nem}");
         Gunler.Children.Clear();
         // Güneş saatleri gelmediyse geceyi saatten tahmin et.
         var oradaSaat = t.OradaSaat(DateTime.UtcNow).Hour;
@@ -53,8 +53,8 @@ internal sealed partial class HavaIcerik : UserControl
         foreach (var g in t.Gunler)
         {
             var (s, a) = HavaProtokolu.Kod(g.Kod);
-            var kutu = new StackPanel { ToolTip = g.Yagis is { } y ? $"{a}, yağış ihtimali %{y}" : a };
-            kutu.Children.Add(new TextBlock { Text = g.Tarih == DateOnly.FromDateTime(DateTime.Now) ? "Bugün" : g.Tarih.ToString("ddd", Tr), Boy = 11.5, Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center });
+            var kutu = new StackPanel { ToolTip = g.Yagis is { } y ? Dil.B($"{a}, yağış ihtimali %{y}") : a };
+            kutu.Children.Add(new TextBlock { Text = g.Tarih == DateOnly.FromDateTime(DateTime.Now) ? Dil.C("Bugün") : g.Tarih.ToString("ddd", Tr), Boy = 11.5, Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center });
             kutu.Children.Add(new TextBlock { Text = s, FontFamily = new FontFamily("Segoe UI Emoji"), FontSize = 18, Margin = new Thickness(0, 2, 0, 2), HorizontalAlignment = HorizontalAlignment.Center });
             kutu.Children.Add(new TextBlock { Text = $"{Tam(g.EnYuksek)}° / {Tam(g.EnDusuk)}°", Boy = 11.5, HorizontalAlignment = HorizontalAlignment.Center });
             Gunler.Children.Add(kutu);
@@ -78,11 +78,11 @@ internal sealed partial class HavaIcerik : UserControl
         _mesgul = true;
         try
         {
-            AramaDurumu.Text = "Aranıyor...";
+            AramaDurumu.Text = Dil.C("Aranıyor...");
             var json = await HavaHizmeti.Al(HavaProtokolu.AramaAdresi(Sehir.Text));
             var liste = json is null ? [] : HavaProtokolu.AramaOku(json);
             Sonuclar.ItemsSource = liste;
-            AramaDurumu.Text = json is null ? "Bağlanılamadı, internetini kontrol et" : liste.Count == 0 ? "Bulunamadı" : "Şehrini seç";
+            AramaDurumu.Text = json is null ? Dil.C("Bağlanılamadı, internetini kontrol et") : liste.Count == 0 ? Dil.C("Bulunamadı") : Dil.C("Şehrini seç");
         }
         finally { _mesgul = false; }
     }
@@ -97,6 +97,6 @@ internal sealed partial class HavaIcerik : UserControl
         await Yenile();
     }
 
-    private void DegistirTikla(object s, RoutedEventArgs e) => AramayiAc("Yeni şehri yaz");
+    private void DegistirTikla(object s, RoutedEventArgs e) => AramayiAc(Dil.C("Yeni şehri yaz"));
     private void KaynakTikla(object s, RoutedEventArgs e) => Process.Start(new ProcessStartInfo(HavaProtokolu.Kaynak) { UseShellExecute = true })?.Dispose();
 }

@@ -37,16 +37,16 @@ internal sealed class TelefonHizmeti : IDisposable
         // Deneme kopyası ağa açılmaz, güvenlik duvarı penceresi de çıkarmaz.
         var ip = IPAddress.Loopback;
 #else
-        if (YerelAdres() is not { } ip) return "Yerel ağ bulunamadı. Bilgisayarı Wi-Fi'a bağla.";
+        if (YerelAdres() is not { } ip) return Dil.C("Yerel ağ bulunamadı. Bilgisayarı Wi-Fi'a bağla.");
 #endif
         var dagitici = Dispatcher.CurrentDispatcher;
         try { _aktarim = new TelefonAktarimi(Klasor, ip, _baglam.Bayrak("telefon-kumanda") ? k => dagitici.BeginInvoke(() => Kumanda(k)) : null); }
-        catch (SocketException) { return "Bağlantı açılamadı, yeniden dene."; }
+        catch (SocketException) { return Dil.C("Bağlantı açılamadı, yeniden dene."); }
         _aktarim.Geldi += yol => dagitici.BeginInvoke(() =>
         {
             SonDosya = yol;
             if (_aktarim is not null) { _kapan.Stop(); _kapan.Start(); }
-            _baglam.AdadaGoster(new AdaIletisi($"Geldi: {Path.GetFileName(yol)}", "\uE8EA"));
+            _baglam.AdadaGoster(new AdaIletisi(Dil.B($"Geldi: {Path.GetFileName(yol)}"), "\uE8EA"));
             Degisti?.Invoke();
         });
         _kapan.Start();

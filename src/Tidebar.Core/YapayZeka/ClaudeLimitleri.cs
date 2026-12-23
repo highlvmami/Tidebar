@@ -33,8 +33,8 @@ public sealed record ClaudeLimitleri(DateTime Okundu, LimitPenceresi? BesSaat, L
 
     public string Ozet()
     {
-        var tr = CultureInfo.GetCultureInfo("tr-TR");
-        string?[] p = [BesSaat is { } b ? string.Create(tr, $"5 saat %{b.Yuzde:0}") : null, Hafta is { } h ? string.Create(tr, $"hafta %{h.Yuzde:0}") : null];
+        var tr = Dil.Kultur;
+        string?[] p = [BesSaat is { } b ? Dil.B($"5 saat %{b.Yuzde:0}") : null, Hafta is { } h ? Dil.B($"hafta %{h.Yuzde:0}") : null];
         return string.Join(" · ", p.OfType<string>());
     }
 
@@ -142,8 +142,8 @@ public sealed class ClaudeBagi(string ayarDosyasi, string aracYolu)
             var ek = klasor.Length == 0 ? "" : $" ({klasor})";
             return ((string?)n?["hook_event_name"], (string?)n?["notification_type"]) switch
             {
-                ("Stop", _) => "Claude Code bitirdi" + ek,
-                ("Notification", "permission_prompt") => "Claude Code onay bekliyor" + ek,
+                ("Stop", _) => Dil.C("Claude Code bitirdi") + ek,
+                ("Notification", "permission_prompt") => Dil.C("Claude Code onay bekliyor") + ek,
                 _ => null,
             };
         }

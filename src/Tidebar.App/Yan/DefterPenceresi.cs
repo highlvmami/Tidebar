@@ -15,7 +15,7 @@ internal sealed class DefterPenceresi : AracPenceresi
 {
     private static readonly FontFamily KodYazisi = new("Cascadia Mono, Consolas");
     private readonly Depo<DefterVerisi> _depo = new(Yollar.Varsayilan.NotDefteri);
-    private readonly TextBox _ara = Kutu("Notlarda ara"), _metin = new();
+    private readonly TextBox _ara = Kutu(Dil.C("Notlarda ara")), _metin = new();
     private readonly StackPanel _liste = new(), _okuma = new() { Margin = new Thickness(6, 2, 14, 20) };
     private readonly ScrollViewer _okumaKap;
     private readonly DispatcherTimer _gecikme = new() { Interval = TimeSpan.FromMilliseconds(600) };
@@ -23,22 +23,22 @@ internal sealed class DefterPenceresi : AracPenceresi
     private DefterNotu? _secili;
     private bool _yukleniyor, _okunuyor;
 
-    public DefterPenceresi() : base("Tidebar not defteri", 960, 660)
+    public DefterPenceresi() : base(Dil.C("Tidebar not defteri"), 960, 660)
     {
         (_metin.Style, _metin.AcceptsReturn, _metin.AcceptsTab, _metin.TextWrapping, _metin.VerticalContentAlignment, _metin.VerticalScrollBarVisibility, _metin.Padding) =
             (Kaynak<Style>("Kutu"), true, true, TextWrapping.Wrap, VerticalAlignment.Top, ScrollBarVisibility.Auto, new Thickness(12, 10, 10, 10));
         _metin.Boy = 14;
-        System.Windows.Automation.AutomationProperties.SetName(_metin, "Not");
+        System.Windows.Automation.AutomationProperties.SetName(_metin, Dil.C("Not"));
         _okumaKap = Kaydir(_okuma);
         _gecikme.Tick += (_, _) => Kaydet();
         _metin.TextChanged += (_, _) => { if (_yukleniyor) return; _gecikme.Stop(); _gecikme.Start(); };
         _metin.PreviewKeyDown += MaddeSurdur;
         _ara.TextChanged += (_, _) => ListeYaz();
-        _bicim = Dugme("Oku", () => BicimDegistir(!_okunuyor));
+        _bicim = Dugme(Dil.C("Oku"), () => BicimDegistir(!_okunuyor));
         Closing += (_, _) => Kaydet();
 
-        var yeni = Dugme("Yeni not", Yeni);
-        var ara = Ipuclu(_ara, "Notlarda ara");
+        var yeni = Dugme(Dil.C("Yeni not"), Yeni);
+        var ara = Ipuclu(_ara, Dil.C("Notlarda ara"));
         DockPanel.SetDock(yeni, Dock.Top);
         DockPanel.SetDock(ara, Dock.Top);
         ara.Margin = new Thickness(0, 6, 0, 4);
@@ -46,8 +46,8 @@ internal sealed class DefterPenceresi : AracPenceresi
         DockPanel.SetDock(sol, Dock.Left);
 
         var arac = Sarmal(_bicim,
-            Dugme("Başlık", () => SatirBasi("# ")), Dugme("Madde", () => SatirBasi("- ")), Dugme("İş", () => SatirBasi("- [ ] ")), Dugme("Kalın", () => Sar("**")), Dugme("Kod", KodYap),
-            Dugme("Başa sabitle", () => { if (_secili is { } n) { _depo.Degistir(_ => n.Sabit = !n.Sabit); ListeYaz(); } }), Dugme("Sil", Sil));
+            Dugme(Dil.C("Başlık"), () => SatirBasi("# ")), Dugme(Dil.C("Madde"), () => SatirBasi("- ")), Dugme(Dil.C("İş"), () => SatirBasi("- [ ] ")), Dugme(Dil.C("Kalın"), () => Sar("**")), Dugme(Dil.C("Kod"), KodYap),
+            Dugme(Dil.C("Başa sabitle"), () => { if (_secili is { } n) { _depo.Degistir(_ => n.Sabit = !n.Sabit); ListeYaz(); } }), Dugme(Dil.C("Sil"), Sil));
         arac.Margin = new Thickness(0, 0, 0, 8);
         DockPanel.SetDock(arac, Dock.Top);
         Content = new DockPanel { Margin = new Thickness(18, 14, 18, 18), Children = { sol, new DockPanel { Children = { arac, new Grid { Children = { _metin, _okumaKap } } } } } };
@@ -93,7 +93,7 @@ internal sealed class DefterPenceresi : AracPenceresi
     {
         _gecikme.Stop();
         if (_secili is not { } n || n.Metin == _metin.Text) return;
-        if (!_depo.Degistir(_ => (n.Metin, n.Degisti) = (_metin.Text, DateTime.Now))) MessageBox.Show(this, "Not diske yazılamadı. Metni kopyalayıp başka yere kaydet.", "Tidebar");
+        if (!_depo.Degistir(_ => (n.Metin, n.Degisti) = (_metin.Text, DateTime.Now))) MessageBox.Show(this, Dil.C("Not diske yazılamadı. Metni kopyalayıp başka yere kaydet."), "Tidebar");
         ListeYaz();
     }
 
@@ -108,7 +108,7 @@ internal sealed class DefterPenceresi : AracPenceresi
             d.Click += (_, _) => Sec(n);
             _liste.Children.Add(d);
         }
-        if (_liste.Children.Count == 0) _liste.Children.Add(Arayuz.Uzun(_ara.Text.Length > 0 ? "Bu sözcükleri içeren not yok." : "Henüz not yok.", soluk: true));
+        if (_liste.Children.Count == 0) _liste.Children.Add(Arayuz.Uzun(_ara.Text.Length > 0 ? Dil.C("Bu sözcükleri içeren not yok.") : Dil.C("Henüz not yok."), soluk: true));
     }
 
     private void Sil()
@@ -116,7 +116,7 @@ internal sealed class DefterPenceresi : AracPenceresi
         if (_secili is not { } n) return;
         if (n.Metin.Trim().Length > 0)
         {
-            if (MessageBox.Show(this, $"\"{n.Baslik}\" silinsin mi? Metni panoya kopyalanır.", "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (MessageBox.Show(this, Dil.B($"\"{n.Baslik}\" silinsin mi? Metni panoya kopyalanır."), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             Sekmeler.Pano.Yaz(_metin.Text);
         }
         _gecikme.Stop();
@@ -129,7 +129,7 @@ internal sealed class DefterPenceresi : AracPenceresi
     private void BicimDegistir(bool oku)
     {
         _okunuyor = oku;
-        _bicim.Content = oku ? "Düzenle" : "Oku";
+        _bicim.Content = oku ? Dil.C("Düzenle") : Dil.C("Oku");
         (_metin.Visibility, _okumaKap.Visibility) = oku ? (Visibility.Collapsed, Visibility.Visible) : (Visibility.Visible, Visibility.Collapsed);
         if (oku) { Kaydet(); OkumaYaz(); } else _metin.Focus();
     }
@@ -138,7 +138,7 @@ internal sealed class DefterPenceresi : AracPenceresi
     {
         _okuma.Children.Clear();
         foreach (var b in NotBicimi.Coz(_metin.Text)) _okuma.Children.Add(Blok(b));
-        if (_okuma.Children.Count == 0) _okuma.Children.Add(Arayuz.Uzun("Bu not boş. Düzenle düğmesine basıp yazmaya başla.", soluk: true));
+        if (_okuma.Children.Count == 0) _okuma.Children.Add(Arayuz.Uzun(Dil.C("Bu not boş. Düzenle düğmesine basıp yazmaya başla."), soluk: true));
     }
 
     private FrameworkElement Blok(NotBlogu b)
@@ -146,7 +146,7 @@ internal sealed class DefterPenceresi : AracPenceresi
         if (b.Tur == BlokTuru.Kod)
         {
             var kod = new TextBox { Text = b.Metin, IsReadOnly = true, FontFamily = KodYazisi, Boy = 12.5, Background = Brushes.Transparent, BorderThickness = default, Foreground = Kaynak<Brush>("Metin"), TextWrapping = TextWrapping.Wrap };
-            var kopyala = Simge("\uE8C8", "Kodu kopyala", () => Sekmeler.Pano.Yaz(b.Metin), 28);
+            var kopyala = Simge("\uE8C8", Dil.C("Kodu kopyala"), () => Sekmeler.Pano.Yaz(b.Metin), 28);
             (kopyala.HorizontalAlignment, kopyala.VerticalAlignment) = (HorizontalAlignment.Right, VerticalAlignment.Top);
             return new Border { Kose = 10, Background = Palet.OrtuFircasi(22), Padding = new Thickness(12, 8, 8, 8), Margin = new Thickness(0, 4, 0, 10), Child = new Grid { Children = { kod, kopyala } } };
         }

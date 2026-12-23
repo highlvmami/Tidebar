@@ -71,7 +71,7 @@ internal sealed class GithubModulu(Baglam baglam) : IModul
                 HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests or HttpStatusCode.NotFound => Bekleme,
                 _ => _son?.Any(i => i.Suruyor) == true ? Sik : Seyrek,
             };
-            if (yanit.StatusCode == HttpStatusCode.NotFound && _son is null) baglam.AdadaGoster("GitHub deposu bulunamadı veya gizli");
+            if (yanit.StatusCode == HttpStatusCode.NotFound && _son is null) baglam.AdadaGoster(Dil.C("GitHub deposu bulunamadı veya gizli"));
             if (metin is null) return;
             _etiket = yanit.Headers.ETag;
             if (GithubIsleri.Coz(metin) is { } i) Isle(i);
@@ -86,10 +86,10 @@ internal sealed class GithubModulu(Baglam baglam) : IModul
         _son = isler;
         var suren = isler.FirstOrDefault(i => i.Suruyor);
         _tik.Interval = suren is null ? Seyrek : Sik;
-        baglam.HapYaz("github", suren is null ? null : "CI sürüyor", suren is null ? null : Acan(suren));
+        baglam.HapYaz("github", suren is null ? null : Dil.C("CI sürüyor"), suren is null ? null : Acan(suren));
         // Ada aynı anda tek ileti gösterir: hata varsa önce o.
         if (bitenler.OrderBy(i => i.Sonuc ?? true).FirstOrDefault() is not { } b) return;
-        var sonuc = b.Sonuc switch { true => "başarılı", false => "hata verdi", _ => "iptal edildi" };
+        var sonuc = b.Sonuc switch { true => Dil.C("başarılı"), false => Dil.C("hata verdi"), _ => Dil.C("iptal edildi") };
         baglam.AdadaGoster(new AdaIletisi($"{b.Ad}: {sonuc}{(bitenler.Count > 1 ? $" (+{bitenler.Count - 1})" : "")}", b.Sonuc == false ? "\uE783" : "\uE73E", Eylem: Acan(b), Basarili: b.Sonuc));
     }
 
@@ -98,6 +98,6 @@ internal sealed class GithubModulu(Baglam baglam) : IModul
     private void Ac(string adres)
     {
         try { Process.Start(new ProcessStartInfo(adres) { UseShellExecute = true })?.Dispose(); }
-        catch (Win32Exception) { baglam.AdadaGoster("Bağlantı açılamadı"); }
+        catch (Win32Exception) { baglam.AdadaGoster(Dil.C("Bağlantı açılamadı")); }
     }
 }

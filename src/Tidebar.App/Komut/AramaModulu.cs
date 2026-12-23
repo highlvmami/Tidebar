@@ -30,13 +30,13 @@ internal sealed class AramaModulu(Baglam baglam) : IModul
     public void Baslat()
     {
         _kisayol = KisayolTusu.WinAlt(KisayolKimligi, 'A');
-        if (_kisayol is null) baglam.AdadaGoster("Windows+Alt+A başka bir uygulamada, arama kısayolsuz çalışıyor");
+        if (_kisayol is null) baglam.AdadaGoster(Dil.C("Windows+Alt+A başka bir uygulamada, arama kısayolsuz çalışıyor"));
         ComponentDispatcher.ThreadFilterMessage += Geldi;
         baglam.KomutKaynaklari.Add(_kaynak = () =>
         [
-            new("arama", "Arama ve komutlar", "\uE721", AcKapat, Aramada: true),
-            new("komutlarim", "Kendi komutların", "\uE756", () => AracPenceresi.Goster(() => new KomutPenceresi(baglam)), Aramada: true),
-            new("arama-unut", "Arama sırasını sıfırla", "\uE81C", () => { _gecmis.Unut(); baglam.AdadaGoster("Aramanın öğrendiği sıra silindi"); }, Aramada: true),
+            new("arama", Dil.C("Arama ve komutlar"), "\uE721", AcKapat, Aramada: true),
+            new("komutlarim", Dil.C("Kendi komutların"), "\uE756", () => AracPenceresi.Goster(() => new KomutPenceresi(baglam)), Aramada: true),
+            new("arama-unut", Dil.C("Arama sırasını sıfırla"), "\uE81C", () => { _gecmis.Unut(); baglam.AdadaGoster(Dil.C("Aramanın öğrendiği sıra silindi")); }, Aramada: true),
         ]);
     }
 
@@ -91,15 +91,15 @@ internal sealed class AramaPenceresi : KatmanPenceresi
     {
         (_baglam, _dosyalar, _gecmis) = (baglam, dosyalar, gecmis);
         _onizleme = new AramaOnizleme(baglam.Uygulamalar, Kapan) { Width = OnizlemeEni - 22, Visibility = Visibility.Collapsed };
-        Title = "Tidebar arama";
-        AutomationProperties.SetName(this, "Arama ve komutlar");
-        AutomationProperties.SetName(_liste, "Sonuçlar");
+        Title = Dil.C("Tidebar arama");
+        AutomationProperties.SetName(this, Dil.C("Arama ve komutlar"));
+        AutomationProperties.SetName(_liste, Dil.C("Sonuçlar"));
         _liste.SetResourceReference(ForegroundProperty, "Metin");
         ScrollViewer.SetHorizontalScrollBarVisibility(_liste, ScrollBarVisibility.Disabled);
-        _kutu = Kutu("Uygulama, dosya, komut veya işlem yaz");
+        _kutu = Kutu(Dil.C("Uygulama, dosya, komut veya işlem yaz"));
         (_kutu.FontSize, _kutu.Margin, _kutu.VerticalAlignment) = (18, new Thickness(12, 12, 6, 6), VerticalAlignment.Center);
-        var ipucu = Ipuclu(_kutu, "Uygulama, dosya, komut veya işlem yaz");
-        var mik = Simge("\uE720", "Sesle yaz (Windows+H)", () => { _kutu.Focus(); Kabuk.WindowsTusu('H'); }, 38);
+        var ipucu = Ipuclu(_kutu, Dil.C("Uygulama, dosya, komut veya işlem yaz"));
+        var mik = Simge("\uE720", Dil.C("Sesle yaz (Windows+H)"), () => { _kutu.Focus(); Kabuk.WindowsTusu('H'); }, 38);
         mik.Margin = new Thickness(0, 6, 12, 0);
         DockPanel.SetDock(mik, Dock.Right);
         var ust = new DockPanel { Height = KutuBoy, Children = { mik, ipucu } };
@@ -140,27 +140,27 @@ internal sealed class AramaPenceresi : KatmanPenceresi
         var m = _kutu.Text.Trim();
         var s = new List<Sonuc>();
         if (m.Length == 0) s.AddRange(Sirala(_baglam.Komutlar.Where(k => !k.Aramada).Select(Cevir)));
-        else if (EmojiListesi.Ara(m, 60) is { } imler) s.AddRange(imler.Select(e => new Sonuc(e.Ad, "Kopyala", null, null, () => Kopyala(e.Yazi, $"{e.Yazi} kopyalandı"), "im:" + e.Yazi, Im: e.Yazi)));
+        else if (EmojiListesi.Ara(m, 60) is { } imler) s.AddRange(imler.Select(e => new Sonuc(e.Ad, Dil.C("Kopyala"), null, null, () => Kopyala(e.Yazi, Dil.B($"{e.Yazi} kopyalandı")), "im:" + e.Yazi, Im: e.Yazi)));
         else
         {
-            if (Hesap.Coz(m) is { } h && h != m) s.Add(new(h, "Kopyalamak için Enter", "\uE8EF", null, () => Kopyala(h)));
+            if (Hesap.Coz(m) is { } h && h != m) s.Add(new(h, Dil.C("Kopyalamak için Enter"), "\uE8EF", null, () => Kopyala(h)));
             if (DovizHesabi.Coz(m) is { } dv) s.Add(DovizSatiri(dv));
             if (Surpriz.Bul(m) is { } sz) s.Add(new(sz, null, "\uEC32", null, () => { _baglam.AdadaGoster(sz); _baglam.OlayBildir("surpriz"); }));
-            if (WebKisayolu.Coz(m) is { } w) s.Add(new(w.Ad, "Tarayıcıda ara", "\uE774", null, () => DockEkleri.Ac(w.Adres)));
-            foreach (var k in _baglam.Ayarlar.Simdiki.KendiKomutlari) if (k.Coz(m) is { } kk) s.Add(new(kk.Ad, "Kendi komutun", "\uE756", null, () => DockEkleri.Ac(kk.Hedef)));
-            if (Zincir.Coz(m, Tekil) is { } z) s.Add(new(string.Join(", sonra ", z.Select(x => x.Ad)), $"{z.Count} komut", "\uE945", null, () => { foreach (var x in z) x.Yap(); }));
-            if (DogalKomut.Coz(m, _baglam.Yan.Veri.Profiller.Select(p => p.Ad)) is { } d) s.Add(new(d.Ad, "Komut", "\uE945", null, () => _baglam.KomutCalistir(d.Kimlik)));
+            if (WebKisayolu.Coz(m) is { } w) s.Add(new(w.Ad, Dil.C("Tarayıcıda ara"), "\uE774", null, () => DockEkleri.Ac(w.Adres)));
+            foreach (var k in _baglam.Ayarlar.Simdiki.KendiKomutlari) if (k.Coz(m) is { } kk) s.Add(new(kk.Ad, Dil.C("Kendi komutun"), "\uE756", null, () => DockEkleri.Ac(kk.Hedef)));
+            if (Zincir.Coz(m, Tekil) is { } z) s.Add(new(string.Join(Dil.C(", sonra "), z.Select(x => x.Ad)), Dil.B($"{z.Count} komut"), "\uE945", null, () => { foreach (var x in z) x.Yap(); }));
+            if (DogalKomut.Coz(m, _baglam.Yan.Veri.Profiller.Select(p => p.Ad)) is { } d) s.Add(new(d.Ad, Dil.C("Komut"), "\uE945", null, () => _baglam.KomutCalistir(d.Kimlik)));
             // Hesap ve komut gibi kesin sonuçlar üstte kalır, gerisi alışkanlığa göre sıralanır.
             s.AddRange(Sirala(
             [
                 .. UygulamaArama.Ara(_baglam.Ayarlar.Simdiki.KendiKomutlari, m, k => k.Ad).Take(4).Select(Cevir2),
                 .. UygulamaArama.Ara(_baglam.Uygulamalar.Uygulamalar, m, u => u.Ad).Take(5).Select(Uygulama),
-                .. UygulamaArama.Ara(Pencereler, m, p => p.Baslik).Take(4).Select(p => new Sonuc(p.Baslik, "Açık pencere", null, IkonDeposu.Al(p.Yol), () => AcikPencereler.OneGetir(p.Tutamac))),
+                .. UygulamaArama.Ara(Pencereler, m, p => p.Baslik).Take(4).Select(p => new Sonuc(p.Baslik, Dil.C("Açık pencere"), null, IkonDeposu.Al(p.Yol), () => AcikPencereler.OneGetir(p.Tutamac))),
                 .. UygulamaArama.Ara(_baglam.Komutlar.ToList(), m, k => k.Ad).Take(6).Select(Cevir),
-                .. WindowsAyarlari.Ara(m).Take(4).Select(w => new Sonuc(w.Ad, "Windows ayarı", "\uE713", null, () => DockEkleri.Ac("ms-settings:" + w.Adres), "ayar:" + w.Adres)),
+                .. WindowsAyarlari.Ara(m).Take(4).Select(w => new Sonuc(w.Ad, Dil.C("Windows ayarı"), "\uE713", null, () => DockEkleri.Ac("ms-settings:" + w.Adres), "ayar:" + w.Adres)),
                 .. _dosyalar.Ara(m, 8).Select(d => new Sonuc(d.Ad, System.IO.Path.GetDirectoryName(d.Yol), null, IkonDeposu.Kucuk(d.Yol), () => DockEkleri.Ac(d.Yol), "dosya:" + d.Yol, d.Yol)),
             ]));
-            s.Add(new($"\"{m}\" için bilgisayarda ara", "Dosya Gezgini", "\uE721", null, () => UygulamaDeposu.Ac("search-ms:query=" + Uri.EscapeDataString(m))));
+            s.Add(new(Dil.B($"\"{m}\" için bilgisayarda ara"), Dil.C("Dosya Gezgini"), "\uE721", null, () => UygulamaDeposu.Ac("search-ms:query=" + Uri.EscapeDataString(m))));
         }
         _liste.Items.Clear();
         foreach (var x in s) _liste.Items.Add(Oge(x));
@@ -177,7 +177,7 @@ internal sealed class AramaPenceresi : KatmanPenceresi
 
     private static Sonuc Cevir(Komut k) => new(k.Ad, null, k.Simge, null, k.Yap, "komut:" + k.Kimlik);
     private static Sonuc Cevir2(KendiKomutu k) => new(k.Ad, k.Hedef, "\uE756", null, () => DockEkleri.Ac(k.Hedef.Replace("{}", ""), k.Arguman), "kendi:" + k.Ad, KendiKomutu.Web(k.Hedef) ? null : k.Hedef);
-    private static Sonuc Uygulama(Uygulama u) => new(u.Ad, "Uygulama", null, IkonDeposu.Al(u.Yol), () => UygulamaDeposu.Ac("explorer.exe", $"\"{u.Yol}\""), "uyg:" + u.Yol);
+    private static Sonuc Uygulama(Uygulama u) => new(u.Ad, Dil.C("Uygulama"), null, IkonDeposu.Al(u.Yol), () => UygulamaDeposu.Ac("explorer.exe", $"\"{u.Yol}\""), "uyg:" + u.Yol);
 
     /// <summary>Zincirdeki tek parça: doğal komut, kendi komutun, Tidebar komutu veya uygulama.</summary>
     private Sonuc? Tekil(string m)
@@ -191,9 +191,9 @@ internal sealed class AramaPenceresi : KatmanPenceresi
 
     private Sonuc DovizSatiri((double Miktar, string Kaynak, string Hedef) d)
     {
-        if (DovizHizmeti.Kurlar is { } k && DovizHesabi.Cevir(d, k) is { } y) return new(y, "Kopyalamak için Enter", "\uE8EE", null, () => Kopyala(y));
+        if (DovizHizmeti.Kurlar is { } k && DovizHesabi.Cevir(d, k) is { } y) return new(y, Dil.C("Kopyalamak için Enter"), "\uE8EE", null, () => Kopyala(y));
         _ = Al();
-        return new("Kurlar alınıyor...", null, "\uE8EE", null, () => { });
+        return new(Dil.C("Kurlar alınıyor..."), null, "\uE8EE", null, () => { });
 
         async Task Al()
         {

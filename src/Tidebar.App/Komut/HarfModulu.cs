@@ -25,9 +25,9 @@ internal sealed class HarfModulu(Baglam baglam) : IModul
     public void Baslat()
     {
         _kisayol = KisayolTusu.WinAlt(KisayolKimligi, 'F');
-        if (_kisayol is null) baglam.AdadaGoster("Windows+Alt+F başka bir uygulamada, harfler arama kutusundan açılır");
+        if (_kisayol is null) baglam.AdadaGoster(Dil.C("Windows+Alt+F başka bir uygulamada, harfler arama kutusundan açılır"));
         ComponentDispatcher.ThreadFilterMessage += Geldi;
-        baglam.KomutKaynaklari.Add(_komutlar = () => [new("harfler", "Düğmelere harf koy", "\uE765", Ac)]);
+        baglam.KomutKaynaklari.Add(_komutlar = () => [new("harfler", Dil.C("Düğmelere harf koy"), "\uE765", Ac)]);
     }
 
     public void Durdur()
@@ -55,7 +55,7 @@ internal sealed class HarfModulu(Baglam baglam) : IModul
         var bitti = await Task.WhenAny(is_, Task.Delay(Sure));
         _ariyor = false;
         var l = bitti == is_ && is_.IsCompletedSuccessfully ? is_.Result : [];
-        if (l.Count == 0) { baglam.AdadaGoster("Bu pencerede harf konacak düğme bulunamadı"); return; }
+        if (l.Count == 0) { baglam.AdadaGoster(Dil.C("Bu pencerede harf konacak düğme bulunamadı")); return; }
         if (AcikPencereler.Ondeki() == p) Goster(p, l);
     }
 
@@ -93,7 +93,7 @@ internal sealed class HarfModulu(Baglam baglam) : IModul
         }
         var p = new Window
         {
-            Title = "Tidebar harfler", WindowStyle = WindowStyle.None, ResizeMode = ResizeMode.NoResize, AllowsTransparency = true, Background = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)), ShowInTaskbar = false, Topmost = true,
+            Title = Dil.C("Tidebar harfler"), WindowStyle = WindowStyle.None, ResizeMode = ResizeMode.NoResize, AllowsTransparency = true, Background = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)), ShowInTaskbar = false, Topmost = true,
             WindowStartupLocation = WindowStartupLocation.Manual, Left = a.Sol / o, Top = a.Ust / o, Width = a.Genislik / o, Height = a.Yukseklik / o, Content = tuval,
         };
         var yazilan = "";

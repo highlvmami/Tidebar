@@ -12,7 +12,7 @@ namespace Tidebar.App.Sekmeler;
 /// <summary>Adanın ilk sayfası: hava, sıradaki ders, çalan şarkı ve bugünün işi. Karta tıklayınca kendi sekmesi açılır.</summary>
 internal sealed class OzetIcerik : UniformGrid
 {
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo Tr = Dil.Kultur;
     private readonly Baglam _b;
     private readonly (TextBlock Ust, TextBlock Alt, Button Dugme) _hava, _ders, _sarki, _is;
 
@@ -20,10 +20,10 @@ internal sealed class OzetIcerik : UniformGrid
     {
         _b = b;
         (Columns, Margin) = (2, new Thickness(14, 14, 14, 4));
-        _hava = Kutucuk("\uE753", "Hava", () => b.SekmeIste("hava"));
-        _ders = Kutucuk("\uE7BE", "Ders", () => { if (b.SolPanel is { } sol) sol("sol-ders"); else b.SekmeIste("takvim"); });
-        _sarki = Kutucuk("\uE8D6", "Müzik", () => b.SekmeIste("muzik"));
-        _is = Kutucuk("\uE73E", "Bugün", () => b.SekmeIste("notlar"));
+        _hava = Kutucuk("\uE753", Dil.C("Hava"), () => b.SekmeIste("hava"));
+        _ders = Kutucuk("\uE7BE", Dil.C("Ders"), () => { if (b.SolPanel is { } sol) sol("sol-ders"); else b.SekmeIste("takvim"); });
+        _sarki = Kutucuk("\uE8D6", Dil.C("Müzik"), () => b.SekmeIste("muzik"));
+        _is = Kutucuk("\uE73E", Dil.C("Bugün"), () => b.SekmeIste("notlar"));
         IsVisibleChanged += (_, _) => { Ada.Saat.Dakika -= Yaz; if (IsVisible) Ada.Saat.Dakika += Yaz; };
     }
 
@@ -52,13 +52,13 @@ internal sealed class OzetIcerik : UniformGrid
         var (simdi, bugun) = (DateTime.Now, DateOnly.FromDateTime(DateTime.Now));
         HavaYaz();
         if (DersProgrami.Siradaki(_b.Yan.Veri.Dersler, simdi) is { } d)
-            Yaz(_ders, d.Ders.Ad, d.Suruyor ? $"{d.Ders.Bit:HH:mm} biter" : $"{(d.Bas.Date == simdi.Date ? "Bugün" : d.Bas.Date == simdi.Date.AddDays(1) ? "Yarın" : d.Bas.ToString("dddd", Tr))} {d.Bas:HH:mm}{(d.Ders.Yer.Length > 0 ? $", {d.Ders.Yer}" : "")}");
-        else Yaz(_ders, "Ders yok", "Sol panelden programını ekle");
+            Yaz(_ders, d.Ders.Ad, d.Suruyor ? Dil.B($"{d.Ders.Bit:HH:mm} biter") : $"{(d.Bas.Date == simdi.Date ? Dil.C("Bugün") : d.Bas.Date == simdi.Date.AddDays(1) ? Dil.C("Yarın") : d.Bas.ToString("dddd", Tr))} {d.Bas:HH:mm}{(d.Ders.Yer.Length > 0 ? $", {d.Ders.Yer}" : "")}");
+        else Yaz(_ders, Dil.C("Ders yok"), Dil.C("Sol panelden programını ekle"));
         var isler = _b.Notlar.Isler.Where(i => !i.Bitti).ToList();
         var gun = _b.Notlar.Gunler.FirstOrDefault(g => g.Tarih >= bugun);
         var yakin = gun is null ? "" : $"{gun.Ad}: {Notlar.Kalan(gun.Tarih, bugun).ToLower(Tr)}";
-        if (isler.Count > 0) Yaz(_is, isler[0].Metin, isler.Count > 1 ? $"{isler.Count - 1} iş daha var" : yakin.Length > 0 ? yakin : "Bugünün tek işi");
-        else Yaz(_is, "Bugün boş", yakin.Length > 0 ? yakin : "Yapılacak iş yok");
+        if (isler.Count > 0) Yaz(_is, isler[0].Metin, isler.Count > 1 ? Dil.B($"{isler.Count - 1} iş daha var") : yakin.Length > 0 ? yakin : Dil.C("Bugünün tek işi"));
+        else Yaz(_is, Dil.C("Bugün boş"), yakin.Length > 0 ? yakin : Dil.C("Yapılacak iş yok"));
         _ = SarkiyiYaz();
         _ = Tazele();
 
@@ -68,14 +68,14 @@ internal sealed class OzetIcerik : UniformGrid
     private void HavaYaz()
     {
         if (HavaHizmeti.Elde(_b.Ayarlar) is { } t) Yaz(_hava, $"{HavaHizmeti.Derece(t.Sicaklik)} {HavaProtokolu.Kod(t.Kod).Ad}", _b.Ayarlar.Simdiki.HavaKonumu!.Ad.Split(',')[0]);
-        else if (_b.Ayarlar.Simdiki.HavaKonumu is null) Yaz(_hava, "Şehir seç", "Hava için tıkla");
-        else if (_hava.Ust.Text.Length == 0) Yaz(_hava, "Hava", "Yükleniyor");
-        else if (_hava.Alt.Text == "Yükleniyor") Yaz(_hava, "Hava alınamadı", "İnternetini kontrol et");
+        else if (_b.Ayarlar.Simdiki.HavaKonumu is null) Yaz(_hava, Dil.C("Şehir seç"), Dil.C("Hava için tıkla"));
+        else if (_hava.Ust.Text.Length == 0) Yaz(_hava, Dil.C("Hava"), Dil.C("Yükleniyor"));
+        else if (_hava.Alt.Text == Dil.C("Yükleniyor")) Yaz(_hava, Dil.C("Hava alınamadı"), Dil.C("İnternetini kontrol et"));
     }
 
     private async Task SarkiyiYaz()
     {
         var (sarki, sanatci) = await MuzikIcerik.Calan();
-        if (sarki is null) Yaz(_sarki, "Sessizlik", "Çalan bir şey yok"); else Yaz(_sarki, sarki, sanatci);
+        if (sarki is null) Yaz(_sarki, Dil.C("Sessizlik"), Dil.C("Çalan bir şey yok")); else Yaz(_sarki, sarki, sanatci);
     }
 }

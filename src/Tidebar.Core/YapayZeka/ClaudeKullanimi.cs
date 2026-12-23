@@ -44,7 +44,7 @@ public sealed class ClaudeKullanimi(string projeler)
             catch (Exception h) when (h is IOException or UnauthorizedAccessException) { continue; }
             var gun = d.Yanitlar.Values.Where(y => y.Zaman.Date == simdi.Date).ToList();
             if (gun.Count > 0)
-                sonuc.Add(new ClaudeOturumu(d.Ad.Length > 0 ? d.Ad : "Adsız oturum", gun.Max(y => y.Zaman), gun.Sum(y => y.Token), gun.Sum(y => y.Onbellek)));
+                sonuc.Add(new ClaudeOturumu(d.Ad.Length > 0 ? d.Ad : Dil.C("Adsız oturum"), gun.Max(y => y.Zaman), gun.Sum(y => y.Token), gun.Sum(y => y.Onbellek)));
         }
         return [.. sonuc.OrderByDescending(o => o.Son)];
     }

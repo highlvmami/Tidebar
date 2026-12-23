@@ -5,7 +5,7 @@ namespace Tidebar.Core.Arama;
 /// <summary>"ders modunu aç ve sesi 20 yap" gibi art arda komutlar.</summary>
 public static partial class Zincir
 {
-    [GeneratedRegex(@"\s*(?:,|;|\s+ve\s+|\s+sonra\s+|\s+ardından\s+)\s*(?:sonra\s+|ve\s+)?", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\s*(?:,|;|\s+ve\s+|\s+sonra\s+|\s+ardından\s+|\s+and\s+|\s+then\s+)\s*(?:sonra\s+|ve\s+|then\s+|and\s+)?", RegexOptions.IgnoreCase)]
     private static partial Regex Ayirici();
     [GeneratedRegex(@"\s+(?:aç|başlat|yap|göster|çalıştır)$", RegexOptions.IgnoreCase)]
     private static partial Regex Eylem();

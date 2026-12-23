@@ -54,7 +54,7 @@ internal sealed class MikrofonModulu(Baglam baglam) : IModul
     {
         var sessiz = Ses.MikrofonSessiz();
         if (sessiz == false) _bizSusturduk = false;
-        baglam.HapYaz("mikrofon", sessiz switch { true => "Mikrofon kapalı", false => "Mikrofon açık", _ => null }, Degistir);
+        baglam.HapYaz("mikrofon", sessiz switch { true => Dil.C("Mikrofon kapalı"), false => Dil.C("Mikrofon açık"), _ => null }, Degistir);
     }
 
     private void Degistir()
@@ -84,9 +84,9 @@ internal sealed class KlavyeModulu(Baglam baglam) : IModul
     private void Bak()
     {
         var (caps, dil) = (Klavye.CapsLock, Klavye.Dil);
-        if (caps != _caps) baglam.AdadaGoster(new AdaIletisi(caps ? "Caps Lock açık" : "Caps Lock kapalı", "\uE84A"));
+        if (caps != _caps) baglam.AdadaGoster(new AdaIletisi(caps ? Dil.C("Caps Lock açık") : Dil.C("Caps Lock kapalı"), "\uE84A"));
         // Dil bilinmiyorsa (örneğin kilit ekranı) eski değer korunur.
-        else if (dil != 0 && dil != _dil && _dil != 0 && Klavye.DilAdi(dil) is { } ad) baglam.AdadaGoster(new AdaIletisi($"Klavye: {ad}", "\uE765"));
+        else if (dil != 0 && dil != _dil && _dil != 0 && Klavye.DilAdi(dil) is { } ad) baglam.AdadaGoster(new AdaIletisi(Dil.B($"Klavye: {ad}"), "\uE765"));
         _caps = caps;
         if (dil != 0) _dil = dil;
     }
@@ -96,7 +96,7 @@ internal sealed class KlavyeModulu(Baglam baglam) : IModul
 internal sealed class UsbModulu(Baglam baglam) : IModul
 {
     private readonly DispatcherTimer _gecikme = new() { Interval = TimeSpan.FromMilliseconds(800) };
-    private readonly AdaSekmesi _sekme = new("usb", "USB sürücüler", "\uE88E", () => new UsbIcerik());
+    private readonly AdaSekmesi _sekme = new("usb", Dil.C("USB sürücüler"), "\uE88E", () => new UsbIcerik());
     private HwndSource? _pencere;
     private HashSet<string> _once = [];
     private bool _eklendi;
@@ -131,7 +131,7 @@ internal sealed class UsbModulu(Baglam baglam) : IModul
             foreach (var d in liste.Where(d => !_once.Contains(d.Name)))
             {
                 var yol = d.Name;
-                baglam.AdadaGoster(new AdaIletisi($"USB takıldı, {Indirme.Boyut(d.AvailableFreeSpace)} boş. Aç", "\uE88E",
+                baglam.AdadaGoster(new AdaIletisi(Dil.B($"USB takıldı, {Indirme.Boyut(d.AvailableFreeSpace)} boş. Aç"), "\uE88E",
                     Eylem: () => { if (Directory.Exists(yol)) Process.Start(new ProcessStartInfo("explorer.exe", yol))?.Dispose(); }));
             }
         _once = [.. liste.Select(d => d.Name)];
@@ -146,7 +146,7 @@ internal sealed class BellekModulu(Baglam baglam) : IModul
 {
     private const double Sinir = 0.92;
     private static readonly TimeSpan Ara = TimeSpan.FromMinutes(30);
-    private static readonly string[] Sozler = ["{0} belleğin {1} kadarını yedi, hâlâ aç", "{0} {1} bellekle keyif yapıyor", "Bellek doldu. {0} {1} ile birinci"];
+    private static readonly string[] Sozler = [Dil.C("{0} belleğin {1} kadarını yedi, hâlâ aç"), Dil.C("{0} {1} bellekle keyif yapıyor"), Dil.C("Bellek doldu. {0} {1} ile birinci")];
     private readonly DispatcherTimer _tik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(30) };
     private DateTime _son = DateTime.MinValue;
     private int _ust, _soz;

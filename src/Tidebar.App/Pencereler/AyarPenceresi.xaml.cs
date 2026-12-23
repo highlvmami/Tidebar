@@ -28,9 +28,9 @@ public partial class AyarPenceresi : Window
     public sealed record Bolum(string Kimlik, string Simge, string Ad);
     private static readonly Bolum[] _bolumler =
     [
-        new("genel", "\uE713", "Genel"), new("gorunum", "\uE790", "Görünüm"), new("ada", "\uEB42", "Dinamik ada"), new("dock", "\uE7F4", "Dock"),
-        new("panel", "\uE8A0", "Yan paneller"), new("baslat", "\uE721", "Başlat ve arama"), new("pencere", "\uE78A", "Pencereler"), new("ses", "\uE767", "Sesler"),
-        new("ekran", "\uE72E", "Ekran ve gizlilik"), new("eglence", "\uE7FC", "Eğlence"), new("guncelleme", "\uE896", "Güncelleme"), new("gelismis", "\uE943", "Gelişmiş"),
+        new("genel", "\uE713", Dil.C("Genel")), new("gorunum", "\uE790", Dil.C("Görünüm")), new("ada", "\uEB42", Dil.C("Dinamik ada")), new("dock", "\uE7F4", "Dock"),
+        new("panel", "\uE8A0", Dil.C("Yan paneller")), new("baslat", "\uE721", Dil.C("Başlat ve arama")), new("pencere", "\uE78A", Dil.C("Pencereler")), new("ses", "\uE767", Dil.C("Sesler")),
+        new("ekran", "\uE72E", Dil.C("Ekran ve gizlilik")), new("eglence", "\uE7FC", Dil.C("Eğlence")), new("guncelleme", "\uE896", Dil.C("Güncelleme")), new("gelismis", "\uE943", Dil.C("Gelişmiş")),
     ];
 
     private static ItemsControl? Moduller(StackPanel bolum) => bolum.Children.OfType<ItemsControl>().FirstOrDefault(i => i.Tag is "moduller");
@@ -86,7 +86,7 @@ public partial class AyarPenceresi : Window
             sonuc += bulunan;
         }
         if (a.Length == 0) { if (Bolumler.SelectedItem is Bolum b) BolumuGoster(b); return; }
-        Bulunamadi.Metin = $"\"{a}\" için bir ayar yok";
+        Bulunamadi.Metin = Dil.B($"\"{a}\" için bir ayar yok");
         Bulunamadi.Visibility = sonuc == 0 ? Visibility.Visible : Visibility.Collapsed;
         Kaydirma.ScrollToTop();
     }
@@ -118,12 +118,12 @@ public partial class AyarPenceresi : Window
     private void Atla_Click(object sender, RoutedEventArgs e) => Model.GuncellemeAtla();
 
     private void Notlar_Click(object sender, RoutedEventArgs e) =>
-        new NotlarPenceresi("Sürüm geçmişi", NotlarPenceresi.Notlar) { Owner = this }.ShowDialog();
+        new NotlarPenceresi(Dil.C("Sürüm geçmişi"), NotlarPenceresi.Notlar) { Owner = this }.ShowDialog();
 
     private void GecmiseDon_Click(object sender, RoutedEventArgs e)
     {
         if (Model.SeciliGecmis is not null && !Model.GecmiseDon())
-            MessageBox.Show(this, "Bu kayıt okunamadı, ayarların değişmedi.", "Tidebar", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Dil.C("Bu kayıt okunamadı, ayarların değişmedi."), "Tidebar", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
     private void Sozler_Click(object s, RoutedEventArgs e)
@@ -139,26 +139,26 @@ public partial class AyarPenceresi : Window
 
     private void PanikSec_Click(object s, RoutedEventArgs e)
     {
-        var d = new Microsoft.Win32.OpenFileDialog { Title = "Panik tuşunun açacağı dosya" };
+        var d = new Microsoft.Win32.OpenFileDialog { Title = Dil.C("Panik tuşunun açacağı dosya") };
         if (d.ShowDialog(this) == true) Model.PanikDosyasi = d.FileName;
     }
 
     private void Yedekle_Click(object s, RoutedEventArgs e)
     {
-        var d = new Microsoft.Win32.SaveFileDialog { FileName = $"Tidebar yedeği {DateTime.Now:yyyy-MM-dd}.tidebar", Filter = "Tidebar yedeği|*.tidebar" };
+        var d = new Microsoft.Win32.SaveFileDialog { FileName = Dil.B($"Tidebar yedeği {DateTime.Now:yyyy-MM-dd}.tidebar"), Filter = Dil.C("Tidebar yedeği|*.tidebar") };
         if (d.ShowDialog(this) != true) return;
         try { Tidebar.Core.Yedek.Al(Model.Baglam.Ayarlar, Model.Baglam.Yan, d.FileName); }
-        catch (Exception h) when (h is System.IO.IOException or UnauthorizedAccessException) { MessageBox.Show(this, "Yedek yazılamadı.", "Tidebar"); }
+        catch (Exception h) when (h is System.IO.IOException or UnauthorizedAccessException) { MessageBox.Show(this, Dil.C("Yedek yazılamadı."), "Tidebar"); }
     }
 
     private void YedekKur_Click(object s, RoutedEventArgs e)
     {
-        var d = new Microsoft.Win32.OpenFileDialog { Filter = "Tidebar yedeği|*.tidebar" };
+        var d = new Microsoft.Win32.OpenFileDialog { Filter = Dil.C("Tidebar yedeği|*.tidebar") };
         if (d.ShowDialog(this) != true) return;
-        if (MessageBox.Show(this, "Ayarların ve yan panellerdeki kayıtların bu yedekle değişsin mi? Şimdiki ayarların Ayar geçmişinde kalır, yan panel kayıtları geri alınamaz.", "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show(this, Dil.C("Ayarların ve yan panellerdeki kayıtların bu yedekle değişsin mi? Şimdiki ayarların Ayar geçmişinde kalır, yan panel kayıtları geri alınamaz."), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
         var tamam = Tidebar.Core.Yedek.Kur(Model.Baglam.Ayarlar, Model.Baglam.Yan, d.FileName);
         Model.Baglam.Moduller?.Uygula();
-        MessageBox.Show(this, tamam ? "Yedek kuruldu. Yapışkan notlar için Tidebar'ı kapatıp aç." : "Bu dosya geçerli bir Tidebar yedeği değil, hiçbir şey değişmedi.", "Tidebar");
+        MessageBox.Show(this, tamam ? Dil.C("Yedek kuruldu. Yapışkan notlar için Tidebar'ı kapatıp aç.") : Dil.C("Bu dosya geçerli bir Tidebar yedeği değil, hiçbir şey değişmedi."), "Tidebar");
     }
 
     private void Kapat_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();

@@ -1,9 +1,9 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.PanoIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:g="clr-namespace:Tidebar.App.Gorsel">
     <DockPanel Margin="16,10,10,4">
         <DockPanel DockPanel.Dock="Top" Margin="8,0,8,4">
-            <Button x:Name="Temizle" DockPanel.Dock="Right" Content="Temizle" Style="{StaticResource KucukDugme}" Click="TemizleTikla" />
+            <Button x:Name="Temizle" DockPanel.Dock="Right" Content="{g:Dil 'Temizle'}" Style="{StaticResource KucukDugme}" Click="TemizleTikla" />
             <TextBlock x:Name="Durum" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" VerticalAlignment="Center" />
         </DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
@@ -11,7 +11,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <DockPanel>
-                            <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="30" Height="30" Click="SilTikla" AutomationProperties.Name="Listeden çıkar">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="30" Height="30" Click="SilTikla" AutomationProperties.Name="{g:Dil 'Listeden çıkar'}">
                                 <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE711;" />
                             </Button>
                             <Button Style="{StaticResource SatirDugmesi}" Click="KopyalaTikla" AutomationProperties.Name="{Binding Ozet}">

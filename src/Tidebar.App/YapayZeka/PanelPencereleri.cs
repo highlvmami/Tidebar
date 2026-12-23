@@ -19,12 +19,12 @@ internal sealed class KulpPenceresi : KatmanPenceresi
 
     public KulpPenceresi(Ekran ekran, Baglam baglam, Action<Ekran> ac) : base(ekran, baglam.Gorunum)
     {
-        Title = "Tidebar yapay zekâ kulpu";
+        Title = Dil.C("Tidebar yapay zekâ kulpu");
         var dugme = new Button { Opacity = 0, Cursor = Cursors.Hand, Focusable = false };
-        AutomationProperties.SetName(dugme, "Yapay zekâ paneli");
+        AutomationProperties.SetName(dugme, Dil.C("Yapay zekâ paneli"));
         dugme.Click += (_, _) => ac(ekran);
         Govde.Child = dugme;
-        ToolTip = "Claude ve Gemini";
+        ToolTip = Dil.C("Claude ve Gemini");
         MouseEnter += (_, _) => Yerles(En);
         MouseLeave += (_, _) => Yerles(Dar);
         Yerles(Dar);
@@ -54,8 +54,8 @@ internal sealed class PanelPenceresi : KatmanPenceresi
 
     public PanelPenceresi(Ekran ekran, Baglam baglam, PanelModeli model) : base(ekran, baglam.Gorunum)
     {
-        Title = "Tidebar yapay zekâ paneli";
-        AutomationProperties.SetName(this, "Yapay zekâ paneli");
+        Title = Dil.C("Tidebar yapay zekâ paneli");
+        AutomationProperties.SetName(this, Dil.C("Yapay zekâ paneli"));
         _boy = Math.Min(EnBoy, (ekran.CalismaAlani.Alt - ekran.CalismaAlani.Ust) / ekran.Olcek - KulpPenceresi.Ust - AltPay);
         Govde.Child = new PanelIcerigi(model) { Width = Genislik - 2, Height = _boy - 2, HorizontalAlignment = HorizontalAlignment.Left };
         Govde.ClipToBounds = true;

@@ -52,7 +52,7 @@ public sealed class ApiSunucusu(EslesmeDefteri defter, Gunluk gunluk, Func<ApiIs
                 var satir = await ApiProtokolu.SatirOku(kanal, sure.Token);
                 sure.CancelAfter(YanitSuresi);
                 var yanit = satir is null || ApiProtokolu.Oku<ApiIstegi>(satir) is not { Komut: not null } istek
-                    ? new ApiYaniti(false, "İstek anlaşılamadı.")
+                    ? new ApiYaniti(false, Dil.C("İstek anlaşılamadı."))
                     : await Yanitla(istek);
                 await ApiProtokolu.SatirYaz(kanal, ApiProtokolu.Yaz(yanit), sure.Token);
                 kanal.WaitForPipeDrain();
@@ -72,8 +72,8 @@ public sealed class ApiSunucusu(EslesmeDefteri defter, Gunluk gunluk, Func<ApiIs
         if (istek.Komut == ApiProtokolu.Eslestir)
             return defter.Eslestir(istek.Metin ?? "") is { } anahtar
                 ? new ApiYaniti(true, anahtar)
-                : new ApiYaniti(false, "Kod yanlış veya süresi dolmuş. Tidebar ayarlarından yeni kod al.");
-        if (!defter.Gecerli(istek.Anahtar ?? "")) return new ApiYaniti(false, "Eşleştirme gerekli: tidebar eslestir <kod>");
+                : new ApiYaniti(false, Dil.C("Kod yanlış veya süresi dolmuş. Tidebar ayarlarından yeni kod al."));
+        if (!defter.Gecerli(istek.Anahtar ?? "")) return new ApiYaniti(false, Dil.C("Eşleştirme gerekli: tidebar eslestir <kod>"));
         return await calistir(istek);
     }
 }

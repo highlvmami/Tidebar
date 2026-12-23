@@ -21,8 +21,8 @@ internal sealed class HizliPencere : KatmanPenceresi
 
     public HizliPencere(Ekran ekran, Baglam baglam) : base(ekran, baglam.Gorunum)
     {
-        Title = "Tidebar hızlı ayarlar";
-        AutomationProperties.SetName(this, "Hızlı ayarlar paneli");
+        Title = Dil.C("Tidebar hızlı ayarlar");
+        AutomationProperties.SetName(this, Dil.C("Hızlı ayarlar paneli"));
         _icerik = new HizliIcerik(baglam, Kapan) { Width = Genislik - 2 };
         // Yükseklik içeriğe göre: pil, parlaklık veya Bluetooth olmayan bilgisayarda panel kısalır.
         _icerik.SizeChanged += (_, e) => BoyAyarla(e.NewSize.Height);

@@ -16,9 +16,9 @@ public static class DersZili
                 if (gun.DayOfWeek != d.Gun) continue;
                 var (bas, bit) = (gun + d.Bas.ToTimeSpan(), gun + d.Bit.ToTimeSpan());
                 var yer = d.Yer.Length > 0 ? $", {d.Yer}" : "";
-                if (Gecti(bas.AddMinutes(-OnceDakika))) yield return $"{OnceDakika} dakika sonra {d.Ad}{yer}";
-                if (Gecti(bas)) yield return $"{d.Ad} başladı{yer}";
-                if (Gecti(bit)) yield return $"{d.Ad} bitti";
+                if (Gecti(bas.AddMinutes(-OnceDakika))) yield return Dil.B($"{OnceDakika} dakika sonra {d.Ad}{yer}");
+                if (Gecti(bas)) yield return Dil.B($"{d.Ad} başladı{yer}");
+                if (Gecti(bit)) yield return Dil.B($"{d.Ad} bitti");
             }
         }
         bool Gecti(DateTime an) => once < an && an <= simdi;

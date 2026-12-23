@@ -11,7 +11,7 @@ namespace Tidebar.App.Sekmeler;
 internal sealed partial class TakvimIcerik : UserControl
 {
     private sealed record Yakin(string Ad, string Zaman);
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo Tr = Dil.Kultur;
     private readonly Notlar _notlar;
     private DateOnly _ay;
 
@@ -29,7 +29,7 @@ internal sealed partial class TakvimIcerik : UserControl
         var bugun = DateOnly.FromDateTime(DateTime.Now);
         Ay.Text = _ay.ToString("MMMM yyyy", Tr);
         Izgara.Children.Clear();
-        foreach (var g in (string[])["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"])
+        foreach (var g in (string[])[Dil.C("Pt"), Dil.C("Sa"), Dil.C("Ça"), Dil.C("Pe"), Dil.C("Cu"), Dil.C("Ct"), Dil.C("Pz")])
             Izgara.Children.Add(new TextBlock { Text = g, Boy = 11, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
         var ilk = _ay.AddDays(-(((int)_ay.DayOfWeek + 6) % 7));
         for (var i = 0; i < 42; i++)

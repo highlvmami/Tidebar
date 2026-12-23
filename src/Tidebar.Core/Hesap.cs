@@ -17,6 +17,8 @@ public static class Hesap
         ["ml"] = ("hacim", 0.001), ["cl"] = ("hacim", 0.01), ["l"] = ("hacim", 1), ["lt"] = ("hacim", 1), ["m3"] = ("hacim", 1000),
         ["m2"] = ("alan", 1), ["dönüm"] = ("alan", 1000), ["hektar"] = ("alan", 10000), ["km2"] = ("alan", 1000000),
         ["sn"] = ("süre", 1), ["dk"] = ("süre", 60), ["sa"] = ("süre", 3600), ["saat"] = ("süre", 3600), ["gün"] = ("süre", 86400), ["hafta"] = ("süre", 604800),
+        ["sec"] = ("süre", 1), ["min"] = ("süre", 60), ["h"] = ("süre", 3600), ["hour"] = ("süre", 3600), ["hours"] = ("süre", 3600), ["day"] = ("süre", 86400), ["days"] = ("süre", 86400), ["week"] = ("süre", 604800),
+        ["mile"] = ("uzunluk", 1609.344), ["miles"] = ("uzunluk", 1609.344), ["hectare"] = ("alan", 10000), ["km/h"] = ("hız", 1 / 3.6), ["m/s"] = ("hız", 1),
         ["km/sa"] = ("hız", 1 / 3.6), ["m/sn"] = ("hız", 1), ["mph"] = ("hız", 0.44704), ["knot"] = ("hız", 1852 / 3600.0),
         ["b"] = ("veri", 1), ["kb"] = ("veri", 1024), ["mb"] = ("veri", 1048576), ["gb"] = ("veri", 1073741824), ["tb"] = ("veri", 1099511627776),
         ["c"] = ("sıcaklık", 0), ["f"] = ("sıcaklık", 0), ["k"] = ("sıcaklık", 0),
@@ -34,10 +36,10 @@ public static class Hesap
 
     private static string Yaz(double s)
     {
-        if (s != 0 && Math.Abs(s) is >= 1e15 or < 1e-9) return s.ToString("0.######E+0", Tr);
+        if (s != 0 && Math.Abs(s) is >= 1e15 or < 1e-9) return s.ToString("0.######E+0", Dil.Kultur);
         // 0,1+0,2 gibi işlemlerdeki ikili kayan nokta artığı gösterilmez.
         var y = double.Parse(s.ToString("G12", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
-        return y == 0 ? "0" : y.ToString("#,0.##########", Tr);
+        return y == 0 ? "0" : y.ToString(Dil.Ingilizce ? "0.##########" : "#,0.##########", Dil.Kultur);
     }
 
     private static double? BirimCevir(string metin, out string? birim)

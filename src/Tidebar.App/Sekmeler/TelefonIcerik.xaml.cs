@@ -30,12 +30,12 @@ internal sealed partial class TelefonIcerik : UserControl
         var adres = _hizmet.Adres;
         Kod.Source = adres is null ? null : QrIcerik.Ciz(adres);
         KodKutusu.Visibility = adres is null ? Visibility.Collapsed : Visibility.Visible;
-        AcKapat.Content = adres is null ? "Başlat" : "Kapat";
-        Baslik.Text = adres is null ? "Telefondan dosya al" : "Bağlantı açık";
+        AcKapat.Content = adres is null ? Dil.C("Başlat") : Dil.C("Kapat");
+        Baslik.Text = adres is null ? Dil.C("Telefondan dosya al") : Dil.C("Bağlantı açık");
         Aciklama.Text = _hata ?? (adres is null
-            ? "Telefon ve bilgisayar aynı Wi-Fi'da olmalı. Yalnızca evindeki gibi güvendiğin bir ağda kullan, aktarım şifreli değil."
-            : $"Kodu telefonun kamerasıyla okut. Windows güvenlik duvarı sorarsa izin ver. {TelefonHizmeti.AcikKalmaDakikasi} dakika dosya gelmezse kendiliğinden kapanır.");
-        Son.Text = _hizmet.SonDosya is { } s ? $"Son gelen: {Path.GetFileName(s)}" : "";
+            ? Dil.C("Telefon ve bilgisayar aynı Wi-Fi'da olmalı. Yalnızca evindeki gibi güvendiğin bir ağda kullan, aktarım şifreli değil.")
+            : Dil.B($"Kodu telefonun kamerasıyla okut. Windows güvenlik duvarı sorarsa izin ver. {TelefonHizmeti.AcikKalmaDakikasi} dakika dosya gelmezse kendiliğinden kapanır."));
+        Son.Text = _hizmet.SonDosya is { } s ? Dil.B($"Son gelen: {Path.GetFileName(s)}") : "";
         KlasorDugmesi.Visibility = _hizmet.SonDosya is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -49,6 +49,6 @@ internal sealed partial class TelefonIcerik : UserControl
     private void KlasorTikla(object s, RoutedEventArgs e)
     {
         try { Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{_hizmet.SonDosya}\""))?.Dispose(); }
-        catch (Win32Exception) { Son.Text = "Klasör açılamadı"; }
+        catch (Win32Exception) { Son.Text = Dil.C("Klasör açılamadı"); }
     }
 }

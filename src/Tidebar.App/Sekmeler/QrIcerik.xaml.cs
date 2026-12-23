@@ -23,7 +23,7 @@ internal sealed partial class QrIcerik : UserControl
         _kod = metin.Length == 0 ? null : Ciz(metin);
         Resim.Source = _kod;
         Kopyala.IsEnabled = _kod is not null;
-        Durum.Text = "Metin veya bağlantı yaz";
+        Durum.Text = Dil.C("Metin veya bağlantı yaz");
     }
 
     internal static BitmapSource Ciz(string metin)
@@ -46,6 +46,6 @@ internal sealed partial class QrIcerik : UserControl
 
     private void KopyalaTikla(object s, RoutedEventArgs e)
     {
-        if (_kod is not null) Durum.Text = Pano.Yaz(_kod) ? "Resim kopyalandı" : "Pano meşgul, yeniden dene";
+        if (_kod is not null) Durum.Text = Pano.Yaz(_kod) ? Dil.C("Resim kopyalandı") : Dil.C("Pano meşgul, yeniden dene");
     }
 }

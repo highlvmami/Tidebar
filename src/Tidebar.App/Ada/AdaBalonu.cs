@@ -27,8 +27,8 @@ internal sealed class AdaBalonu : KatmanPenceresi
     {
         _baglam = baglam;
         _kare = Kare;
-        Title = "Tidebar adası, ikinci iş";
-        AutomationProperties.SetName(Govde, "Süren ikinci iş");
+        Title = Dil.C("Tidebar adası, ikinci iş");
+        AutomationProperties.SetName(Govde, Dil.C("Süren ikinci iş"));
         Govde.ClipToBounds = true;
         Govde.Child = _yazi;
         Govde.MouseLeftButtonUp += (_, _) => _eylem?.Invoke();

@@ -15,40 +15,40 @@ internal static class OzelKomutlar
 {
     public static IEnumerable<ModulTanimi> Moduller(Baglam b) =>
     [
-        new("kurallar", "Kurallar", "Saat, Wi-Fi, kulaklık, uygulama ve şarja göre komut çalıştırır. Kuralları arama kutusundaki Kurallar ve profiller komutuyla eklersin.", true, ModulEtiketi.OyundaKapan, () => new KuralModulu(b)),
-        new("ekran-suresi", "Ekran süresi", "Hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar. Pencere başlığı ve içerik kaydedilmez.", false, ModulEtiketi.OyundaKapan, () => new SureModulu(b)),
-        new("fare-yolu", "Farenin gittiği yol", "İmlecin kaç metre gittiğini sayar, nereye gittiğini kaydetmez.", false, ModulEtiketi.OyundaKapan, () => new FareYoluModulu(b)),
-        new("harfler", "Harflerle faresiz kullanım", "Windows+Alt+F ile öndeki pencerenin düğmelerinde harfler çıkar, harfi yazınca basılır.", true, ModulEtiketi.OyundaKapan, () => new HarfModulu(b)),
-        new("telefon-kumanda", "Telefondan kumanda", "Telefondan dosya alma açıkken aynı sayfada müzik, ses ve sunum düğmeleri çıkar.", false, ModulEtiketi.OyundaKapan, () => new BayrakModulu(b, "telefon-kumanda")),
-        new("panik", "Panik tuşu", "Windows+Alt+X pencereleri küçültür, sesi ve notları kapatır, seçtiğin dosyayı açar. Yeniden basınca geri gelir.", true, ModulEtiketi.OyundaKapan, () => new PanikModulu(b)),
-        new("gorunmez", "Ekran paylaşımında gizle", "Tidebar'ın notları, adası ve panelleri ekran görüntüsünde, kayıtta ve paylaşımda görünmez.", false, ModulEtiketi.Yok, () => new GorunmezModulu()),
-        new("pano-parola", "Panoda parolayı atla", "Parolaya benzeyen metinler pano geçmişine alınmaz. Parola yöneticilerinin işaretlediği metinler zaten alınmaz.", true, ModulEtiketi.Yok, () => new BayrakModulu(b, "pano-parola")),
+        new("kurallar", Dil.C("Kurallar"), Dil.C("Saat, Wi-Fi, kulaklık, uygulama ve şarja göre komut çalıştırır. Kuralları arama kutusundaki Kurallar ve profiller komutuyla eklersin."), true, ModulEtiketi.OyundaKapan, () => new KuralModulu(b)),
+        new("ekran-suresi", Dil.C("Ekran süresi"), Dil.C("Hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar. Pencere başlığı ve içerik kaydedilmez."), false, ModulEtiketi.OyundaKapan, () => new SureModulu(b)),
+        new("fare-yolu", Dil.C("Farenin gittiği yol"), Dil.C("İmlecin kaç metre gittiğini sayar, nereye gittiğini kaydetmez."), false, ModulEtiketi.OyundaKapan, () => new FareYoluModulu(b)),
+        new("harfler", Dil.C("Harflerle faresiz kullanım"), Dil.C("Windows+Alt+F ile öndeki pencerenin düğmelerinde harfler çıkar, harfi yazınca basılır."), true, ModulEtiketi.OyundaKapan, () => new HarfModulu(b)),
+        new("telefon-kumanda", Dil.C("Telefondan kumanda"), Dil.C("Telefondan dosya alma açıkken aynı sayfada müzik, ses ve sunum düğmeleri çıkar."), false, ModulEtiketi.OyundaKapan, () => new BayrakModulu(b, "telefon-kumanda")),
+        new("panik", Dil.C("Panik tuşu"), Dil.C("Windows+Alt+X pencereleri küçültür, sesi ve notları kapatır, seçtiğin dosyayı açar. Yeniden basınca geri gelir."), true, ModulEtiketi.OyundaKapan, () => new PanikModulu(b)),
+        new("gorunmez", Dil.C("Ekran paylaşımında gizle"), Dil.C("Tidebar'ın notları, adası ve panelleri ekran görüntüsünde, kayıtta ve paylaşımda görünmez."), false, ModulEtiketi.Yok, () => new GorunmezModulu()),
+        new("pano-parola", Dil.C("Panoda parolayı atla"), Dil.C("Parolaya benzeyen metinler pano geçmişine alınmaz. Parola yöneticilerinin işaretlediği metinler zaten alınmaz."), true, ModulEtiketi.Yok, () => new BayrakModulu(b, "pano-parola")),
     ];
 
     public static IEnumerable<Komut> Liste(Baglam b)
     {
-        yield return new("kurallar", "Kurallar ve profiller", "\uE945", () => AracPenceresi.Goster(() => new KuralPenceresi(b)));
-        yield return new("indirilenler", "İndirilenleri düzenle", "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
-        yield return new("saglik", "Tidebar sağlık sayfası", "\uE95E", () => AracPenceresi.Goster(() => new Pencereler.SaglikPenceresi(b)));
-        yield return new("hafif-mod", Core.HafifMod.Acik(b.Ayarlar.Simdiki) ? "Hafif moddan çık" : "Hafif moda geç", "\uE945", b.HafifModCevir);
-        yield return new("istatistik", "Ekran süresi ve karne", "\uE9D2", () => AracPenceresi.Goster(() => new IstatistikPenceresi(b)));
-        yield return new("baglantilar", "İnternete bağlı uygulamalar", "\uE774", () => AracPenceresi.Goster(() => new AgPenceresi(false)));
-        yield return new("sunucular", "Çalışan sunucular ve kapılar", "\uE968", () => AracPenceresi.Goster(() => new SunucuPenceresi()));
-        yield return new("kanban", "Kanban tahtası", "\uE9D5", () => AracPenceresi.Goster(() => new KanbanPenceresi(b)));
-        yield return new("defter", "Tidebar not defteri", "\uE70B", () => AracPenceresi.Goster(() => new DefterPenceresi()));
-        yield return new("cizim", "Çizim tahtası", "\uE76D", () => AracPenceresi.Goster(() => new CizimPenceresi()));
-        yield return new("widget-galerisi", "Widget galerisi", "\uF246", () => AracPenceresi.Goster(() => new Masaustu.WidgetGalerisi(b)));
-        yield return new("rozetler", "Rozetler ve seri", "\uE734", () => AracPenceresi.Goster(() => new Eglence.RozetPenceresi(b)));
-        yield return new("yercekimi", "Yer çekimi modu", "\uE74B", () => { Eglence.YerCekimiPenceresi.Ac(Ekran.Hepsi().First(e => e.Ana)); b.OlayBildir("yercekimi"); });
-        yield return new("kurulum", "Kurulum sihirbazı", "\uE771", () => AracPenceresi.Goster(() => new Eglence.KurulumPenceresi(b)));
-        yield return new("sessiz", "Sesi kapat", "\uE74F", () => Ses.SessizYaz(true), Aramada: true);
-        yield return new("sesli", "Sesi aç", "\uE767", () => Ses.SessizYaz(false), Aramada: true);
-        yield return new("muzik", "Müziği çal veya duraklat", "\uE768", () => Kabuk.MedyaTusu(0xB3), Aramada: true);
-        yield return new("muzik-sonraki", "Sonraki şarkı", "\uE893", () => Kabuk.MedyaTusu(0xB0), Aramada: true);
-        yield return new("muzik-onceki", "Önceki şarkı", "\uE892", () => Kabuk.MedyaTusu(0xB1), Aramada: true);
-        foreach (var s in b.Sekmeler) yield return new("sekme:" + s.Kimlik, $"Adada aç: {s.Ad}", s.Simge, () => b.SekmeIste(s.Kimlik));
-        foreach (var p in DockDuzeni.HazirProfiller) yield return new("dockprofil:" + p, $"Dock profili: {p}", "\uE7F4", () => b.Ayarlar.Degistir(a => DockDuzeni.ProfilSec(a, p)));
-        foreach (var p in b.Yan.Veri.Profiller) yield return new("profil:" + p.Ad, $"Profil: {p.Ad}", "\uE77B", () => { foreach (var k in p.Komutlar) if (!k.StartsWith("profil:")) b.KomutCalistir(k); b.AdadaGoster($"{p.Ad} profili açıldı"); });
+        yield return new("kurallar", Dil.C("Kurallar ve profiller"), "\uE945", () => AracPenceresi.Goster(() => new KuralPenceresi(b)));
+        yield return new("indirilenler", Dil.C("İndirilenleri düzenle"), "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
+        yield return new("saglik", Dil.C("Tidebar sağlık sayfası"), "\uE95E", () => AracPenceresi.Goster(() => new Pencereler.SaglikPenceresi(b)));
+        yield return new("hafif-mod", Core.HafifMod.Acik(b.Ayarlar.Simdiki) ? Dil.C("Hafif moddan çık") : Dil.C("Hafif moda geç"), "\uE945", b.HafifModCevir);
+        yield return new("istatistik", Dil.C("Ekran süresi ve karne"), "\uE9D2", () => AracPenceresi.Goster(() => new IstatistikPenceresi(b)));
+        yield return new("baglantilar", Dil.C("İnternete bağlı uygulamalar"), "\uE774", () => AracPenceresi.Goster(() => new AgPenceresi(false)));
+        yield return new("sunucular", Dil.C("Çalışan sunucular ve kapılar"), "\uE968", () => AracPenceresi.Goster(() => new SunucuPenceresi()));
+        yield return new("kanban", Dil.C("Kanban tahtası"), "\uE9D5", () => AracPenceresi.Goster(() => new KanbanPenceresi(b)));
+        yield return new("defter", Dil.C("Tidebar not defteri"), "\uE70B", () => AracPenceresi.Goster(() => new DefterPenceresi()));
+        yield return new("cizim", Dil.C("Çizim tahtası"), "\uE76D", () => AracPenceresi.Goster(() => new CizimPenceresi()));
+        yield return new("widget-galerisi", Dil.C("Widget galerisi"), "\uF246", () => AracPenceresi.Goster(() => new Masaustu.WidgetGalerisi(b)));
+        yield return new("rozetler", Dil.C("Rozetler ve seri"), "\uE734", () => AracPenceresi.Goster(() => new Eglence.RozetPenceresi(b)));
+        yield return new("yercekimi", Dil.C("Yer çekimi modu"), "\uE74B", () => { Eglence.YerCekimiPenceresi.Ac(Ekran.Hepsi().First(e => e.Ana)); b.OlayBildir("yercekimi"); });
+        yield return new("kurulum", Dil.C("Kurulum sihirbazı"), "\uE771", () => AracPenceresi.Goster(() => new Eglence.KurulumPenceresi(b)));
+        yield return new("sessiz", Dil.C("Sesi kapat"), "\uE74F", () => Ses.SessizYaz(true), Aramada: true);
+        yield return new("sesli", Dil.C("Sesi aç"), "\uE767", () => Ses.SessizYaz(false), Aramada: true);
+        yield return new("muzik", Dil.C("Müziği çal veya duraklat"), "\uE768", () => Kabuk.MedyaTusu(0xB3), Aramada: true);
+        yield return new("muzik-sonraki", Dil.C("Sonraki şarkı"), "\uE893", () => Kabuk.MedyaTusu(0xB0), Aramada: true);
+        yield return new("muzik-onceki", Dil.C("Önceki şarkı"), "\uE892", () => Kabuk.MedyaTusu(0xB1), Aramada: true);
+        foreach (var s in b.Sekmeler) yield return new("sekme:" + s.Kimlik, Dil.B($"Adada aç: {s.Ad}"), s.Simge, () => b.SekmeIste(s.Kimlik));
+        foreach (var p in DockDuzeni.HazirProfiller) yield return new("dockprofil:" + p, Dil.B($"Dock profili: {Dil.C(p)}"), "\uE7F4", () => b.Ayarlar.Degistir(a => DockDuzeni.ProfilSec(a, p)));
+        foreach (var p in b.Yan.Veri.Profiller) yield return new("profil:" + p.Ad, Dil.B($"Profil: {p.Ad}"), "\uE77B", () => { foreach (var k in p.Komutlar) if (!k.StartsWith("profil:")) b.KomutCalistir(k); b.AdadaGoster(Dil.B($"{p.Ad} profili açıldı")); });
     }
 
     /// <summary>"ses:40", "parlaklik:60", "ac:odak", "kapat:odak".</summary>

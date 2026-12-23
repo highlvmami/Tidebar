@@ -55,7 +55,7 @@ internal sealed class SekmeCubugu : StackPanel
     private Button GrupDugmesi(SekmeGruplari.Grup g)
     {
         var d = new Button { Content = new TextBlock { Text = g.Simge, Style = (Style)Application.Current.FindResource("Simge"), FontSize = 16 }, Style = (Style)Application.Current.FindResource("SimgeDugmesi"), Width = 30, Height = 32, Margin = new Thickness(1, 0, 1, 0), ToolTip = g.Ad, Opacity = 0.6 };
-        AutomationProperties.SetName(d, $"{g.Ad} grubu");
+        AutomationProperties.SetName(d, Dil.B($"{g.Ad} grubu"));
         d.Click += (_, _) => Sirali.First(b => b.Grup == g.Kimlik).Dugme.IsChecked = true;
         return d;
     }

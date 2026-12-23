@@ -15,6 +15,8 @@
 
 **Tidebar**, Windows için bir masaüstü arayüzü: üstte dinamik ada, altta imleç yaklaşınca büyüyen dock, solda ve sağda açılır paneller. Windows'un kabuğunu değiştirmez, üstünde ayrı bir katman olarak çalışır.
 
+> **English:** Tidebar is a Windows desktop layer with a dynamic island, a dock and side panels. The interface is available in Turkish and English and follows your Windows language. Documentation is in Turkish for now.
+
 > Altı aşamanın özellikleri yazıldı ve tek bir bilgisayarda (Windows 11, tek ekran) denendi. Henüz indirilecek bir sürüm yok, şimdilik [kaynak koddan](#kaynak-koddan-derleme) derlenir. Hangi özelliğin ne durumda olduğu [OZELLIKLER.md](OZELLIKLER.md) dosyasında.
 
 ## Neler var
@@ -27,6 +29,7 @@
 - **Arama ve komut kutusu:** uygulama ve dosya bulur, "parlaklığı 40 yap" veya "ders modunu aç" gibi komutları anlar
 - **Kurallar ve profiller:** saate, Wi-Fi'ye, kulaklığa, uygulamaya veya pile göre komut çalıştırır
 - **Görünüm:** on bir tema, tema galerisi ve stüdyosu, kendi simgeleri, kendi çizdiğin pencere ızgarası, tek tuşla sahneler, odak modu ve raporu, bekleme ekranı, hafif mod ve sağlık sayfası
+- **Türkçe ve İngilizce arayüz:** Windows'un diline uyar, ayarlardan değişir
 - **Eklentiler:** bir klasör ve küçük bir JSON dosyasıyla kendi komutların
 - **Modüler yapı:** her özellik ayarlardan tek tek açılıp kapatılır, kapalı olan çalışmaz
 - **Oyun güvenliği:** hile korumalı bir oyun açılınca riskli modüller kapanır; hiçbir sürece müdahale edilmez

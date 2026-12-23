@@ -10,7 +10,7 @@ namespace Tidebar.App.Sekmeler;
 /// <summary>Anlık sistem kullanımı ve son bir dakikanın grafiği. Bellek ve ekran kartı yalnızca sekme görünürken ölçülür.</summary>
 internal sealed partial class SistemIcerik : UserControl
 {
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo Tr = Dil.Kultur;
     private readonly DispatcherTimer _tik = new() { Interval = TimeSpan.FromSeconds(1.5) };
     private SistemOlcer? _olcer;
     private bool _mesgul;
@@ -55,7 +55,7 @@ internal sealed partial class SistemIcerik : UserControl
             BellekYazi.Text = string.Create(Tr, $"{o.BellekDolu / 1073741824.0:0.0} / {o.BellekToplam / 1073741824.0:0.0} GB");
             GpuSatiri.Visibility = o.Gpu is null ? Visibility.Collapsed : Visibility.Visible;
             Gpu.Value = o.Gpu ?? 0;
-            GpuYazi.Text = $"%{o.Gpu:0}";
+            GpuYazi.Text = Dil.B($"%{o.Gpu:0}");
         }
         finally { _mesgul = false; }
     }
@@ -63,7 +63,7 @@ internal sealed partial class SistemIcerik : UserControl
     private void GrafikYaz()
     {
         if (_gecmis.Islemci.Count == 0) { CpuYazi.Text = AgYazi.Text = "..."; return; }
-        CpuYazi.Text = $"%{_gecmis.Islemci[^1]:0}";
+        CpuYazi.Text = Dil.B($"%{_gecmis.Islemci[^1]:0}");
         AgYazi.Text = $"↓ {Hiz(_gecmis.Inen[^1])}  ↑ {Hiz(_gecmis.Giden[^1])}";
         CpuGrafik.Yaz(_gecmis.Islemci, 100);
         // Boştaki birkaç bayt grafiği doldurmasın diye ölçek en az 100 KB/sn'dir.
@@ -71,6 +71,6 @@ internal sealed partial class SistemIcerik : UserControl
     }
 
     private static string Hiz(double bayt) => bayt >= 1048576
-        ? string.Create(Tr, $"{bayt / 1048576:0.0} MB/sn")
-        : $"{bayt / 1024:0} KB/sn";
+        ? Dil.B($"{bayt / 1048576:0.0} MB/sn")
+        : Dil.B($"{bayt / 1024:0} KB/sn");
 }

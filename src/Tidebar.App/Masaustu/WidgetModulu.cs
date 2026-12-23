@@ -68,9 +68,9 @@ internal sealed class WidgetPenceresi : Window
 
     public WidgetPenceresi(Baglam b, MasaustuWidget w, Action<WidgetBoyu> boyutlandir, Action kaldir)
     {
-        var ad = WidgetIcerigi.Turler.FirstOrDefault(t => t.Tur == w.Tur).Ad ?? "Kutu";
+        var ad = WidgetIcerigi.Turler.FirstOrDefault(t => t.Tur == w.Tur).Ad ?? Dil.C("Kutu");
         (WindowStyle, ResizeMode, AllowsTransparency, Background, ShowInTaskbar, ShowActivated, WindowStartupLocation, Title) =
-            (WindowStyle.None, ResizeMode.NoResize, true, Brushes.Transparent, false, false, WindowStartupLocation.Manual, $"Tidebar widget: {ad}");
+            (WindowStyle.None, ResizeMode.NoResize, true, Brushes.Transparent, false, false, WindowStartupLocation.Manual, Dil.B($"Tidebar widget: {ad}"));
         SetResourceReference(ForegroundProperty, "Metin");
         SetBinding(FontFamilyProperty, new Binding(nameof(Palet.Yazi)) { Source = Palet.Tek });
         (Width, Height) = MasaustuWidget.Olcu(w.Boy);
@@ -87,14 +87,14 @@ internal sealed class WidgetPenceresi : Window
             if ((w.X, w.Y) != (Left, Top)) b.Yan.Degistir(_ => (w.X, w.Y) = (Left, Top));
         };
         var m = new ContextMenu();
-        foreach (var (boy, isim) in BoyAdlari) if (boy != w.Boy) DockEkleri.Ekle(m, $"Boyut: {isim}", () => boyutlandir(boy));
-        DockEkleri.Ekle(m, "Widget galerisi", () => b.KomutCalistir("widget-galerisi"));
+        foreach (var (boy, isim) in BoyAdlari) if (boy != w.Boy) DockEkleri.Ekle(m, Dil.B($"Boyut: {isim}"), () => boyutlandir(boy));
+        DockEkleri.Ekle(m, Dil.C("Widget galerisi"), () => b.KomutCalistir("widget-galerisi"));
         m.Items.Add(new Separator());
-        DockEkleri.Ekle(m, "Kaldır", kaldir);
+        DockEkleri.Ekle(m, Dil.C("Kaldır"), kaldir);
         ContextMenu = m;
     }
 
-    public static readonly IReadOnlyList<(WidgetBoyu Boy, string Ad)> BoyAdlari = [(WidgetBoyu.Kucuk, "Küçük"), (WidgetBoyu.Orta, "Orta"), (WidgetBoyu.Buyuk, "Büyük")];
+    public static readonly IReadOnlyList<(WidgetBoyu Boy, string Ad)> BoyAdlari = [(WidgetBoyu.Kucuk, Dil.C("Küçük")), (WidgetBoyu.Orta, Dil.C("Orta")), (WidgetBoyu.Buyuk, Dil.C("Büyük"))];
 
     public static Border Govde(UIElement ic)
     {
@@ -109,10 +109,10 @@ internal sealed class WidgetPenceresi : Window
 /// <summary>Bütün kutuların canlı önizlemesi; istenen boyda masaüstüne eklenir.</summary>
 internal sealed class WidgetGalerisi : AracPenceresi
 {
-    public WidgetGalerisi(Baglam b) : base("Tidebar widget galerisi", 740, 700)
+    public WidgetGalerisi(Baglam b) : base(Dil.C("Tidebar widget galerisi"), 740, 700)
     {
-        Liste.Children.Add(Yazi("Widget galerisi", 20, kalin: true));
-        Liste.Children.Add(Uzun("Boyutunu seç, masaüstüne eklensin. Eklediğin kutuyu sürükleyip taşıyabilir, sağ tıklayıp boyutunu değiştirebilir veya kaldırabilirsin.", soluk: true));
+        Liste.Children.Add(Yazi(Dil.C("Widget galerisi"), 20, kalin: true));
+        Liste.Children.Add(Uzun(Dil.C("Boyutunu seç, masaüstüne eklensin. Eklediğin kutuyu sürükleyip taşıyabilir, sağ tıklayıp boyutunu değiştirebilir veya kaldırabilirsin."), soluk: true));
         var alan = new WrapPanel();
         foreach (var (tur, ad) in WidgetIcerigi.Turler)
         {
@@ -123,11 +123,11 @@ internal sealed class WidgetGalerisi : AracPenceresi
             {
                 var d = Dugme(isim, () =>
                 {
-                    if (b.WidgetEkle is not { } ekle) { b.AdadaGoster("Önce ayarlardan Masaüstü widget'larını aç"); return; }
+                    if (b.WidgetEkle is not { } ekle) { b.AdadaGoster(Dil.C("Önce ayarlardan Masaüstü widget'larını aç")); return; }
                     ekle(tur, boy);
-                    b.AdadaGoster($"{ad} masaüstüne eklendi");
+                    b.AdadaGoster(Dil.B($"{ad} masaüstüne eklendi"));
                 });
-                System.Windows.Automation.AutomationProperties.SetName(d, $"{ad}, {isim} ekle");
+                System.Windows.Automation.AutomationProperties.SetName(d, Dil.B($"{ad}, {isim} ekle"));
                 dugmeler.Children.Add(d);
             }
             alan.Children.Add(new Border { Margin = new Thickness(0, 0, 20, 20), Child = Dikey(Baslik(ad), on, dugmeler) });

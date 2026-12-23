@@ -7,7 +7,7 @@ internal sealed class GorevCubuguModulu(BekciBaglantisi bekci) : IModul
     public void Baslat()
     {
         if (!bekci.KisayolVar)
-            throw new InvalidOperationException("Acil çıkış kısayolu hazır değil, bu yüzden görev çubuğu gizlenmedi.");
+            throw new InvalidOperationException(Dil.C("Acil çıkış kısayolu hazır değil, bu yüzden görev çubuğu gizlenmedi."));
         bekci.CubuguGizle(true);
     }
 

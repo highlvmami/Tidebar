@@ -15,12 +15,12 @@ internal static class EglenceModulleri
 {
     public static IEnumerable<ModulTanimi> Liste(Baglam b) =>
     [
-        new("oyunlar", "Mini oyunlar sekmesi", "Adada yılan ve 2048. Sekmeye tıklayınca klavyeyi alır, Esc ile bırakır.", true, ModulEtiketi.Yok, () => new SekmeModulu(b, new AdaSekmesi("oyunlar", "Mini oyunlar", "\uE7FC", () => new OyunIcerik(b)))),
-        new("rozetler", "Seri ve rozetler", "Kaç gün üst üste kullandığını sayar, başardıkça rozet verir. Arama kutusunda Rozetler yaz.", true, ModulEtiketi.Yok, () => new RozetModulu(b)),
-        new("ruh", "Adanın ruh hâli", "Gece uykulu, işlemci uzun süre dolunca panik olur.", true, ModulEtiketi.OyundaKapan, () => new RuhModulu(b)),
-        new("kusme", "Küsen ada", "Üç gün uğramazsan ada küser ve sekmeleri nazlanarak açar.", true, ModulEtiketi.Yok, () => new KusmeModulu(b)),
-        new("konami", "Gizli tuş sırası", "Tidebar pencerelerinde eski bir oyun kodu bir şey yapar. Aynı kod geri alır.", true, ModulEtiketi.Yok, () => new KonamiModulu(b)),
-        new("eklentiler", "Eklentiler", "Eklentiler klasöründeki komutlar. İzin vermediğin eklenti çalışmaz, dosyası değişirse yeniden izin ister.", true, ModulEtiketi.OyundaKapan, () => new EklentiModulu(b)),
+        new("oyunlar", Dil.C("Mini oyunlar sekmesi"), Dil.C("Adada yılan ve 2048. Sekmeye tıklayınca klavyeyi alır, Esc ile bırakır."), true, ModulEtiketi.Yok, () => new SekmeModulu(b, new AdaSekmesi("oyunlar", Dil.C("Mini oyunlar"), "\uE7FC", () => new OyunIcerik(b)))),
+        new("rozetler", Dil.C("Seri ve rozetler"), Dil.C("Kaç gün üst üste kullandığını sayar, başardıkça rozet verir. Arama kutusunda Rozetler yaz."), true, ModulEtiketi.Yok, () => new RozetModulu(b)),
+        new("ruh", Dil.C("Adanın ruh hâli"), Dil.C("Gece uykulu, işlemci uzun süre dolunca panik olur."), true, ModulEtiketi.OyundaKapan, () => new RuhModulu(b)),
+        new("kusme", Dil.C("Küsen ada"), Dil.C("Üç gün uğramazsan ada küser ve sekmeleri nazlanarak açar."), true, ModulEtiketi.Yok, () => new KusmeModulu(b)),
+        new("konami", Dil.C("Gizli tuş sırası"), Dil.C("Tidebar pencerelerinde eski bir oyun kodu bir şey yapar. Aynı kod geri alır."), true, ModulEtiketi.Yok, () => new KonamiModulu(b)),
+        new("eklentiler", Dil.C("Eklentiler"), Dil.C("Eklentiler klasöründeki komutlar. İzin vermediğin eklenti çalışmaz, dosyası değişirse yeniden izin ister."), true, ModulEtiketi.OyundaKapan, () => new EklentiModulu(b)),
     ];
 }
 
@@ -66,7 +66,7 @@ internal sealed class RozetModulu(Baglam baglam) : IModul
     private void Goster(IReadOnlyList<Rozet> yeni)
     {
         if (yeni.Count == 0) return;
-        baglam.AdadaGoster(new AdaIletisi($"Yeni rozet: {yeni[^1].Ad}", yeni[^1].Simge, Eylem: () => baglam.KomutCalistir("rozetler")));
+        baglam.AdadaGoster(new AdaIletisi(Dil.B($"Yeni rozet: {yeni[^1].Ad}"), yeni[^1].Simge, Eylem: () => baglam.KomutCalistir("rozetler")));
         baglam.Gorunum.SesCal(SesTuru.Rozet);
     }
 }
@@ -89,7 +89,7 @@ internal sealed class RuhModulu(Baglam baglam) : IModul
         var n = DateTime.Now;
         var once = baglam.Ruh;
         baglam.RuhYaz(RuhHali.Sec(n.Hour, _son));
-        if (baglam.Ruh == Ruh.Panik && once != Ruh.Panik) baglam.AdadaGoster(new AdaIletisi("İşlemci yanıyor, ne yaptın?", "\uE7BA"));
+        if (baglam.Ruh == Ruh.Panik && once != Ruh.Panik) baglam.AdadaGoster(new AdaIletisi(Dil.C("İşlemci yanıyor, ne yaptın?"), "\uE7BA"));
         if (n.Hour != 3 || _gece == DateOnly.FromDateTime(n) || KullanimDurumu.Bosta > TimeSpan.FromMinutes(1)) return;
         _gece = DateOnly.FromDateTime(n);
         baglam.OlayBildir("gece");

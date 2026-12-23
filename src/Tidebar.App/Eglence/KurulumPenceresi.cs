@@ -16,39 +16,39 @@ internal sealed class KurulumPenceresi : AracPenceresi
     private readonly Baglam _b;
     private int _adim;
 
-    public KurulumPenceresi(Baglam b) : base("Tidebar kurulumu", 560, 640) { _b = b; Yaz(); }
+    public KurulumPenceresi(Baglam b) : base(Dil.C("Tidebar kurulumu"), 560, 640) { _b = b; Yaz(); }
 
     private void Yaz()
     {
         Liste.Children.Clear();
-        Liste.Children.Add(Yazi($"Adım {_adim + 1} / 4", 12, soluk: true));
+        Liste.Children.Add(Yazi(Dil.B($"Adım {_adim + 1} / 4"), 12, soluk: true));
         switch (_adim)
         {
             case 0:
-                Baslik("Tidebar'a hoş geldin", "Birkaç seçim yapalım. Hepsini sonra ayarlardan değiştirebilirsin.");
-                foreach (var (k, a) in ((string, string)[])[("Ekranın üstündeki ada", "Üstüne gelince sekmeler açılır"), ("Windows+Alt+A", "Arama ve komut kutusu"), ("Windows+Alt+Boşluk", "Başlat menüsü"), ("Windows+Alt+X", "Panik tuşu, her şeyi gizler"), ("Ctrl+Alt+Shift+Q", "Acil çıkış, Tidebar kapanır ve görev çubuğu geri gelir")])
+                Baslik(Dil.C("Tidebar'a hoş geldin"), Dil.C("Birkaç seçim yapalım. Hepsini sonra ayarlardan değiştirebilirsin."));
+                foreach (var (k, a) in ((string, string)[])[(Dil.C("Ekranın üstündeki ada"), Dil.C("Üstüne gelince sekmeler açılır")), (Dil.C("Windows+Alt+A"), Dil.C("Arama ve komut kutusu")), (Dil.C("Windows+Alt+Boşluk"), Dil.C("Başlat menüsü")), ("Windows+Alt+X", Dil.C("Panik tuşu, her şeyi gizler")), ("Ctrl+Alt+Shift+Q", Dil.C("Acil çıkış, Tidebar kapanır ve görev çubuğu geri gelir"))])
                     Liste.Children.Add(Kart(Satir(k, a, null)));
                 break;
             case 1:
-                Baslik("Tema seç", "Renkler hemen değişir. Kendi temanı tema stüdyosunda yapabilirsin.");
+                Baslik(Dil.C("Tema seç"), Dil.C("Renkler hemen değişir. Kendi temanı tema stüdyosunda yapabilirsin."));
                 foreach (var t in Tema.Hazir)
                 {
-                    var d = Dugme(_b.Ayarlar.Simdiki.Tema == t.Ad ? "Seçili" : "Seç", () => { _b.KomutCalistir("tema:" + t.Ad); Yaz(); });
-                    Liste.Children.Add(Kart(Satir(t.Ad, null, null, null, d)));
+                    var d = Dugme(_b.Ayarlar.Simdiki.Tema == t.Ad ? Dil.C("Seçili") : Dil.C("Seç"), () => { _b.KomutCalistir("tema:" + t.Ad); Yaz(); });
+                    Liste.Children.Add(Kart(Satir(t.Gorunen, null, null, null, d)));
                 }
                 break;
             case 2:
-                Baslik("İstersen aç", "Bunlar tercihe bağlı. Kamera, mikrofon ve ekran yakalama kullanan özellikler kapalı gelir.");
+                Baslik(Dil.C("İstersen aç"), Dil.C("Bunlar tercihe bağlı. Kamera, mikrofon ve ekran yakalama kullanan özellikler kapalı gelir."));
                 foreach (var t in Secilenler.Select(k => _b.Moduller?.Tanimlar.FirstOrDefault(t => t.Kimlik == k)).OfType<Core.Modul.ModulTanimi>())
                     Liste.Children.Add(Kart(Secenek(t.Ad, t.Aciklama, _b.Moduller!.AcikMi(t), a => _b.Moduller!.AcKapat(t, a))));
                 break;
             default:
-                Baslik("Hazır", "Adanın üstüne gelerek başla.");
-                Liste.Children.Add(Kart(Secenek("Windows ile başlat", "Oturum açınca Tidebar kendiliğinden gelir.", BaslangicKaydi.Acik, a => BaslangicKaydi.Acik = a)));
+                Baslik(Dil.C("Hazır"), Dil.C("Adanın üstüne gelerek başla."));
+                Liste.Children.Add(Kart(Secenek(Dil.C("Windows ile başlat"), Dil.C("Oturum açınca Tidebar kendiliğinden gelir."), BaslangicKaydi.Acik, a => BaslangicKaydi.Acik = a)));
                 break;
         }
-        var ileri = Dugme(_adim == 3 ? "Bitir" : "İleri", () => { if (_adim == 3) { Close(); return; } _adim++; Yaz(); });
-        var geri = Dugme("Geri", () => { _adim--; Yaz(); });
+        var ileri = Dugme(_adim == 3 ? Dil.C("Bitir") : Dil.C("İleri"), () => { if (_adim == 3) { Close(); return; } _adim++; Yaz(); });
+        var geri = Dugme(Dil.C("Geri"), () => { _adim--; Yaz(); });
         geri.IsEnabled = _adim > 0;
         var alt = Sarmal(geri, ileri);
         alt.Margin = new Thickness(0, 8, 0, 0);

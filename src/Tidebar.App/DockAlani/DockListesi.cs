@@ -139,14 +139,14 @@ internal sealed class DockListesi : IDisposable
 
     public void DosyayiAc(DockOgesi oge, string[] dosyalar)
     {
-        if (oge.Yol.StartsWith(Kabuk.UygulamaOneki, StringComparison.OrdinalIgnoreCase)) { _baglam.AdadaGoster($"{oge.Ad} dosya bırakmayı desteklemiyor"); return; }
+        if (oge.Yol.StartsWith(Kabuk.UygulamaOneki, StringComparison.OrdinalIgnoreCase)) { _baglam.AdadaGoster(Dil.B($"{oge.Ad} dosya bırakmayı desteklemiyor")); return; }
         try
         {
             var b = new ProcessStartInfo(oge.Yol) { UseShellExecute = false };
             foreach (var d in dosyalar) b.ArgumentList.Add(d);
             Process.Start(b)?.Dispose();
         }
-        catch (Exception h) when (h is System.ComponentModel.Win32Exception or FileNotFoundException) { _baglam.AdadaGoster($"{oge.Ad} dosyayı açamadı"); }
+        catch (Exception h) when (h is System.ComponentModel.Win32Exception or FileNotFoundException) { _baglam.AdadaGoster(Dil.B($"{oge.Ad} dosyayı açamadı")); }
     }
 
     /// <summary>Uygulamayı klasöre taşır. Ad null ise yeni klasör açılır.</summary>
@@ -156,8 +156,8 @@ internal sealed class DockListesi : IDisposable
         var u = new SabitUygulama(oge.Ad, oge.Yol, oge.Arguman);
         if (a.DockKlasorleri.Find(k => k.Ad == ad) is { } k) { if (!k.Uygulamalar.Exists(x => Ayni(x.Yol, u.Yol))) k.Uygulamalar.Add(u); return; }
         var n = 1;
-        while (a.DockKlasorleri.Exists(x => x.Ad == $"Klasör {n}")) n++;
-        a.DockKlasorleri.Add(new DockKlasoru($"Klasör {n}", [u]));
+        while (a.DockKlasorleri.Exists(x => x.Ad == Dil.B($"Klasör {n}"))) n++;
+        a.DockKlasorleri.Add(new DockKlasoru(Dil.B($"Klasör {n}"), [u]));
     });
 
     /// <summary>Klasörü kaldırır, içindekiler dock'a döner.</summary>
@@ -191,7 +191,7 @@ internal sealed class DockListesi : IDisposable
         }
         catch (Exception h) when (h is System.ComponentModel.Win32Exception or FileNotFoundException)
         {
-            _baglam.AdadaGoster($"{oge.Ad} açılamadı");
+            _baglam.AdadaGoster(Dil.B($"{oge.Ad} açılamadı"));
         }
     }
 

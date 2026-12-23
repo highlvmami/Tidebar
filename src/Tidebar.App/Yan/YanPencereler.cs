@@ -22,8 +22,8 @@ internal sealed class YanKulp : KatmanPenceresi
     public YanKulp(Ekran ekran, Baglam baglam, bool sol, Action<Ekran, double?> ac) : base(ekran, baglam.Gorunum)
     {
         _sol = sol;
-        var ad = sol ? "Sol panel" : "Sağ panel";
-        Title = $"Tidebar {ad} kulpu";
+        var ad = sol ? Dil.C("Sol panel") : Dil.C("Sağ panel");
+        Title = Dil.B($"Tidebar {ad} kulpu");
         var dugme = new Button { Opacity = 0, Cursor = Cursors.Hand, Focusable = false };
         AutomationProperties.SetName(dugme, ad);
         dugme.Click += (_, _) => ac(ekran, null);
@@ -98,7 +98,7 @@ internal sealed class YanPanel : KatmanPenceresi
     public YanPanel(Ekran ekran, Baglam baglam, bool sol, IReadOnlyList<YanSekme> sekmeler, string? secili, Action<string> secildi) : base(ekran, baglam.Gorunum)
     {
         _sol = sol;
-        Title = sol ? "Tidebar sol panel" : "Tidebar sağ panel";
+        Title = sol ? Dil.C("Tidebar sol panel") : Dil.C("Tidebar sağ panel");
         AutomationProperties.SetName(this, Title);
         _boy = Math.Min(820, ekran.CalismaAlani.Yukseklik / ekran.Olcek - Ust - AltPay);
         var ad = Arayuz.Yazi("", 15, kalin: true);
@@ -125,7 +125,7 @@ internal sealed class YanPanel : KatmanPenceresi
         Govde.Child = new DockPanel { Margin = new Thickness(16, 12, 10, 14), Children = { ust, _icerik } };
         Govde.ClipToBounds = true;
         if (sekmeler.Count > 0) ((RadioButton)serit.Children[Math.Max(0, sekmeler.ToList().FindIndex(s => s.Kimlik == secili))]).IsChecked = true;
-        else ad.Text = "Ayarlardan bu panel için sekme aç";
+        else ad.Text = Dil.C("Ayarlardan bu panel için sekme aç");
         if (AnimasyonMotoru.HareketAzalt) _kayma.Atla(0);
         Yerles();
         Deactivated += (_, _) => { if (!Tut) Kapan(); };

@@ -38,7 +38,7 @@ internal sealed class NotlarPenceresi : Window
 
         var liste = new StackPanel { Margin = new Thickness(24, 20, 24, 20) };
         Ekle(baslik, 22, FontWeights.SemiBold, new Thickness(0, 0, 0, 12));
-        if (notlar.Count == 0) liste.Children.Add(new Bos("\uE70B", "Henüz yayımlanmış sürüm notu yok."));
+        if (notlar.Count == 0) liste.Children.Add(new Bos("\uE70B", Dil.C("Henüz yayımlanmış sürüm notu yok.")));
         foreach (var n in notlar)
         {
             Ekle($"{n.Surum}   {n.Tarih}", 16, FontWeights.SemiBold, new Thickness(0, 10, 0, 4));
@@ -48,7 +48,7 @@ internal sealed class NotlarPenceresi : Window
                 foreach (var m in b.Maddeler) Ekle("•  " + m, 13.5, FontWeights.Normal, new Thickness(0, 3, 0, 3));
             }
         }
-        var tamam = new Button { Content = "Tamam", Style = (Style)FindResource("Dugme"), IsDefault = true, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(24, 0, 24, 20) };
+        var tamam = new Button { Content = Dil.C("Tamam"), Style = (Style)FindResource("Dugme"), IsDefault = true, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(24, 0, 24, 20) };
         tamam.Click += (_, _) => Close();
         DockPanel.SetDock(tamam, Dock.Bottom);
         Content = new DockPanel { Children = { tamam, new ScrollViewer { Content = liste, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } } };

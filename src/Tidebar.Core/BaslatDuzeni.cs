@@ -29,9 +29,9 @@ public static class BaslatDuzeni
         if (GrupBul(a, hedef) is { } g) { if (!g.Uygulamalar.Exists(u => Ayni(u.Yol, t.Yol))) g.Uygulamalar.Add(t); l.Remove(t); return true; }
         if (Grup(hedef)) return false;
         var n = 1;
-        while (a.BaslatGruplari.Exists(x => x.Ad == $"Grup {n}")) n++;
-        a.BaslatGruplari.Add(new DockKlasoru($"Grup {n}", [l[yer], t]));
-        l[yer] = new SabitUygulama($"Grup {n}", GrupOneki + $"Grup {n}");
+        while (a.BaslatGruplari.Exists(x => x.Ad == Dil.B($"Grup {n}"))) n++;
+        a.BaslatGruplari.Add(new DockKlasoru(Dil.B($"Grup {n}"), [l[yer], t]));
+        l[yer] = new SabitUygulama(Dil.B($"Grup {n}"), GrupOneki + Dil.B($"Grup {n}"));
         l.Remove(t);
         return true;
     }

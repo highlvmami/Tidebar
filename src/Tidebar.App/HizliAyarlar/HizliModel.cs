@@ -24,9 +24,9 @@ internal sealed class RadyoDugmesi(RadioKind tur, string ad) : Bildiren
         _radyo = hepsi.FirstOrDefault(r => r.Kind == tur);
         Ayrinti = _hata.Length > 0 ? _hata : _radyo?.State switch
         {
-            RadioState.On => bagli ?? "Açık",
-            RadioState.Off => "Kapalı",
-            _ => "Windows kapatmış",
+            RadioState.On => bagli ?? Dil.C("Açık"),
+            RadioState.Off => Dil.C("Kapalı"),
+            _ => Dil.C("Windows kapatmış"),
         };
         Bildir("");
     }
@@ -39,18 +39,18 @@ internal sealed class RadyoDugmesi(RadioKind tur, string ad) : Bildiren
         try
         {
             if (await Radio.RequestAccessAsync() != RadioAccessStatus.Allowed || await _radyo.SetStateAsync(yeni) != RadioAccessStatus.Allowed)
-                _hata = "Windows izin vermedi";
+                _hata = Dil.C("Windows izin vermedi");
         }
-        catch (Exception h) when (h is COMException or UnauthorizedAccessException or InvalidOperationException) { _hata = "Değiştirilemedi"; }
+        catch (Exception h) when (h is COMException or UnauthorizedAccessException or InvalidOperationException) { _hata = Dil.C("Değiştirilemedi"); }
     }
 }
 
 /// <summary>Hafif mod düğmesi.</summary>
 internal sealed class HafifDugmesi(Ortam.Baglam b) : Bildiren
 {
-    public string Ad => "Hafif mod";
+    public string Ad => Dil.C("Hafif mod");
     public bool Acik => Core.HafifMod.Acik(b.Ayarlar.Simdiki);
-    public string Ayrinti => Acik ? "Açık, süsler durdu" : "Kapalı";
+    public string Ayrinti => Acik ? Dil.C("Açık, süsler durdu") : Dil.C("Kapalı");
     public void Cevir() { b.HafifModCevir(); Bildir(""); }
     public void Yenile() => Bildir("");
 }
@@ -58,7 +58,7 @@ internal sealed class HafifDugmesi(Ortam.Baglam b) : Bildiren
 internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
 {
     public HafifDugmesi Hafif { get; } = new(b);
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo Tr = Dil.Kultur;
     private bool _yenileniyor;
 
     public RadyoDugmesi Wifi { get; } = new(RadioKind.WiFi, "Wi-Fi");
@@ -67,7 +67,7 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
     public bool SesVar { get; private set; }
     public bool Sessiz { get; private set; }
     public string SesSimgesi => Sessiz ? "\uE74F" : "\uE767";
-    public string SesIpucu => Sessiz ? "Sesi aç" : "Sesi kapat";
+    public string SesIpucu => Sessiz ? Dil.C("Sesi aç") : Dil.C("Sesi kapat");
     private double _ses;
     public double SesDuzeyi
     {
@@ -80,7 +80,7 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
             Bildir("");
         }
     }
-    public string SesYazisi => $"%{_ses:0}";
+    public string SesYazisi => Dil.B($"%{_ses:0}");
 
     public bool ParlaklikVar { get; private set; }
     private double _parlaklik;
@@ -89,7 +89,7 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
         get => _parlaklik;
         set { _parlaklik = value; Parlaklik.Yaz((int)Math.Round(value)); Bildir(""); }
     }
-    public string ParlaklikYazisi => $"%{_parlaklik:0}";
+    public string ParlaklikYazisi => Dil.B($"%{_parlaklik:0}");
 
     public bool PilVar { get; private set; }
     public string PilYazisi { get; private set; } = "";
@@ -140,9 +140,9 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
     {
         PilVar = PowerManager.BatteryStatus != BatteryStatus.NotPresent;
         if (!PilVar) return;
-        var durum = PowerManager.BatteryStatus == BatteryStatus.Charging ? ", şarj oluyor"
-            : PowerManager.PowerSupplyStatus != PowerSupplyStatus.NotPresent ? ", fişte" : "";
-        PilYazisi = string.Create(Tr, $"Pil %{PowerManager.RemainingChargePercent}{durum}");
+        var durum = PowerManager.BatteryStatus == BatteryStatus.Charging ? Dil.C(", şarj oluyor")
+            : PowerManager.PowerSupplyStatus != PowerSupplyStatus.NotPresent ? Dil.C(", fişte") : "";
+        PilYazisi = Dil.B($"Pil %{PowerManager.RemainingChargePercent}{durum}");
     }
 
     private async Task RadyolariOku()

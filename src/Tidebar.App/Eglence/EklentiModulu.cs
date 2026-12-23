@@ -25,7 +25,7 @@ internal sealed class EklentiModulu(Baglam baglam) : IModul
 
     public void Baslat()
     {
-        baglam.KomutKaynaklari.Add(_komutlar = () => [new("eklentiler", "Eklentiler", "\uEA86", () => AracPenceresi.Goster(() => new EklentiPenceresi(baglam, Yenile))),
+        baglam.KomutKaynaklari.Add(_komutlar = () => [new("eklentiler", Dil.C("Eklentiler"), "\uEA86", () => AracPenceresi.Goster(() => new EklentiPenceresi(baglam, Yenile))),
             .. _acik.SelectMany(a => a.E.Komutlar.Select((k, i) => new Komut.Komut($"eklenti:{Path.GetFileName(a.Klasor)}:{i}", $"{a.E.Ad}: {k.Ad}", k.Simge, () => _ = Calistir(a.Klasor, k, null))))]);
         Yenile();
     }
@@ -67,7 +67,7 @@ internal sealed class EklentiModulu(Baglam baglam) : IModul
     private async Task Calistir(string klasor, EklentiKomutu k, string? hap)
     {
         // Dosyalar izinden sonra değiştiyse çalışmaz.
-        if (!Izinli(baglam, klasor)) { baglam.AdadaGoster(new AdaIletisi($"{Path.GetFileName(klasor)} eklentisi değişmiş, yeniden izin ver", "\uE7BA", Eylem: () => baglam.KomutCalistir("eklentiler"))); Yenile(); return; }
+        if (!Izinli(baglam, klasor)) { baglam.AdadaGoster(new AdaIletisi(Dil.B($"{Path.GetFileName(klasor)} eklentisi değişmiş, yeniden izin ver"), "\uE7BA", Eylem: () => baglam.KomutCalistir("eklentiler"))); Yenile(); return; }
         if (k.Komutlar.Count > 0) { foreach (var c in k.Komutlar) if (!c.StartsWith("eklenti:", StringComparison.Ordinal)) baglam.KomutCalistir(c); return; }
         if (EklentiOkuyucu.AdresMi(k.Program)) { DockEkleri.Ac(k.Program); return; }
         var yol = EklentiOkuyucu.ProgramYolu(klasor, k.Program);
@@ -85,13 +85,13 @@ internal sealed class EklentiModulu(Baglam baglam) : IModul
             {
                 while (await p.StandardOutput.ReadLineAsync(sure.Token) is { } s) if ((satir = s.Trim()).Length > 0) break;
             }
-            catch (OperationCanceledException) { p.Kill(entireProcessTree: true); satir = "Eklenti on saniyede bitmedi"; }
+            catch (OperationCanceledException) { p.Kill(entireProcessTree: true); satir = Dil.C("Eklenti on saniyede bitmedi"); }
             if (string.IsNullOrEmpty(satir)) return;
             if (satir.Length > EnUzunYazi) satir = satir[..EnUzunYazi];
             if (hap is null) baglam.AdadaGoster(new AdaIletisi(satir, k.Simge));
             else if (_sureli.Exists(x => x.Hap == hap)) baglam.HapYaz(hap, satir);
         }
-        catch (Exception h) when (h is Win32Exception or InvalidOperationException or IOException) { baglam.AdadaGoster(new AdaIletisi($"{k.Ad} çalıştırılamadı", "\uE783", Basarili: false)); }
+        catch (Exception h) when (h is Win32Exception or InvalidOperationException or IOException) { baglam.AdadaGoster(new AdaIletisi(Dil.B($"{k.Ad} çalıştırılamadı"), "\uE783", Basarili: false)); }
     }
 }
 
@@ -111,7 +111,7 @@ internal sealed class EklentiPenceresi : AracPenceresi
     private readonly Baglam _b;
     private readonly Action _yenile;
 
-    public EklentiPenceresi(Baglam b, Action yenile) : base("Tidebar eklentileri", 600, 620)
+    public EklentiPenceresi(Baglam b, Action yenile) : base(Dil.C("Tidebar eklentileri"), 600, 620)
     {
         (_b, _yenile) = (b, yenile);
         Yaz();
@@ -122,9 +122,9 @@ internal sealed class EklentiPenceresi : AracPenceresi
     {
         var kok = Yollar.Varsayilan.Eklentiler;
         Liste.Children.Clear();
-        Liste.Children.Add(Yazi("Eklentiler", 20, kalin: true));
-        Liste.Children.Add(Uzun("Her eklenti, içinde eklenti.json olan bir klasördür. İzin verdiğin eklenti seninle aynı yetkiyle program çalıştırabilir, yalnızca güvendiğine izin ver.", soluk: true));
-        Liste.Children.Add(Sarmal(Dugme("Klasörü aç", () => { Directory.CreateDirectory(kok); DockEkleri.Ac(kok); }), Dugme("Örnek eklenti ekle", () =>
+        Liste.Children.Add(Yazi(Dil.C("Eklentiler"), 20, kalin: true));
+        Liste.Children.Add(Uzun(Dil.C("Her eklenti, içinde eklenti.json olan bir klasördür. İzin verdiğin eklenti seninle aynı yetkiyle program çalıştırabilir, yalnızca güvendiğine izin ver."), soluk: true));
+        Liste.Children.Add(Sarmal(Dugme(Dil.C("Klasörü aç"), () => { Directory.CreateDirectory(kok); DockEkleri.Ac(kok); }), Dugme(Dil.C("Örnek eklenti ekle"), () =>
         {
             var k = Path.Combine(kok, "ornek");
             if (Directory.Exists(k)) return;
@@ -141,21 +141,21 @@ internal sealed class EklentiPenceresi : AracPenceresi
             if (e is null) { Liste.Children.Add(Kart(Satir(ad, hata, null))); continue; }
             var izinli = EklentiModulu.Izinli(_b, k);
             var ozet = EklentiOkuyucu.Ozet(k);
-            var dugme = Dugme(izinli ? "İzni kaldır" : "İzin ver", () =>
+            var dugme = Dugme(izinli ? Dil.C("İzni kaldır") : Dil.C("İzin ver"), () =>
             {
                 if (izinli) _b.EglenceDeposu.Degistir(v => v.Eklentiler.Remove(ad));
                 else
                 {
-                    if (MessageBox.Show(this, $"{e.Ad} şunları yapabilecek:\n\n{string.Join('\n', e.Komutlar.Select(c => $"{c.Ad}. {EklentiOkuyucu.Anlat(c)}"))}\n\nİzin verilsin mi?", "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+                    if (MessageBox.Show(this, Dil.B($"{e.Ad} şunları yapabilecek:\n\n{string.Join('\n', e.Komutlar.Select(c => $"{c.Ad}. {EklentiOkuyucu.Anlat(c)}"))}\n\nİzin verilsin mi?"), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
                     _b.EglenceDeposu.Degistir(v => v.Eklentiler[ad] = ozet!);
                 }
                 _yenile();
                 Yaz();
             });
             dugme.IsEnabled = ozet is not null;
-            Liste.Children.Add(Kart(Dikey(Satir(e.Ad, $"{e.Aciklama} {(e.Yazar.Length > 0 ? $"Yazan: {e.Yazar}" : "")}".Trim(), null, null, dugme),
-                Arayuz.Uzun(ozet is null ? "Klasör okunamadı veya 20 MB'tan büyük." : string.Join('\n', e.Komutlar.Select(c => $"{c.Ad}. {EklentiOkuyucu.Anlat(c)}")), 12, soluk: true))));
+            Liste.Children.Add(Kart(Dikey(Satir(e.Ad, $"{e.Aciklama} {(e.Yazar.Length > 0 ? Dil.B($"Yazan: {e.Yazar}") : "")}".Trim(), null, null, dugme),
+                Arayuz.Uzun(ozet is null ? Dil.C("Klasör okunamadı veya 20 MB'tan büyük.") : string.Join('\n', e.Komutlar.Select(c => $"{c.Ad}. {EklentiOkuyucu.Anlat(c)}")), 12, soluk: true))));
         }
-        if (!var_) Liste.Children.Add(Uzun("Henüz eklenti yok.", 13));
+        if (!var_) Liste.Children.Add(Uzun(Dil.C("Henüz eklenti yok."), 13));
     }
 }

@@ -36,12 +36,12 @@ public sealed class TemaGalerisi : WrapPanel
             var secili = t.Ad == _b.Ayarlar.Simdiki.Tema;
             var cerceve = new Border { Width = 122, Height = 78, CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(2), Child = Resim(t) };
             if (secili) cerceve.SetResourceReference(Border.BorderBrushProperty, "Vurgu"); else cerceve.BorderBrush = Brushes.Transparent;
-            var ad = Yazi((secili ? "✓ " : "") + t.Ad, 12, kalin: secili);
+            var ad = Yazi((secili ? "✓ " : "") + t.Gorunen, 12, kalin: secili);
             (ad.HorizontalAlignment, ad.Margin, ad.TextTrimming, ad.MaxWidth) = (HorizontalAlignment.Center, new Thickness(0, 4, 0, 0), TextTrimming.CharacterEllipsis, 118);
             var d = new Button { Content = new StackPanel { Children = { cerceve, ad } }, Margin = new Thickness(0, 0, 8, 10), Padding = default, Cursor = System.Windows.Input.Cursors.Hand, Template = Cikplak };
             d.SetResourceReference(Control.ForegroundProperty, "Metin");
             d.SetResourceReference(FocusVisualStyleProperty, "OdakCizgisi");
-            AutomationProperties.SetName(d, secili ? $"{t.Ad}, seçili" : t.Ad);
+            AutomationProperties.SetName(d, secili ? Dil.B($"{t.Gorunen}, seçili") : t.Gorunen);
             var isim = t.Ad;
             d.Click += (_, _) => _b.Ayarlar.Degistir(a => a.Tema = isim);
             Children.Add(d);

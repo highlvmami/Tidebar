@@ -1,6 +1,6 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.UsbIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:g="clr-namespace:Tidebar.App.Gorsel">
     <DockPanel Margin="22,14,18,6">
         <TextBlock x:Name="Durum" DockPanel.Dock="Bottom" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" TextWrapping="Wrap" />
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
@@ -8,7 +8,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <DockPanel Margin="0,0,0,10">
-                            <Button DockPanel.Dock="Right" Content="Çıkar" Style="{StaticResource KucukDugme}" Margin="12,0,0,0" VerticalAlignment="Center" Click="CikarTikla" />
+                            <Button DockPanel.Dock="Right" Content="{g:Dil 'Çıkar'}" Style="{StaticResource KucukDugme}" Margin="12,0,0,0" VerticalAlignment="Center" Click="CikarTikla" />
                             <StackPanel>
                                 <TextBlock Text="{Binding Ad}" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                                 <ProgressBar Value="{Binding Dolu, Mode=OneTime}" Maximum="1" Height="6" Margin="0,5" BorderThickness="0" Background="{StaticResource Ortu33}" Foreground="{StaticResource Vurgu}" />

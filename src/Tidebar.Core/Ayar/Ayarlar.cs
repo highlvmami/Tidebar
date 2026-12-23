@@ -49,6 +49,8 @@ public sealed class Ayarlar
 
     /// <summary>Hazır veya özel temanın adı.</summary>
     public string Tema { get; set; } = "Deniz";
+    /// <summary>"tr", "en" veya boş: Windows'un dili.</summary>
+    public string ArayuzDili { get; set; } = "";
     public List<Tema> OzelTemalar { get; set; } = [];
 
     /// <summary>Tidebar yazılarının büyüklüğü, 1 normal. Windows'un ölçeğine ek olarak uygulanır.</summary>

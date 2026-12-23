@@ -39,7 +39,7 @@ internal sealed class SistemModulu(Baglam baglam) : IModul
 
     public void Baslat()
     {
-        _sekme = new AdaSekmesi("sistem", "Sistem", "\uE9D9", () => new SistemIcerik(_gecmis));
+        _sekme = new AdaSekmesi("sistem", Dil.C("Sistem"), "\uE9D9", () => new SistemIcerik(_gecmis));
         baglam.SekmeEkle(_sekme);
         baglam.Izleyici.Tiklandi += Olc;
     }

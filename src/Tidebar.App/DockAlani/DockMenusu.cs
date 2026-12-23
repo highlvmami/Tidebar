@@ -9,21 +9,21 @@ namespace Tidebar.App.DockAlani;
 /// <summary>Dock'un boş yerine sağ tıklayınca çıkan menü: profil, yer ve görünüş.</summary>
 internal static class DockMenusu
 {
-    public static readonly IReadOnlyList<string> Kenarlar = ["Altta", "Solda", "Sağda"], Zeminler = ["Cam", "Tek hap", "Ayrı baloncuklar", "Zeminsiz"],
-        Gostergeler = ["Nokta", "Çizgi", "Işıltı", "Pencere başına nokta"], Acilimlar = ["Liste", "Izgara", "Yelpaze"];
+    public static readonly IReadOnlyList<string> Kenarlar = [Dil.C("Altta"), Dil.C("Solda"), Dil.C("Sağda")], Zeminler = [Dil.C("Cam"), Dil.C("Tek hap"), Dil.C("Ayrı baloncuklar"), Dil.C("Zeminsiz")],
+        Gostergeler = [Dil.C("Nokta"), Dil.C("Çizgi"), Dil.C("Işıltı"), Dil.C("Pencere başına nokta")], Acilimlar = [Dil.C("Liste"), Dil.C("Izgara"), Dil.C("Yelpaze")];
 
     public static ContextMenu Olustur(Baglam b)
     {
         var a = b.Ayarlar.Simdiki;
         var m = new ContextMenu();
-        Secim("Dock profili", DockDuzeni.HazirProfiller, DockDuzeni.HazirProfiller.ToList().IndexOf(a.DockProfili.Length == 0 ? DockDuzeni.Genel : a.DockProfili), (x, i) => DockDuzeni.ProfilSec(x, DockDuzeni.HazirProfiller[i]));
+        Secim(Dil.C("Dock profili"), [.. DockDuzeni.HazirProfiller.Select(p => Dil.C(p))], DockDuzeni.HazirProfiller.ToList().IndexOf(a.DockProfili.Length == 0 ? DockDuzeni.Genel : a.DockProfili), (x, i) => DockDuzeni.ProfilSec(x, DockDuzeni.HazirProfiller[i]));
         m.Items.Add(new Separator());
-        Secim("Dock'un yeri", Kenarlar, (int)a.DockKenar, (x, i) => x.DockKenar = (DockKenar)i);
-        Secim("Zemin", Zeminler, (int)a.DockZemini, (x, i) => x.DockZemini = (DockZemini)i);
-        Secim("Açık uygulama işareti", Gostergeler, (int)a.DockGosterge, (x, i) => x.DockGosterge = (DockGosterge)i);
-        Secim("Klasörler nasıl açılsın", Acilimlar, (int)a.DockAcilim, (x, i) => x.DockAcilim = (DockAcilim)i);
+        Secim(Dil.C("Dock'un yeri"), Kenarlar, (int)a.DockKenar, (x, i) => x.DockKenar = (DockKenar)i);
+        Secim(Dil.C("Zemin"), Zeminler, (int)a.DockZemini, (x, i) => x.DockZemini = (DockZemini)i);
+        Secim(Dil.C("Açık uygulama işareti"), Gostergeler, (int)a.DockGosterge, (x, i) => x.DockGosterge = (DockGosterge)i);
+        Secim(Dil.C("Klasörler nasıl açılsın"), Acilimlar, (int)a.DockAcilim, (x, i) => x.DockAcilim = (DockAcilim)i);
         m.Items.Add(new Separator());
-        DockEkleri.Ekle(m, "Tidebar ayarları", b.AyarlariAc);
+        DockEkleri.Ekle(m, Dil.C("Tidebar ayarları"), b.AyarlariAc);
         return m;
 
         void Secim(string baslik, IReadOnlyList<string> adlar, int secili, Action<Ayarlar, int> yaz)

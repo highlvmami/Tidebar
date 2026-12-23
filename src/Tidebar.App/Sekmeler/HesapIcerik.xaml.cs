@@ -7,7 +7,7 @@ namespace Tidebar.App.Sekmeler;
 
 internal sealed partial class HesapIcerik : UserControl
 {
-    private const string Ornek = "Örnek: 12,5*4   200+%18   5 km mil   98 F C";
+    private static readonly string Ornek = Dil.C("Örnek: 12,5*4   200+%18   5 km mil   98 F C");
 
     public HesapIcerik()
     {
@@ -26,7 +26,7 @@ internal sealed partial class HesapIcerik : UserControl
     private void KopyalaSonuc()
     {
         // Binlik noktaları başka programlarda ondalık sanılabilir.
-        if (Sonuc.Text.Length > 0) Aciklama.Text = Pano.Yaz(Sonuc.Text.Replace(".", "")) ? "Sonuç kopyalandı" : "Pano meşgul, yeniden dene";
+        if (Sonuc.Text.Length > 0) Aciklama.Text = Pano.Yaz(Sonuc.Text.Replace(".", "")) ? Dil.C("Sonuç kopyalandı") : Dil.C("Pano meşgul, yeniden dene");
     }
 
     private void YaziDegisti(object s, TextChangedEventArgs e) => Yenile();

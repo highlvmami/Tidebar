@@ -49,7 +49,7 @@ internal sealed class AramaOnizleme : StackPanel
         var b = await Task.Run(() => Bak(yol));
         if (_yol != yol) return;
         Children.Clear();
-        if (b is null) { Children.Add(Uzun("Bu dosya açılamıyor", soluk: true)); return; }
+        if (b is null) { Children.Add(Uzun(Dil.C("Bu dosya açılamıyor"), soluk: true)); return; }
         if (b.Metin is { } m)
         {
             var y = new TextBlock { Text = m, FontFamily = new FontFamily("Cascadia Mono, Consolas"), Boy = 11.5, TextWrapping = TextWrapping.Wrap };
@@ -79,8 +79,8 @@ internal sealed class AramaOnizleme : StackPanel
         Children.Add(ad);
         Children.Add(Uzun(b.Alt, 12, soluk: true));
         var dugmeler = Sarmal(
-            Dugme("Klasörde göster", () => { _kapat(); DockEkleri.Ac("explorer.exe", $"/select,\"{yol}\""); }),
-            Dugme("Yolu kopyala", () => { try { Clipboard.SetText(yol); } catch (System.Runtime.InteropServices.COMException) { } }));
+            Dugme(Dil.C("Klasörde göster"), () => { _kapat(); DockEkleri.Ac("explorer.exe", $"/select,\"{yol}\""); }),
+            Dugme(Dil.C("Yolu kopyala"), () => { try { Clipboard.SetText(yol); } catch (System.Runtime.InteropServices.COMException) { } }));
         dugmeler.Margin = new Thickness(0, 10, 0, 0);
         Children.Add(dugmeler);
     }
@@ -93,22 +93,22 @@ internal sealed class AramaOnizleme : StackPanel
             if (o.HasFlag(FileAttributes.Directory))
             {
                 var l = new DirectoryInfo(yol).EnumerateFileSystemInfos("*", new EnumerationOptions { IgnoreInaccessible = true, AttributesToSkip = FileAttributes.Hidden | FileAttributes.System }).Take(200).ToList();
-                return new(l.Count == 200 ? "200 öğeden fazla" : $"{l.Count} öğe", l.Count == 0 ? "Klasör boş" : string.Join('\n', l.OrderBy(x => x is FileInfo).ThenBy(x => x.Name).Take(15).Select(x => x is DirectoryInfo ? x.Name + "\\" : x.Name)), false);
+                return new(l.Count == 200 ? Dil.C("200 öğeden fazla") : Dil.B($"{l.Count} öğe"), l.Count == 0 ? Dil.C("Klasör boş") : string.Join('\n', l.OrderBy(x => x is FileInfo).ThenBy(x => x.Name).Take(15).Select(x => x is DirectoryInfo ? x.Name + "\\" : x.Name)), false);
             }
             var f = new FileInfo(yol);
             var alt = $"{Boy(f.Length)}, {f.LastWriteTime:d MMM yyyy HH:mm}";
             // Yalnızca bulutta duran dosyayı okumak indirirdi.
-            if (((int)o & (0x1000 | 0x400000)) != 0) return new(alt + "\nDosya bulutta, önizlemek için indirilmedi", null, false);
+            if (((int)o & (0x1000 | 0x400000)) != 0) return new(alt + Dil.C("\nDosya bulutta, önizlemek için indirilmedi"), null, false);
             var uzanti = f.Extension;
             if (!Metinler.Contains(uzanti)) return new(alt, null, true);
             using var s = new StreamReader(new FileStream(yol, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete), Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
             var t = new char[EnCokOku];
             var n = s.ReadBlock(t, 0, t.Length);
             var metin = new string(t, 0, n);
-            return metin.Contains('\0') ? new(alt, null, false) : new(alt, metin.Trim().Length == 0 ? "Dosya boş" : string.Join('\n', metin.Split('\n').Take(24)), false);
+            return metin.Contains('\0') ? new(alt, null, false) : new(alt, metin.Trim().Length == 0 ? Dil.C("Dosya boş") : string.Join('\n', metin.Split('\n').Take(24)), false);
         }
         catch (Exception h) when (h is IOException or UnauthorizedAccessException or NotSupportedException) { return null; }
     }
 
-    private static string Boy(long b) => b < 1024 ? $"{b} bayt" : b < 1 << 20 ? $"{b / 1024.0:0.#} KB" : b < 1L << 30 ? $"{b / 1048576.0:0.#} MB" : $"{b / 1073741824.0:0.##} GB";
+    private static string Boy(long b) => b < 1024 ? Dil.B($"{b} bayt") : b < 1 << 20 ? $"{b / 1024.0:0.#} KB" : b < 1L << 30 ? $"{b / 1048576.0:0.#} MB" : $"{b / 1073741824.0:0.##} GB";
 }

@@ -74,8 +74,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     public AdaPenceresi(Ekran ekran, Baglam baglam, IReadOnlyList<AdaSekmesi> sekmeler) : base(ekran, baglam.Gorunum)
     {
         _baglam = baglam;
-        Title = "Tidebar adası";
-        AutomationProperties.SetName(Govde, "Dinamik ada");
+        Title = Dil.C("Tidebar adası");
+        AutomationProperties.SetName(Govde, Dil.C("Dinamik ada"));
         _kare = Kare;
 
         _cubuk.Child = _dolu;
@@ -462,7 +462,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private void Nazlan(FrameworkElement icerik)
     {
         var kalan = --_baglam.KusmeKalan;
-        _sekmeIcerigi.Content = new TextBlock { Text = kalan switch { 0 => "Neyse, barıştık.", 1 => "Peki, ama kırıldım.", _ => "Günlerdir uğramadın. Hıh." }, Boy = 17, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        _sekmeIcerigi.Content = new TextBlock { Text = kalan switch { 0 => Dil.C("Neyse, barıştık."), 1 => Dil.C("Peki, ama kırıldım."), _ => Dil.C("Günlerdir uğramadın. Hıh.") }, Boy = 17, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         if (!AnimasyonMotoru.HareketAzalt) { _x.Durt(kalan == 0 ? 200 : 600); AnimasyonMotoru.Baslat(_kare, "ada"); }
         _naz.Tag = icerik;
         _naz.Start();

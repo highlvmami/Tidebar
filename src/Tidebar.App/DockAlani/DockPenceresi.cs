@@ -58,7 +58,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         _baglam = baglam;
         _liste = liste;
         _kare = Kare;
-        Title = "Tidebar dock";
+        Title = Dil.C("Tidebar dock");
         AutomationProperties.SetName(Govde, "Dock");
 
         _etiket = new Border
@@ -212,7 +212,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var onde = AcikPencereler.Ondeki();
         var eski = _dugmeler.ToDictionary(d => d.Kimlik, StringComparer.OrdinalIgnoreCase);
         _dugmeler.Clear();
-        _dugmeler.Add(Bul(BaslatKimligi, () => Simge(BaslatKimligi, "Başlat", null, BaslatAc)));
+        _dugmeler.Add(Bul(BaslatKimligi, () => Simge(BaslatKimligi, Dil.C("Başlat"), null, BaslatAc)));
         Ekler(_ekler.Bas);
         var klasorler = _baglam.Ayarlar.Simdiki.DockKlasorleri;
         var ogeler = _baglam.Bayrak("dock-ekran") && _baglam.Ayarlar.Simdiki.TumEkranlar ? DockListesi.EkraninOgeleri(_liste.Ogeler, Ekran.Tutamac) : _liste.Ogeler;
@@ -228,7 +228,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
             if (++sayac == sabitSayisi) Klasorler();
         }
         Ekler(_ekler.Son);
-        _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, "Hızlı ayarlar", "\uE9E9", HizliAc)));
+        _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, Dil.C("Hızlı ayarlar"), "\uE9E9", HizliAc)));
         foreach (var kalan in eski.Values) _tuval.Children.Remove(kalan);
 
         foreach (var d in _dugmeler) (d.Boyut.Sertlik, d.Boyut.Sonum) = (_egri.Sertlik, _egri.Sonum);
@@ -306,7 +306,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         {
             e.Handled = true;
             var m = new ContextMenu();
-            DockEkleri.Ekle(m, "Ayracı kaldır", () => _liste.SabitDegistir(oge));
+            DockEkleri.Ekle(m, Dil.C("Ayracı kaldır"), () => _liste.SabitDegistir(oge));
             MenuGoster(m, d);
         };
         return d;
@@ -338,7 +338,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         {
             e.Handled = true;
             var m = new ContextMenu();
-            DockEkleri.Ekle(m, "Klasörü dağıt", () => _liste.KlasorDagit(k));
+            DockEkleri.Ekle(m, Dil.C("Klasörü dağıt"), () => _liste.KlasorDagit(k));
             MenuGoster(m, d);
         };
         return d;
@@ -350,7 +350,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         Ac(d, d.Ad,
         [
             .. dosyalar.Take(enFazla).Select(f => new AcilimOgesi(System.IO.Path.GetFileName(f), IkonDeposu.Kucuk(f, 64), () => DockEkleri.Ac(f))),
-            new("Klasörü aç", IkonDeposu.Kucuk(klasor, 64), () => DockEkleri.Ac("explorer.exe", $"\"{klasor}\"")),
+            new(Dil.C("Klasörü aç"), IkonDeposu.Kucuk(klasor, 64), () => DockEkleri.Ac("explorer.exe", $"\"{klasor}\"")),
         ]);
     }
 
@@ -377,7 +377,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         if (d.SesUstunde)
         {
             if (_liste.SesiAyarla(oge, yon * 0.05) is not { } duzey) return;
-            _etiketYazisi.Text = $"{d.Ad}, ses %{duzey * 100:0}";
+            _etiketYazisi.Text = Dil.B($"{d.Ad}, ses %{duzey * 100:0}");
             _etiket.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             Yerles();
             return;
@@ -521,16 +521,16 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var menu = new ContextMenu();
         foreach (var p in oge.Pencereler) Ekle(p.Baslik.Length > 60 ? p.Baslik[..57] + "..." : p.Baslik, () => AcikPencereler.OneGetir(p.Tutamac));
         if (oge.Pencereler.Count > 0) menu.Items.Add(new Separator());
-        Ekle(oge.Pencereler.Count > 0 ? "Yeni pencere" : "Aç", () => _liste.Ac(oge));
-        Ekle(oge.Sabit ? "Dock'tan kaldır" : "Dock'a sabitle", () =>
+        Ekle(oge.Pencereler.Count > 0 ? Dil.C("Yeni pencere") : Dil.C("Aç"), () => _liste.Ac(oge));
+        Ekle(oge.Sabit ? Dil.C("Dock'tan kaldır") : Dil.C("Dock'a sabitle"), () =>
         {
             if (oge.Sabit && !AnimasyonMotoru.HareketAzalt) DockEkleri.Duman(_tuval, new Point(Canvas.GetLeft(d) + d.Width / 2, Canvas.GetTop(d) + d.Height / 2));
             _liste.SabitDegistir(oge);
         });
-        if (oge.Sabit) Ekle("Sağına ayraç koy", () => _baglam.Ayarlar.Degistir(a => DockDuzeni.AyracEkle(a, oge.Yol)));
-        var klasor = new MenuItem { Header = "Klasöre taşı" };
+        if (oge.Sabit) Ekle(Dil.C("Sağına ayraç koy"), () => _baglam.Ayarlar.Degistir(a => DockDuzeni.AyracEkle(a, oge.Yol)));
+        var klasor = new MenuItem { Header = Dil.C("Klasöre taşı") };
         foreach (var k in _baglam.Ayarlar.Simdiki.DockKlasorleri) DockEkleri.Ekle(klasor, k.Ad, () => _liste.KlasoreTasi(oge, k.Ad));
-        DockEkleri.Ekle(klasor, "Yeni klasör", () => _liste.KlasoreTasi(oge, null));
+        DockEkleri.Ekle(klasor, Dil.C("Yeni klasör"), () => _liste.KlasoreTasi(oge, null));
         menu.Items.Add(klasor);
         if (oge.Pencereler.Count > 0) _baglam.PencereMenusu?.Invoke(menu, oge.Pencereler);
         if (_baglam.Bayrak("odak-rapor") && _baglam.Bayrak("odak-bekci")) Istatistik.OdakTakibi.Menu(_baglam, menu, oge.Yol);
@@ -540,9 +540,9 @@ internal sealed class DockPenceresi : KatmanPenceresi
             foreach (var f in son) DockEkleri.Ekle(menu, System.IO.Path.GetFileName(f), () => DockEkleri.Ac(f), f);
         }
         if (oge.Pencereler.Count > 0)
-            Ekle(oge.Pencereler.Count == 1 ? "Kapat" : "Bütün pencereleri kapat", () => { foreach (var p in oge.Pencereler) AcikPencereler.Kapat(p.Tutamac); });
+            Ekle(oge.Pencereler.Count == 1 ? Dil.C("Kapat") : Dil.C("Bütün pencereleri kapat"), () => { foreach (var p in oge.Pencereler) AcikPencereler.Kapat(p.Tutamac); });
         menu.Items.Add(new Separator());
-        Ekle("Tidebar ayarları", _baglam.AyarlariAc);
+        Ekle(Dil.C("Tidebar ayarları"), _baglam.AyarlariAc);
         MenuGoster(menu, d);
 
         void Ekle(string ad, Action yap)

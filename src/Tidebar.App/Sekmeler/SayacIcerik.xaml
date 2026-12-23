@@ -19,41 +19,41 @@
     <StackPanel VerticalAlignment="Center">
         <StackPanel x:Name="Turler" Orientation="Horizontal" HorizontalAlignment="Center">
             <RadioButton Content="Pomodoro" Style="{StaticResource Tur}" Tag="Pomodoro" Checked="TurTikla" />
-            <RadioButton Content="Geri sayım" Style="{StaticResource Tur}" Tag="GeriSayim" Checked="TurTikla" />
-            <RadioButton Content="Kronometre" Style="{StaticResource Tur}" Tag="Kronometre" Checked="TurTikla" />
-            <RadioButton x:Name="AlarmTuru" Content="Alarm" Style="{StaticResource Tur}" Checked="AlarmTuruTikla" />
-            <RadioButton x:Name="AdliTuru" Content="Sayaçlar" Style="{StaticResource Tur}" Checked="AdliTuruTikla" />
+            <RadioButton Content="{g:Dil 'Geri sayım'}" Style="{StaticResource Tur}" Tag="GeriSayim" Checked="TurTikla" />
+            <RadioButton Content="{g:Dil 'Kronometre'}" Style="{StaticResource Tur}" Tag="Kronometre" Checked="TurTikla" />
+            <RadioButton x:Name="AlarmTuru" Content="{g:Dil 'Alarm'}" Style="{StaticResource Tur}" Checked="AlarmTuruTikla" />
+            <RadioButton x:Name="AdliTuru" Content="{g:Dil 'Sayaçlar'}" Style="{StaticResource Tur}" Checked="AdliTuruTikla" />
         </StackPanel>
         <StackPanel x:Name="AlarmAlani" Visibility="Collapsed" Height="118">
             <TextBlock x:Name="AlarmDurumu" FontSize="{DynamicResource YaziNormal}" HorizontalAlignment="Center" Margin="0,16,0,12" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBox x:Name="AlarmSaati" Style="{StaticResource Kutu}" Width="90" FontSize="{DynamicResource YaziOrta}" MaxLength="5" TextAlignment="Center" KeyDown="AlarmTusu" AutomationProperties.Name="Alarm saati, örneğin 07:30" />
-                <Button Content="Kur" Style="{StaticResource Kucuk}" Margin="10,0,4,0" Click="AlarmKurTikla" />
-                <Button x:Name="AlarmKapat" Content="Kapat" Style="{StaticResource Kucuk}" Click="AlarmKapatTikla" />
+                <TextBox x:Name="AlarmSaati" Style="{StaticResource Kutu}" Width="90" FontSize="{DynamicResource YaziOrta}" MaxLength="5" TextAlignment="Center" KeyDown="AlarmTusu" AutomationProperties.Name="{g:Dil 'Alarm saati, örneğin 07:30'}" />
+                <Button Content="{g:Dil 'Kur', Baglam=alarm}" Style="{StaticResource Kucuk}" Margin="10,0,4,0" Click="AlarmKurTikla" />
+                <Button x:Name="AlarmKapat" Content="{g:Dil 'Kapat'}" Style="{StaticResource Kucuk}" Click="AlarmKapatTikla" />
             </StackPanel>
         </StackPanel>
         <DockPanel x:Name="AdliAlani" Visibility="Collapsed" Height="118" Margin="22,8,22,0">
             <Grid DockPanel.Dock="Top">
-                <TextBox x:Name="AdliMetin" Style="{StaticResource Kutu}" MaxLength="60" KeyDown="AdliTusu" AutomationProperties.Name="Yeni sayaç, örneğin çay 5" />
-                <TextBlock x:Name="AdliIpucu" Text="Adı ve süresi, örneğin çay 5" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False" Opacity="0.72" FontSize="{DynamicResource YaziKucuk}" />
+                <TextBox x:Name="AdliMetin" Style="{StaticResource Kutu}" MaxLength="60" KeyDown="AdliTusu" AutomationProperties.Name="{g:Dil 'Yeni sayaç, örneğin çay 5'}" />
+                <TextBlock x:Name="AdliIpucu" Text="{g:Dil 'Adı ve süresi, örneğin çay 5'}" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False" Opacity="0.72" FontSize="{DynamicResource YaziKucuk}" />
             </Grid>
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,6,0,0"><StackPanel x:Name="AdliListe" /></ScrollViewer>
         </DockPanel>
         <StackPanel x:Name="SayacAlani" Height="118">
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0">
-            <Button x:Name="Azalt" Style="{StaticResource SimgeDugmesi}" Click="AzaltTikla" AutomationProperties.Name="Bir dakika azalt">
+            <Button x:Name="Azalt" Style="{StaticResource SimgeDugmesi}" Click="AzaltTikla" AutomationProperties.Name="{g:Dil 'Bir dakika azalt'}">
                 <TextBlock Style="{StaticResource Simge}" Text="&#xE738;" />
             </Button>
             <TextBlock x:Name="Sure" FontSize="{DynamicResource YaziDev}" FontWeight="SemiBold" MinWidth="140" TextAlignment="Center" Typography.NumeralAlignment="Tabular" />
-            <Button x:Name="Artir" Style="{StaticResource SimgeDugmesi}" Click="ArtirTikla" AutomationProperties.Name="Beş dakika artır">
+            <Button x:Name="Artir" Style="{StaticResource SimgeDugmesi}" Click="ArtirTikla" AutomationProperties.Name="{g:Dil 'Beş dakika artır'}">
                 <TextBlock Style="{StaticResource Simge}" Text="&#xE710;" />
             </Button>
         </StackPanel>
         <TextBlock x:Name="Aciklama" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" HorizontalAlignment="Center" Margin="0,0,0,6" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
             <Button x:Name="Baslat" Style="{StaticResource Kucuk}" Click="BaslatTikla" />
-            <Button x:Name="Sifirla" Content="Sıfırla" Style="{StaticResource Kucuk}" Click="SifirlaTikla" />
-            <Button x:Name="Atla" Content="Atla" Style="{StaticResource Kucuk}" Click="AtlaTikla" />
+            <Button x:Name="Sifirla" Content="{g:Dil 'Sıfırla'}" Style="{StaticResource Kucuk}" Click="SifirlaTikla" />
+            <Button x:Name="Atla" Content="{g:Dil 'Atla'}" Style="{StaticResource Kucuk}" Click="AtlaTikla" />
         </StackPanel>
         </StackPanel>
     </StackPanel>

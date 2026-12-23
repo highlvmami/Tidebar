@@ -24,7 +24,7 @@ public static class DosyaTuru
 
     public static string Ad(Tur t) => t switch
     {
-        Tur.Uygulama => "Uygulamalar", Tur.Klasor => "Klasörler", Tur.Belge => "Belgeler", Tur.Resim => "Resimler", Tur.Video => "Videolar",
-        Tur.Muzik => "Müzik", Tur.Arsiv => "Arşivler", Tur.Kurulum => "Kurulum dosyaları", Tur.Kod => "Kod", _ => "Diğer",
+        Tur.Uygulama => Dil.C("Uygulamalar"), Tur.Klasor => Dil.C("Klasörler"), Tur.Belge => Dil.C("Belgeler"), Tur.Resim => Dil.C("Resimler"), Tur.Video => Dil.C("Videolar"),
+        Tur.Muzik => Dil.C("Müzik"), Tur.Arsiv => Dil.C("Arşivler"), Tur.Kurulum => Dil.C("Kurulum dosyaları"), Tur.Kod => Dil.C("Kod"), _ => Dil.C("Diğer"),
     };
 }

@@ -36,7 +36,7 @@ internal sealed class YerCekimiPenceresi : Window
 
     private YerCekimiPenceresi(Ekran e)
     {
-        (Title, WindowStyle, ResizeMode, ShowInTaskbar, Topmost, WindowStartupLocation) = ("Tidebar yer çekimi", WindowStyle.None, ResizeMode.NoResize, false, true, WindowStartupLocation.Manual);
+        (Title, WindowStyle, ResizeMode, ShowInTaskbar, Topmost, WindowStartupLocation) = (Dil.C("Tidebar yer çekimi"), WindowStyle.None, ResizeMode.NoResize, false, true, WindowStartupLocation.Manual);
         (Left, Top, Width, Height) = (e.Alan.Sol / e.Olcek, e.Alan.Ust / e.Olcek, e.Alan.Genislik / e.Olcek, e.Alan.Yukseklik / e.Olcek);
         Background = Zemin();
         Foreground = Brushes.White;
@@ -61,9 +61,9 @@ internal sealed class YerCekimiPenceresi : Window
             _ogeler.Add((c, o, a, t));
             tuval.Children.Add(o);
         }
-        var yazi = Yazi(dosyalar.Count == 0 ? "Masaüstünde ikon yok. Çıkmak için Esc" : "İkonları tutup fırlat. Çıkmak için Esc", 14);
+        var yazi = Yazi(dosyalar.Count == 0 ? Dil.C("Masaüstünde ikon yok. Çıkmak için Esc") : Dil.C("İkonları tutup fırlat. Çıkmak için Esc"), 14);
         yazi.HorizontalAlignment = HorizontalAlignment.Center;
-        var cik = Dugme("Masaüstüne dön", Close);
+        var cik = Dugme(Dil.C("Masaüstüne dön"), Close);
         cik.HorizontalAlignment = HorizontalAlignment.Center;
         Content = new Grid { Children = { tuval, new Border { Child = Dikey(yazi, cik), Background = new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), Kose = 14, Padding = new Thickness(16, 10, 10, 6), Margin = new Thickness(0, 60, 0, 0), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top } } };
         ((StackPanel)((Border)((Grid)Content).Children[1]).Child).Children.OfType<Button>().First().Margin = new Thickness(0, 8, 0, 4);

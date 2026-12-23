@@ -36,10 +36,10 @@ public sealed class GeminiHizmeti(string anahtarDosyasi, IsGunlugu gunluk) : IDi
     public async Task<(bool Tamam, string Metin)> Calistir(GeminiIsi i, string metin, string nereden)
     {
         metin = metin.Trim();
-        if (metin.Length == 0) return (false, "Gönderilecek metin yok.");
-        if (metin.Length > GeminiProtokolu.EnUzunMetin) return (false, $"Metin çok uzun, en fazla {GeminiProtokolu.EnUzunMetin:N0} karakter gönderilebilir.");
-        if (!AnahtarVar) return (false, "Önce Gemini anahtarını ekle.");
-        if (AnahtarOku() is not { } acik) return (false, "Gemini anahtarı okunamadı, silip yeniden ekle.");
+        if (metin.Length == 0) return (false, Dil.C("Gönderilecek metin yok."));
+        if (metin.Length > GeminiProtokolu.EnUzunMetin) return (false, Dil.B($"Metin çok uzun, en fazla {GeminiProtokolu.EnUzunMetin:N0} karakter gönderilebilir."));
+        if (!AnahtarVar) return (false, Dil.C("Önce Gemini anahtarını ekle."));
+        if (AnahtarOku() is not { } acik) return (false, Dil.C("Gemini anahtarı okunamadı, silip yeniden ekle."));
 
         GeminiSonucu? sonuc = null;
         var hata = "";
@@ -53,10 +53,10 @@ public sealed class GeminiHizmeti(string anahtarDosyasi, IsGunlugu gunluk) : IDi
             istek.Headers.TryAddWithoutValidation("x-goog-api-key", acik);
             using var yanit = await _istemci.SendAsync(istek);
             if (!yanit.IsSuccessStatusCode) hata = GeminiProtokolu.HataMetni((int)yanit.StatusCode);
-            else if ((sonuc = GeminiProtokolu.Oku(await yanit.Content.ReadAsStringAsync())) is null) hata = "Gemini boş yanıt verdi.";
+            else if ((sonuc = GeminiProtokolu.Oku(await yanit.Content.ReadAsStringAsync())) is null) hata = Dil.C("Gemini boş yanıt verdi.");
         }
-        catch (Exception h) when (h is HttpRequestException or IOException) { hata = "Gemini'ye bağlanılamadı. İnternet bağlantını kontrol et."; }
-        catch (TaskCanceledException) { hata = "Gemini zamanında yanıt vermedi."; }
+        catch (Exception h) when (h is HttpRequestException or IOException) { hata = Dil.C("Gemini'ye bağlanılamadı. İnternet bağlantını kontrol et."); }
+        catch (TaskCanceledException) { hata = Dil.C("Gemini zamanında yanıt vermedi."); }
 
         gunluk.Ekle(new IsKaydi(DateTime.Now, i.Ad, nereden, sonuc?.Girdi ?? 0, sonuc?.Cikti ?? 0, hata));
         return sonuc is null ? (false, hata) : (true, sonuc.Metin);

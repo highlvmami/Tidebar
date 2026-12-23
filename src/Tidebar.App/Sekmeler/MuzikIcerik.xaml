@@ -32,7 +32,7 @@
                 <TextBlock x:Name="Toplam" DockPanel.Dock="Right" Width="44" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" VerticalAlignment="Center" TextAlignment="Right" />
                 <Grid>
                 <g:DalgaliCizgi x:Name="Cizgi" Margin="6,0" />
-                <Slider x:Name="Konum" Style="{StaticResource SeffafKaydirici}" Maximum="1" PreviewMouseLeftButtonUp="KonumBirakildi" AutomationProperties.Name="Şarkıdaki yer" />
+                <Slider x:Name="Konum" Style="{StaticResource SeffafKaydirici}" Maximum="1" PreviewMouseLeftButtonUp="KonumBirakildi" AutomationProperties.Name="{g:Dil 'Şarkıdaki yer'}" />
                 </Grid>
             </DockPanel>
             <StackPanel x:Name="Sozler" DockPanel.Dock="Bottom" Visibility="Collapsed" Margin="0,4,0,0">
@@ -52,13 +52,13 @@
                 <TextBlock x:Name="Sarki" FontSize="{DynamicResource YaziOrta}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                 <TextBlock x:Name="Sanatci" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" TextTrimming="CharacterEllipsis" Margin="0,2,0,6" />
                 <StackPanel Orientation="Horizontal" Margin="-8,0,0,0">
-                    <Button x:Name="Onceki" Style="{StaticResource SimgeDugmesi}" Click="OncekiTikla" AutomationProperties.Name="Önceki">
+                    <Button x:Name="Onceki" Style="{StaticResource SimgeDugmesi}" Click="OncekiTikla" AutomationProperties.Name="{g:Dil 'Önceki'}">
                         <TextBlock Style="{StaticResource Simge}" Text="&#xE892;" />
                     </Button>
                     <Button x:Name="Oynat" Style="{StaticResource SimgeDugmesi}" Click="OynatTikla" Margin="4,0">
                         <TextBlock x:Name="OynatSimgesi" Style="{StaticResource Simge}" FontSize="20" />
                     </Button>
-                    <Button x:Name="Sonraki" Style="{StaticResource SimgeDugmesi}" Click="SonrakiTikla" AutomationProperties.Name="Sonraki">
+                    <Button x:Name="Sonraki" Style="{StaticResource SimgeDugmesi}" Click="SonrakiTikla" AutomationProperties.Name="{g:Dil 'Sonraki'}">
                         <TextBlock Style="{StaticResource Simge}" Text="&#xE893;" />
                     </Button>
                 </StackPanel>

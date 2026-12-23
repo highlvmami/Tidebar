@@ -19,7 +19,7 @@ internal static class SabitDeposu
 
     private static List<SabitUygulama> Ilk()
     {
-        var gezgin = new SabitUygulama("Dosya Gezgini", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"));
+        var gezgin = new SabitUygulama(Dil.C("Dosya Gezgini"), Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"));
         var liste = new List<SabitUygulama> { gezgin };
         if (!Directory.Exists(Sabitler)) return liste;
         foreach (var lnk in Directory.EnumerateFiles(Sabitler, "*.lnk"))

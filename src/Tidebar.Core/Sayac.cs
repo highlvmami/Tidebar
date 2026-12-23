@@ -99,7 +99,7 @@ public sealed class Sayac
         var kacti = _simdi() - a > TimeSpan.FromMinutes(5);
         var saat = a.ToLocalTime().ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture);
         AlarmIptal();
-        return (kacti ? $"Kaçan alarm: {saat}" : $"Alarm: {saat}", kacti);
+        return (kacti ? Dil.B($"Kaçan alarm: {saat}") : $"Alarm: {saat}", kacti);
     }
 
     public void TurSec(SayacTuru tur)
@@ -151,11 +151,11 @@ public sealed class Sayac
     public string? Denetle()
     {
         if (!_k.Calisiyor || _k.Tur == SayacTuru.Kronometre || _simdi() < _k.An) return null;
-        if (_k.Tur == SayacTuru.GeriSayim) { Sifirla(); return "Süre doldu"; }
+        if (_k.Tur == SayacTuru.GeriSayim) { Sifirla(); return Dil.C("Süre doldu"); }
         var odakti = _k.Asama == PomodoroAsamasi.Odak;
         // Sıradaki bölüm kendiliğinden başlamaz: bilgisayar uyumuş veya kullanıcı kalkmış olabilir.
         Sonraki(tamamlandi: true);
-        return !odakti ? "Mola bitti, odaklanma zamanı" : _k.Asama == PomodoroAsamasi.UzunMola ? "Odak bitti, uzun mola zamanı" : "Odak bitti, mola zamanı";
+        return !odakti ? Dil.C("Mola bitti, odaklanma zamanı") : _k.Asama == PomodoroAsamasi.UzunMola ? Dil.C("Odak bitti, uzun mola zamanı") : Dil.C("Odak bitti, mola zamanı");
     }
 
     /// <param name="yukari">Geri sayımda 24:59,3 "25:00" görünür, böylece 00:00 ancak süre bitince yazılır.</param>

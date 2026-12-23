@@ -53,7 +53,7 @@ internal sealed class SayacHizmeti : IDisposable
             IReadOnlyList<AdliSayac> bitenler = [];
             _adli.Degistir(l => bitenler = AdliSayaclar.Bitenler(l, simdi));
             foreach (var b in bitenler)
-                _baglam.AdadaGoster(new AdaIletisi(simdi - b.Bitis > TimeSpan.FromMinutes(1) ? $"{b.Ad} süresi {b.Bitis.ToLocalTime():HH:mm} saatinde doldu" : $"{b.Ad} süresi doldu", "\uEA8F"));
+                _baglam.AdadaGoster(new AdaIletisi(simdi - b.Bitis > TimeSpan.FromMinutes(1) ? Dil.B($"{b.Ad} süresi {b.Bitis.ToLocalTime():HH:mm} saatinde doldu") : Dil.B($"{b.Ad} süresi doldu"), "\uEA8F"));
             _calma = 0;
             if (bitenler.Any(b => simdi - b.Bitis < TimeSpan.FromMinutes(1))) _zil.Start();
         }
@@ -74,9 +74,9 @@ internal sealed class SayacHizmeti : IDisposable
 
     public static string AsamaAdi(PomodoroAsamasi a) => a switch
     {
-        PomodoroAsamasi.Odak => "Odak",
-        PomodoroAsamasi.KisaMola => "Mola",
-        _ => "Uzun mola",
+        PomodoroAsamasi.Odak => Dil.C("Odak"),
+        PomodoroAsamasi.KisaMola => Dil.C("Mola"),
+        _ => Dil.C("Uzun mola"),
     };
 
     public void Yap(Action<Sayac> i)
@@ -130,7 +130,7 @@ internal sealed class SayacHizmeti : IDisposable
         _baglam.OdakYaz(Sayac.Calisiyor && Sayac.Tur == SayacTuru.Pomodoro && Sayac.Asama == PomodoroAsamasi.Odak);
         GeriSayimYaz();
         _baglam.HapYaz("sayac", !Sayac.Calisiyor ? null
-            : Sayac.Tur == SayacTuru.Pomodoro ? $"{(Sayac.Asama == PomodoroAsamasi.Odak ? "Odak" : "Mola")} {Sayac.Yazi}" : Sayac.Yazi);
+            : Sayac.Tur == SayacTuru.Pomodoro ? $"{(Sayac.Asama == PomodoroAsamasi.Odak ? Dil.C("Odak") : Dil.C("Mola"))} {Sayac.Yazi}" : Sayac.Yazi);
         Degisti?.Invoke();
         if (!Sayac.Calisiyor) return;
         _tik.Interval = Sayac.SonrakiDegisim;

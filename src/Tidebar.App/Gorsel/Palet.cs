@@ -88,7 +88,7 @@ internal sealed class TemaHizmeti : IDisposable
     private void Yenile()
     {
         var a = _baglam.Ayarlar.Simdiki;
-        var t = _deneme ?? Bul(_baglam.Bayrak("tema-saat") && !Zamanli.Arada(DateTime.Now.Hour, a.GeceBas, a.GeceBit) ? "Açık" : a.Tema, a.OzelTemalar);
+        var t = _deneme ?? Bul(_baglam.Bayrak("tema-saat") && !Zamanli.Arada(DateTime.Now.Hour, a.GeceBas, a.GeceBit) ? Dil.C("Açık") : a.Tema, a.OzelTemalar);
         if (_deneme is null)
         {
             if (_baglam.Bayrak("tema-duvar-tam") && DuvarRengi() is { } tam) t = Tema.Renkten(t.Ad, tam, t.AcikMi) with { Kose = t.Kose, Yazi = t.Yazi };

@@ -32,7 +32,7 @@ internal sealed partial class MuzikIcerik : UserControl
         {
             var y = await Yonetici.RequestAsync();
             if (y.GetCurrentSession() is not { } o || await o.TryGetMediaPropertiesAsync() is not { } b || string.IsNullOrWhiteSpace(b.Title)) return (null, "");
-            return (b.Title, string.IsNullOrWhiteSpace(b.Artist) ? "Çalıyor" : b.Artist);
+            return (b.Title, string.IsNullOrWhiteSpace(b.Artist) ? Dil.C("Çalıyor") : b.Artist);
         }
         catch (Exception h) when (h is COMException or UnauthorizedAccessException) { return (null, ""); }
     }
@@ -100,7 +100,7 @@ internal sealed partial class MuzikIcerik : UserControl
         try
         {
             if (_oturum is not { } o || await o.TryGetMediaPropertiesAsync() is not { } b || surum != _surum) return;
-            Sarki.Text = string.IsNullOrWhiteSpace(b.Title) ? "Adsız" : b.Title;
+            Sarki.Text = string.IsNullOrWhiteSpace(b.Title) ? Dil.C("Adsız") : b.Title;
             Sanatci.Text = b.Artist;
             var kapak = b.Thumbnail is null ? null : await KapakAl(b.Thumbnail);
             if (surum != _surum) return;
@@ -174,7 +174,7 @@ internal sealed partial class MuzikIcerik : UserControl
         if (_oturum?.GetPlaybackInfo() is not { } b) return;
         var caliyor = b.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
         OynatSimgesi.Text = caliyor ? "\uE769" : "\uE768";
-        AutomationProperties.SetName(Oynat, caliyor ? "Duraklat" : "Oynat");
+        AutomationProperties.SetName(Oynat, caliyor ? Dil.C("Duraklat") : Dil.C("Oynat"));
         Oynat.IsEnabled = b.Controls.IsPlayPauseToggleEnabled || b.Controls.IsPlayEnabled || b.Controls.IsPauseEnabled;
         Onceki.IsEnabled = b.Controls.IsPreviousEnabled;
         Sonraki.IsEnabled = b.Controls.IsNextEnabled;

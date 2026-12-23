@@ -17,15 +17,15 @@ public static class GeminiProtokolu
     public const string Model = "gemini-3.5-flash-lite";
     public const int EnUzunMetin = 20_000;
 
-    public static readonly GeminiIsi Sor = new("Sor", null);
-    public static readonly GeminiIsi Turkceye = new("Türkçeye çevir", "Verilen metni Türkçeye çevir. Yalnızca çeviriyi yaz.");
-    public static readonly GeminiIsi Ingilizceye = new("İngilizceye çevir", "Verilen metni İngilizceye çevir. Yalnızca çeviriyi yaz.");
+    public static readonly GeminiIsi Sor = new(Dil.C("Sor"), null);
+    public static readonly GeminiIsi Turkceye = new(Dil.C("Türkçeye çevir"), "Verilen metni Türkçeye çevir. Yalnızca çeviriyi yaz.");
+    public static readonly GeminiIsi Ingilizceye = new(Dil.C("İngilizceye çevir"), "Verilen metni İngilizceye çevir. Yalnızca çeviriyi yaz.");
 
     public static readonly IReadOnlyList<GeminiIsi> Isler =
     [
         Sor,
-        new("Özetle", "Verilen metni kendi dilinde kısa ve açık biçimde özetle. Yalnızca özeti yaz."),
-        new("Düzelt", "Verilen metnin yazım ve dil bilgisi hatalarını düzelt. Anlamı ve dili değiştirme. Yalnızca düzeltilmiş metni yaz."),
+        new(Dil.C("Özetle"), "Verilen metni kendi dilinde kısa ve açık biçimde özetle. Yalnızca özeti yaz."),
+        new(Dil.C("Düzelt"), "Verilen metnin yazım ve dil bilgisi hatalarını düzelt. Anlamı ve dili değiştirme. Yalnızca düzeltilmiş metni yaz."),
         Turkceye,
         Ingilizceye,
     ];
@@ -61,11 +61,11 @@ public static class GeminiProtokolu
 
     public static string HataMetni(int durum) => durum switch
     {
-        400 or 401 or 403 => "Gemini anahtarı kabul edilmedi. Anahtar yeniyse bir dakika bekleyip yeniden dene.",
-        404 => "Gemini modeli bulunamadı. Tidebar'ı güncellemen gerekebilir.",
-        429 => "Gemini kotası doldu. Biraz sonra veya yarın yeniden dene.",
-        >= 500 => "Gemini şu an yanıt veremiyor, biraz sonra yeniden dene.",
-        _ => $"Gemini isteği reddetti ({durum}).",
+        400 or 401 or 403 => Dil.C("Gemini anahtarı kabul edilmedi. Anahtar yeniyse bir dakika bekleyip yeniden dene."),
+        404 => Dil.C("Gemini modeli bulunamadı. Tidebar'ı güncellemen gerekebilir."),
+        429 => Dil.C("Gemini kotası doldu. Biraz sonra veya yarın yeniden dene."),
+        >= 500 => Dil.C("Gemini şu an yanıt veremiyor, biraz sonra yeniden dene."),
+        _ => Dil.B($"Gemini isteği reddetti ({durum})."),
     };
 
     private static IEnumerable<JsonElement> Dizi(JsonElement e, string ad) =>

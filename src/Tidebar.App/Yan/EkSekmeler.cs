@@ -30,10 +30,10 @@ internal sealed partial class YanSekmeler
     private FrameworkElement Github()
     {
         var liste = new StackPanel();
-        var kutu = Kutu("GitHub kullanıcı adı", k =>
+        var kutu = Kutu(Dil.C("GitHub kullanıcı adı"), k =>
         {
             var ad = k.Text.Trim().TrimStart('@');
-            if (ad.Length > 0 && !GithubProfili.AdGecerli(ad)) { baglam.AdadaGoster("Bu bir GitHub kullanıcı adı değil"); return; }
+            if (ad.Length > 0 && !GithubProfili.AdGecerli(ad)) { baglam.AdadaGoster(Dil.C("Bu bir GitHub kullanıcı adı değil")); return; }
             D.Degistir(v => v.GithubKullanicisi = ad);
             _ = Yenile(true);
         });
@@ -42,20 +42,20 @@ internal sealed partial class YanSekmeler
         {
             var ad = D.Veri.GithubKullanicisi;
             liste.Children.Clear();
-            if (ad.Length == 0) { liste.Children.Add(new Bos("\uE774", "Kullanıcı adını yazıp Enter'a bas. Oturum veya parola gerekmez, yalnızca herkese açık bilgiler görünür.")); return; }
+            if (ad.Length == 0) { liste.Children.Add(new Bos("\uE774", Dil.C("Kullanıcı adını yazıp Enter'a bas. Oturum veya parola gerekmez, yalnızca herkese açık bilgiler görünür."))); return; }
             if (zorla || s_github is not { } eski || eski.Ad != ad || DateTime.UtcNow - eski.An > TimeSpan.FromMinutes(30))
             {
-                liste.Children.Add(Uzun("Yükleniyor...", soluk: true));
+                liste.Children.Add(Uzun(Dil.C("Yükleniyor..."), soluk: true));
                 var (bilgi, hata) = await GithubAl(ad);
                 if (ad != D.Veri.GithubKullanicisi) return;
                 liste.Children.Clear();
-                if (bilgi is null) { liste.Children.Add(Uzun(hata!, soluk: true)); liste.Children.Add(Dugme("Yeniden dene", () => _ = Yenile(true))); return; }
+                if (bilgi is null) { liste.Children.Add(Uzun(hata!, soluk: true)); liste.Children.Add(Dugme(Dil.C("Yeniden dene"), () => _ = Yenile(true))); return; }
                 s_github = bilgi;
             }
             GithubYaz(liste, s_github!, () => _ = Yenile(true));
         }
         liste.Loaded += (_, _) => _ = Yenile(false);
-        var ust = Ipuclu(kutu, "GitHub kullanıcı adı, Enter");
+        var ust = Ipuclu(kutu, Dil.C("GitHub kullanıcı adı, Enter"));
         DockPanel.SetDock(ust, Dock.Top);
         return new DockPanel { Children = { ust, Kaydir(liste) } };
     }
@@ -69,9 +69,9 @@ internal sealed partial class YanSekmeler
             await Task.WhenAll(harita, depolar);
             return (new(ad, GithubProfili.Katkilar(await harita), GithubProfili.Toplam(await harita), GithubProfili.Depolar(await depolar) ?? [], DateTime.UtcNow), null);
         }
-        catch (HttpRequestException h) when (h.StatusCode == HttpStatusCode.NotFound) { return (null, "Bu adda bir kullanıcı yok."); }
-        catch (HttpRequestException h) when (h.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests) { return (null, "GitHub bu saat için istek sınırına ulaştı. Bir saat sonra yeniden dene."); }
-        catch (Exception h) when (h is HttpRequestException or TaskCanceledException or IOException) { return (null, "GitHub'a bağlanılamadı."); }
+        catch (HttpRequestException h) when (h.StatusCode == HttpStatusCode.NotFound) { return (null, Dil.C("Bu adda bir kullanıcı yok.")); }
+        catch (HttpRequestException h) when (h.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests) { return (null, Dil.C("GitHub bu saat için istek sınırına ulaştı. Bir saat sonra yeniden dene.")); }
+        catch (Exception h) when (h is HttpRequestException or TaskCanceledException or IOException) { return (null, Dil.C("GitHub'a bağlanılamadı.")); }
     }
 
     private void GithubYaz(StackPanel liste, GithubBilgisi g, Action yenile)
@@ -81,22 +81,22 @@ internal sealed partial class YanSekmeler
         {
             var seri = GithubProfili.Seri(g.Katkilar, bugun);
             liste.Children.Add(Kart(Dikey(
-                Yazi(g.Toplam is { } t ? $"Son bir yılda {t:N0} katkı" : "Katkılar", 14, kalin: true),
-                Yazi(seri > 0 ? $"{seri} gündür aralıksız" : "Bugün ilk katkını yapabilirsin", 12, soluk: true),
+                Yazi(g.Toplam is { } t ? Dil.B($"Son bir yılda {t:N0} katkı") : Dil.C("Katkılar"), 14, kalin: true),
+                Yazi(seri > 0 ? Dil.B($"{seri} gündür aralıksız") : Dil.C("Bugün ilk katkını yapabilirsin"), 12, soluk: true),
                 new KatkiHaritasi(g.Katkilar) { Margin = new Thickness(0, 10, 0, 0) })));
         }
-        else liste.Children.Add(Uzun("Katkı haritası okunamadı. Depolar aşağıda.", soluk: true));
-        liste.Children.Add(Baslik("Son depolar"));
+        else liste.Children.Add(Uzun(Dil.C("Katkı haritası okunamadı. Depolar aşağıda."), soluk: true));
+        liste.Children.Add(Baslik(Dil.C("Son depolar")));
         foreach (var d in g.Depolar)
         {
             var gun = (DateTime.UtcNow - d.Gonderim).Days;
-            var alt = string.Join(", ", ((string[])[d.Dil, gun == 0 ? "bugün" : $"{gun} gün önce", d.Yildiz > 0 ? $"{d.Yildiz:N0} yıldız" : ""]).Where(x => x.Length > 0));
+            var alt = string.Join(", ", ((string[])[d.Dil, gun == 0 ? Dil.C("bugün") : Dil.B($"{gun} gün önce"), d.Yildiz > 0 ? Dil.B($"{d.Yildiz:N0} yıldız") : ""]).Where(x => x.Length > 0));
             var s = Satir(d.Ad, alt, () => { DockEkleri.Ac(d.Adres); panel()?.Kapan(); });
             if (d.Aciklama.Length > 0) s.ToolTip = d.Aciklama;
             liste.Children.Add(s);
         }
-        if (g.Depolar.Count == 0) liste.Children.Add(Uzun("Herkese açık depo yok.", soluk: true));
-        liste.Children.Add(Sarmal(Dugme("Profili aç", () => { DockEkleri.Ac($"https://github.com/{g.Ad}"); panel()?.Kapan(); }), Dugme("Yenile", yenile)));
+        if (g.Depolar.Count == 0) liste.Children.Add(Uzun(Dil.C("Herkese açık depo yok."), soluk: true));
+        liste.Children.Add(Sarmal(Dugme(Dil.C("Profili aç"), () => { DockEkleri.Ac($"https://github.com/{g.Ad}"); panel()?.Kapan(); }), Dugme(Dil.C("Yenile"), yenile)));
     }
 
     /// <summary>Son 26 hafta; her sütun bir hafta, her kare bir gün.</summary>
@@ -113,13 +113,13 @@ internal sealed partial class YanSekmeler
             var ilkPazar = son.AddDays(-(int)son.DayOfWeek - 7 * (Hafta - 1));
             foreach (var (g, y) in l.Where(x => x.Gun >= ilkPazar))
                 _kareler.Add((new Rect((g.DayNumber - ilkPazar.DayNumber) / 7 * Adim, (int)g.DayOfWeek * Adim, Kare, Kare), g, y));
-            System.Windows.Automation.AutomationProperties.SetName(this, $"Son {Hafta} haftada {_kareler.Count(k => k.Yogunluk > 0)} gün katkı var");
+            System.Windows.Automation.AutomationProperties.SetName(this, Dil.B($"Son {Hafta} haftada {_kareler.Count(k => k.Yogunluk > 0)} gün katkı var"));
             ToolTip = "";
             ToolTipOpening += (_, e) =>
             {
                 var p = System.Windows.Input.Mouse.GetPosition(this);
                 var k = _kareler.Find(x => x.Yer.Contains(p));
-                if (k.Yer.Width > 0) ToolTip = $"{k.Gun:d MMMM dddd}: {k.Yogunluk switch { 0 => "katkı yok", 1 => "az", 2 => "orta", 3 => "çok", _ => "en çok" }}"; else e.Handled = true;
+                if (k.Yer.Width > 0) ToolTip = $"{k.Gun:d MMMM dddd}: {k.Yogunluk switch { 0 => Dil.C("katkı yok"), 1 => Dil.C("az"), 2 => Dil.C("orta"), 3 => Dil.C("çok"), _ => Dil.C("en çok") }}"; else e.Handled = true;
             };
         }
 
@@ -137,9 +137,9 @@ internal sealed partial class YanSekmeler
     {
         var liste = new StackPanel();
         var tur = ListeTuru.Izle;
-        var kutu = Kutu("Listeye ekle", k => { if (ListeOgesi.Oku(k.Text, tur) is not { } o) return; D.Degistir(v => v.Listem.Insert(0, o)); k.Clear(); Yaz(); });
+        var kutu = Kutu(Dil.C("Listeye ekle"), k => { if (ListeOgesi.Oku(k.Text, tur) is not { } o) return; D.Degistir(v => v.Listem.Insert(0, o)); k.Clear(); Yaz(); });
         var secenek = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
-        foreach (var (t, ad) in ((ListeTuru, string)[])[(ListeTuru.Izle, "İzlenecek"), (ListeTuru.Oku, "Okunacak")])
+        foreach (var (t, ad) in ((ListeTuru, string)[])[(ListeTuru.Izle, Dil.C("İzlenecek")), (ListeTuru.Oku, Dil.C("Okunacak"))])
         {
             var r = new RadioButton { Content = ad, IsChecked = t == tur, GroupName = "izleme", Foreground = Kaynak<Brush>("Metin"), Margin = new Thickness(4, 0, 16, 0), VerticalContentAlignment = VerticalAlignment.Center, MinHeight = 28 };
             r.Checked += (_, _) => { tur = t; Yaz(); };
@@ -152,15 +152,15 @@ internal sealed partial class YanSekmeler
             foreach (var o in l)
             {
                 var s = Satir(o.Ad, o.Adres.Length > 0 ? new Uri(o.Adres).Host : null, o.Adres.Length == 0 ? null : () => { DockEkleri.Ac(o.Adres); panel()?.Kapan(); }, null,
-                    Simge(o.Bitti ? "\uE73E" : "\uE739", o.Bitti ? $"Bitmedi yap: {o.Ad}" : $"Bitti yap: {o.Ad}", () => { D.Degistir(_ => o.Bitti = !o.Bitti); Yaz(); }, 28),
-                    Simge("\uE711", $"Sil: {o.Ad}", () => { D.Degistir(v => v.Listem.Remove(o)); Yaz(); }, 28));
+                    Simge(o.Bitti ? "\uE73E" : "\uE739", o.Bitti ? Dil.B($"Bitmedi yap: {o.Ad}") : Dil.B($"Bitti yap: {o.Ad}"), () => { D.Degistir(_ => o.Bitti = !o.Bitti); Yaz(); }, 28),
+                    Simge("\uE711", Dil.B($"Sil: {o.Ad}"), () => { D.Degistir(v => v.Listem.Remove(o)); Yaz(); }, 28));
                 if (o.Bitti) s.Opacity = 0.55;
                 liste.Children.Add(s);
             }
-            if (l.Count == 0) liste.Children.Add(new Bos(tur == ListeTuru.Izle ? "\uE714" : "\uE736", tur == ListeTuru.Izle ? "İzlemek istediğin film, dizi veya videoyu yaz. Bağlantı da yapıştırabilirsin." : "Okumak istediğin kitabı veya yazının bağlantısını ekle."));
+            if (l.Count == 0) liste.Children.Add(new Bos(tur == ListeTuru.Izle ? "\uE714" : "\uE736", tur == ListeTuru.Izle ? Dil.C("İzlemek istediğin film, dizi veya videoyu yaz. Bağlantı da yapıştırabilirsin.") : Dil.C("Okumak istediğin kitabı veya yazının bağlantısını ekle.")));
         }
         Yaz();
-        var ust = Dikey(secenek, Ipuclu(kutu, "Ad veya bağlantı, Enter ekler"));
+        var ust = Dikey(secenek, Ipuclu(kutu, Dil.C("Ad veya bağlantı, Enter ekler")));
         DockPanel.SetDock(ust, Dock.Top);
         return new DockPanel { Children = { ust, Kaydir(liste) } };
     }

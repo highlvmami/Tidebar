@@ -20,9 +20,9 @@ internal sealed class PanikModulu(Baglam baglam) : IModul
     public void Baslat()
     {
         _kisayol = KisayolTusu.WinAlt(KisayolKimligi, 'X');
-        if (_kisayol is null) baglam.AdadaGoster("Windows+Alt+X başka bir uygulamada, panik tuşu alınamadı");
+        if (_kisayol is null) baglam.AdadaGoster(Dil.C("Windows+Alt+X başka bir uygulamada, panik tuşu alınamadı"));
         ComponentDispatcher.ThreadFilterMessage += Geldi;
-        baglam.KomutKaynaklari.Add(_komutlar = () => [new("panik", _kucultulen is null ? "Panik: her şeyi gizle" : "Panikten çık", "\uE7BA", Cevir)]);
+        baglam.KomutKaynaklari.Add(_komutlar = () => [new("panik", _kucultulen is null ? Dil.C("Panik: her şeyi gizle") : Dil.C("Panikten çık"), "\uE7BA", Cevir)]);
     }
 
     public void Durdur()

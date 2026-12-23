@@ -43,10 +43,10 @@ public static class DockDuzeni
         if (a.DockSabitleri is not { } l || Ayni(tasinan, hedef) || Ayrac(tasinan) || Ayrac(hedef)) return null;
         if (l.Find(s => Ayni(s.Yol, tasinan)) is not { } t || l.Find(s => Ayni(s.Yol, hedef)) is not { } h) return null;
         var n = 1;
-        while (a.DockKlasorleri.Exists(k => k.Ad == $"Klasör {n}")) n++;
-        a.DockKlasorleri.Add(new DockKlasoru($"Klasör {n}", [h, t]));
+        while (a.DockKlasorleri.Exists(k => k.Ad == Dil.B($"Klasör {n}"))) n++;
+        a.DockKlasorleri.Add(new DockKlasoru(Dil.B($"Klasör {n}"), [h, t]));
         l.RemoveAll(s => s == t || s == h);
-        return $"Klasör {n}";
+        return Dil.B($"Klasör {n}");
     }
 
     public static bool KlasoreKoy(Ayarlar a, string tasinan, string klasor)

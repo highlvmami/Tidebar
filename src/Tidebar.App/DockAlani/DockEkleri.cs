@@ -22,7 +22,7 @@ internal sealed class DockEkleri : IDisposable
     private readonly Action _degisti;
     private readonly DispatcherTimer _copTik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(60) };
     private const string KutuOneki = "*w:";
-    private static readonly System.Globalization.CultureInfo Tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly System.Globalization.CultureInfo Tr = Dil.Kultur;
     private readonly DispatcherTimer _kutuTik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(5) };
     private Medya? _medya;
     private long _copOge;
@@ -93,11 +93,11 @@ internal sealed class DockEkleri : IDisposable
 
     private void CopeAt(DockDugmesi d, string[] dosyalar)
     {
-        var ne = dosyalar.Length == 1 ? $"\"{Path.GetFileName(dosyalar[0].TrimEnd('\\'))}\"" : $"{dosyalar.Length} öğe";
-        if (MessageBox.Show(Window.GetWindow(d)!, $"{ne} çöp kutusuna taşınsın mı? Çöp kutusundan geri alabilirsin.", "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+        var ne = dosyalar.Length == 1 ? $"\"{Path.GetFileName(dosyalar[0].TrimEnd('\\'))}\"" : Dil.B($"{dosyalar.Length} öğe");
+        if (MessageBox.Show(Window.GetWindow(d)!, Dil.B($"{ne} çöp kutusuna taşınsın mı? Çöp kutusundan geri alabilirsin."), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
         {
             if (CopKutusu.At(dosyalar)) Sesler.Cal(SesTuru.Kagit);
-            else _baglam.AdadaGoster("Çöp kutusuna taşınamadı");
+            else _baglam.AdadaGoster(Dil.C("Çöp kutusuna taşınamadı"));
             CopaBak();
         }
         d.KapakAc(false);
@@ -127,17 +127,17 @@ internal sealed class DockEkleri : IDisposable
                 d.KutuYaz(s.ToString("HH:mm"), s.ToString("d MMM", Tr), s.ToString("d MMMM dddd", Tr));
                 break;
             case "hava":
-                if (_baglam.Ayarlar.Simdiki.HavaKonumu is null) d.KutuYaz("\uE753", "Seç", "Hava durumu için şehir seç", simge: true);
+                if (_baglam.Ayarlar.Simdiki.HavaKonumu is null) d.KutuYaz("\uE753", Dil.C("Seç"), Dil.C("Hava durumu için şehir seç"), simge: true);
                 else if (Ada.HapEkleri.Al(_baglam, "hava", KutulariYaz) is { } h) d.KutuYaz(h.Simge, h.Yazi, $"{_baglam.Ayarlar.Simdiki.HavaKonumu.Ad}, {h.Yazi}", simge: true);
-                else d.KutuYaz("\uE753", "...", "Hava durumu alınıyor", simge: true);
+                else d.KutuYaz("\uE753", "...", Dil.C("Hava durumu alınıyor"), simge: true);
                 break;
             case "pil":
                 var y = Windows.System.Power.PowerManager.RemainingChargePercent;
                 var dolar = Windows.System.Power.PowerManager.BatteryStatus == Windows.System.Power.BatteryStatus.Charging;
-                d.KutuYaz(dolar ? "\uE83E" : "\uE83F", $"%{y}", dolar ? $"Pil %{y}, şarj oluyor" : $"Pil %{y}", simge: true);
+                d.KutuYaz(dolar ? "\uE83E" : "\uE83F", Dil.B($"%{y}"), dolar ? Dil.B($"Pil %{y}, şarj oluyor") : Dil.B($"Pil %{y}"), simge: true);
                 break;
             default:
-                d.KutuYaz(_medya?.Baslik is { Length: > 0 } b ? b : "Müzik", _medya?.Caliyor != true ? "Durdu" : _medya.Sanatci.Length > 0 ? _medya.Sanatci : "Çalıyor", _medya?.Sarki is { Length: > 0 } t ? t : "Müzik");
+                d.KutuYaz(_medya?.Baslik is { Length: > 0 } b ? b : Dil.C("Müzik"), _medya?.Caliyor != true ? Dil.C("Durdu") : _medya.Sanatci.Length > 0 ? _medya.Sanatci : Dil.C("Çalıyor"), _medya?.Sarki is { Length: > 0 } t ? t : Dil.C("Müzik"));
                 break;
         }
     }
@@ -147,9 +147,9 @@ internal sealed class DockEkleri : IDisposable
         if (d.Kimlik.StartsWith(KutuOneki, StringComparison.Ordinal)) { KutuYaz(d); return; }
         switch (d.Kimlik)
         {
-            case Muzik: d.SimgeYaz(_medya?.Caliyor == true ? "\uE769" : "\uE768", _medya?.Sarki is { Length: > 0 } s ? s : "Müzik"); break;
-            case Indirilen: d.SimgeYaz("\uE896", "İndirilenler"); break;
-            case Cop: d.CopYaz(_copOge == 0 ? "Çöp kutusu boş" : $"Çöp kutusu, {_copOge} öğe", 1 + Math.Min(0.35, _copOge / 150.0)); break;
+            case Muzik: d.SimgeYaz(_medya?.Caliyor == true ? "\uE769" : "\uE768", _medya?.Sarki is { Length: > 0 } s ? s : Dil.C("Müzik")); break;
+            case Indirilen: d.SimgeYaz("\uE896", Dil.C("İndirilenler")); break;
+            case Cop: d.CopYaz(_copOge == 0 ? Dil.C("Çöp kutusu boş") : Dil.B($"Çöp kutusu, {_copOge} öğe"), 1 + Math.Min(0.35, _copOge / 150.0)); break;
         }
     }
 
@@ -189,12 +189,12 @@ internal sealed class DockEkleri : IDisposable
         var m = new ContextMenu();
         if (kimlik == Muzik)
         {
-            Ekle(m, "Sonraki şarkı", () => _medya?.Sonraki());
-            Ekle(m, "Önceki şarkı", () => _medya?.Onceki());
+            Ekle(m, Dil.C("Sonraki şarkı"), () => _medya?.Sonraki());
+            Ekle(m, Dil.C("Önceki şarkı"), () => _medya?.Onceki());
         }
         else if (kimlik == Cop)
         {
-            Ekle(m, "Çöp kutusunu boşalt", () =>
+            Ekle(m, Dil.C("Çöp kutusunu boşalt"), () =>
             {
                 if (CopKutusu.Bak() is not { Oge: > 0 } || !CopKutusu.Bosalt()) return;
                 if (CopKutusu.Bak() is { Oge: 0 }) Sesler.Cal(SesTuru.Kagit);

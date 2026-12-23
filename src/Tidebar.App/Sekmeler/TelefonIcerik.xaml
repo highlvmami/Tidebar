@@ -1,14 +1,14 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.TelefonIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:g="clr-namespace:Tidebar.App.Gorsel">
     <DockPanel Margin="20,14,20,6">
         <Border x:Name="KodKutusu" DockPanel.Dock="Right" Width="150" Height="150" CornerRadius="{DynamicResource KoseOrta}" Background="White" Margin="14,0,0,0" VerticalAlignment="Center" Visibility="Collapsed">
-            <Image x:Name="Kod" Margin="4" RenderOptions.BitmapScalingMode="NearestNeighbor" AutomationProperties.Name="Telefonla okutulacak QR kod" />
+            <Image x:Name="Kod" Margin="4" RenderOptions.BitmapScalingMode="NearestNeighbor" AutomationProperties.Name="{g:Dil 'Telefonla okutulacak QR kod'}" />
         </Border>
         <DockPanel>
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                <Button x:Name="AcKapat" Content="Başlat" Style="{StaticResource KucukDugme}" Click="AcKapatTikla" />
-                <Button x:Name="KlasorDugmesi" Content="Klasörü aç" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Visibility="Collapsed" Click="KlasorTikla" />
+                <Button x:Name="AcKapat" Content="{g:Dil 'Başlat'}" Style="{StaticResource KucukDugme}" Click="AcKapatTikla" />
+                <Button x:Name="KlasorDugmesi" Content="{g:Dil 'Klasörü aç'}" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Visibility="Collapsed" Click="KlasorTikla" />
             </StackPanel>
             <StackPanel>
                 <TextBlock x:Name="Baslik" FontSize="{DynamicResource YaziOrta}" FontWeight="SemiBold" />

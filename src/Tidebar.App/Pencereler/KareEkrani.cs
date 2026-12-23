@@ -21,7 +21,7 @@ internal sealed class KareEkrani : Window
 
     private KareEkrani()
     {
-        Title = "Tidebar kare süresi";
+        Title = Dil.C("Tidebar kare süresi");
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
         AllowsTransparency = true;
@@ -71,7 +71,7 @@ internal sealed class KareEkrani : Window
         using var s = Process.GetCurrentProcess();
         var cpu = (s.TotalProcessorTime - _cpu).TotalSeconds / Environment.ProcessorCount * 100;
         _cpu = s.TotalProcessorTime;
-        _ozet = $"CPU %{cpu:F1}   RAM {s.PrivateMemorySize64 / 1048576} MB   {(AnimasyonMotoru.Calisiyor ? "çiziyor" : "boşta")}";
+        _ozet = Dil.B($"CPU %{cpu:F1}   RAM {s.PrivateMemorySize64 / 1048576} MB   {(AnimasyonMotoru.Calisiyor ? Dil.C("çiziyor") : Dil.C("boşta"))}");
         _cizim.InvalidateVisual();
     }
 
@@ -83,7 +83,7 @@ internal sealed class KareEkrani : Window
         protected override void OnRender(DrawingContext c)
         {
             var k = ekran._kareler;
-            var kare = k.Count == 0 ? "henüz kare yok" : $"ort {k.Average():F1} ms   en uzun {k.Max():F1} ms   {1000 / k.Average():F0} kare/sn";
+            var kare = k.Count == 0 ? Dil.C("henüz kare yok") : Dil.B($"ort {k.Average():F1} ms   en uzun {k.Max():F1} ms   {1000 / k.Average():F0} kare/sn");
             Yaz(c, kare, 6);
             Yaz(c, ekran._ozet, 22);
             const double taban = 114, olcek = 1.6;

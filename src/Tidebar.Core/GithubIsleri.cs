@@ -32,7 +32,7 @@ public static partial class GithubIsleri
                 "failure" or "timed_out" or "startup_failure" => false,
                 _ => null, // İptal edilen veya atlanan çalışma başarı da hata da değildir.
             };
-            return new((long)i["id"]!, (string?)i["name"] ?? "Çalışma", !bitti, sonuc, adres.StartsWith("https://github.com/", StringComparison.Ordinal) ? adres : "");
+            return new((long)i["id"]!, (string?)i["name"] ?? Dil.C("Çalışma"), !bitti, sonuc, adres.StartsWith("https://github.com/", StringComparison.Ordinal) ? adres : "");
         }
     }
 

@@ -22,7 +22,7 @@ internal sealed class PilHalkasi : Grid
     public void Yaz(double? oran, bool sarjda)
     {
         _oran = oran;
-        _cizgi.Stroke = (Brush)FindResource(oran <= 0.2 && !sarjda ? "Uyari" : "Vurgu");
+        _cizgi.Stroke = (Brush)FindResource(oran <= 0.2 && !sarjda ? "Uyari" : Dil.C("Vurgu"));
         Ciz();
     }
 

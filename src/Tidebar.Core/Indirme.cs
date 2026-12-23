@@ -13,7 +13,7 @@ public static class Indirme
     {
         < 1_000_000 => $"{bayt / 1000} KB",
         < 1_000_000_000 => $"{bayt / 1_000_000} MB",
-        _ => (bayt / 1e9).ToString("0.0", CultureInfo.GetCultureInfo("tr-TR")) + " GB",
+        _ => (bayt / 1e9).ToString("0.0", Dil.Kultur) + " GB",
     };
 
     public static string Sure(TimeSpan s) => s.TotalHours >= 1 ? $"{(int)s.TotalHours}:{s:mm\\:ss}" : $"{(int)s.TotalMinutes}:{s:ss}";

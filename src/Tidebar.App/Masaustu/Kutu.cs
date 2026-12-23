@@ -28,7 +28,7 @@ internal sealed class KutuModulu : IModul
         _liste = new StackPanel();
         _pencere = new Window
         {
-            WindowStyle = WindowStyle.None, ResizeMode = ResizeMode.NoResize, AllowsTransparency = true, Background = System.Windows.Media.Brushes.Transparent, ShowInTaskbar = false, ShowActivated = false, Title = "Tidebar masaüstü kutuları",
+            WindowStyle = WindowStyle.None, ResizeMode = ResizeMode.NoResize, AllowsTransparency = true, Background = System.Windows.Media.Brushes.Transparent, ShowInTaskbar = false, ShowActivated = false, Title = Dil.C("Tidebar masaüstü kutuları"),
             WindowStartupLocation = WindowStartupLocation.Manual, Width = 336, Left = e.CalismaAlani.Sag / e.Olcek - 352, Top = e.CalismaAlani.Ust / e.Olcek + 60, MaxHeight = e.CalismaAlani.Yukseklik / e.Olcek - 190, SizeToContent = SizeToContent.Height, Content = Kaydir(_liste),
         };
         _pencere.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, "Metin");

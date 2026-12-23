@@ -56,7 +56,7 @@ internal sealed class UygulamaDeposu : IDisposable
     public UygulamaDeposu()
     {
         // Kabuk nesneleri tek iş parçacıklı daire (STA) ister.
-        var isci = new Thread(() => { foreach (var i in _isler.GetConsumingEnumerable()) i(); }) { IsBackground = true, Name = "Başlat menüsü" };
+        var isci = new Thread(() => { foreach (var i in _isler.GetConsumingEnumerable()) i(); }) { IsBackground = true, Name = Dil.C("Başlat menüsü") };
         isci.SetApartmentState(ApartmentState.STA);
         isci.Start();
         Oku();

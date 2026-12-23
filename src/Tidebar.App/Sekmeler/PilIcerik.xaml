@@ -4,7 +4,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel Margin="24,14,18,6">
         <DockPanel DockPanel.Dock="Top" Margin="0,0,6,8">
-            <Button DockPanel.Dock="Right" Content="Güç ayarları" Style="{StaticResource KucukDugme}" Click="AyarTikla" VerticalAlignment="Center" />
+            <Button DockPanel.Dock="Right" Content="{g:Dil 'Güç ayarları'}" Style="{StaticResource KucukDugme}" Click="AyarTikla" VerticalAlignment="Center" />
             <StackPanel>
                 <TextBlock x:Name="Baslik" FontSize="{DynamicResource YaziOrta}" FontWeight="SemiBold" />
                 <TextBlock x:Name="Mod" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" Margin="0,2,0,0" />

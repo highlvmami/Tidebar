@@ -27,10 +27,10 @@ internal sealed class OyunIcerik : UserControl
         _b = b;
         // Ada bu etikete tıklanınca klavyeyi bize verir.
         (Focusable, Tag, FocusVisualStyle) = (true, "klavye", null);
-        AutomationProperties.SetName(this, "Mini oyunlar");
+        AutomationProperties.SetName(this, Dil.C("Mini oyunlar"));
         _tahta = new Tahta(this);
         var ust = new DockPanel { Margin = new Thickness(18, 4, 14, 2) };
-        var dugmeler = Yatay(Dugme("Yılan", () => Sec(true)), Dugme("2048", () => Sec(false)), Dugme("Yeni oyun", Yeni));
+        var dugmeler = Yatay(Dugme(Dil.C("Yılan"), () => Sec(true)), Dugme("2048", () => Sec(false)), Dugme(Dil.C("Yeni oyun"), Yeni));
         foreach (Button d in dugmeler.Children) d.Focusable = false;
         DockPanel.SetDock(dugmeler, Dock.Left);
         _yazi.HorizontalAlignment = HorizontalAlignment.Right;
@@ -80,7 +80,7 @@ internal sealed class OyunIcerik : UserControl
             if (_yilanMi && _yilan.Puan >= 20) _b.OlayBildir("yilan20");
         }
         var (puan, rekor) = _yilanMi ? (_yilan.Puan, v.YilanRekoru) : (_kare.Puan, v.Rekor2048);
-        _yazi.Text = bitti ? $"Bitti: {puan}. Boşlukla yeniden" : $"{puan} puan, rekor {Math.Max(rekor, puan)}";
+        _yazi.Text = bitti ? Dil.B($"Bitti: {puan}. Boşlukla yeniden") : Dil.B($"{puan} puan, rekor {Math.Max(rekor, puan)}");
         _tahta.InvalidateVisual();
     }
 
@@ -92,7 +92,7 @@ internal sealed class OyunIcerik : UserControl
             if (en < 40 || boy < 40) return;
             if (o._yilanMi) Yilan(c, en, boy); else Kareler(c, en, boy);
             if (o.IsKeyboardFocused || (o._yilanMi ? o._yilan.Bitti : o._kare.Bitti)) return;
-            var y = Metin("Oynamak için tıkla, sonra ok tuşları", 13);
+            var y = Metin(Dil.C("Oynamak için tıkla, sonra ok tuşları"), 13);
             var r = new Rect((en - y.Width) / 2 - 12, (boy - y.Height) / 2 - 6, y.Width + 24, y.Height + 12);
             c.DrawRoundedRectangle(Kaynak<Brush>("Zemin"), null, r, 10, 10);
             c.DrawText(y, new Point(r.X + 12, r.Y + 6));

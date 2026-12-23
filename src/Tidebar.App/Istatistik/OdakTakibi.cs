@@ -42,7 +42,7 @@ internal sealed class OdakTakibi(Baglam baglam) : IModul
     {
         var a = Anahtar(yol);
         var var_ = b.Ayarlar.Simdiki.DikkatDagitan.Contains(a);
-        var o = new MenuItem { Header = "Odakta uyar", IsChecked = var_, ToolTip = "Pomodoro sürerken bu uygulamayı açarsan ada hafifçe hatırlatır" };
+        var o = new MenuItem { Header = Dil.C("Odakta uyar"), IsChecked = var_, ToolTip = Dil.C("Pomodoro sürerken bu uygulamayı açarsan ada hafifçe hatırlatır") };
         o.Click += (_, _) => b.Ayarlar.Degistir(x => x.DikkatDagitan = var_ ? [.. x.DikkatDagitan.Where(d => d != a)] : [.. x.DikkatDagitan, a]);
         m.Items.Add(o);
     }
@@ -68,7 +68,7 @@ internal sealed class OdakTakibi(Baglam baglam) : IModul
         var ad = p is null ? null : SureModulu.UygulamaAdi(p);
         var dagitan = p is not null && baglam.Ayarlar.Simdiki.DikkatDagitan.Contains(Anahtar(p.Yol));
         if (_sayac.Onde(ad, dagitan, DateTime.Now) && baglam.Bayrak("odak-bekci"))
-            baglam.AdadaGoster(new AdaIletisi($"Odak sürüyor. {ad} biraz bekleyebilir mi?", "\uE823"));
+            baglam.AdadaGoster(new AdaIletisi(Dil.B($"Odak sürüyor. {ad} biraz bekleyebilir mi?"), "\uE823"));
     }
 
     private void Bitir(bool tamam)
@@ -79,7 +79,7 @@ internal sealed class OdakTakibi(Baglam baglam) : IModul
         if (_sayac?.Bitir(DateTime.Now, tamam) is { } k)
         {
             baglam.Odak.Degistir(v => v.Ekle(k));
-            if (tamam) baglam.AdadaGoster(new AdaIletisi($"{Mesafe.Sure(k.Sure)} odaklandın, puanın {k.Puan}", "\uE9D2", Eylem: () => AracPenceresi.Goster(() => new IstatistikPenceresi(baglam, IstatistikPenceresi.OdakSekmesi))));
+            if (tamam) baglam.AdadaGoster(new AdaIletisi(Dil.B($"{Mesafe.Sure(k.Sure)} odaklandın, puanın {k.Puan}"), "\uE9D2", Eylem: () => AracPenceresi.Goster(() => new IstatistikPenceresi(baglam, IstatistikPenceresi.OdakSekmesi))));
         }
         _sayac = null;
     }

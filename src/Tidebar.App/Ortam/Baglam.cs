@@ -231,7 +231,7 @@ public sealed class Baglam : IDisposable
     public void HafifModCevir()
     {
         Ayarlar.Degistir(a => { if (HafifMod.Acik(a)) HafifMod.Kapat(a); else HafifMod.Ac(a, ModulAcik); });
-        AdadaGoster(HafifMod.Acik(Ayarlar.Simdiki) ? "Hafif mod açık, süsler durdu" : "Hafif mod kapandı, süsler geri geldi");
+        AdadaGoster(HafifMod.Acik(Ayarlar.Simdiki) ? Dil.C("Hafif mod açık, süsler durdu") : Dil.C("Hafif mod kapandı, süsler geri geldi"));
     }
 
     /// <summary>Pomodoronun odak bölümü şu an çalışıyor mu.</summary>

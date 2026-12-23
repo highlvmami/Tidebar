@@ -11,11 +11,11 @@ public sealed record GitDurumu(string Dal, int Degisen, int Yeni, int Ileri, int
         get
         {
             var p = new List<string>();
-            if (Degisen > 0) p.Add($"{Degisen} değişiklik");
-            if (Yeni > 0) p.Add($"{Yeni} yeni dosya");
-            if (Ileri > 0) p.Add($"{Ileri} gönderilmemiş");
-            if (Geri > 0) p.Add($"{Geri} geride");
-            return p.Count == 0 ? "temiz" : string.Join(", ", p);
+            if (Degisen > 0) p.Add(Dil.B($"{Degisen} değişiklik"));
+            if (Yeni > 0) p.Add(Dil.B($"{Yeni} yeni dosya"));
+            if (Ileri > 0) p.Add(Dil.B($"{Ileri} gönderilmemiş"));
+            if (Geri > 0) p.Add(Dil.B($"{Geri} geride"));
+            return p.Count == 0 ? Dil.C("temiz") : string.Join(", ", p);
         }
     }
 

@@ -30,7 +30,7 @@ internal sealed partial class NotIcerik : UserControl
         IsYok.Visibility = _notlar.Isler.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var bugun = DateOnly.FromDateTime(DateTime.Now);
         Gunler.ItemsSource = _notlar.Gunler
-            .Select(g => new GunSatiri(g, g.Ad, g.Tarih.ToString("d MMM ddd", CultureInfo.GetCultureInfo("tr-TR")), Notlar.Kalan(g.Tarih, bugun))).ToList();
+            .Select(g => new GunSatiri(g, g.Ad, g.Tarih.ToString("d MMM ddd", Dil.Kultur), Notlar.Kalan(g.Tarih, bugun))).ToList();
         GunYok.Visibility = _notlar.Gunler.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 

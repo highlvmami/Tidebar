@@ -1,0 +1,1778 @@
+İstek anlaşılamadı.	The request could not be understood.
+Kod yanlış veya süresi dolmuş. Tidebar ayarlarından yeni kod al.	The code is wrong or has expired. Get a new code from Tidebar settings.
+Eşleştirme gerekli: tidebar eslestir <kod>	Pairing required: tidebar eslestir <code>
+Yenilikler	What's new
+Komut satırından Gemini kapalı. Tidebar ayarlarında Gelişmiş bölümünden aç.	Gemini from the command line is off. Turn it on in Tidebar settings under Advanced.
+Gösterilecek metin yok.	No text to show.
+Ada kapalı.	The island is off.
+Tidebar {0}, çalışan modüller: {1}	Tidebar {0}, running modules: {1}
+Bilinmeyen komut.	Unknown command.
+Dinamik ada	Dynamic island
+Ekranın üstünde duran hap. Üstüne gelince sekmeli karta dönüşür.	A pill at the top of the screen. It opens into a card with tabs when you hover over it.
+Müzik sekmesi	Music tab
+Adada çalan şarkıyı, dönen kapağını ve oynatma düğmelerini gösterir. Söz klasörüne koyduğun .lrc dosyaları şarkıyla birlikte akar. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır.	Shows the current song, its spinning cover and playback buttons in the island. The .lrc files you put in the lyrics folder scroll with the song. Works with Spotify, browsers and other players that report to Windows.
+Müzik	Music
+Özet sayfası	Summary page
+Ada önce hava, sıradaki ders, çalan şarkı ve bugünün işiyle açılır. Karta tıklayınca kendi sekmesine geçer.	The island opens with the weather, your next class, the current song and today's tasks. Click a card to go to its tab.
+Özet	Summary
+Gruplu sekmeler	Grouped tabs
+Adanın sekmeleri günlük, müzik, zaman, araçlar ve sistem diye toplanır. Kapalıyken hepsi yan yana durur.	Groups the island tabs into daily, music, time, tools and system. When off, they all sit side by side.
+Adaya metin bırakma	Drop text on the island
+Seçtiğin metni adaya sürükleyince yapılacaklara ekleme, not alma, QR yapma ve çevirme düğmeleri çıkar. Basmadan hiçbir şey yapılmaz.	Drag selected text onto the island to add it to your to-do list, take a note, make a QR code or translate it. Nothing happens until you press a button.
+Ders zili	Class bell
+Dersten 10 dakika önce haber verir, ders sürerken adanın altında ince bir çizgi dolar. Program sol paneldeki Dersler'den gelir.	Tells you 10 minutes before a class and fills a thin line under the island during it. The timetable comes from Classes in the left panel.
+Neyi kaçırdım	What did I miss
+Sen bilgisayarın başında değilken adadan geçen iletileri listeler. Son 30 ileti yalnızca bellekte durur.	Lists the messages that passed through the island while you were away. The last 30 messages are kept in memory only.
+Kaçırdıklarım	What I missed
+Dünya saatleri	World clocks
+Seçtiğin şehirlerde saat kaç ve orada gece mi. İnternete bağlanmaz.	Shows the time in the cities you pick and whether it is night there. Does not use the internet.
+Dünya	World
+Ses sekmesi	Sound tab
+Adada genel ses, ekran parlaklığı ve ses çalan uygulamaların ayrı ayrı düzeyleri.	Master volume, screen brightness and a separate level for each app playing sound, in the island.
+Ses ve parlaklık	Sound and brightness
+Sistem sekmesi	System tab
+Adada işlemci ve internetin son bir dakikası, bellek ve ekran kartı kullanımı.	The last minute of processor and internet activity, plus memory and graphics card use, in the island.
+Sayaç sekmesi	Timer tab
+Adada pomodoro, geri sayım, kronometre, alarm ve "çay 5" gibi adlı sayaçlar. Çalışırken kalan süre adada saatin yerinde görünür.	Pomodoro, countdown, stopwatch, alarm and named timers like "tea 5" in the island. While one runs, the remaining time replaces the clock.
+Notlar sekmesi	Notes tab
+Adada yapılacaklar, hızlı not ve sınavlara kalan gün.	To-dos, quick notes and days left until your exams, in the island.
+Notlar	Notes
+Takvim sekmesi	Calendar tab
+Adada ay görünümü ve Notlar sekmesine eklediğin yaklaşan günler.	A month view and the upcoming days you added in the Notes tab.
+Takvim	Calendar
+Hava durumu sekmesi	Weather tab
+Seçtiğin şehrin hava durumu ve beş günlük tahmini. Veri Open-Meteo'dan gelir; şehir seçmeden istek gitmez.	Weather and a five-day forecast for the city you pick. Data comes from Open-Meteo; no request is sent until you choose a city.
+Hava durumu	Weather
+Pil sekmesi	Battery tab
+Bilgisayarın pili, güç modu ve bağlı Bluetooth kulaklık veya farenin şarjı.	The computer's battery, power mode and the charge of connected Bluetooth headphones or mice.
+Pil	Battery
+Çeviri sekmesi	Translate tab
+Kendi Gemini anahtarınla Türkçe ve İngilizce çeviri. Metin yalnızca düğmeye basınca gönderilir.	Turkish and English translation with your own Gemini key. Text is sent only when you press the button.
+Çeviri	Translate
+Pano geçmişi sekmesi	Clipboard history tab
+Kopyaladığın son 25 metni adada gösterir. Metinler yalnızca bellekte durur, Tidebar kapanınca silinir. Parola yöneticilerinin gizli işaretlediği metinler alınmaz.	Shows the last 25 texts you copied. They stay in memory only and are deleted when Tidebar closes. Texts that password managers mark as private are not kept.
+Dosya rafı sekmesi	File shelf tab
+Dosyaları adaya sürükleyip bekletebilir, sonra başka yere sürükleyebilirsin. Dosyaların kendisi yerinden oynamaz.	Drag files onto the island to hold them, then drag them somewhere else. The files themselves do not move.
+Hesap makinesi sekmesi	Calculator tab
+Adada hesap makinesi ve birim çevirici.	A calculator and unit converter in the island.
+Hesap makinesi	Calculator
+QR kod sekmesi	QR code tab
+Yazdığın metni veya bağlantıyı QR koda çevirir. İnternete bir şey göndermez.	Turns text or a link into a QR code. Nothing is sent to the internet.
+QR kod	QR code
+Telefondan dosya alma sekmesi	Receive files from phone tab
+Aynı Wi-Fi'daki telefonun QR kodu okutup bilgisayara dosya gönderir. Dosyalar İndirilenler içindeki Tidebar klasörüne gelir. Bağlantı yalnızca sen başlatınca açılır.	A phone on the same Wi-Fi scans the QR code and sends files to this computer. Files go to the Tidebar folder in Downloads. The connection opens only when you start it.
+Kamera aynası sekmesi	Camera mirror tab
+Adada kendini görürsün. Kamera yalnızca düğmeye basınca açılır, ada kapanınca kapanır. Görüntü kaydedilmez.	See yourself in the island. The camera turns on only when you press the button and turns off when the island closes. Nothing is recorded.
+Kamera aynası	Camera mirror
+Adada canlı göstergeler	Live indicators in the island
+Ses veya parlaklık tuşuna basınca, şarj takılınca, pil azalınca ve ses çıkışı değişince adada kısa gösterge çıkar.	Shows a short indicator when you press volume or brightness keys, plug in the charger, run low on battery or change the sound output.
+Kamera ve mikrofon uyarısı	Camera and microphone alert
+Bir uygulama kamerayı veya mikrofonu kullanmaya başlayınca adada adını gösterir. Windows'un kendi kaydına bakar.	Shows the app's name in the island when it starts using the camera or microphone. Reads Windows' own record.
+Kopyalayınca öneri	Suggestions on copy
+Bağlantı kopyalayınca açmayı, işlem kopyalayınca sonucunu önerir. Adadaki yazıya tıklayınca çalışır, metin bilgisayardan çıkmaz.	Offers to open a copied link or shows the result of a copied calculation. Runs when you click the text in the island; the text never leaves the computer.
+İndirme takibi	Download tracking
+İndirilenler klasörüne inen dosyanın boyutunu saatin yerinde gösterir, bitince haber verir.	Shows the size of a file arriving in Downloads in place of the clock and tells you when it finishes.
+İnternet kopunca süre	Internet outage timer
+Bağlantı kopunca adada geçen süreyi sayar.	Counts how long the connection has been down, in the island.
+Canlı ada	Lively island
+Ada yaklaşan imlece birkaç piksel eğilir ve dakikada bir hafifçe nefes alır. "Hareketi azalt" açıkken durur.	The island leans a few pixels towards the pointer and breathes gently once a minute. Stops when "Reduce motion" is on.
+Noktaya küçülme	Shrink to a dot
+Süren iş ve müzik yokken ada sekiz saniye sonra küçük bir noktaya dönüşür. İmleç yaklaşınca geri büyür.	With no activity or music, the island shrinks to a small dot after eight seconds. It grows back when the pointer comes near.
+GitHub Actions takibi	GitHub Actions tracking
+Yukarıda yazdığın deponun çalışması sürerken adada görünür, bitince haber verir. Depo yazmadıkça ağa bağlanmaz.	Shows a running workflow of the repository above in the island and tells you when it finishes. Does not use the network until you enter a repository.
+Müzik dalgası	Music wave
+Müzik çalarken adada saatin yanında kapağın renginde çubuklar oynar. Ses kaydedilmez, yalnızca yüksekliği okunur.	Bars in the cover's colour move next to the clock while music plays. Sound is not recorded, only its level is read.
+Pil çizgisi	Battery line
+Adanın kenarı pil yüzdesi kadar parlar. Pil azalınca rengi değişir.	The island's edge glows in proportion to the battery level. The colour changes when it runs low.
+Görüşmede mikrofon düğmesi	Microphone button in calls
+Bir uygulama mikrofonu kullanırken adanın yanında düğme çıkar, tıklayınca mikrofonu susturur. Görüşme bitince mikrofon yeniden açılır.	A button appears next to the island while an app uses the microphone; click it to mute. The microphone is turned back on when the call ends.
+Caps Lock ve klavye dili	Caps Lock and keyboard language
+Caps Lock veya klavye dili değişince adada kısa gösterge çıkar. Bastığın tuşlar dinlenmez.	Shows a short indicator when Caps Lock or the keyboard language changes. Your key presses are not listened to.
+USB bellek	USB drive
+USB bellek takılınca boş yerini gösterir, takılıyken adada güvenle çıkarma sekmesi olur.	Shows free space when a USB drive is plugged in and adds a safe-eject tab while it is connected.
+Bellek uyarısı	Memory alert
+Bellek dolmaya yaklaşınca en çok kullanan uygulamayı söyler. En çok yarım saatte bir.	Names the app using the most memory when it is nearly full. At most once every half hour.
+Mola ve su hatırlatma	Break and water reminders
+50 dakika ara vermeden çalışınca mola, 90 dakikada bir su hatırlatır. Oyunda ve görüşmede bekler.	Suggests a break after 50 minutes without one and water every 90 minutes. Waits during games and calls.
+Sol panel	Left panel
+Sol kenardaki ince kulptan açılır: uygulamalar, dosyalar, projeler ve dersler.	Opens from the thin handle on the left edge: apps, files, projects and classes.
+Sol panel: uygulamalar	Left panel: apps
+Bütün uygulamaların aranabilir listesi.	A searchable list of all apps.
+Sol panel: dosyalar	Left panel: files
+Favori klasörler ve son dosyalar. Boşluk tuşu dosyayı açmadan gösterir.	Favourite folders and recent files. The space key previews a file without opening it.
+Sol panel: çalışma alanları	Left panel: workspaces
+Ders, Kod ve Oyun için uygulama grupları, tek tıkla hepsi açılır.	App groups for Study, Code and Games, all opened with one click.
+Sol panel: projeler	Left panel: projects
+Proje klasörlerin, Git durumu ve son commit'ler.	Your project folders, their Git status and latest commits.
+Sol panel: dersler	Left panel: classes
+Haftalık ders programı, sınav geri sayımı ve derse özel klasör.	Weekly timetable, exam countdown and a folder for each class.
+Sol panel: kod parçacıkları	Left panel: snippets
+Sık kullandığın kodlar, tıklayınca kopyalanır.	Code you use often, copied with a click.
+Sağ panel	Right panel
+Sağ kenardaki ince kulptan açılır: boyutlandırılan pano, sohbet, notlar ve ekran araçları.	Opens from the thin handle on the right edge: a resizable board, chat, notes and screen tools.
+Sol panel: GitHub	Left panel: GitHub
+Yazdığın kullanıcının herkese açık katkı haritası ve son depoları. Oturum istemez, ad yazmadıkça internete çıkmaz.	The public contribution map and latest repositories of the user you enter. Needs no sign-in and stays offline until you enter a name.
+Sol panel: izleme ve okuma listesi	Left panel: watch and read list
+İzleyeceğin ve okuyacağın şeyler, istersen bağlantısıyla.	Things to watch and read, with a link if you like.
+Sağ panel: pano	Right panel: board
+Saat, sistem, yapılacaklar, döviz gibi kutular. Köşesinden çekip boyutlandırılır. Döviz kutusu eklenirse kurlar Frankfurter'dan alınır.	Boxes such as clock, system, to-dos and currency. Drag a corner to resize. If you add the currency box, rates come from Frankfurter.
+Sağ panel: yapay zekâ sohbeti	Right panel: AI chat
+Kendi Gemini anahtarınla sohbet. Yalnızca yazdığın metin gider.	Chat with your own Gemini key. Only the text you type is sent.
+Sohbette panodaki metin	Clipboard text in chat
+Panodaki metni özetleme, düzeltme ve çevirme düğmeleri. Basmadan hiçbir şey gönderilmez.	Buttons to summarise, correct and translate the clipboard text. Nothing is sent until you press one.
+Yapışkan notlar	Sticky notes
+Masaüstünde duran renkli notlar.	Colourful notes that stay on the desktop.
+Sağ panel: alışkanlıklar	Right panel: habits
+Günlük alışkanlıklar ve kaç gündür sürdükleri.	Daily habits and how many days you have kept them up.
+Sağ panel: İngilizce kelimeler	Right panel: English words
+Her gün beş kelime, internetsiz.	Five words a day, offline.
+Sağ panel: ortam sesleri	Right panel: ambient sounds
+Yağmur, deniz, rüzgâr ve gürültüyü karıştırıp kendi karışımını kaydet. Ses bilgisayarda hesaplanır.	Mix rain, sea, wind and noise and save your own mix. The sound is generated on this computer.
+Sağ panel: ekran araçları	Right panel: screen tools
+Aşağıdaki ekran araçlarının düğmeleri. Araçların kendisi kapalı gelir.	Buttons for the screen tools below. The tools themselves are off by default.
+Ekran görüntüsü	Screenshot
+Seçtiğin alanı kopyalar ve Resimler klasörüne kaydeder.	Copies the area you select and saves it to Pictures.
+Ekran kaydı	Screen recording
+Seçtiğin alanın sessiz videosu. Kayıt boyunca kırmızı çerçeve görünür.	A silent video of the area you select. A red frame is visible while recording.
+Renk seçici	Colour picker
+Ekranda tıkladığın rengin kodunu kopyalar.	Copies the code of the colour you click on the screen.
+Ekrandan metin alma	Copy text from screen
+Seçtiğin alandaki yazıyı bilgisayarda çözüp kopyalar.	Reads the text in the selected area on this computer and copies it.
+Ekrandan yapay zekâya sorma	Ask AI about the screen
+Seçtiğin alandaki yazıyı Gemini'ye gönderir. Resim gönderilmez.	Sends the text in the selected area to Gemini. The picture is not sent.
+Dock: pencere önizlemesi	Dock: window previews
+İmleci açık bir uygulamada bekletince pencerelerinin canlı küçük görüntüsü çıkar.	Rest the pointer on an open app to see small live previews of its windows.
+Dock: müzik düğmesi	Dock: music button
+Bir şey çalarken dock'ta duraklat düğmesi olur. Sağ tıkta sonraki ve önceki şarkı.	A pause button in the dock while something plays. Right-click for next and previous song.
+Dock: indirilenler	Dock: downloads
+Son indirilen dosyaları ızgara, yelpaze veya liste olarak açan düğme.	A button that opens recent downloads as a grid, fan or list.
+Dock: çöp kutusu	Dock: recycle bin
+Doldukça büyür, dosya yaklaşınca kapağı açılır. Bırakılan dosya onayınla çöp kutusuna taşınır. Sağ tıkla boşaltırken Windows onay sorar.	Grows as it fills and opens its lid when a file comes near. Dropped files go to the recycle bin after you confirm. Windows asks before emptying it.
+Dock: son dosyalar	Dock: recent files
+Sağ tık menüsünde o uygulamanın açtığı son dosyalar. Windows'un kendi listesinden okunur.	Recent files opened by the app, in its right-click menu. Read from Windows' own list.
+Dock: gölge ve yansıma	Dock: shadow and reflection
+İkonların altında gölge ve cam yansıması.	A shadow and glass reflection under the icons.
+Dock: tozlanan ikonlar	Dock: dusty icons
+İki hafta açılmayan ikon tozlanır ve örümcek ağı bağlar.	Icons not opened for two weeks gather dust and cobwebs.
+Dock: işlemci halesi	Dock: processor glow
+İşlemciyi çok kullanan uygulamanın ikonu kızarır.	The icon of an app using a lot of processor turns red.
+Dock: saate göre sırala	Dock: sort by time of day
+O saatlerde en çok açtığın uygulamalar öne gelir.	Apps you open most at this hour come first.
+Dock: uygulama sesi	Dock: app sound
+Ses çalan uygulamanın ikonunda hoparlör çıkar. Tıklayınca susar, üstünde tekerlek o uygulamanın sesini ayarlar.	A speaker appears on the icon of an app playing sound. Click to mute, scroll over it to change that app's volume.
+Dock: her ekran kendi pencereleri	Dock: each screen shows its own windows
+Dock birden çok ekrandayken her biri yalnızca kendi ekranındaki pencereleri gösterir. Bütün ekranlarda göster ayarıyla birlikte çalışır.	With the dock on several screens, each one shows only the windows on its own screen. Works together with the show on all screens setting.
+Dock: saat kutusu	Dock: clock box
+Saat ve tarih. Tıklayınca adada takvim açılır.	Time and date. Click to open the calendar in the island.
+Dock: hava kutusu	Dock: weather box
+Seçtiğin şehrin hava durumu. Şehir seçmeden internete istek gitmez.	Weather for the city you pick. No request is sent until you choose one.
+Dock: pil kutusu	Dock: battery box
+Bilgisayarın pili. Pili olmayan bilgisayarda görünmez.	The computer's battery. Hidden on computers without one.
+Dock: şarkı kutusu	Dock: song box
+Çalan şarkının adı ve sanatçısı.	The name and artist of the current song.
+Dock: tek renk ikonlar	Dock: single-colour icons
+Bütün ikonlar temanın renginin tonlarıyla çizilir.	Draws all icons in shades of the theme colour.
+Dock: su yüzeyi	Dock: water surface
+Dock suyla dolar. İmleç gelince ikonlar yüzer, tıklayınca halkalar yayılır.	The dock fills with water. Icons float when the pointer comes near and ripples spread when you click.
+Ekranın altında veya yanında sabit ve açık uygulamalar. Hile korumalı oyun açılınca kapanır, görev çubuğu geri gelir.	Pinned and open apps at the bottom or side of the screen. It closes when a game with anti-cheat opens and the taskbar comes back.
+Arama: önizleme	Search: preview
+Aramada seçili dosyanın içi yanda görünür. Buluttaki dosya indirilmez.	Shows the contents of the selected file beside the results. Files in the cloud are not downloaded.
+Arama: alışkanlığa göre sırala	Search: sort by habit
+Sık seçtiğin sonuçlar üste çıkar. Yalnızca neyi kaç kez seçtiğin bu bilgisayarda tutulur, yazdıkların tutulmaz.	Results you pick often move up. Only what you picked and how often is kept on this computer, never what you typed.
+Başlat menüsü	Start menu
+Dock'taki Başlat düğmesi veya Windows+Alt+Boşluk ile açılır. Kapalıyken düğme Windows'un menüsünü açar.	Opens with the Start button in the dock or Windows+Alt+Space. When off, the button opens the Windows menu.
+Hızlı ayarlar	Quick settings
+Dock'taki hızlı ayarlar düğmesiyle açılır: ses, parlaklık, Wi-Fi, Bluetooth ve pil. Kapalıyken düğme Windows'un panelini açar.	Opens with the quick settings button in the dock: sound, brightness, Wi-Fi, Bluetooth and battery. When off, the button opens the Windows panel.
+Claude ve Gemini paneli	Claude and Gemini panel
+Sağ kenarın üstündeki ince kulptan açılır. Claude kullanımını, Gemini'ye verdiğin basit işleri ve ortak günlüğü gösterir.	Opens from the thin handle at the top right. Shows Claude usage, simple tasks you gave Gemini and a shared log.
+Görev çubuğunu gizle	Hide the taskbar
+Windows görev çubuğunu gizler. Tidebar kapanınca kendiliğinden geri gelir.	Hides the Windows taskbar. It comes back by itself when Tidebar closes.
+Tidebar adası, ikinci iş	Tidebar island, second activity
+Süren ikinci iş	Second activity in progress
+Tidebar adası	Tidebar island
+Neyse, barıştık.	Fine, we're friends again.
+Peki, ama kırıldım.	All right, but that hurt.
+Günlerdir uğramadın. Hıh.	You haven't visited for days. Hmph.
+Yalnızca saat	Time only
+Hava	Weather
+Sıradaki ders	Next class
+Tarih	Date
+Müziği çal veya duraklat	Play or pause music
+Sesi aç	Unmute
+Sesi kapat	Mute
+Pomodoro veya sayacı başlat, duraklat	Start or pause the pomodoro or timer
+Ekran görüntüsü al	Take a screenshot
+Ayarlar	Settings
+Saatin yanında göster	Show next to the clock
+Bu metinle ne yapayım?	What should I do with this text?
+Yapılacaklara ekle	Add to to-dos
+Yapılacaklara eklendi	Added to to-dos
+Eklenemedi, liste dolu olabilir	Could not add it, the list may be full
+Nota ekle	Add to notes
+Nota eklendi	Added to notes
+Not kaydedilemedi	The note could not be saved
+QR yap	Make QR
+Telefonunla okut	Scan it with your phone
+Metin QR kod için çok uzun	The text is too long for a QR code
+Türkçeye çevir	Translate to Turkish
+İngilizceye çevir	Translate to English
+Vazgeç	Cancel
+Gemini çeviriyor...	Gemini is translating...
+Ada	Island
+Çevrildi. Düğmeler artık çeviriyi kullanır.	Translated. The buttons now use the translation.
+Rakamlı	Digital
+İbreli	Analogue
+Yazıyla	In words
+İkili	Binary
+Kum saati	Hourglass
+Başka saat yüzü için tıkla	Click for another clock face
+Saat {0:HH:mm}, {1} yüz	Time {0:HH:mm}, {1} face
+Metin	Text
+Vurgu	Accent
+{0} grubu	{0} group
+Saat	Clock
+Hızlı işlemler	Quick actions
+Hakkında	About
+Windows görev çubuğunu gizle	Hide the Windows taskbar
+Ayarları aç	Open settings
+Acil çıkış: Ctrl+Alt+Shift+Q	Emergency exit: Ctrl+Alt+Shift+Q
+MIT lisansı © 2026 Muhammet Oruçoğlu	MIT licence © 2026 Muhammet Oruçoğlu
+Sonuçlar	Results
+Bütün uygulamalar	All apps
+"{0}" adında uygulama yok	No app named "{0}"
+Gruptan çıkar: {0}	Remove from group: {0}
+Grubu dağıt	Ungroup
+Sabitlenenlerden kaldır	Unpin
+Sabitle	Pin
+Belgeler	Documents
+İndirilenler	Downloads
+Windows ayarları	Windows settings
+Arama	Search
+{0} açılamadı	{0} could not be opened
+Yeniden başlatılsın mı?	Restart now?
+Bilgisayar kapansın mı?	Shut down the computer?
+Tidebar başlat menüsü	Tidebar start menu
+Grubun adını değiştir	Rename the group
+Grubun adı	Group name
+Tıkla: sustur. Tekerlek: sesini ayarla.	Click to mute. Scroll to change the volume.
+Ayraç	Separator
+Çöp kutusu	Recycle bin
+kapalı	off
+açık	on
+{0} pencere açık	{0} windows open
+{0} öğe	{0} items
+{0} çöp kutusuna taşınsın mı? Çöp kutusundan geri alabilirsin.	Move {0} to the recycle bin? You can restore it from there.
+Çöp kutusuna taşınamadı	Could not move it to the recycle bin
+Seç	Choose
+Hava durumu için şehir seç	Choose a city for the weather
+Hava durumu alınıyor	Getting the weather
+Pil %{0}, şarj oluyor	Battery {0}%, charging
+Pil %{0}	Battery {0}%
+Durdu	Paused
+Çalıyor	Playing
+Çöp kutusu boş	The recycle bin is empty
+Çöp kutusu, {0} öğe	Recycle bin, {0} items
+Sonraki şarkı	Next song
+Önceki şarkı	Previous song
+Çöp kutusunu boşalt	Empty the recycle bin
+{0} dosya bırakmayı desteklemiyor	{0} does not accept dropped files
+{0} dosyayı açamadı	{0} could not open the file
+Klasör {0}	Folder {0}
+Altta	Bottom
+Solda	Left
+Sağda	Right
+Cam	Glass
+Tek hap	Single pill
+Ayrı baloncuklar	Separate bubbles
+Zeminsiz	No background
+Nokta	Dot
+Çizgi	Line
+Işıltı	Glow
+Pencere başına nokta	One dot per window
+Liste	List
+Izgara	Grid
+Yelpaze	Fan
+Dock profili	Dock profile
+Dock'un yeri	Dock position
+Zemin	Background
+Açık uygulama işareti	Open app indicator
+Klasörler nasıl açılsın	How folders open
+Tidebar ayarları	Tidebar settings
+Tidebar dock	Tidebar dock
+Başlat	Start
+Ayracı kaldır	Remove separator
+Klasörü dağıt	Dissolve folder
+Klasörü aç	Open folder
+{0}, ses %{1:0}	{0}, volume {1:0}%
+Yeni pencere	New window
+Aç	Open
+Dock'tan kaldır	Remove from dock
+Dock'a sabitle	Pin to dock
+Sağına ayraç koy	Add a separator to the right
+Klasöre taşı	Move to folder
+Yeni klasör	New folder
+Kapat	Close
+Bütün pencereleri kapat	Close all windows
+Tidebar pencere önizlemesi	Tidebar window preview
+Kapat: {0}	Close: {0}
+Dosya Gezgini	File Explorer
+Mini oyunlar sekmesi	Mini games tab
+Adada yılan ve 2048. Sekmeye tıklayınca klavyeyi alır, Esc ile bırakır.	Snake and 2048 in the island. Takes the keyboard when you click the tab, Esc releases it.
+Mini oyunlar	Mini games
+Seri ve rozetler	Streaks and badges
+Kaç gün üst üste kullandığını sayar, başardıkça rozet verir. Arama kutusunda Rozetler yaz.	Counts the days you use Tidebar in a row and gives badges as you achieve things. Type Badges in the search box.
+Adanın ruh hâli	The island's mood
+Gece uykulu, işlemci uzun süre dolunca panik olur.	Sleepy at night, panics when the processor stays full for long.
+Küsen ada	Sulking island
+Üç gün uğramazsan ada küser ve sekmeleri nazlanarak açar.	If you stay away for three days the island sulks and opens its tabs reluctantly.
+Gizli tuş sırası	Secret key sequence
+Tidebar pencerelerinde eski bir oyun kodu bir şey yapar. Aynı kod geri alır.	An old game code does something in Tidebar windows. The same code undoes it.
+Eklentiler	Plugins
+Eklentiler klasöründeki komutlar. İzin vermediğin eklenti çalışmaz, dosyası değişirse yeniden izin ister.	Commands in the plugins folder. A plugin does not run without your permission and asks again if its files change.
+Yeni rozet: {0}	New badge: {0}
+İşlemci yanıyor, ne yaptın?	The processor is on fire, what did you do?
+{0} eklentisi değişmiş, yeniden izin ver	The {0} plugin has changed, allow it again
+Eklenti on saniyede bitmedi	The plugin did not finish in ten seconds
+{0} çalıştırılamadı	{0} could not be run
+Tidebar eklentileri	Tidebar plugins
+Her eklenti, içinde eklenti.json olan bir klasördür. İzin verdiğin eklenti seninle aynı yetkiyle program çalıştırabilir, yalnızca güvendiğine izin ver.	Each plugin is a folder with an eklenti.json file. A plugin you allow can run programs with your own permissions, so allow only those you trust.
+Örnek eklenti ekle	Add a sample plugin
+İzni kaldır	Revoke permission
+İzin ver	Allow
+{0} şunları yapabilecek:\n\n{1}\n\nİzin verilsin mi?	{0} will be able to:\n\n{1}\n\nAllow it?
+Yazan: {0}	By {0}
+Klasör okunamadı veya 20 MB'tan büyük.	The folder could not be read or is larger than 20 MB.
+Henüz eklenti yok.	No plugins yet.
+Tidebar kurulumu	Tidebar setup
+Adım {0} / 4	Step {0} / 4
+Tidebar'a hoş geldin	Welcome to Tidebar
+Birkaç seçim yapalım. Hepsini sonra ayarlardan değiştirebilirsin.	Let's pick a few things. You can change them all later in settings.
+Ekranın üstündeki ada	The island at the top of the screen
+Üstüne gelince sekmeler açılır	Hover over it to open the tabs
+Windows+Alt+A	Windows+Alt+A
+Arama ve komut kutusu	Search and command box
+Windows+Alt+Boşluk	Windows+Alt+Space
+Panik tuşu, her şeyi gizler	Panic key, hides everything
+Acil çıkış, Tidebar kapanır ve görev çubuğu geri gelir	Emergency exit, Tidebar closes and the taskbar comes back
+Tema seç	Choose a theme
+Renkler hemen değişir. Kendi temanı tema stüdyosunda yapabilirsin.	Colours change right away. You can make your own in the theme studio.
+Seçili	Selected
+İstersen aç	Turn on if you like
+Bunlar tercihe bağlı. Kamera, mikrofon ve ekran yakalama kullanan özellikler kapalı gelir.	These are optional. Features that use the camera, microphone or screen capture are off by default.
+Hazır	Ready
+Adanın üstüne gelerek başla.	Start by hovering over the island.
+Windows ile başlat	Start with Windows
+Oturum açınca Tidebar kendiliğinden gelir.	Tidebar opens by itself when you sign in.
+Bitir	Finish
+İleri	Next
+Geri	Back
+Yılan	Snake
+Yeni oyun	New game
+Bitti: {0}. Boşlukla yeniden	Game over: {0}. Press space to play again
+{0} puan, rekor {1}	{0} points, record {1}
+Oynamak için tıkla, sonra ok tuşları	Click to play, then use the arrow keys
+Tidebar rozetleri	Tidebar badges
+Seri bugün başladı	Your streak started today
+{0} gündür üst üste	{0} days in a row
+En uzun seri {0} gün. {1} rozet kazandın, {2} rozet kaldı. Yılan rekoru {3}, 2048 rekoru {4}.	Longest streak {0} days. You earned {1} badges, {2} left. Snake record {3}, 2048 record {4}.
+Gizli rozet	Secret badge
+Kendin bulacaksın	You'll find this one yourself
+Tidebar yer çekimi	Tidebar gravity
+Masaüstünde ikon yok. Çıkmak için Esc	No icons on the desktop. Press Esc to leave
+İkonları tutup fırlat. Çıkmak için Esc	Grab the icons and throw them. Press Esc to leave
+Masaüstüne dön	Back to the desktop
+Tidebar renk seçici	Tidebar colour picker
+Tidebar alan seçimi	Tidebar area selection
+Bir renge tıkla, Esc vazgeçer	Click a colour, Esc cancels
+Alanı sürükleyerek seç, Esc vazgeçer	Drag to select an area, Esc cancels
+Ekran görüntüsü kopyalandı ve kaydedildi	Screenshot copied and saved
+Kopyalandı ama dosyaya yazılamadı	Copied, but the file could not be written
+{0} kopyalandı	{0} copied
+{0} karakter kopyalandı	{0} characters copied
+Windows'ta metin tanıma dili kurulu değil	No text recognition language is installed in Windows
+Bu alanda yazı bulunamadı	No text found in this area
+Kayıt alanı çok küçük	The recording area is too small
+Ekran kaydı kaydedildi	Screen recording saved
+Ekran kaydı yapılamadı	The screen could not be recorded
+Tidebar ekran kaydı	Tidebar screen recording
+● Kaydı durdur 0:00	● Stop recording 0:00
+Kaydı durdur	Stop recording
+● Kaydı durdur {0}:{1:00}	● Stop recording {0}:{1:00}
+Tidebar çalışan sunucular	Tidebar running servers
+Tidebar bağlantılar	Tidebar connections
+Kapanan uygulama	Closed app
+yalnızca bu bilgisayar	this computer only
+ağdan ulaşılabilir	reachable from the network
+{0} bağlantı: {1}	{0} connections: {1}
+Çalışan sunucular	Running servers
+İnternete bağlı uygulamalar	Apps connected to the internet
+Bu bilgisayarda bağlantı bekleyen programlar ve kapı numaraları.	Programs waiting for connections on this computer and their port numbers.
+Şu an açık TCP bağlantıları. Tidebar trafiğin içine bakmaz.	TCP connections open right now. Tidebar does not look inside the traffic.
+Tarayıcıda aç	Open in browser
+Durdur	Stop
+Bekleyen sunucu yok. Bir geliştirme sunucusu başlatınca burada görünür.	No servers waiting. Start a development server and it will appear here.
+Açık bağlantı yok.	No open connections.
+{0} numaralı kapıyı kullanan {1} kapatılsın mı? Kaydedilmemiş işi varsa kaybolur.	Close {1}, which is using port {0}? Unsaved work will be lost.
+Program kapatılamadı.	The program could not be closed.
+Windows+Alt+X başka bir uygulamada, panik tuşu alınamadı	Windows+Alt+X is used by another app, the panic key is unavailable
+Panik: her şeyi gizle	Panic: hide everything
+Panikten çık	Leave panic mode
+Açık	On
+Tidebar tema stüdyosu	Tidebar theme studio
+Temayı sil: {0}	Delete theme: {0}
+Deniz	Sea
+Dosyadan al	Import from file
+Düzenle	Edit
+Kaydırdıkça bütün Tidebar'da görünür. Kaydetmeden kapatırsan eski hâline döner.	Changes show across Tidebar as you slide. Close without saving to go back.
+Kart	Card
+Kenar	Border
+Yazı	Text
+İkinci yazı	Secondary text
+Uyarı	Warning
+Camın doluluğu	Glass opacity
+Köşe yuvarlaklığı	Corner roundness
+Kaydet	Save
+Dosyaya ver	Export to file
+Geri al	Undo
+{0} rengi, #RRGGBB	{0} colour, #RRGGBB
+Ton	Hue
+Parlaklık	Brightness
+{0} tonu	{0} hue
+{0} parlaklığı	{0} brightness
+Yazı zeminde zor okunuyor (karşıtlık {0:0.0}, en az 4,5 olmalı).	The text is hard to read on the background (contrast {0:0.0}, should be at least 4.5).
+İkinci yazı rengi zeminde zor okunuyor.	The secondary text is hard to read on the background.
+Temanın adı	Theme name
+Bu ad hazır bir temaya ait, başka bir ad yaz.	This name belongs to a built-in theme, choose another.
+Dosya yazılamadı.	The file could not be written.
+ özel	 custom
+Bu dosya geçerli bir Tidebar teması değil.	This file is not a valid Tidebar theme.
+Kaynaktan çalışıyor, güncelleme yalnızca kurulu sürümde var.	Running from source; updates work only in the installed version.
+{0} sürümü kurulamadı, {1} ile devam ediliyor.	Version {0} could not be installed, continuing with {1}.
+{0} indirildi.	{0} downloaded.
+Denetleniyor...	Checking...
+Güncel sürümü kullanıyorsun.	You have the latest version.
+{0} var ama atlandı.	{0} is available but was skipped.
+{0} iniyor: %{1}	Downloading {0}: {1}%
+Tidebar {0} iniyor: %{1}	Downloading Tidebar {0}: {1}%
+{0} indirildi. Bilgisayar boştayken veya sonraki açılışta kurulacak.	{0} downloaded. It will be installed when the computer is idle or at the next start.
+Tidebar {0} hazır	Tidebar {0} is ready
+Bağlanılamadı. İnternetini denetleyip yeniden dene.	Could not connect. Check your internet and try again.
+Güncelleme indirilemedi, sonra yeniden denenecek.	The update could not be downloaded, it will be tried again later.
+Oyun açıkken kurulmaz.	Not installed while a game is open.
+Sayaç çalışırken kurulmaz. Sayaç bitince yeniden dene.	Not installed while a timer is running. Try again when it ends.
+{0} atlandı.	{0} skipped.
+Güncelleme kurulamadı, sonra yeniden denenecek.	The update could not be installed, it will be tried again later.
+Çalışan sürümün paketi bulunamadı, geri dönüş hazırlanamıyor.	The package of the running version was not found, rollback cannot be prepared.
+Geri dönüş paketi yok.	There is no rollback package.
+Kapalı	Off
+Windows kapatmış	Turned off by Windows
+Windows izin vermedi	Windows did not allow it
+Değiştirilemedi	Could not be changed
+Hafif mod	Lite mode
+Açık, süsler durdu	On, effects paused
+, şarj oluyor	, charging
+, fişte	, plugged in
+Pil %{0}{1}	Battery {0}%{1}
+Tidebar hızlı ayarlar	Tidebar quick settings
+Hızlı ayarlar paneli	Quick settings panel
+Tidebar istatistik	Tidebar statistics
+Ekran süresi kapalı. Açarsan hangi uygulamada ne kadar kaldığın bu bilgisayarda sayılır, hiçbir yere gönderilmez.	Screen time is off. If you turn it on, time spent in each app is counted on this computer and sent nowhere.
+Ekran süresini aç	Turn on screen time
+Odak puanı {0}. Aynı uygulamada en az on dakika kaldığın sürenin payıdır. {1} kez uygulama değiştirdin.	Focus score {0}. It is the share of time you stayed in one app for at least ten minutes. You switched apps {1} times.
+Fare {0} yol gitti	The mouse travelled {0}
+En çok kullanılanlar	Most used
+Bütün istatistikleri sil	Delete all statistics
+Ekran süresi ve fare yolu kayıtlarının hepsi silinsin mi? Bu geri alınamaz.	Delete all screen time and mouse distance records? This cannot be undone.
+{0} dk	{0} min
+{0:0.#} sa	{0:0.#} h
+Odak raporu kapalı. Açarsan pomodoro sürerken kullandığın uygulamalar bu bilgisayarda sayılır.	The focus report is off. If you turn it on, the apps you use during a pomodoro are counted on this computer.
+Odak raporunu aç	Turn on the focus report
+Adadaki sayaç sekmesinden bir pomodoro başlat. Bitince raporu burada görünür.	Start a pomodoro from the timer tab in the island. Its report appears here when it ends.
+Son yedi günde odaklandığın süre.	Time you focused in the last seven days.
+Son odaklar	Recent focus sessions
+ Dikkat dağıtanlarda {0}.	 {0} in distracting apps.
+, yarıda kaldı	, stopped early
+Puan, dikkat dağıtan uygulamalarda geçmeyen sürenin yüzdesidir	The score is the percentage of time not spent in distracting apps
+Dikkatini dağıtan uygulamayı dock'ta sağ tıklayıp "Odakta uyar" ile seçebilirsin.	Right-click a distracting app in the dock and choose "Warn during focus".
+Odakta uyarılan: {0}	Warned during focus: {0}
+Odak kayıtlarını sil	Delete focus records
+Bütün odak kayıtları silinsin mi? Bu geri alınamaz.	Delete all focus records? This cannot be undone.
+{0:MMMM yyyy} karnesi	{0:MMMM yyyy} report card
+Bu ay henüz kayıt yok. Bilgisayarı kullandıkça karne kendiliğinden dolar.	No records this month yet. The report card fills in as you use the computer.
+Odaklanma	Focus
+Puan {0}	Score {0}
+Ölçülü kullanım	Moderation
+Günde ortalama {0}	{0} a day on average
+Sabır	Patience
+Saatte {0:0} uygulama değişimi	{0:0} app switches an hour
+Beden eğitimi	Physical education
+Fare {0}. {1}	Mouse {0}. {1}
+Ortalama {0:0.0}. 	Average {0:0.0}. 
+Takdir belgesi aldın.	You earned a certificate of excellence.
+Teşekkür belgesi aldın.	You earned a certificate of merit.
+Geçtin.	You passed.
+Gelecek ay veli toplantısı var.	Parent-teacher meeting next month.
+Odakta uyar	Warn during focus
+Pomodoro sürerken bu uygulamayı açarsan ada hafifçe hatırlatır	The island gently reminds you if you open this app during a pomodoro
+Odak sürüyor. {0} biraz bekleyebilir mi?	You are focusing. Can {0} wait a little?
+{0} odaklandın, puanın {1}	You focused for {0}, your score is {1}
+Windows+Alt+A başka bir uygulamada, arama kısayolsuz çalışıyor	Windows+Alt+A is used by another app, search works without a shortcut
+Arama ve komutlar	Search and commands
+Kendi komutların	Your own commands
+Arama sırasını sıfırla	Reset search order
+Aramanın öğrendiği sıra silindi	The learned search order was deleted
+Tidebar arama	Tidebar search
+Uygulama, dosya, komut veya işlem yaz	Type an app, file, command or calculation
+Sesle yaz (Windows+H)	Dictate (Windows+H)
+Kopyala	Copy
+Kopyalamak için Enter	Press Enter to copy
+Tarayıcıda ara	Search in browser
+Kendi komutun	Your command
+, sonra 	, then 
+{0} komut	{0} commands
+Komut	Command
+Açık pencere	Open window
+Windows ayarı	Windows setting
+"{0}" için bilgisayarda ara	Search the computer for "{0}"
+Uygulama	App
+Kurlar alınıyor...	Getting rates...
+Bu dosya açılamıyor	This file cannot be opened
+Klasörde göster	Show in folder
+Yolu kopyala	Copy path
+200 öğeden fazla	More than 200 items
+Klasör boş	The folder is empty
+\nDosya bulutta, önizlemek için indirilmedi	\nThe file is in the cloud and was not downloaded for preview
+Dosya boş	The file is empty
+{0} bayt	{0} bytes
+Windows+Alt+F başka bir uygulamada, harfler arama kutusundan açılır	Windows+Alt+F is used by another app, letters open from the search box
+Düğmelere harf koy	Put letters on buttons
+Bu pencerede harf konacak düğme bulunamadı	No buttons to label in this window
+Tidebar harfler	Tidebar letters
+Sol paneli aç	Open the left panel
+Sağ paneli aç	Open the right panel
+Yapışkan not ekle	Add a sticky note
+Masaüstünü göster	Show the desktop
+Açık pencereleri göster	Show open windows
+Bilgisayarı kilitle	Lock the computer
+Ekran kaydını durdur	Stop screen recording
+Ekranı kaydet	Record the screen
+Ekrandan renk seç	Pick a colour from the screen
+Ekrandaki yazıyı kopyala	Copy text on the screen
+Tema stüdyosu	Theme studio
+Tema: {0}	Theme: {0}
+Çalışma alanı: {0}	Workspace: {0}
+açıldı	on
+kapandı	off
+Komutun adı, örneğin proje	Command name, for example project
+Tidebar kendi komutların	Tidebar your own commands
+Adını arama kutusuna yazınca açılır. Adreste {} varsa komuttan sonra yazdığın metin oraya gelir: "ders fizik" gibi.	Type the name in the search box to open it. If the address contains {}, the text after the command goes there: like "course physics".
+Ekle	Add
+Dosya seç	Choose file
+Klasör seç	Choose folder
+Sil: {0}	Delete: {0}
+Henüz komutun yok. Sık açtığın bir klasöre veya siteye kısa bir ad ver.	You have no commands yet. Give a short name to a folder or site you open often.
+Bu adda bir komutun var	You already have a command with this name
+Komutun açacağı dosya	File the command will open
+Komutun açacağı klasör	Folder the command will open
+Kurallar	Rules
+Saat, Wi-Fi, kulaklık, uygulama ve şarja göre komut çalıştırır. Kuralları arama kutusundaki Kurallar ve profiller komutuyla eklersin.	Runs commands based on time, Wi-Fi, headphones, apps and charging. Add rules with the Rules and profiles command in the search box.
+Ekran süresi	Screen time
+Hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar. Pencere başlığı ve içerik kaydedilmez.	Counts on this computer how long you stay in each app. Window titles and content are not recorded.
+Farenin gittiği yol	Mouse distance
+İmlecin kaç metre gittiğini sayar, nereye gittiğini kaydetmez.	Counts how many metres the pointer travels, not where it goes.
+Harflerle faresiz kullanım	Letters instead of the mouse
+Windows+Alt+F ile öndeki pencerenin düğmelerinde harfler çıkar, harfi yazınca basılır.	Windows+Alt+F shows letters on the buttons of the front window; type a letter to press its button.
+Telefondan kumanda	Remote control from phone
+Telefondan dosya alma açıkken aynı sayfada müzik, ses ve sunum düğmeleri çıkar.	While receiving files from the phone is on, the same page shows music, sound and presentation buttons.
+Panik tuşu	Panic key
+Windows+Alt+X pencereleri küçültür, sesi ve notları kapatır, seçtiğin dosyayı açar. Yeniden basınca geri gelir.	Windows+Alt+X minimises windows, mutes sound, hides notes and opens the file you chose. Press again to bring everything back.
+Ekran paylaşımında gizle	Hide during screen sharing
+Tidebar'ın notları, adası ve panelleri ekran görüntüsünde, kayıtta ve paylaşımda görünmez.	Tidebar's notes, island and panels do not appear in screenshots, recordings or screen sharing.
+Panoda parolayı atla	Skip passwords in the clipboard
+Parolaya benzeyen metinler pano geçmişine alınmaz. Parola yöneticilerinin işaretlediği metinler zaten alınmaz.	Texts that look like passwords are not added to the clipboard history. Texts marked by password managers are never added.
+Kurallar ve profiller	Rules and profiles
+İndirilenleri düzenle	Tidy up downloads
+Tidebar sağlık sayfası	Tidebar health page
+Hafif moddan çık	Leave lite mode
+Hafif moda geç	Switch to lite mode
+Ekran süresi ve karne	Screen time and report card
+Çalışan sunucular ve kapılar	Running servers and ports
+Kanban tahtası	Kanban board
+Tidebar not defteri	Tidebar notebook
+Çizim tahtası	Drawing board
+Widget galerisi	Widget gallery
+Rozetler ve seri	Badges and streak
+Yer çekimi modu	Gravity mode
+Kurulum sihirbazı	Setup wizard
+Adada aç: {0}	Open in the island: {0}
+Dock profili: {0}	Dock profile: {0}
+Profil: {0}	Profile: {0}
+{0} profili açıldı	{0} profile is on
+Öndeki pencereyi canlı kutuya çevir	Turn the front window into a live box
+Pencereleri kenara diz	Line up windows on the side
+Kenar istifini kapat	Close the side stack
+Tidebar canlı pencereler	Tidebar live windows
+Arkada pencere yok	No windows behind
+Kutuyu kapat	Close the box
+İstifi kapat	Close the stack
+Pencereyi sol yarıya al	Move the window to the left half
+Pencereyi sağ yarıya al	Move the window to the right half
+Pencereyi ortaya al	Centre the window
+Kendi pencere ızgaranı çiz	Draw your own window grid
+Pencereleri ızgaraya döşe	Tile windows in a grid
+Pencere düzenini kaydet	Save the window layout
+Düzeni kur: {0}	Restore layout: {0}
+Düzeni sil: {0}	Delete layout: {0}
+Kaydedilecek açık pencere yok	No open windows to save
+Düzenin adı	Layout name
+Düzen {0}	Layout {0}
+{0} kaydedildi, {1} pencere	{0} saved, {1} windows
+{0} kuruldu	{0} restored
+{0} kuruldu, {1} pencere açık değil	{0} restored, {1} windows are not open
+Bekleme ekranını göster	Show the idle screen
+Tidebar bekleme ekranı	Tidebar idle screen
+Tidebar masaüstü kutuları	Tidebar desktop boxes
+Windows+Alt+A ile açılır. Uygulama, dosya adı, komut ve hesap arar. Dosyaların içine bakmaz.	Opens with Windows+Alt+A. Searches apps, file names, commands and calculations. Does not look inside files.
+Pencere ızgarası	Window grid
+Pencereyi sürüklerken Shift'e basınca alanlar görünür, bıraktığın alana yerleşir.	Hold Shift while dragging a window to see the areas; it fits into the one you drop it on.
+Sallayınca diğerlerini küçült	Shake to minimise others
+Başlığından tutup salladığın pencere kalır, diğerleri küçülür. Yeniden sallayınca geri gelir.	Shake a window by its title bar and the others are minimised. Shake again to bring them back.
+Canlı pencere kutusu ve istif	Live window box and stack
+Öndeki pencereyi köşede canlı küçük kutuya çevirir veya pencereleri kenara dizer. Arama kutusundan çalıştırılır.	Turns the front window into a small live box in the corner or lines up windows on the side. Run it from the search box.
+Pencere düzenleri	Window layouts
+Açık pencerelerin yerini kaydeder ve geri kurar. Arama kutusundan çalıştırılır.	Saves the positions of open windows and restores them. Run it from the search box.
+Hep üstte tutma ve saydamlık	Always on top and transparency
+Dock'ta açık uygulamaya sağ tıklayınca çıkar. Modül kapanınca pencereler eski hâline döner.	Appears when you right-click an open app in the dock. Windows return to normal when the module is turned off.
+Tek tuşla sahne	One-key scenes
+Uygulamaları açar, pencereleri dizer, temayı ve sesi değiştirir. Ctrl+Alt+Shift+1 ile 9 arası.	Opens apps, arranges windows and changes the theme and volume. Ctrl+Alt+Shift+1 to 9.
+Odak raporu	Focus report
+Pomodoro sürerken hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar. Pencere başlığı kaydedilmez.	Counts on this computer how long you stay in each app during a pomodoro. Window titles are not recorded.
+Odak bekçisi	Focus guard
+Odak raporu açıkken, seçtiğin uygulamayı odak süresinde açarsan ada hafifçe hatırlatır. Uygulamayı dock'ta sağ tıklayıp seç.	With the focus report on, the island gently reminds you if you open a chosen app while focusing. Right-click the app in the dock to choose it.
+Köşe kısayolları	Hot corners
+İmleci ekranın köşesine götürünce seçtiğin komut çalışır. Komutları Görünüm ayarlarından seç.	Runs the command you chose when you move the pointer to a corner of the screen. Choose the commands in settings.
+Odak modu	Focus mode
+Öndeki pencere dışındaki her yeri karartır.	Dims everything except the front window.
+Bekleme ekranı	Idle screen
+Bilgisayar boştayken saatli bir ekran gösterir. Video, görüşme ve tam ekranda açılmaz.	Shows a clock screen while the computer is idle. Does not open during videos, calls or full screen.
+Masaüstü ikonlarını gizle	Hide desktop icons
+Dosyalara dokunmaz. Tidebar kapanınca ikonlar geri gelir.	Does not touch your files. The icons come back when Tidebar closes.
+Masaüstü kutuları	Desktop boxes
+Masaüstündeki öğeleri türüne göre kutularda gösterir. Dosyaları taşımaz.	Shows desktop items in boxes by type. Does not move your files.
+Masaüstü widget'ları	Desktop widgets
+Saat, takvim, hava ve yapılacaklar gibi kutular masaüstünde istediğin yerde durur. Arama kutusundan Widget galerisi ile eklenir.	Boxes such as clock, calendar, weather and to-dos stay wherever you like on the desktop. Add them with Widget gallery in the search box.
+Saate göre açık ve koyu tema	Light and dark theme by time
+Gündüz açık tema, gece seçtiğin tema.	Light theme by day, your chosen theme at night.
+Renk duvar kâğıdından	Colour from wallpaper
+Vurgu rengini duvar kâğıdından alır.	Takes the accent colour from the wallpaper.
+Bütün tema duvar kâğıdından	Whole theme from wallpaper
+Zemin, kart ve yazı renklerini de duvar kâğıdından üretir. Seçtiğin tema açıksa açık, koyuysa koyu olur.	Also makes background, card and text colours from the wallpaper. Light if your theme is light, dark if it is dark.
+Tema dalgası	Theme wave
+Tema değişince adadan bütün ekrana bir dalga yayılır.	A wave spreads from the island across the screen when the theme changes.
+Okunaklı cam	Readable glass
+Arkası parlakken cam kendini koyulaştırır, yazılar hep okunur. Ekran görüntüsü almaz.	The glass darkens itself over bright content so text stays readable. Does not capture the screen.
+Haber ışığı	News light
+Adaya yeni bir haber gelince kenarında bir ışık döner.	A light travels around the island's edge when a new message arrives.
+Renk körü dostu renkler	Colour-blind friendly colours
+Başarı ve hata yeşil kırmızı yerine mavi turuncu olur.	Success and error become blue and orange instead of green and red.
+Renk öndeki pencereden	Colour from the front window
+Vurgu rengini öndeki uygulamanın ikonundan alır.	Takes the accent colour from the front app's icon.
+Mevsim ve özel gün renkleri	Season and holiday colours
+Vurgu rengi mevsime ve bayramlara göre değişir.	The accent colour changes with the season and holidays.
+İmlecin altında ışık	Light under the pointer
+Cam yüzeylerde imleci izleyen hafif ışık.	A soft light follows the pointer on glass surfaces.
+Cam kenarında kırılma	Refraction at the glass edge
+Camın kenarında ışık renklere ayrılır.	Light splits into colours at the edge of the glass.
+Tıklama dalgası	Click ripple
+Tıkladığın noktadan halka yayılır.	A ring spreads from where you click.
+Saate göre gölge	Shadow by time of day
+Dock ikonlarının gölgesi güneşe göre uzar.	The shadow of dock icons grows with the sun's position.
+Film greni	Film grain
+Yüzeylerde çok hafif kum dokusu.	A very light grain on surfaces.
+CRT modu	CRT mode
+Eski tüplü ekranlar gibi çizgiler.	Lines like old tube screens.
+İmleç izi	Pointer trail
+İmlecin arkasından gelen noktalar.	Dots that follow the pointer.
+İmleç paketi	Pointer pack
+İmleci temanın rengine, siyaha veya büyük beyaza çevirir. Kapatınca kendi imlecin döner.	Changes the pointer to the theme colour, black or large white. Your own pointer returns when you turn it off.
+Etkileşim sesleri	Interaction sounds
+Tıklama, açılma ve bildirim için kısa sesler. Sesler Tidebar'ın kendi ürettiği seslerdir.	Short sounds for clicks, opening and notifications. Tidebar generates the sounds itself.
+Sesin yönü	Sound direction
+Soldaki düğmenin sesi soldan, sağdakininki sağdan gelir.	Buttons on the left sound from the left, those on the right from the right.
+Gece sesleri kıs	Lower sounds at night
+Gece saatlerinde Tidebar'ın sesleri kısılır.	Tidebar's sounds are quieter at night.
+Açılış ve kapanış melodisi	Opening and closing melody
+Tidebar açılırken ve kapanırken kısa bir melodi çalar.	Plays a short melody when Tidebar opens and closes.
+Bellek diyeti	Memory diet
+Panelleri işlemciyle çizer ve boşta belleği geri verir. Büyük ekranda animasyon takılırsa kapat.	Draws panels with the processor and gives back idle memory. Turn it off if animations stutter on a large screen.
+Düşük kaynak modu	Low resource mode
+Cam kapanır, animasyonlar saniyede 30 kareye iner.	Glass turns off and animations drop to 30 frames a second.
+Oyunda düşük kaynak	Low resources in games
+Tam ekran bir uygulama açıkken düşük kaynak modu kendiliğinden açılır.	Low resource mode turns on by itself while a full-screen app is open.
+Tamam	OK
+Tam görünür	Fully visible
+Hafif saydam	Slightly transparent
+Yarı saydam	Half transparent
+Çok saydam	Very transparent
+Hep üstte tut	Always on top
+Saydamlık	Transparency
+Bu pencere değiştirilemedi. Yönetici olarak açılmış olabilir.	This window could not be changed. It may be running as administrator.
+Tidebar pencere ızgarası	Tidebar window grid
+Izgara çizim alanı	Grid drawing area
+Kendi ızgaran	Your own grid
+Fareyle sürükleyerek alan çiz. Yeni alan üstüne geldiği eski alanı siler, alana sağ tıklayınca kalkar. Sonra pencereyi Shift'e basarak sürükle.	Drag with the mouse to draw an area. A new area replaces the ones it covers; right-click an area to remove it. Then drag a window while holding Shift.
+Temizle	Clear
+Sahneler	Scenes
+Sahneyi kur: {0}	Set up scene: {0}
+{0} hazır	{0} is ready
+{0} kuruldu, {1} pencere açılmadı	{0} is set up, {1} windows did not open
+Tidebar sahneleri	Tidebar scenes
+Sahne; uygulamaları açar, pencereleri yerine dizer, temayı ve sesi değiştirir. İlk dokuzu Ctrl+Alt+Shift ve sıra numarasıyla da kurulur. Uygulamanın içinde açık olan belge veya sekme hatırlanmaz.	A scene opens apps, puts windows in place and changes the theme and volume. The first nine can also be set up with Ctrl+Alt+Shift and their number. Documents or tabs open inside an app are not remembered.
+Kur	Set up
+Sahneyi sil: {0}	Delete scene: {0}
+"{0}" sahnesi silinsin mi?	Delete the scene "{0}"?
+Masanı istediğin gibi diz, sonra aşağıdan bir ad verip kaydet.	Arrange your desk the way you like, then name and save it below.
+Sahnenin adı	Scene name
+Temayı da değiştir ({0})	Also change the theme ({0})
+Sesi de değiştir (%{0:0})	Also change the volume ({0:0}%)
+Dock'u da değiştir ({0})	Also change the dock ({0})
+Şu anki masayı sahne yap	Save the current desk as a scene
+Adı, örnek: Ders	Name, for example: Study
+Sahneye bir ad ver	Give the scene a name
+Açık pencere yok	No open windows
+Kutu	Box
+Tidebar widget: {0}	Tidebar widget: {0}
+Boyut: {0}	Size: {0}
+Kaldır	Remove
+Küçük	Small
+Orta	Medium
+Büyük	Large
+Tidebar widget galerisi	Tidebar widget gallery
+Boyutunu seç, masaüstüne eklensin. Eklediğin kutuyu sürükleyip taşıyabilir, sağ tıklayıp boyutunu değiştirebilir veya kaldırabilirsin.	Choose a size to add it to the desktop. Drag a box to move it; right-click to resize or remove it.
+Önce ayarlardan Masaüstü widget'larını aç	Turn on Desktop widgets in settings first
+{0} masaüstüne eklendi	{0} added to the desktop
+{0}, {1} ekle	Add {0}, {1}
+Sistem	System
+Mikrofon kapalı	Microphone off
+Mikrofon açık	Microphone on
+Caps Lock açık	Caps Lock on
+Caps Lock kapalı	Caps Lock off
+Klavye: {0}	Keyboard: {0}
+USB sürücüler	USB drives
+USB takıldı, {0} boş. Aç	USB connected, {0} free. Open
+{0} belleğin {1} kadarını yedi, hâlâ aç	{0} ate {1} of memory and is still hungry
+{0} {1} bellekle keyif yapıyor	{0} is relaxing with {1} of memory
+Bellek doldu. {0} {1} ile birinci	Memory is full. {0} leads with {1}
+Kamera	Camera
+Mikrofon	Microphone
+{0} açık: {1}	{0} on: {1}
+{0} kapandı	{0} off
+Kopyalandı	Copied
+Pano meşgul	The clipboard is busy
+Bağlantı açılamadı	The link could not be opened
+İndi: {0}	Downloaded: {0}
+İnternet geldi, {0} sürdü	Internet is back after {0}
+Kopuk {0}	Offline {0}
+{0} dakikadır ekrandasın, kısa bir mola ver	You have been at the screen for {0} minutes, take a short break
+Bir bardak su iç	Drink a glass of water
+Sessiz	Muted
+Şarja takıldı, %{0}	Charging, {0}%
+Pilde çalışıyor, %{0}	On battery, {0}%
+Pil azaldı, %{0}	Battery low, {0}%
+GitHub deposu bulunamadı veya gizli	The GitHub repository was not found or is private
+CI sürüyor	CI running
+başarılı	succeeded
+hata verdi	failed
+iptal edildi	was cancelled
+Acil çıkış kısayolu hazır değil, bu yüzden görev çubuğu gizlenmedi.	The emergency exit shortcut is not ready, so the taskbar was not hidden.
+Sayaç	Timer
+Telefondan dosya al	Receive files from phone
+Pano geçmişi	Clipboard history
+Dosya rafı	File shelf
+Hafif mod açık, süsler durdu	Lite mode on, effects paused
+Hafif mod kapandı, süsler geri geldi	Lite mode off, effects are back
+Tidebar indirilenleri düzenle	Tidebar tidy up downloads
+Dosyalar türüne göre alt klasörlere taşınır, hiçbiri silinmez. İşaretini kaldırdığın dosya yerinde kalır.	Files move to subfolders by type; none are deleted. Files you uncheck stay where they are.
+{0} dosyayı taşı	Move {0} files
+{0} dosya İndirilenler içindeki alt klasörlere taşınsın mı? Bunu sonradan geri alabilirsin.	Move {0} files to subfolders in Downloads? You can undo this later.
+{0} dosya taşındı.	{0} files moved.
+ {0} dosya açık olduğu için yerinde kaldı.	 {0} files stayed because they are open.
+Son taşımayı geri al ({0})	Undo the last move ({0})
+{0} dosya eski yerine döndü.	{0} files went back.
+ {0} dosyanın eski yeri dolu veya dosya açık.	 {0} files could not go back because the place is taken or the file is open.
+Taşınacak dosya yok, klasör zaten düzenli.	Nothing to move, the folder is already tidy.
+Kural çalıştı: {0}	Rule ran: {0}
+Saat gelince	At a time
+09:00 veya pzt,sal 09:00	09:00 or mon,tue 09:00
+Wi-Fi'ye bağlanınca	When connected to Wi-Fi
+Ağın adı	Network name
+Kulaklık takılınca	When headphones connect
+Boş bırak veya aygıtın adı	Leave empty or type a device name
+Uygulama açılınca	When an app opens
+Şarj değişince	When charging changes
+takılınca veya çıkınca	plugged in or unplugged
+Pil azalınca	When the battery is low
+Tidebar kuralları ve profilleri	Tidebar rules and profiles
+Sesi %{0} yap	Set volume to {0}%
+Parlaklığı %{0} yap	Set brightness to {0}%
+Aç: {0}	Open: {0}
+Seçtiğin olay olunca komutlar bir kez çalışır. Kurallar modülü açık olmalı.	The commands run once when the chosen event happens. The Rules module must be on.
+Kuralı sil: {0}	Delete rule: {0}
+Profiller	Profiles
+Bir profil birkaç komutu birden çalıştırır. Arama kutusuna "ders modunu aç" yazabilir veya kurala bağlayabilirsin.	A profile runs several commands at once. Type its name in the search box or link it to a rule.
+Çalıştır	Run
+Profili sil: {0}	Delete profile: {0}
+Kuralın adı	Rule name
+Olayın değeri	Event value
+Olay	Event
+Yeni kural	New rule
+Adı, örnek: Sabah	Name, for example: Morning
+Kuralı ekle	Add rule
+Kurala bir ad ver.	Give the rule a name.
+En az bir komut ekle.	Add at least one command.
+Profilin adı	Profile name
+Yeni profil	New profile
+Profili ekle	Add profile
+Profile bir ad ver.	Give the profile a name.
+Komut seçilmedi	No command chosen
+Komutu ekle	Add command
+Oyun açık olduğu için durdu, oyun bitince geri açılacak.	Stopped because a game is open, it will start again when the game ends.
+Güvenli modda kapalı.	Off in safe mode.
+Çok CPU kullandığı için uyutuldu. Kapatıp açarsan hemen uyanır.	Put to sleep because it used too much processor. Turn it off and on to wake it now.
+Çalıştırılamadı: {0}	Could not run: {0}
+ (şu an kapalı)	 (currently off)
+Sürüm {0}	Version {0}
+Eşleşmiş araç yok.	No paired tools.
+{0} eşleşme var.	{0} paired tools.
+Beş dakika içinde çalıştır:  tidebar eslestir {0}	Run within five minutes:  tidebar eslestir {0}
+Genel	General
+Görünüm	Appearance
+Yan paneller	Side panels
+Başlat ve arama	Start and search
+Pencereler	Windows
+Sesler	Sounds
+Ekran ve gizlilik	Screen and privacy
+Eğlence	Fun
+Güncelleme	Updates
+Gelişmiş	Advanced
+"{0}" için bir ayar yok	No setting for "{0}"
+Sürüm geçmişi	Version history
+Bu kayıt okunamadı, ayarların değişmedi.	This record could not be read, your settings did not change.
+Panik tuşunun açacağı dosya	File the panic key will open
+Yedek yazılamadı.	The backup could not be written.
+Ayarların ve yan panellerdeki kayıtların bu yedekle değişsin mi? Şimdiki ayarların Ayar geçmişinde kalır, yan panel kayıtları geri alınamaz.	Replace your settings and side panel records with this backup? Your current settings stay in Settings history; side panel records cannot be restored.
+Yedek kuruldu. Yapışkan notlar için Tidebar'ı kapatıp aç.	Backup restored. Restart Tidebar for the sticky notes.
+Bu dosya geçerli bir Tidebar yedeği değil, hiçbir şey değişmedi.	This file is not a valid Tidebar backup, nothing changed.
+Tidebar kare süresi	Tidebar frame time
+CPU %{0:F1}   RAM {1} MB   {2}	CPU {0:F1}%   RAM {1} MB   {2}
+çiziyor	drawing
+boşta	idle
+henüz kare yok	no frames yet
+ort {0:F1} ms   en uzun {1:F1} ms   {2:F0} kare/sn	avg {0:F1} ms   longest {1:F1} ms   {2:F0} fps
+Henüz yayımlanmış sürüm notu yok.	No release notes have been published yet.
+Tidebar sağlık	Tidebar health
+İşlemci {0}, bellek {1} MB, {2} süredir açık	Processor {0}, memory {1} MB, open for {2}
+ölçülüyor	measuring
+Her şey yolunda	Everything is fine
+{0} modülde sorun var	{0} modules have a problem
+{0} modül çalışıyor. {1}	{0} modules running. {1}
+Bekçi ve acil çıkış tuşu hazır.	The watchdog and emergency exit key are ready.
+Bekçi yanıt vermiyor veya Ctrl+Alt+Shift+Q başka bir uygulamada, bu yüzden görev çubuğu gizlenmez.	The watchdog is not responding or Ctrl+Alt+Shift+Q is used by another app, so the taskbar is not hidden.
+Yeniden dene	Try again
+Onar	Repair
+Bütün modülleri kapatıp yeniden açar. Ayarların ve kayıtların silinmez.	Turns all modules off and on again. Your settings and records are not deleted.
+Raporu kopyala	Copy report
+Rapor kopyalandı	Report copied
+Yenile	Refresh
+Arayüzü en çok meşgul edenler	Modules keeping the interface busiest
+Son 30 saniyede animasyon çizen modül yok.	No module drew animations in the last 30 seconds.
+Pay, modülün arayüzü meşgul ettiği süredir. %{0:0} payı aşan modül kendiliğinden uyutulur.	The share is the time a module keeps the interface busy. A module above {0:0}% is put to sleep automatically.
+Son kayıtlar	Recent records
+Kayıt yok.	No records.
+Çalıştırılamadı.	Could not run.
+Çok işlemci kullandığı için uyutuldu.	Put to sleep because it used too much processor.
+Çalışan modüller: {0}\n	Running modules: {0}\n
+Sorun: {0}: {1}\n	Problem: {0}: {1}\n
+{0}, seçili	{0}, selected
+Düğmeye basınca metin Gemini'ye gider	The text goes to Gemini when you press the button
+Önce sağ kenardaki panelden Gemini anahtarını ekle	First add a Gemini key in the panel on the right edge
+Çevriliyor...	Translating...
+Pano meşgul, yeniden dene	The clipboard is busy, try again
+Şehir ekle, örneğin Tokyo	Add a city, for example Tokyo
+Eklemek için tıkla	Click to add
+Bu adda şehir listede yok	No city with this name in the list
+Orada gece	Night there
+Orada gündüz	Daytime there
+Kaldır: {0}	Remove: {0}
+Merak ettiğin şehirleri ekle	Add the cities you are curious about
+Şehir ekle	Add a city
+Şehrini yaz. Yalnızca seçtiğin şehrin konumu Open-Meteo'ya gider.	Type your city. Only the location of the city you choose goes to Open-Meteo.
+Yükleniyor...	Loading...
+Hava durumu alınamadı	The weather could not be loaded
+{0:HH:mm} verisi, yenilenemedi	Data from {0:HH:mm}, could not refresh
+Hissedilen {0}°, nem %{1}	Feels like {0}°, humidity {1}%
+{0}, yağış ihtimali %{1}	{0}, chance of rain {1}%
+Bugün	Today
+Aranıyor...	Searching...
+Bağlanılamadı, internetini kontrol et	Could not connect, check your internet
+Bulunamadı	Not found
+Şehrini seç	Choose your city
+Yeni şehri yaz	Type the new city
+Gün doğumu {0:HH\:mm}, batımı {1:HH\:mm}. {2}, yüzde {3:0} aydınlık	Sunrise {0:HH\:mm}, sunset {1:HH\:mm}. {2}, {3:0} percent lit
+Sonuç kopyalandı	Result copied
+Kaçırdığın bir şey yok	You missed nothing
+Sen yokken	While you were away
+Daha önce	Earlier
+Listeyi temizle	Clear the list
+Kamera açılıyor...	Turning on the camera...
+Kamera izni kapalı. Windows ayarlarında Gizlilik, Kamera bölümünden masaüstü uygulamalarına izin ver.	Camera access is off. Allow desktop apps in Windows settings under Privacy, Camera.
+Kamera açılamadı. Başka bir uygulama kullanıyor veya kapağı kapalı olabilir.	The camera could not be opened. Another app may be using it or its cover may be closed.
+Adsız	Untitled
+Duraklat	Pause
+Oynat	Play
+Ders	Class
+{0:HH:mm} biter	ends {0:HH:mm}
+Yarın	Tomorrow
+Ders yok	No classes
+Sol panelden programını ekle	Add your timetable in the left panel
+{0} iş daha var	{0} more tasks
+Bugünün tek işi	Today's only task
+Bugün boş	Nothing today
+Yapılacak iş yok	No tasks to do
+Şehir seç	Choose a city
+Hava için tıkla	Click for weather
+Yükleniyor	Loading
+Hava alınamadı	Weather unavailable
+İnternetini kontrol et	Check your internet
+Sessizlik	Silence
+Çalan bir şey yok	Nothing is playing
+Yeniden kopyalamak için tıkla	Click to copy again
+Kopyaladığın metinler burada görünür	Texts you copy appear here
+Güç modu: {0}	Power mode: {0}
+Bu bilgisayarda pil yok	This computer has no battery
+şarj oluyor	charging
+fişte	plugged in
+yaklaşık {0} sa {1} dk kaldı	about {0} h {1} min left
+Bilgisayar %{0}, {1}	Computer {0}%, {1}
+Metin veya bağlantı yaz	Type text or a link
+Resim kopyalandı	Picture copied
+Dosyayı buradan istediğin yere sürükle	Drag the file from here to anywhere
+Dosyaları buraya sürükleyip bırak	Drag and drop files here
+{0} artık yerinde değil	{0} is no longer there
+{0} süresi {1:HH:mm} saatinde doldu	{0} time was up at {1:HH:mm}
+{0} süresi doldu	{0} time is up
+Odak	Focus
+Mola	Break
+Uzun mola	Long break
+{0} {1:HH:mm} için kurulu	{0} set for {1:HH:mm}
+Kurulu alarm yok	No alarm set
+Sürdür	Resume
+{0} · {1} odak tamamlandı	{0} · {1} focus sessions done
+Süre dolunca haber verir	Tells you when time is up
+Geçen süre	Elapsed time
+Adı ve süresi, örneğin çay 5	Name and time, for example tea 5
+En çok 12 sayaç çalışır	At most 12 timers can run
+Süresini de yaz: çay 5, ödev 1 saat 20 dk	Add the time too: tea 5, homework 1 h 20 min
+Durdur: {0}	Stop: {0}
+Saati 07:30 gibi yaz	Type the time like 07:30
+{0}: sesi aç	{0}: unmute
+{0}: sesi kapat	{0}: mute
+Genel ses	Master volume
+{0:0.0} MB/sn	{0:0.0} MB/s
+{0:0} KB/sn	{0:0} KB/s
+Pt	Mo
+Sa	Tu
+Ça	We
+Pe	Th
+Cu	Fr
+Ct	Sa
+Pz	Su
+Yerel ağ bulunamadı. Bilgisayarı Wi-Fi'a bağla.	No local network found. Connect the computer to Wi-Fi.
+Bağlantı açılamadı, yeniden dene.	The connection could not be opened, try again.
+Geldi: {0}	Received: {0}
+Bağlantı açık	Connection open
+Telefon ve bilgisayar aynı Wi-Fi'da olmalı. Yalnızca evindeki gibi güvendiğin bir ağda kullan, aktarım şifreli değil.	The phone and computer must be on the same Wi-Fi. Use it only on a network you trust, such as at home; the transfer is not encrypted.
+Kodu telefonun kamerasıyla okut. Windows güvenlik duvarı sorarsa izin ver. {0} dakika dosya gelmezse kendiliğinden kapanır.	Scan the code with your phone's camera. Allow it if Windows Firewall asks. Closes by itself if no file arrives for {0} minutes.
+Son gelen: {0}	Last received: {0}
+Klasör açılamadı	The folder could not be opened
+USB sürücü	USB drive
+{0} boş, toplam {1}	{0} free of {1}
+Çıkarılıyor...	Ejecting...
+{0} çıkarıldı, sökebilirsin	{0} ejected, you can unplug it
+Tidebar çizim tahtası	Tidebar drawing board
+Çizim alanı	Drawing area
+Siyah	Black
+Kırmızı	Red
+Turuncu	Orange
+Yeşil	Green
+Su yeşili	Aqua
+Mavi	Blue
+Mor	Purple
+Kalınlık	Thickness
+Kalem	Pen
+Fosforlu	Highlighter
+Silgi	Eraser
+Yinele	Redo
+Resim olarak kaydet	Save as picture
+Çizimi kaydet	Save drawing
+Resim kaydedilemedi. Başka bir klasör dene.	The picture could not be saved. Try another folder.
+Notlarda ara	Search notes
+Not	Note
+Oku	Read
+Yeni not	New note
+Başlık	Heading
+Madde	Bullet
+İş	Task
+Kalın	Bold
+Kod	Code
+Başa sabitle	Pin to top
+Sil	Delete
+Not diske yazılamadı. Metni kopyalayıp başka yere kaydet.	The note could not be written to disk. Copy the text and save it elsewhere.
+Bu sözcükleri içeren not yok.	No notes contain these words.
+Henüz not yok.	No notes yet.
+"{0}" silinsin mi? Metni panoya kopyalanır.	Delete "{0}"? Its text is copied to the clipboard.
+Bu not boş. Düzenle düğmesine basıp yazmaya başla.	This note is empty. Press Edit and start typing.
+Kodu kopyala	Copy code
+Dosya bulunamadı	File not found
+GitHub kullanıcı adı	GitHub username
+Bu bir GitHub kullanıcı adı değil	This is not a GitHub username
+Kullanıcı adını yazıp Enter'a bas. Oturum veya parola gerekmez, yalnızca herkese açık bilgiler görünür.	Type the username and press Enter. No sign-in or password is needed; only public information is shown.
+GitHub kullanıcı adı, Enter	GitHub username, Enter
+Bu adda bir kullanıcı yok.	There is no user with this name.
+GitHub bu saat için istek sınırına ulaştı. Bir saat sonra yeniden dene.	GitHub's request limit for this hour was reached. Try again in an hour.
+GitHub'a bağlanılamadı.	Could not connect to GitHub.
+Son bir yılda {0:N0} katkı	{0:N0} contributions in the last year
+Katkılar	Contributions
+{0} gündür aralıksız	{0} days without a gap
+Bugün ilk katkını yapabilirsin	You can make your first contribution today
+Katkı haritası okunamadı. Depolar aşağıda.	The contribution map could not be read. Repositories are below.
+Son depolar	Latest repositories
+Herkese açık depo yok.	No public repositories.
+Profili aç	Open profile
+Son {0} haftada {1} gün katkı var	Contributions on {1} days in the last {0} weeks
+katkı yok	no contributions
+çok	many
+en çok	most
+Listeye ekle	Add to list
+İzlenecek	To watch
+Okunacak	To read
+Bitmedi yap: {0}	Mark as not done: {0}
+Bitti yap: {0}	Mark as done: {0}
+İzlemek istediğin film, dizi veya videoyu yaz. Bağlantı da yapıştırabilirsin.	Type a film, series or video you want to watch. You can also paste a link.
+Okumak istediğin kitabı veya yazının bağlantısını ekle.	Add a book you want to read or a link to an article.
+Ad veya bağlantı, Enter ekler	Name or link, Enter adds it
+Tidebar kanban	Tidebar kanban
+Yapacağın ilk işi aşağıya yaz.	Type your first task below.
+Başladığın kartı buraya sürükle.	Drag a card here when you start it.
+Biten kartlar burada birikir.	Finished cards collect here.
+Biten kartları sil	Delete finished cards
+{0} biten kart silinsin mi? Metinleri panoya kopyalanır.	Delete {0} finished cards? Their texts are copied to the clipboard.
+Kart ekle	Add card
+Kart ekle, Enter	Add card, Enter
+Taşı: {0}	Move: {0}
+Rengini değiştir	Change colour
+Sil, metnini kopyala	Delete, copy its text
+Kartın metni	Card text
+Pano	Board
+Yapay zekâ sohbeti	AI chat
+Notlar ve çizim	Notes and drawing
+Alışkanlıklar	Habits
+İngilizce kelimeler	English words
+Ortam sesleri	Ambient sounds
+Ekran araçları	Screen tools
+Boyutlandırmak için çek	Drag to resize
+Yukarı taşı	Move up
+Aşağı taşı	Move down
+Yazdığın ve seçtiğin metinler Gemini'ye gider. Konuşma diske yazılmaz.	What you type and select goes to Gemini. The conversation is not written to disk.
+Önce Claude ve Gemini panelinden Gemini anahtarını ekle.	First add a Gemini key in the Claude and Gemini panel.
+Yazıyor...	Typing...
+Gemini'ye yaz	Write to Gemini
+Panodaki metinle:	With the clipboard text:
+Panoda metin yok	No text in the clipboard
+Bir şey sor, Enter gönderir	Ask something, Enter sends
+Konuşmayı temizle	Clear conversation
+Yeni yapışkan not	New sticky note
+Not defteri	Notebook
+Boş not	Empty note
+Notlar masaüstünde durur, sürükleyip boyutlandırabilirsin.	Notes stay on the desktop; you can drag and resize them.
+, yapıldı	, done
+{0}, {1} günlük seri	{0}, {1}-day streak
+Takip etmek istediğin alışkanlığı yaz, örneğin 30 dakika okuma.	Type a habit you want to track, for example 30 minutes of reading.
+Alışkanlık ekle	Add habit
+Yeni alışkanlık, Enter ekler	New habit, Enter adds it
+Her gün beş yeni kelime. Anlamını görmek için tıkla.	Five new words every day. Click to see the meaning.
+Karışımın adı	Mix name
+Yağmur	Rain
+Rüzgâr	Wind
+Derin uğultu	Deep hum
+Beyaz gürültü	White noise
+{0} düzeyi	{0} level
+Birden çok sesi açıp düzeylerini ayarla, sonra karışımı kaydet.	Turn on several sounds and set their levels, then save the mix.
+Hepsini sustur	Mute all
+Karışımların	Your mixes
+Önce en az bir sesi aç	Turn on at least one sound first
+Karışım {0}	Mix {0}
+yağmur	rain
+rüzgâr	wind
+uğultu	hum
+gürültü	noise
+Alan seç, kopyalanır ve kaydedilir	Select an area to copy and save it
+Seçtiğin alanın sessiz videosu	A silent video of the area you select
+Tıkladığın rengin kodu kopyalanır	Copies the code of the colour you click
+Ekrandan metin al	Get text from screen
+Seçtiğin alandaki yazı kopyalanır, bilgisayarda çözülür	Copies the text in the selected area, read on this computer
+Ekrandan yapay zekâya sor	Ask AI about the screen
+Seçtiğin alandaki yazı Gemini'ye gider, resim gitmez	The text in the selected area goes to Gemini, the picture does not
+Ekranı açıkla	Explain the screen
+Ekrandan alınan metni Türkçe açıkla. İçinde soru varsa yanıtla.	Explain this text taken from the screen in English. Answer any question in it.
+Ekran araçları kapalı gelir. İstediklerini ayarların Modüller bölümünden aç.	Screen tools are off by default. Turn on the ones you want in settings.
+Uygulamalar	Apps
+Dosyalar	Files
+Çalışma alanları	Workspaces
+Projeler	Projects
+Dersler	Classes
+Kod parçacıkları	Snippets
+İzleme ve okuma listesi	Watch and read list
+Açılamadı	Could not open
+Uygulama ara	Search apps
+{0} uygulama daha göster	Show {0} more apps
+Favori klasörler	Favourite folders
+Favorilerden çıkar: {0}	Remove from favourites: {0}
+Klasör ekle	Add folder
+Favori klasör	Favourite folder
+Son dosyalar, boşluk tuşu önizler	Recent files, space previews
+Önizle: {0}	Preview: {0}
+Bir alanı açınca içindeki uygulamaların hepsi birden başlar.	Opening a workspace starts all of its apps at once.
+Çıkar: {0}	Remove: {0}
+Hepsini aç	Open all
+Açık olanları ekle	Add open apps
+Program seç	Choose program
+{0} alanına ekle	Add to {0}
+Proje klasörü ekle	Add project folder
+Projelerinin durduğu klasör	Folder that holds your projects
+Projelerinin içinde durduğu klasörü seç, örneğin Projeler. Alt klasörler listelenir.	Choose the folder that contains your projects. Its subfolders are listed.
+Listeden çıkar: {0}	Remove from list: {0}
+Klasör okunamadı.	The folder could not be read.
+Klasör	Folder
+git yok	no git
+VS Code bulunamadı	VS Code was not found
+Ders ekle	Add class
+Örnek: Matematik pazartesi 09:00-10:30 B204	Example: Maths monday 09:00-10:30 B204
+Şu an sürüyor, {0:HH:mm} biter	In progress, ends {0:HH:mm}
+{0} sa {1} dk sonra	in {0} h {1} min
+Sınav günlerini adadaki Takvim sekmesinden ekleyince burada geri sayar.	Add your exam dates in the island's Notes tab to count down here.
+{0} klasörünü seç	Choose the {0} folder
+{0} klasörü	{0} folder
+Matematik pazartesi 09:00-10:30 B204	Maths monday 09:00-10:30 B204
+Yanındaki klasör simgesinden bu dersin klasörünü seç	Choose this class's folder with the folder icon next to it
+Parçacıklarda ara	Search snippets
+Sık kullandığın kodu aşağıya yapıştırıp ad ver. Tıklayınca panoya kopyalanır.	Paste code you use often below and name it. Click it to copy.
+Parçacığın adı	Snippet name
+Ad	Name
+Ara	Search
+Yapılacaklar	To-dos
+Yaklaşan gün	Upcoming day
+Kelime	Word
+Döviz	Currency
+İşlemci	Processor
+Bellek	Memory
+İşlemci %{0:0}	Processor {0:0}%
+İşlemci ölçülüyor	Measuring processor
+Bellek %{0:0}	Memory {0:0}%
+Yaklaşan gün yok. Adanın notlar sekmesinden ekle.	No upcoming days. Add one in the island's notes tab.
+Yapılacak iş yok, keyfine bak.	Nothing to do, enjoy.
+Alışkanlık eklenmedi	No habits added
+Sürüyor, bitiş	In progress, ends
+Ders eklenmedi	No classes added
+Kurlar alınamadı	Rates unavailable
+Adanın hava sekmesinden şehrini seç.	Choose your city in the island's weather tab.
+, yağış %{0}	, rain {0}%
+Tidebar {0} kulpu	Tidebar {0} handle
+Tidebar sol panel	Tidebar left panel
+Tidebar sağ panel	Tidebar right panel
+Ayarlardan bu panel için sekme aç	Turn on tabs for this panel in settings
+Tidebar yapışkan not	Tidebar sticky note
+Yapışkan not	Sticky note
+Notu sil	Delete note
+Bu not silinsin mi? Metni panoya kopyalanır.	Delete this note? Its text is copied to the clipboard.
+Rengi değiştir	Change colour
+Gönderilecek metin yok.	There is no text to send.
+Metin çok uzun, en fazla {0:N0} karakter gönderilebilir.	The text is too long, at most {0:N0} characters can be sent.
+Önce Gemini anahtarını ekle.	Add a Gemini key first.
+Gemini anahtarı okunamadı, silip yeniden ekle.	The Gemini key could not be read, delete it and add it again.
+Gemini boş yanıt verdi.	Gemini gave an empty answer.
+Gemini'ye bağlanılamadı. İnternet bağlantını kontrol et.	Could not connect to Gemini. Check your internet connection.
+Gemini zamanında yanıt vermedi.	Gemini did not answer in time.
+Gemini çalışıyor...	Gemini is working...
+Kopyalanamadı, yeniden dene	Could not copy, try again
+Bugün istek yok	No requests today
+Bugün {0} istek, {1} token	{0} requests today, {1} tokens
+Bu bilgisayarda Claude Code kaydı yok	No Claude Code records on this computer
+Bugün kullanım yok	No usage today
+Bugün {0} token, önbellekten {1}	{0} tokens today, {1} from cache
+Bu metin anahtara benzemiyor veya kaydedilemedi. Anahtarı baştan sona kopyalayıp yeniden yapıştır.	This does not look like a key or could not be saved. Copy the whole key and paste it again.
+Claude Code ayar dosyasına yazılamadı, bir şey değişmedi.	The Claude Code settings file could not be written, nothing changed.
+Claude Code ayar dosyasına yazılamadı.	The Claude Code settings file could not be written.
+Haberleri kapat	Turn off notifications
+Bitince haber ver	Notify when done
+Claude Code işini bitirince veya onay bekleyince adada görünür.	Shows in the island when Claude Code finishes or waits for approval.
+Claude Code bitince veya onay bekleyince adada haber verebilir. Ayar dosyasına iki kanca ekler ve Tidebar'ın yerel API'sini açar, önce yedek alır.	The island can tell you when Claude Code finishes or waits for approval. Adds two hooks to its settings file and turns on Tidebar's local API; takes a backup first.
+Üyelik limitinden ne kadar kaldığını görmek için Claude Code'a bağla. Ayar dosyasına bir durum satırı ekler, önce yedek alır.	Connect Claude Code to see how much of your plan limit is left. Adds a status line to its settings file; takes a backup first.
+Claude Code'da başka bir durum satırı kullanıyorsun, ona dokunulmadı. Limitler bu yüzden görünmüyor.	You already use another status line in Claude Code, so it was left alone. That is why the limits are not shown.
+Claude Code ayar dosyası okunamadı, limitler görünmüyor.	The Claude Code settings file could not be read, the limits are not shown.
+Bağlı. Limitler, terminalde açılan Claude Code ilk yanıtını verince görünür.	Connected. The limits appear after Claude Code, opened in a terminal, gives its first answer.
+Son bilgi: {0}	Last update: {0}
+%{0:0} kaldı, {1} sıfırlanır	{0:0}% left, resets {1}
+{0:0.#} milyon	{0:0.#} million
+{0:0.#} bin	{0:0.#}k
+Tidebar yapay zekâ kulpu	Tidebar AI handle
+Yapay zekâ paneli	AI panel
+Claude ve Gemini	Claude and Gemini
+Tidebar yapay zekâ paneli	Tidebar AI panel
+Yeni ay	New moon
+Hilal	Crescent
+İlk dördün	First quarter
+Şişkin ay	Gibbous moon
+Dolunay	Full moon
+Son dördün	Last quarter
+Grup {0}	Group {0}
+{0} dakika sonra {1}{2}	{1}{2} in {0} minutes
+{0} başladı{1}	{0} started{1}
+{0} bitti	{0} ended
+Oyun	Games
+Klasörler	Folders
+Resimler	Images
+Videolar	Videos
+Arşivler	Archives
+Kurulum dosyaları	Installers
+Diğer	Other
+İstanbul	Istanbul
+Lefkoşa	Nicosia
+Bakü	Baku
+Londra	London
+Lizbon	Lisbon
+Roma	Rome
+Viyana	Vienna
+Zürih	Zurich
+Brüksel	Brussels
+Kopenhag	Copenhagen
+Varşova	Warsaw
+Prag	Prague
+Budapeşte	Budapest
+Bükreş	Bucharest
+Sofya	Sofia
+Atina	Athens
+Belgrad	Belgrade
+Saraybosna	Sarajevo
+Kiev	Kyiv
+Moskova	Moscow
+Tiflis	Tbilisi
+Tahran	Tehran
+Bağdat	Baghdad
+Riyad	Riyadh
+Kudüs	Jerusalem
+Kahire	Cairo
+Kazablanka	Casablanca
+Taşkent	Tashkent
+Almatı	Almaty
+Bişkek	Bishkek
+Karaçi	Karachi
+Yeni Delhi	New Delhi
+Dakka	Dhaka
+Singapur	Singapore
+Cakarta	Jakarta
+Pekin	Beijing
+Seul	Seoul
+Sidney	Sydney
+Meksiko	Mexico City
+Dün	Yesterday
+{0} saat	{0} hours
+{0} saat {1} dakika	{0} hours {1} minutes
+{0}, saat aynı	{0}, same time
+İlk dalga	First wave
+Tidebar'ı ilk kez çalıştır	Run Tidebar for the first time
+Alıştın	Settled in
+Üç gün üst üste kullan	Use it three days in a row
+Haftalık	Weekly
+Yedi gün üst üste kullan	Use it seven days in a row
+Demirbaş	Part of the furniture
+Otuz gün üst üste kullan	Use it thirty days in a row
+İlk domates	First tomato
+Bir pomodoro bitir	Finish a pomodoro
+Domates tarlası	Tomato field
+Yirmi beş pomodoro bitir	Finish twenty-five pomodoros
+Düzenli	Regular
+Alışkanlıklarını on kez işaretle	Check off your habits ten times
+Tünel	Tunnel
+Odak modunu aç	Turn on focus mode
+Terzi	Tailor
+Kendi temanı kaydet	Save your own theme
+Derli toplu	Neat and tidy
+İndirilenler klasörünü düzenle	Tidy up the Downloads folder
+Uzun hikâye	Long story
+Yılanda yirmi puan yap	Score twenty in Snake
+İki bin kırk sekiz	Two thousand forty-eight
+2048 karesine ulaş	Reach the 2048 tile
+Baykuş	Owl
+Gece üçte bilgisayar başında ol	Be at the computer at three in the morning
+Masaüstündeki ikonları düşür	Drop the desktop icons
+Demli	Well brewed
+Gizli bir söz bul	Find a secret phrase
+Eski toprak	Old school
+Gizli tuş sırasını bul	Find the secret key sequence
+Demliyorum, beş dakikaya hazır	Brewing, ready in five minutes
+Aleykümselam	And peace be upon you
+Selam, bugün ne yapıyoruz?	Hi, what are we doing today?
+Hayatın, evrenin ve her şeyin cevabı	The answer to life, the universe and everything
+Zar: {0} ve {1}	Dice: {0} and {1}
+Tura	Tails
+Dalgalıyım, sen?	A bit wavy, and you?
+Adadaki oyun sekmesinde yılan var	There is a snake in the island's games tab
+{0} okunamadı, satır {1}.	{0} could not be read, line {1}.
+{0} açılamadı.	{0} could not be opened.
+Eklentinin adı yok.	The plugin has no name.
+En az bir, en çok otuz komut olmalı.	There must be between one and thirty commands.
+Adı olmayan komut var.	A command has no name.
+{0}: ya program ya komut listesi yazılmalı.	{0}: needs either a program or a command list.
+{0}: yalnızca https adresi açılabilir.	{0}: only https addresses can be opened.
+{0}: dakika yalnızca programla kullanılır.	{0}: minutes can only be used with a program.
+Tidebar komutu: 	Tidebar command: 
+Adres açar: 	Opens an address: 
+Program çalıştırır: 	Runs a program: 
+ ({0} dakikada bir)	 (every {0} minutes)
+Bir futbol sahasını boydan boya geçtin	You crossed a football pitch from end to end
+Eyfel Kulesi'ni bir kez tırmandın	You climbed the Eiffel Tower once
+Galata Köprüsü'nü iki kez geçtin	You crossed the Galata Bridge twice
+Kordon'u baştan sona yürüdün	You walked the whole Kordon promenade
+Boğaz'ı kıyıdan epey dolaştın	You walked a good part of the Bosphorus shore
+Turgutlu'dan Manisa'ya gittin	You went from Turgutlu to Manisa
+Turgutlu'dan İzmir'e gittin	You went from Turgutlu to Izmir
+İzmir'den Aydın'a gittin	You went from Izmir to Aydin
+İzmir'den Bursa'ya gittin	You went from Izmir to Bursa
+İzmir'den Ankara'ya gittin	You went from Izmir to Ankara
+Daha yolun başındasın	You are only getting started
+1 dakikadan az	less than 1 minute
+{0} sa {1} dk	{0} h {1} min
+{0} değişiklik	{0} changes
+{0} yeni dosya	{0} new files
+{0} gönderilmemiş	{0} not pushed
+{0} geride	{0} behind
+Çalışma	Work
+Az bulutlu	Partly cloudy
+Parçalı bulutlu	Mostly cloudy
+Sisli	Foggy
+Çiseleme	Drizzle
+Yağmurlu	Rainy
+Kar yağışlı	Snowy
+Sağanak	Showers
+Kar sağanağı	Snow showers
+Gök gürültülü	Thunderstorm
+Bilinmiyor	Unknown
+= {0}, kopyala	= {0}, copy
+Saati 09:00 veya pzt,sal 09:00 biçiminde yaz.	Type the time like 09:00 or mon,tue 09:00.
+Ağın adını yaz.	Type the network name.
+takılınca veya çıkınca yaz.	Type "plugged in" or "unplugged".
+5 ile 95 arasında yüzde yaz.	Type a percentage between 5 and 95.
+{0} profilini aç	Open the {0} profile
+Geçti	Passed
+{0} gün	{0} days
+Yapılacak	To do
+Yapılıyor	In progress
+Bitti	Done
+Kaçan alarm: {0}	Missed alarm: {0}
+Süre doldu	Time is up
+Mola bitti, odaklanma zamanı	The break is over, time to focus
+Odak bitti, uzun mola zamanı	Focus session done, time for a long break
+Odak bitti, mola zamanı	Focus session done, time for a break
+Günlük	Daily
+Müzik ve ses	Music and sound
+Zaman	Time
+Araçlar	Tools
+Kullanıcı	User
+Sen	You
+Önceki konuşma:\n	Previous conversation:\n
+\n\nKullanıcının yeni mesajı: 	\n\nThe user's new message: 
+Başlık çok uzun	Header too long
+Eksik istek	Incomplete request
+Bozuk istek	Bad request
+Boy bilinmiyor	Unknown length
+Dosya çok büyük	The file is too large
+Bilgisayarda yer yok	No space left on the computer
+Yarım kaldı	Interrupted
+Hata	Error
+23 Nisan	23 April
+19 Mayıs	19 May
+30 Ağustos	30 August
+29 Ekim	29 October
+Yılbaşı	New Year
+Kış	Winter
+İlkbahar	Spring
+Yaz	Summer
+Sonbahar	Autumn
+Komuta bir ad ver	Give the command a name
+Açılacak uygulamayı, klasörü veya adresi yaz	Type the app, folder or address to open
+Bu adres geçerli değil	This address is not valid
+Bu dosya veya klasör yok	This file or folder does not exist
+Vikipedi	Wikipedia
+Haritalar	Maps
+TDK Sözlük	TDK Dictionary
+Google Görseller	Google Images
+Ekran	Display
+çözünürlük ölçek monitör parlaklık	resolution scale monitor brightness
+Gece ışığı	Night light
+mavi ışık	blue light
+Ses	Sound
+hoparlör mikrofon çıkış	speaker microphone output
+Uygulama sesleri	App volume
+mikser karıştırıcı	mixer
+Bildirimler	Notifications
+rahatsız etme	do not disturb
+Güç ve pil	Power and battery
+uyku ekran kapanma	sleep screen turn off
+Pil kullanımı	Battery usage
+Depolama	Storage
+disk yer temizlik	disk space cleanup
+Çoklu görev	Multitasking
+yapıştır masaüstü	snap desktop
+Sistem hakkında	About system
+sürüm bilgisayar adı	version computer name
+kopyala geçmiş	copy history
+Uzak masaüstü	Remote desktop
+Bluetooth ve cihazlar	Bluetooth and devices
+kulaklık eşleştir	headphones pair
+Yazıcılar ve tarayıcılar	Printers and scanners
+Fare	Mouse
+imleç hızı	pointer speed
+Dokunmatik yüzey	Touchpad
+Otomatik kullan	AutoPlay
+Yazma	Typing
+klavye düzeltme	keyboard correction
+kablosuz internet	wireless internet
+Ağ ve internet	Network and internet
+bağlantı	connection
+Mobil erişim noktası	Mobile hotspot
+hotspot paylaş	hotspot share
+Uçak modu	Airplane mode
+Ara sunucu	Proxy
+Veri kullanımı	Data usage
+Arka plan	Background
+duvar kâğıdı	wallpaper
+Renkler	Colours
+koyu açık mod vurgu	dark light mode accent
+Temalar	Themes
+Kilit ekranı	Lock screen
+Başlat ayarları	Start settings
+Görev çubuğu ayarları	Taskbar settings
+Yazı tipleri	Fonts
+Yüklü uygulamalar	Installed apps
+kaldır program sil	remove uninstall program
+Varsayılan uygulamalar	Default apps
+tarayıcı	browser
+Başlangıç uygulamaları	Startup apps
+açılış otomatik	startup automatic
+İsteğe bağlı özellikler	Optional features
+Hesap bilgilerin	Your account info
+kullanıcı	user
+Oturum açma seçenekleri	Sign-in options
+parola pin parmak izi hello	password pin fingerprint hello
+Diğer kullanıcılar	Other users
+Windows yedekleme	Windows backup
+eşitle	sync
+Tarih ve saat	Date and time
+saat dilimi	time zone
+Dil ve bölge	Language and region
+klavye türkçe ingilizce	keyboard turkish english
+Konuşma	Speech
+Oyun modu	Game mode
+Oyun çubuğu	Game bar
+Metin boyutu	Text size
+yazı büyüklüğü erişilebilirlik	font size accessibility
+Görsel efektler	Visual effects
+animasyon saydamlık	animation transparency
+Büyüteç	Magnifier
+Renk filtreleri	Colour filters
+renk körü	colour blind
+Yüksek karşıtlık	High contrast
+Ekran okuyucusu	Narrator
+Altyazılar	Captions
+Gizlilik	Privacy
+Konum izni	Location permission
+Kamera izni	Camera permission
+Mikrofon izni	Microphone permission
+Windows Güvenliği	Windows Security
+virüs defender güvenlik duvarı	virus defender firewall
+güncelleme	update
+Kurtarma	Recovery
+sıfırla	reset
+Sorun giderme	Troubleshoot
+Etkinleştirme	Activation
+lisans ürün anahtarı	licence product key
+Geliştirici ayarları	Developer settings
+Ayar dosyası bir nesne değil.	The settings file is not an object.
+Üst üste {0} kez çöktü. {1}	Crashed {0} times in a row. {1}
+Adsız oturum	Untitled session
+5 saat %{0:0}	5 hours {0:0}%
+hafta %{0:0}	week {0:0}%
+Claude Code bitirdi	Claude Code finished
+Claude Code onay bekliyor	Claude Code is waiting for approval
+Sor	Ask
+Özetle	Summarise
+Düzelt	Correct
+Gemini anahtarı kabul edilmedi. Anahtar yeniyse bir dakika bekleyip yeniden dene.	The Gemini key was not accepted. If it is new, wait a minute and try again.
+Gemini modeli bulunamadı. Tidebar'ı güncellemen gerekebilir.	The Gemini model was not found. You may need to update Tidebar.
+Gemini kotası doldu. Biraz sonra veya yarın yeniden dene.	The Gemini quota is used up. Try again later or tomorrow.
+Gemini şu an yanıt veremiyor, biraz sonra yeniden dene.	Gemini cannot answer right now, try again later.
+Gemini isteği reddetti ({0}).	Gemini rejected the request ({0}).
+Pil tasarrufu	Battery saver
+En iyi güç verimliliği	Best power efficiency
+Dengeli	Balanced
+Yüksek performans	High performance
+En iyi performans	Best performance
+Bu sürücü çıkarılamaz	This drive cannot be ejected
+Sürücüye ulaşılamadı	The drive could not be reached
+Açık dosya var, kapatıp yeniden dene	A file is open, close it and try again
+Sürücü ayrılamadı	The drive could not be unmounted
+Çıkarılamadı: 	Could not eject:
+Liste görünümü	List view
+Izgara görünümü	Grid view
+Tam ekran görünüm	Full-screen view
+Kilitle	Lock
+Uyku	Sleep
+Yeniden başlat	Restart
+Bilgisayarı kapat	Shut down
+Evet	Yes
+Sabitlenenler	Pinned
+Dosyalarda ara	Search files
+Süsleri ve camı durdurur, bilgisayar yorulmaz	Pauses effects and glass so the computer works less
+Ses düzeyi	Volume
+Ses çıkışı bulunamadı	No sound output found
+Wi-Fi ağları	Wi-Fi networks
+Bluetooth aygıtları	Bluetooth devices
+Ses aygıtları	Sound devices
+Windows'un paneli	Windows panel
+Ayarlarda ara	Search settings
+Sağlık sayfası	Health page
+Tidebar'ı kapat	Close Tidebar
+Ayar bölümleri	Settings sections
+Tidebar üst üste çöktüğü için güvenli modda açıldı. Son açtığın modülü kapatıp Tidebar'ı yeniden başlat.	Tidebar opened in safe mode because it crashed repeatedly. Turn off the last module you turned on and restart Tidebar.
+Tidebar'ı hemen kapatır ve görev çubuğunu geri getirir. Arayüz donsa bile çalışır.	Closes Tidebar at once and brings the taskbar back. Works even if the interface freezes.
+Bütün ekranlarda göster	Show on all screens
+Kapalıyken ada ve dock yalnızca ana ekranda durur.	When off, the island and dock stay on the main screen only.
+Tema	Theme
+Stüdyoyu aç	Open studio
+Kendi temanı yap	Make your own theme
+Renkleri, camı ve köşeleri stüdyoda canlı değiştir.	Change colours, glass and corners live in the studio.
+Yazı boyu	Text size
+Yalnızca Tidebar'ın yazıları büyür, Windows'un ölçeği değişmez.	Only Tidebar's text changes, not the Windows scale.
+Satır aralığı	Row spacing
+Sıkışık	Compact
+Ferah	Roomy
+Listelerdeki satırların ve kartların boşluğu.	The space between rows and cards in lists.
+Hareketi azalt	Reduce motion
+Animasyonları kapatır. Windows'ta animasyonlar kapalıysa zaten uygulanır.	Turns off animations. Already applied if animations are off in Windows.
+Gece başlangıcı	Night starts
+Gece bitişi	Night ends
+Gece saatleri	Night hours
+Saate göre tema ve kısık sesler bu saatlerde uygulanır.	Theme by time and quieter sounds apply during these hours.
+Temanın rengi	Theme colour
+Büyük beyaz	Large white
+İmleç paketi modülü açıkken uygulanır.	Applies while the Pointer pack module is on.
+Bekleme ekranı süresi	Idle screen delay
+Bekleme ekranı modülü açıkken, dakika.	In minutes, while the Idle screen module is on.
+Kapalı adada saatin yanında duran kısa bilgi.	Short information next to the clock on the closed island.
+Saat yüzü	Clock face
+Saat sekmesinde saate tıklayarak da değişir.	You can also change it by clicking the clock in the clock tab.
+Şarkı sözleri	Lyrics
+Bu klasöre 'Sanatçı - Şarkı.lrc' dosyası koyarsan sözler müzik sekmesinde akar. Tidebar internetten söz indirmez.	Put an 'Artist - Song.lrc' file in this folder and the lyrics scroll in the music tab. Tidebar does not download lyrics.
+Dock ne zaman gizlensin	When to hide the dock
+Üstüne pencere gelince	When a window covers it
+Her zaman	Always
+Hiçbir zaman	Never
+Gizliyken imleci dock'un olduğu kenara götürünce geri gelir.	When hidden, move the pointer to the dock's edge to bring it back.
+Yer ve görünüş	Position and look
+Dock'un boş yerine sağ tıklayınca da aynı seçenekler çıkar. Her profilin kendi uygulamaları olur.	Right-click an empty part of the dock for the same options. Each profile has its own apps.
+Dock'un büyümesi	Dock magnification
+Kaydırırken dock'ta dene. Sönüm azaldıkça ikonlar daha çok yaylanır.	Try it on the dock as you slide. Less damping makes the icons bouncier.
+En büyük ikon	Largest icon
+Dock En büyük ikon	Dock largest icon
+Etki alanı	Reach
+Dock Etki alanı	Dock reach
+Yay sertliği	Spring stiffness
+Dock Yay sertliği	Dock spring stiffness
+Sönüm	Damping
+Dock Sönüm	Dock damping
+İkon paketi	Icon pack
+Klasörün içine bir paket klasörü aç, resimlere programın adını ver (örnek: chrome.png).	Make a pack folder inside this folder and name the pictures after the programs (example: chrome.png).
+Izgara düzeni	Grid layout
+İki yarı	Two halves
+Üç sütun	Three columns
+Dört köşe	Four corners
+Geniş ve iki dar	One wide, two narrow
+Çiz	Draw
+Pencereyi sürüklerken Shift'e basınca görünen alanlar.	The areas shown when you hold Shift while dragging a window.
+Köşe kısayolları modülü açıkken imleç köşede kısa süre durunca çalışır.	Runs when the pointer rests in a corner while the Hot corners module is on.
+Sol üst	Top left
+Sol üst köşe	Top left corner
+Sağ üst	Top right
+Sağ üst köşe	Top right corner
+Sol alt	Bottom left
+Sol alt köşe	Bottom left corner
+Sağ alt	Bottom right
+Sağ alt köşe	Bottom right corner
+Windows+Alt+X basılınca açılacak dosya veya adres, örneğin ders notun. Boş bırakırsan yalnızca pencereler gizlenir.	File or address to open with Windows+Alt+X, for example your lecture notes. Leave empty to only hide windows.
+Ses paketi	Sound pack
+Etkileşim sesleri açıkken kullanılan tını. Seçince bir örnek çalar.	The tone used for interaction sounds. Plays a sample when you choose one.
+Oyun koruması	Game protection
+Valorant, CS2, Fortnite gibi hile korumalı bir oyun açılınca riskli modüller kapanır. Listede olmayan oyunların adını virgülle ayırarak yaz (örnek: oyun.exe).	Risky modules turn off when a game with anti-cheat such as Valorant, CS2 or Fortnite opens. Add games not on the list, separated by commas (example: game.exe).
+Ek oyunlar	Extra games
+Otomatik güncelle	Update automatically
+GitHub'daki yeni sürümü indirir; bilgisayar boştayken veya sonraki açılışta kurar. Oyun, tam ekran, ekran kaydı ve görüşme sırasında kurmaz.	Downloads new versions from GitHub and installs them when the computer is idle or at the next start. Never during games, full screen, screen recording or calls.
+Beta sürümlerini de al	Get beta versions too
+Yenilikler erken gelir ama hatalı olabilir.	New features come early but may have bugs.
+Şimdi kontrol et	Check now
+Şimdi yeniden başlat	Restart now
+Bu sürümü atla	Skip this version
+Herkese açık deponu sahip/depo biçiminde yaz. Çalışma bitince adada haber verir. Boş bırakırsan GitHub'a bağlanmaz. Gizli depolar izlenemez.	Type your public repository as owner/repo. The island tells you when a run finishes. Leave empty to stay disconnected from GitHub. Private repositories cannot be tracked.
+İzlenecek GitHub deposu	GitHub repository to track
+Yerel API ve komut satırı	Local API and command line
+Bu bilgisayardaki araçlar tidebar komutuyla adaya ileti gönderebilir. Ağa açılmaz, her araç bir kez eşleştirilir.	Tools on this computer can send messages to the island with the tidebar command. It is not open to the network and each tool is paired once.
+Eşleştirme kodu al	Get pairing code
+Eşleşmeleri kaldır	Remove pairings
+Araçlar Gemini'ye iş verebilsin	Let tools give Gemini tasks
+Eşleşmiş araçlar, örneğin Claude Code, tidebar gemini komutuyla basit işleri Gemini'ye gönderir. Gönderilen metni o araç seçer, her iş günlükte görünür.	Paired tools, such as Claude Code, send simple tasks to Gemini with the tidebar gemini command. The tool chooses the text it sends; every task appears in the log.
+Yedekle	Back up
+Geri yükle	Restore
+Yedekleme	Backup
+Ayarları ve yan panellerdeki kayıtları tek dosyaya koyar. API anahtarı yedeğe girmez.	Puts settings and side panel records in one file. The API key is not included.
+Ayar geçmişi	Settings history
+Son 20 ayar değişikliği saklanır. Bir zamanı seçersen ayarlar o andaki hâline döner, bunu da geri alabilirsin.	The last 20 settings changes are kept. Choose a time to go back to it; you can undo that too.
+Bu hâle dön	Go back to this
+Türkçeye	To Turkish
+İngilizceye	To English
+Çeviriyi kopyala	Copy translation
+Çevrilecek metin	Text to translate
+Şehir	City
+Veri: Open-Meteo.com	Data: Open-Meteo.com
+Şehri değiştir	Change city
+İşlem	Calculation
+Sonucu kopyala	Copy result
+Kamerayı aç	Turn on camera
+Kamera açık	Camera on
+Şarkıdaki yer	Song position
+Önceki	Previous
+Sonraki	Next
+Sınavlar	Exams
+Hızlı not	Quick note
+Yeni iş	New task
+İşi sil	Delete task
+Örnek: 15.06 veya 15 haziran	Example: 15.06 or 15 june
+Tarih, örneğin 15.06	Date, for example 15.06
+Dersin veya sınavın adı	Name of the class or exam
+Günü sil	Delete day
+Listeden çıkar	Remove from list
+Güç ayarları	Power settings
+Resmi kopyala	Copy picture
+QR koda çevrilecek metin veya bağlantı	Text or link to turn into a QR code
+Rafı boşalt	Empty the shelf
+Raftan çıkar (dosya silinmez)	Remove from shelf (the file is not deleted)
+Geri sayım	Countdown
+Kronometre	Stopwatch
+Alarm	Alarm
+Sayaçlar	Timers
+Alarm saati, örneğin 07:30	Alarm time, for example 07:30
+Yeni sayaç, örneğin çay 5	New timer, for example tea 5
+Bir dakika azalt	One minute less
+Beş dakika artır	Five minutes more
+Sıfırla	Reset
+Atla	Skip
+Bellek kullanımı	Memory usage
+Ekran kartı	Graphics card
+Ekran kartı kullanımı	Graphics card usage
+Son bir dakika	Last minute
+Son bir dakikanın işlemci kullanımı	Processor usage in the last minute
+İnternet	Internet
+Son bir dakikanın internet hızı	Internet speed in the last minute
+Önceki ay	Previous month
+Sonraki ay	Next month
+Yaklaşanlar	Upcoming
+Sınavları Notlar sekmesinden ekleyebilirsin	You can add exams in the Notes tab
+Telefonla okutulacak QR kod	QR code to scan with your phone
+Çıkar	Eject
+5 saatlik limit	5-hour limit
+5 saatlik limitten kalan	Left of the 5-hour limit
+Haftalık limit	Weekly limit
+Haftalık limitten kalan	Left of the weekly limit
+Claude Code'a bağla	Connect to Claude Code
+Gemini API anahtarı	Gemini API key
+Anahtar al	Get a key
+Gemini'ye gönderilecek metin	Text to send to Gemini
+Yalnızca bu kutudaki metin Google'a gider. Ücretsiz katmanda Google onu ürünlerini geliştirmek için kullanabilir, kişisel bilgi yazma.	Only the text in this box goes to Google. On the free tier Google may use it to improve its products, so do not type personal information.
+Gemini'nin yanıtı	Gemini's answer
+Henüz kayıt yok.	No records yet.
+Anahtarı sil	Delete key
+Açık|tema	Light
+Açık|hava	Clear
+Kapalı|hava	Overcast
+Yazı|para	Heads
+Kur|alarm	Set
+%{0}	{0}%
+%{0:0}	{0:0}%
+%{0:0.0}	{0:0.0}%
+ses %{0}	volume {0}%
+{0} %{1:0}	{0} {1:0}%
+Dil	Language
+Tidebar kapanıp yeniden açılınca değişir. Kendi yazdıkların çevrilmez.	Changes after Tidebar is closed and opened again. What you typed yourself is not translated.
+Windows'un dili	Windows language
+Gün Batımı	Sunset
+Orman	Forest
+Mürekkep	Ink
+Lavanta	Lavender
+Kâğıt	Paper
+dock {0}	dock {0}
+{0} pencere	{0} windows
+Tidebar teması|*.json	Tidebar theme|*.json
+Henüz denetlenmedi.	Not checked yet.
+Aylık karne	Monthly report
+Bu hafta	This week
+{0}. {1} kez uygulama değiştirdin.{2}	{0}. You switched apps {1} times.{2}
+Uygulama, klasör veya https:// adresi	App, folder or https:// address
+{0}. sahne henüz yok	There is no scene {0} yet
+Su	Water
+Ahşap	Wood
+Windows ikonları	Windows icons
+Tidebar yedeği {0:yyyy-MM-dd}.tidebar	Tidebar backup {0:yyyy-MM-dd}.tidebar
+Tidebar yedeği|*.tidebar	Tidebar backup|*.tidebar
+Kayıt {0:yyyy-MM-dd HH.mm.ss}.mp4	Recording {0:yyyy-MM-dd HH.mm.ss}.mp4
+Çizim {0:yyyy-MM-dd HH.mm}.png	Drawing {0:yyyy-MM-dd HH.mm}.png
+Örnek: 12,5*4   200+%18   5 km mil   98 F C	Example: 12.5*4   200+%18   5 km miles   98 F C
+Görüntü yalnızca burada görünür, kaydedilmez. Ada kapanınca kamera da kapanır.	The picture is only shown here and is not recorded. The camera turns off when the island closes.
+Web içeriği	Web content
+bugün	today
+{0} gün önce	{0} days ago
+{0:N0} yıldız	{0:N0} stars
+Google AI Studio'dan aldığın ücretsiz API anahtarını yapıştır. Anahtar bu bilgisayarda şifreli saklanır.	Paste the free API key you got from Google AI Studio. The key is stored encrypted on this computer.
+{0} (komut satırı)	{0} (command line)
+Programın adını yaz, örnek: spotify.exe	Type the program name, example: spotify.exe
+Tam yol veya https:// ile başlayan adres yaz	Type a full path or an address starting with https://
+az	few
+orta	some
+ileride	ahead
+geride	behind
+temiz	clean
+<h2>Kumanda</h2>	<h2>Remote</h2>
+>Çal veya duraklat<	>Play or pause<
+>Ses azalt<	>Volume down<
+>Ses artır<	>Volume up<
+>Slayt geri<	>Previous slide<
+>Slayt ileri<	>Next slide<
+>Bilgisayarı kilitle<	>Lock computer<
+>Önceki<	>Previous<
+>Sonraki<	>Next<
+lang="tr"	lang="en"
+Tidebar'a gönder	Send to Tidebar
+Bilgisayara göndermek istediğin dosyaları seç.	Choose the files you want to send to the computer.
+>Dosya seç<	>Choose files<
+: gönderiliyor	: sending
+"gönderildi"	"sent"
+": %"+Math.floor(100*e.loaded/e.total)	": "+Math.floor(100*e.loaded/e.total)+"%"
+: gönderilemedi	: could not be sent

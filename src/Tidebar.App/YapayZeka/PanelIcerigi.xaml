@@ -1,6 +1,6 @@
 <UserControl x:Class="Tidebar.App.YapayZeka.PanelIcerigi" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:g="clr-namespace:Tidebar.App.Gorsel">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="Gorunur" />
         <Style x:Key="KartStili" TargetType="Border">
@@ -56,19 +56,19 @@
                     <StackPanel Visibility="{Binding BesSaatVar, Converter={StaticResource Gorunur}}" Margin="0,8,0,0">
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Right" Text="{Binding BesSaatYazisi}" FontSize="{DynamicResource YaziKucuk}" />
-                            <TextBlock Text="5 saatlik limit" FontSize="{DynamicResource YaziKucuk}" />
+                            <TextBlock Text="{g:Dil '5 saatlik limit'}" FontSize="{DynamicResource YaziKucuk}" />
                         </DockPanel>
-                        <ProgressBar Value="{Binding BesSaatKalan, Mode=OneWay}" AutomationProperties.Name="5 saatlik limitten kalan" />
+                        <ProgressBar Value="{Binding BesSaatKalan, Mode=OneWay}" AutomationProperties.Name="{g:Dil '5 saatlik limitten kalan'}" />
                     </StackPanel>
                     <StackPanel Visibility="{Binding HaftaVar, Converter={StaticResource Gorunur}}" Margin="0,8,0,0">
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Right" Text="{Binding HaftaYazisi}" FontSize="{DynamicResource YaziKucuk}" />
-                            <TextBlock Text="Haftalık limit" FontSize="{DynamicResource YaziKucuk}" />
+                            <TextBlock Text="{g:Dil 'Haftalık limit'}" FontSize="{DynamicResource YaziKucuk}" />
                         </DockPanel>
-                        <ProgressBar Value="{Binding HaftaKalan, Mode=OneWay}" AutomationProperties.Name="Haftalık limitten kalan" />
+                        <ProgressBar Value="{Binding HaftaKalan, Mode=OneWay}" AutomationProperties.Name="{g:Dil 'Haftalık limitten kalan'}" />
                     </StackPanel>
                     <TextBlock Text="{Binding LimitNotu}" Style="{StaticResource Alt}" />
-                    <Button Content="Claude Code'a bağla" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeBagla"
+                    <Button Content="{g:Dil 'Claude Code\'a bağla'}" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeBagla"
                             Visibility="{Binding Baglanabilir, Converter={StaticResource Gorunur}}" />
                     <TextBlock Text="{Binding HaberNotu}" Style="{StaticResource Alt}" />
                     <Button Content="{Binding HaberDugmesi}" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeHaber"
@@ -80,7 +80,7 @@
                 <StackPanel>
                     <DockPanel>
                         <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="{DynamicResource YaziKucuk}" Visibility="{Binding AnahtarVar, Converter={StaticResource Gorunur}}">
-                            <Hyperlink Click="AnahtarSil" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}">Anahtarı sil</Hyperlink>
+                            <Hyperlink Click="AnahtarSil" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"><Run Text="{g:Dil 'Anahtarı sil'}" /></Hyperlink>
                         </TextBlock>
                         <TextBlock Text="Gemini" Style="{StaticResource Baslik}" />
                     </DockPanel>
@@ -88,17 +88,17 @@
 
                     <StackPanel Visibility="{Binding AnahtarYok, Mode=OneWay, Converter={StaticResource Gorunur}}">
                         <TextBlock Style="{StaticResource Alt}" Text="{Binding AnahtarNotu}" />
-                        <PasswordBox x:Name="Anahtar" Style="{StaticResource Kutu}" Margin="0,8,0,0" AutomationProperties.Name="Gemini API anahtarı" />
+                        <PasswordBox x:Name="Anahtar" Style="{StaticResource Kutu}" Margin="0,8,0,0" AutomationProperties.Name="{g:Dil 'Gemini API anahtarı'}" />
                         <WrapPanel>
-                            <Button Content="Kaydet" Style="{StaticResource Kucuk}" Click="AnahtarKaydet" />
-                            <Button Content="Anahtar al" Style="{StaticResource Kucuk}" Click="AnahtarAl" />
+                            <Button Content="{g:Dil 'Kaydet'}" Style="{StaticResource Kucuk}" Click="AnahtarKaydet" />
+                            <Button Content="{g:Dil 'Anahtar al'}" Style="{StaticResource Kucuk}" Click="AnahtarAl" />
                         </WrapPanel>
                     </StackPanel>
 
                     <StackPanel Visibility="{Binding AnahtarVar, Mode=OneWay, Converter={StaticResource Gorunur}}">
                         <TextBox x:Name="Metin" Style="{StaticResource Kutu}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" MaxHeight="130" Margin="0,10,0,0"
                                  VerticalScrollBarVisibility="Auto" CaretBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
-                                 AutomationProperties.Name="Gemini'ye gönderilecek metin" />
+                                 AutomationProperties.Name="{g:Dil 'Gemini\'ye gönderilecek metin'}" />
                         <ItemsControl x:Name="Isler" Focusable="False">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -111,11 +111,11 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <TextBlock Style="{StaticResource Alt}" Text="Yalnızca bu kutudaki metin Google'a gider. Ücretsiz katmanda Google onu ürünlerini geliştirmek için kullanabilir, kişisel bilgi yazma." />
+                        <TextBlock Style="{StaticResource Alt}" Text="{g:Dil 'Yalnızca bu kutudaki metin Google\'a gider. Ücretsiz katmanda Google onu ürünlerini geliştirmek için kullanabilir, kişisel bilgi yazma.'}" />
                         <StackPanel x:Name="SonucAlani" Visibility="Collapsed" Margin="0,10,0,0">
                             <TextBox x:Name="Sonuc" Style="{StaticResource Kutu}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="220"
-                                     VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Gemini'nin yanıtı" AutomationProperties.LiveSetting="Polite" />
-                            <Button x:Name="KopyalaDugmesi" Content="Kopyala" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="Kopyala" />
+                                     VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{g:Dil 'Gemini\'nin yanıtı'}" AutomationProperties.LiveSetting="Polite" />
+                            <Button x:Name="KopyalaDugmesi" Content="{g:Dil 'Kopyala'}" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="Kopyala" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
@@ -123,8 +123,8 @@
 
             <Border Style="{StaticResource KartStili}" Margin="0">
                 <StackPanel>
-                    <TextBlock Text="Günlük" Style="{StaticResource Baslik}" />
-                    <TextBlock Text="Henüz kayıt yok." Style="{StaticResource Alt}" Visibility="{Binding GunlukBos, Mode=OneWay, Converter={StaticResource Gorunur}}" />
+                    <TextBlock Text="{g:Dil 'Günlük'}" Style="{StaticResource Baslik}" />
+                    <TextBlock Text="{g:Dil 'Henüz kayıt yok.'}" Style="{StaticResource Alt}" Visibility="{Binding GunlukBos, Mode=OneWay, Converter={StaticResource Gorunur}}" />
                     <ItemsControl ItemsSource="{Binding Gunluk}" Focusable="False" Margin="0,4,0,0">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>

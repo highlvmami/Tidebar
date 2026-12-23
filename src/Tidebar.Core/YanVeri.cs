@@ -50,7 +50,7 @@ public sealed class YanVeri
 {
     public List<string> FavoriKlasorler { get; set; } = [];
     public List<string> ProjeKokleri { get; set; } = [];
-    public List<CalismaAlani> Alanlar { get; set; } = [new("Ders", []), new("Kod", []), new("Oyun", [])];
+    public List<CalismaAlani> Alanlar { get; set; } = [new(Dil.C("Ders"), []), new(Dil.C("Kod"), []), new(Dil.C("Oyun"), [])];
     public List<Ders> Dersler { get; set; } = [];
     public List<Kural> Kurallar { get; set; } = [];
     public List<Profil> Profiller { get; set; } = [];
@@ -87,7 +87,7 @@ public static class DersProgrami
     private static DayOfWeek? GunBul(string s)
     {
         for (var i = 0; i < 7; i++)
-            if (string.Equals(Tr.DateTimeFormat.DayNames[i], s, StringComparison.CurrentCultureIgnoreCase) || Tr.TextInfo.ToLower(Tr.DateTimeFormat.DayNames[i]) == Tr.TextInfo.ToLower(s) || (s.Length == 3 && Tr.TextInfo.ToLower(Tr.DateTimeFormat.AbbreviatedDayNames[i]) == Tr.TextInfo.ToLower(s)))
+            if (string.Equals(((DayOfWeek)i).ToString(), s, StringComparison.OrdinalIgnoreCase) || string.Equals(Tr.DateTimeFormat.DayNames[i], s, StringComparison.CurrentCultureIgnoreCase) || Tr.TextInfo.ToLower(Tr.DateTimeFormat.DayNames[i]) == Tr.TextInfo.ToLower(s) || (s.Length == 3 && Tr.TextInfo.ToLower(Tr.DateTimeFormat.AbbreviatedDayNames[i]) == Tr.TextInfo.ToLower(s)))
                 return (DayOfWeek)i;
         return null;
     }

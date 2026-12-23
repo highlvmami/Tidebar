@@ -18,7 +18,7 @@ internal sealed class KanbanPenceresi : AracPenceresi
     private readonly Grid _alan = new() { Margin = new Thickness(18, 14, 18, 18) };
     private Point? _basilan;
 
-    public KanbanPenceresi(Baglam b) : base("Tidebar kanban", 920, 620)
+    public KanbanPenceresi(Baglam b) : base(Dil.C("Tidebar kanban"), 920, 620)
     {
         _b = b;
         for (var i = 0; i < 3; i++) _alan.ColumnDefinitions.Add(new ColumnDefinition());
@@ -38,16 +38,16 @@ internal sealed class KanbanPenceresi : AracPenceresi
             var kartlar = Kartlar.Where(k => k.Sutun == sutun).ToList();
             var liste = new StackPanel();
             foreach (var k in kartlar) liste.Children.Add(KartYap(k));
-            if (kartlar.Count == 0) liste.Children.Add(Uzun(sutun switch { 0 => "Yapacağın ilk işi aşağıya yaz.", 1 => "Başladığın kartı buraya sürükle.", _ => "Biten kartlar burada birikir." }, soluk: true));
+            if (kartlar.Count == 0) liste.Children.Add(Uzun(sutun switch { 0 => Dil.C("Yapacağın ilk işi aşağıya yaz."), 1 => Dil.C("Başladığın kartı buraya sürükle."), _ => Dil.C("Biten kartlar burada birikir.") }, soluk: true));
             var baslik = new DockPanel { Margin = new Thickness(4, 0, 0, 10) };
             var sayi = Yazi(kartlar.Count.ToString(), 12, soluk: true);
             DockPanel.SetDock(sayi, Dock.Right);
             baslik.Children.Add(sayi);
             if (sutun == 2 && kartlar.Count > 0)
             {
-                var temizle = Simge("\uE74D", "Biten kartları sil", () =>
+                var temizle = Simge("\uE74D", Dil.C("Biten kartları sil"), () =>
                 {
-                    if (MessageBox.Show(this, $"{kartlar.Count} biten kart silinsin mi? Metinleri panoya kopyalanır.", "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                    if (MessageBox.Show(this, Dil.B($"{kartlar.Count} biten kart silinsin mi? Metinleri panoya kopyalanır."), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
                     Sekmeler.Pano.Yaz(string.Join('\n', kartlar.Select(k => k.Metin)));
                     Degistir(l => l.RemoveAll(k => k.Sutun == 2));
                 }, 26);
@@ -55,8 +55,8 @@ internal sealed class KanbanPenceresi : AracPenceresi
                 baslik.Children.Add(temizle);
             }
             baslik.Children.Add(Yazi(Kanban.Sutunlar[sutun], 15, kalin: true));
-            var kutu = Kutu("Kart ekle", t => { if (t.Text.Trim().Length == 0) return; _b.Yan.Degistir(v => Kanban.Ekle(v.Kanban, t.Text, sutun)); Yaz(sutun); });
-            var alt = Ipuclu(kutu, "Kart ekle, Enter");
+            var kutu = Kutu(Dil.C("Kart ekle"), t => { if (t.Text.Trim().Length == 0) return; _b.Yan.Degistir(v => Kanban.Ekle(v.Kanban, t.Text, sutun)); Yaz(sutun); });
+            var alt = Ipuclu(kutu, Dil.C("Kart ekle, Enter"));
             alt.Margin = new Thickness(0, 8, 0, 0);
             if (odak == sutun) kutu.Loaded += (_, _) => kutu.Focus();
             DockPanel.SetDock(baslik, Dock.Top);
@@ -103,10 +103,10 @@ internal sealed class KanbanPenceresi : AracPenceresi
         kart.DragLeave += (_, _) => kart.BorderThickness = default;
         kart.Drop += (_, e) => Birak(e, k.Sutun, k.Kimlik);
         var m = new ContextMenu();
-        DockEkleri.Ekle(m, "Düzenle", () => Duzenle(kart, k));
-        for (var s = 0; s < 3; s++) if (s != k.Sutun) { var h = s; DockEkleri.Ekle(m, $"Taşı: {Kanban.Sutunlar[h]}", () => Degistir(l => Kanban.Tasi(l, k.Kimlik, h, null))); }
-        DockEkleri.Ekle(m, "Rengini değiştir", () => Degistir(_ => k.Renk = (k.Renk + 1) % YapiskanPencere.Renkler.Length));
-        DockEkleri.Ekle(m, "Sil, metnini kopyala", () => { Sekmeler.Pano.Yaz(k.Metin); Degistir(l => l.Remove(k)); });
+        DockEkleri.Ekle(m, Dil.C("Düzenle"), () => Duzenle(kart, k));
+        for (var s = 0; s < 3; s++) if (s != k.Sutun) { var h = s; DockEkleri.Ekle(m, Dil.B($"Taşı: {Kanban.Sutunlar[h]}"), () => Degistir(l => Kanban.Tasi(l, k.Kimlik, h, null))); }
+        DockEkleri.Ekle(m, Dil.C("Rengini değiştir"), () => Degistir(_ => k.Renk = (k.Renk + 1) % YapiskanPencere.Renkler.Length));
+        DockEkleri.Ekle(m, Dil.C("Sil, metnini kopyala"), () => { Sekmeler.Pano.Yaz(k.Metin); Degistir(l => l.Remove(k)); });
         kart.ContextMenu = m;
         // Klavyeyle: Enter düzenler, sol ve sağ ok sütun değiştirir.
         kart.KeyDown += (_, e) =>
@@ -122,7 +122,7 @@ internal sealed class KanbanPenceresi : AracPenceresi
     private void Duzenle(Border kart, KanbanKarti k)
     {
         var bitti = false;
-        var t = Kutu("Kartın metni", cokSatir: true);
+        var t = Kutu(Dil.C("Kartın metni"), cokSatir: true);
         t.Text = k.Metin;
         void Bitir(bool kaydet)
         {

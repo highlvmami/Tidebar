@@ -18,7 +18,7 @@ public sealed class KanbanKarti
 public static class Kanban
 {
     public const int EnFazla = 300;
-    public static readonly IReadOnlyList<string> Sutunlar = ["Yapılacak", "Yapılıyor", "Bitti"];
+    public static readonly IReadOnlyList<string> Sutunlar = [Dil.C("Yapılacak"), Dil.C("Yapılıyor"), Dil.C("Bitti")];
 
     public static KanbanKarti? Ekle(List<KanbanKarti> l, string metin, int sutun)
     {
@@ -155,7 +155,7 @@ public sealed class DefterNotu
     public bool Sabit { get; set; }
 
     [System.Text.Json.Serialization.JsonIgnore]
-    public string Baslik => Metin.Split('\n').Select(s => s.Trim().TrimStart('#', '-', '*', ' ')).FirstOrDefault(s => s.Length > 0) is { } b ? b.Length > 80 ? b[..80] : b : "Boş not";
+    public string Baslik => Metin.Split('\n').Select(s => s.Trim().TrimStart('#', '-', '*', ' ')).FirstOrDefault(s => s.Length > 0) is { } b ? b.Length > 80 ? b[..80] : b : Dil.C("Boş not");
 }
 
 public sealed class DefterVerisi { public List<DefterNotu> Notlar { get; set; } = []; }

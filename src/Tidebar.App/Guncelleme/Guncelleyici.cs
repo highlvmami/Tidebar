@@ -35,11 +35,11 @@ public sealed class Guncelleyici : IDisposable
         _kapat = kapat;
         _tik = new DispatcherTimer(TimeSpan.FromSeconds(30), DispatcherPriority.Background, (_, _) => Tik(), Dispatcher.CurrentDispatcher);
         Kurulu = Yonetici().IsInstalled;
-        if (!Kurulu) { _tik.Stop(); Durum = "Kaynaktan çalışıyor, güncelleme yalnızca kurulu sürümde var."; }
+        if (!Kurulu) { _tik.Stop(); Durum = Dil.C("Kaynaktan çalışıyor, güncelleme yalnızca kurulu sürümde var."); }
     }
 
     public bool Kurulu { get; }
-    public string Durum { get; private set; } = "Henüz denetlenmedi.";
+    public string Durum { get; private set; } = Dil.C("Henüz denetlenmedi.");
     public string? HazirSurum => _hazir?.Version.ToString();
 
     /// <summary>Kurulum sırasında açık bir pencere varsa otomatik kurulum beklesin.</summary>
@@ -64,13 +64,13 @@ public sealed class Guncelleyici : IDisposable
         }
         if (kayit.Suruyor)
         {
-            kayit.Engelle(kayit.Yeni, $"{kayit.Yeni} sürümü kurulamadı, {UygulamaBilgisi.Surum} ile devam ediliyor.");
+            kayit.Engelle(kayit.Yeni, Dil.B($"{kayit.Yeni} sürümü kurulamadı, {UygulamaBilgisi.Surum} ile devam ediliyor."));
             kayit.Kaydet(_yollar.GuncellemeDurumu);
         }
 
         if (Yonetici().UpdatePendingRestart is not { } bekleyen || !Istenir(bekleyen.Version.ToString(), elle: false)) return false;
         _hazir = bekleyen;
-        Durum = $"{HazirSurum} indirildi.";
+        Durum = Dil.B($"{HazirSurum} indirildi.");
         return _baglam.Ayarlar.Simdiki.OtomatikGuncelleme && !Bolunur() && Kur();
     }
 
@@ -100,12 +100,12 @@ public sealed class Guncelleyici : IDisposable
         _sonrakiKontrol = DateTime.UtcNow + KontrolAraligi;
         try
         {
-            if (elle) Yaz("Denetleniyor...");
+            if (elle) Yaz(Dil.C("Denetleniyor..."));
             var yonetici = Yonetici();
             var bulunan = await yonetici.CheckForUpdatesAsync();
-            if (bulunan is null) { Yaz("Güncel sürümü kullanıyorsun."); return; }
+            if (bulunan is null) { Yaz(Dil.C("Güncel sürümü kullanıyorsun.")); return; }
             var surum = bulunan.TargetFullRelease.Version.ToString();
-            if (!Istenir(surum, elle)) { Yaz($"{surum} var ama atlandı."); return; }
+            if (!Istenir(surum, elle)) { Yaz(Dil.B($"{surum} var ama atlandı.")); return; }
 
             PaketiYedekle();
             var son = -10;
@@ -113,23 +113,23 @@ public sealed class Guncelleyici : IDisposable
             {
                 if (yuzde < son + 10) return;
                 son = yuzde;
-                Yaz($"{surum} iniyor: %{yuzde}");
-                _baglam.AdadaGoster($"Tidebar {surum} iniyor: %{yuzde}");
+                Yaz(Dil.B($"{surum} iniyor: %{yuzde}"));
+                _baglam.AdadaGoster(Dil.B($"Tidebar {surum} iniyor: %{yuzde}"));
             }));
             _hazir = bulunan.TargetFullRelease;
-            Yaz($"{surum} indirildi. Bilgisayar boştayken veya sonraki açılışta kurulacak.");
-            _baglam.AdadaGoster($"Tidebar {surum} hazır");
+            Yaz(Dil.B($"{surum} indirildi. Bilgisayar boştayken veya sonraki açılışta kurulacak."));
+            _baglam.AdadaGoster(Dil.B($"Tidebar {surum} hazır"));
         }
         catch (Exception h) when (h is HttpRequestException or IOException or TaskCanceledException)
         {
             // İnternet yoksa sessizce geç; elle istendiyse söyle.
-            Yaz(elle ? "Bağlanılamadı. İnternetini denetleyip yeniden dene." : Durum);
+            Yaz(elle ? Dil.C("Bağlanılamadı. İnternetini denetleyip yeniden dene.") : Durum);
             _gunluk.Yaz($"Güncelleme denetimi: {h.Message}");
         }
         catch (Exception h)
         {
             // Bozuk paket dahil: Velopack özeti tutmayan paketi kurmaz.
-            Yaz("Güncelleme indirilemedi, sonra yeniden denenecek.");
+            Yaz(Dil.C("Güncelleme indirilemedi, sonra yeniden denenecek."));
             _gunluk.Yaz($"Güncelleme hatası: {h}");
         }
         finally { _mesgul = false; }
@@ -138,8 +138,8 @@ public sealed class Guncelleyici : IDisposable
     public void SimdiKur()
     {
         if (_hazir is null) return;
-        if (_baglam.Izleyici.OyunVar) Yaz("Oyun açıkken kurulmaz.");
-        else if (_baglam.GeriSayimVar) Yaz("Sayaç çalışırken kurulmaz. Sayaç bitince yeniden dene.");
+        if (_baglam.Izleyici.OyunVar) Yaz(Dil.C("Oyun açıkken kurulmaz."));
+        else if (_baglam.GeriSayimVar) Yaz(Dil.C("Sayaç çalışırken kurulmaz. Sayaç bitince yeniden dene."));
         else Kur();
     }
 
@@ -148,7 +148,7 @@ public sealed class Guncelleyici : IDisposable
         if (HazirSurum is not { } surum) return;
         _hazir = null;
         _baglam.Ayarlar.Degistir(a => a.AtlananSurum = surum);
-        Yaz($"{surum} atlandı.");
+        Yaz(Dil.B($"{surum} atlandı."));
     }
 
     private void Tik()
@@ -185,7 +185,7 @@ public sealed class Guncelleyici : IDisposable
         {
             _gunluk.Yaz($"Güncelleme başlatılamadı: {h}");
             new GuncellemeKaydi { Engellenen = GuncellemeKaydi.Oku(_yollar.GuncellemeDurumu).Engellenen }.Kaydet(_yollar.GuncellemeDurumu);
-            Yaz("Güncelleme kurulamadı, sonra yeniden denenecek.");
+            Yaz(Dil.C("Güncelleme kurulamadı, sonra yeniden denenecek."));
             _hazir = null;
             return false;
         }
@@ -199,7 +199,7 @@ public sealed class Guncelleyici : IDisposable
         var yedek = _yollar.OncekiPaket(UygulamaBilgisi.Surum);
         if (File.Exists(yedek)) return;
         var paket = Directory.EnumerateFiles(Path.Combine(KurulumKoku, "packages"), $"*-{UygulamaBilgisi.Surum}-full.nupkg").FirstOrDefault()
-            ?? throw new FileNotFoundException("Çalışan sürümün paketi bulunamadı, geri dönüş hazırlanamıyor.");
+            ?? throw new FileNotFoundException(Dil.C("Çalışan sürümün paketi bulunamadı, geri dönüş hazırlanamıyor."));
         var klasor = Directory.CreateDirectory(Path.GetDirectoryName(yedek)!);
         foreach (var eski in klasor.EnumerateFiles("*.nupkg")) eski.Delete();
         File.Copy(paket, yedek);
@@ -210,7 +210,7 @@ public sealed class Guncelleyici : IDisposable
     /// <summary>Ayarları ve nöbetçi sürecin bir kopyasını kurulum klasörünün dışına koyar.</summary>
     private void GeriDonusuHazirla()
     {
-        if (!File.Exists(_yollar.OncekiPaket(UygulamaBilgisi.Surum))) throw new FileNotFoundException("Geri dönüş paketi yok.");
+        if (!File.Exists(_yollar.OncekiPaket(UygulamaBilgisi.Surum))) throw new FileNotFoundException(Dil.C("Geri dönüş paketi yok."));
         if (File.Exists(_yollar.AyarDosyasi)) File.Copy(_yollar.AyarDosyasi, _yollar.OncekiAyarlar, overwrite: true);
 
         Directory.CreateDirectory(_yollar.Nobetci);

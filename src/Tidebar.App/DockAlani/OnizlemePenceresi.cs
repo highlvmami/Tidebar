@@ -29,14 +29,14 @@ internal sealed class OnizlemePenceresi : Window
         ShowInTaskbar = ShowActivated = false;
         Topmost = true;
         WindowStartupLocation = WindowStartupLocation.Manual;
-        Title = "Tidebar pencere önizlemesi";
+        Title = Dil.C("Tidebar pencere önizlemesi");
         Background = (Brush)FindResource("Zemin");
         Foreground = (Brush)FindResource("Metin");
         var satir = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(Ara, 0, 0, 0) };
         foreach (var p in _pencereler)
         {
             var kapat = new Button { Content = new TextBlock { Text = "\uE711", Style = (Style)FindResource("Simge"), FontSize = 11 }, Style = (Style)FindResource("SimgeDugmesi"), Width = 24, Height = 24 };
-            AutomationProperties.SetName(kapat, $"Kapat: {p.Baslik}");
+            AutomationProperties.SetName(kapat, Dil.B($"Kapat: {p.Baslik}"));
             kapat.Click += (_, _) => { AcikPencereler.Kapat(p.Tutamac); kapan(); };
             DockPanel.SetDock(kapat, Dock.Right);
             var d = new Button { Style = (Style)FindResource("SatirDugmesi"), Height = Boy + Ara / 2, Width = En };

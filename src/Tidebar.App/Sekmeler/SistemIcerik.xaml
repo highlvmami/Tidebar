@@ -33,31 +33,31 @@
     <DockPanel Margin="22,12,22,6">
         <StackPanel DockPanel.Dock="Bottom">
             <DockPanel Height="24">
-                <TextBlock Text="Bellek" Style="{StaticResource Baslik}" />
+                <TextBlock Text="{g:Dil 'Bellek'}" Style="{StaticResource Baslik}" />
                 <TextBlock x:Name="BellekYazi" Style="{StaticResource Deger}" />
-                <ProgressBar x:Name="Bellek" AutomationProperties.Name="Bellek kullanımı" />
+                <ProgressBar x:Name="Bellek" AutomationProperties.Name="{g:Dil 'Bellek kullanımı'}" />
             </DockPanel>
             <DockPanel x:Name="GpuSatiri" Height="24">
-                <TextBlock Text="Ekran kartı" Style="{StaticResource Baslik}" />
+                <TextBlock Text="{g:Dil 'Ekran kartı'}" Style="{StaticResource Baslik}" />
                 <TextBlock x:Name="GpuYazi" Style="{StaticResource Deger}" />
-                <ProgressBar x:Name="Gpu" AutomationProperties.Name="Ekran kartı kullanımı" />
+                <ProgressBar x:Name="Gpu" AutomationProperties.Name="{g:Dil 'Ekran kartı kullanımı'}" />
             </DockPanel>
         </StackPanel>
-        <Grid Margin="0,0,0,8" ToolTip="Son bir dakika">
+        <Grid Margin="0,0,0,8" ToolTip="{g:Dil 'Son bir dakika'}">
             <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="18" /><ColumnDefinition /></Grid.ColumnDefinitions>
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <TextBlock x:Name="CpuYazi" DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="{DynamicResource YaziNormal}" />
-                    <TextBlock Text="İşlemci" FontSize="{DynamicResource YaziNormal}" />
+                    <TextBlock Text="{g:Dil 'İşlemci'}" FontSize="{DynamicResource YaziNormal}" />
                 </DockPanel>
-                <g:KucukGrafik x:Name="CpuGrafik" AutomationProperties.Name="Son bir dakikanın işlemci kullanımı" />
+                <g:KucukGrafik x:Name="CpuGrafik" AutomationProperties.Name="{g:Dil 'Son bir dakikanın işlemci kullanımı'}" />
             </DockPanel>
             <DockPanel Grid.Column="2">
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <TextBlock x:Name="AgYazi" DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="{DynamicResource YaziKucuk}" />
-                    <TextBlock Text="İnternet" FontSize="{DynamicResource YaziNormal}" />
+                    <TextBlock Text="{g:Dil 'İnternet'}" FontSize="{DynamicResource YaziNormal}" />
                 </DockPanel>
-                <g:KucukGrafik x:Name="AgGrafik" AutomationProperties.Name="Son bir dakikanın internet hızı" />
+                <g:KucukGrafik x:Name="AgGrafik" AutomationProperties.Name="{g:Dil 'Son bir dakikanın internet hızı'}" />
             </DockPanel>
         </Grid>
     </DockPanel>

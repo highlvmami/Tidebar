@@ -50,16 +50,16 @@ public static class Mesafe
 {
     private static readonly (double Km, string Ad)[] Yollar =
     [
-        (0.1, "Bir futbol sahasını boydan boya geçtin"), (0.3, "Eyfel Kulesi'ni bir kez tırmandın"), (1, "Galata Köprüsü'nü iki kez geçtin"), (3, "Kordon'u baştan sona yürüdün"),
-        (10, "Boğaz'ı kıyıdan epey dolaştın"), (30, "Turgutlu'dan Manisa'ya gittin"), (50, "Turgutlu'dan İzmir'e gittin"), (100, "İzmir'den Aydın'a gittin"), (330, "İzmir'den Bursa'ya gittin"), (580, "İzmir'den Ankara'ya gittin"),
+        (0.1, Dil.C("Bir futbol sahasını boydan boya geçtin")), (0.3, Dil.C("Eyfel Kulesi'ni bir kez tırmandın")), (1, Dil.C("Galata Köprüsü'nü iki kez geçtin")), (3, Dil.C("Kordon'u baştan sona yürüdün")),
+        (10, Dil.C("Boğaz'ı kıyıdan epey dolaştın")), (30, Dil.C("Turgutlu'dan Manisa'ya gittin")), (50, Dil.C("Turgutlu'dan İzmir'e gittin")), (100, Dil.C("İzmir'den Aydın'a gittin")), (330, Dil.C("İzmir'den Bursa'ya gittin")), (580, Dil.C("İzmir'den Ankara'ya gittin")),
     ];
 
     public static string Anlat(double metre)
     {
         var km = metre / 1000;
-        return Yollar.LastOrDefault(y => km >= y.Km).Ad ?? "Daha yolun başındasın";
+        return Yollar.LastOrDefault(y => km >= y.Km).Ad ?? Dil.C("Daha yolun başındasın");
     }
 
     public static string Yaz(double metre) => metre < 1000 ? $"{metre:0} m" : $"{metre / 1000:0.0} km";
-    public static string Sure(int sn) => sn < 60 ? "1 dakikadan az" : sn < 3600 ? $"{sn / 60} dk" : $"{sn / 3600} sa {sn / 60 % 60} dk";
+    public static string Sure(int sn) => sn < 60 ? Dil.C("1 dakikadan az") : sn < 3600 ? Dil.B($"{sn / 60} dk") : Dil.B($"{sn / 3600} sa {sn / 60 % 60} dk");
 }

@@ -128,7 +128,7 @@ internal sealed class GunesYayi : FrameworkElement
         var simdi = DateTime.UtcNow;
         var yol = _t.GunesYolu(simdi);
         var evre = Ay.Evre(simdi);
-        ToolTip = $"Gün doğumu {dogus:HH\\:mm}, batımı {batis:HH\\:mm}. {Ay.Ad(evre)}, yüzde {Ay.Aydinlik(evre) * 100:0} aydınlık";
+        ToolTip = Dil.B($"Gün doğumu {dogus:HH\\:mm}, batımı {batis:HH\\:mm}. {Ay.Ad(evre)}, yüzde {Ay.Aydinlik(evre) * 100:0} aydınlık");
         const double r = 38, ox = 66, oy = 46;
         void Yaz(string s, double x, bool sagda = false)
         {

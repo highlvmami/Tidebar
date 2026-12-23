@@ -12,7 +12,7 @@ internal sealed record GunlukSatiri(string Saat, string Kim, string Is, string A
 internal sealed class PanelModeli : Bildiren
 {
     private const int EnFazlaSatir = 40;
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo Tr = Dil.Kultur;
     private static readonly string ClaudeKlasoru = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude");
 
     private readonly GeminiHizmeti _gemini;
@@ -48,7 +48,7 @@ internal sealed class PanelModeli : Bildiren
         get
         {
             var (istek, token) = _gemini.Gunluk.Gun(DateTime.Now);
-            return istek == 0 ? "Bugün istek yok" : $"Bugün {istek} istek, {Kisa(token)} token";
+            return istek == 0 ? Dil.C("Bugün istek yok") : Dil.B($"Bugün {istek} istek, {Kisa(token)} token");
         }
     }
 
@@ -66,20 +66,20 @@ internal sealed class PanelModeli : Bildiren
             var simdi = DateTime.Now;
             _oturumlar = await Task.Run(() => _claude.Bugun(simdi));
             _okundu = true;
-            ClaudeBugun = !_claude.Var ? "Bu bilgisayarda Claude Code kaydı yok"
-                : _oturumlar.Count == 0 ? "Bugün kullanım yok"
-                : $"Bugün {Kisa(_oturumlar.Sum(o => o.Token))} token, önbellekten {Kisa(_oturumlar.Sum(o => o.Onbellek))}";
+            ClaudeBugun = !_claude.Var ? Dil.C("Bu bilgisayarda Claude Code kaydı yok")
+                : _oturumlar.Count == 0 ? Dil.C("Bugün kullanım yok")
+                : Dil.B($"Bugün {Kisa(_oturumlar.Sum(o => o.Token))} token, önbellekten {Kisa(_oturumlar.Sum(o => o.Onbellek))}");
             GunluguKur();
             Bildir("");
         }
         finally { _okunuyor = false; }
     }
 
-    public string AnahtarNotu { get; private set; } = "Google AI Studio'dan aldığın ücretsiz API anahtarını yapıştır. Anahtar bu bilgisayarda şifreli saklanır.";
+    public string AnahtarNotu { get; private set; } = Dil.C("Google AI Studio'dan aldığın ücretsiz API anahtarını yapıştır. Anahtar bu bilgisayarda şifreli saklanır.");
 
     public void AnahtarYaz(string anahtar)
     {
-        if (!_gemini.AnahtarYaz(anahtar)) AnahtarNotu = "Bu metin anahtara benzemiyor veya kaydedilemedi. Anahtarı baştan sona kopyalayıp yeniden yapıştır.";
+        if (!_gemini.AnahtarYaz(anahtar)) AnahtarNotu = Dil.C("Bu metin anahtara benzemiyor veya kaydedilemedi. Anahtarı baştan sona kopyalayıp yeniden yapıştır.");
         Bildir("");
     }
 
@@ -92,7 +92,7 @@ internal sealed class PanelModeli : Bildiren
             _bag.Bagla();
             LimitleriOku();
         }
-        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { LimitNotu = "Claude Code ayar dosyasına yazılamadı, bir şey değişmedi."; }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { LimitNotu = Dil.C("Claude Code ayar dosyasına yazılamadı, bir şey değişmedi."); }
         Bildir("");
     }
 
@@ -117,7 +117,7 @@ internal sealed class PanelModeli : Bildiren
             else if (_bag.HaberKur()) _komutuEslestir?.Invoke();
             LimitleriOku();
         }
-        catch (Exception h) when (h is IOException or UnauthorizedAccessException or InvalidOperationException) { HaberNotu = "Claude Code ayar dosyasına yazılamadı."; }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException or InvalidOperationException) { HaberNotu = Dil.C("Claude Code ayar dosyasına yazılamadı."); }
         Bildir("");
     }
 
@@ -125,9 +125,9 @@ internal sealed class PanelModeli : Bildiren
     {
         var haber = _bag.HaberVar();
         HaberKurulabilir = _claude.Var && haber is not null;
-        HaberDugmesi = haber == true ? "Haberleri kapat" : "Bitince haber ver";
-        HaberNotu = !HaberKurulabilir ? "" : haber == true ? "Claude Code işini bitirince veya onay bekleyince adada görünür."
-            : "Claude Code bitince veya onay bekleyince adada haber verebilir. Ayar dosyasına iki kanca ekler ve Tidebar'ın yerel API'sini açar, önce yedek alır.";
+        HaberDugmesi = haber == true ? Dil.C("Haberleri kapat") : Dil.C("Bitince haber ver");
+        HaberNotu = !HaberKurulabilir ? "" : haber == true ? Dil.C("Claude Code işini bitirince veya onay bekleyince adada görünür.")
+            : Dil.C("Claude Code bitince veya onay bekleyince adada haber verebilir. Ayar dosyasına iki kanca ekler ve Tidebar'ın yerel API'sini açar, önce yedek alır.");
         var kayit = ClaudeLimitleri.Oku(Yollar.Varsayilan.ClaudeLimitleri);
         var l = kayit?.Guncel(DateTime.Now);
         BesSaat = l?.BesSaat;
@@ -136,11 +136,11 @@ internal sealed class PanelModeli : Bildiren
         Baglanabilir = _claude.Var && bag == ClaudeBagDurumu.Yok;
         LimitNotu = bag switch
         {
-            ClaudeBagDurumu.Yok => "Üyelik limitinden ne kadar kaldığını görmek için Claude Code'a bağla. Ayar dosyasına bir durum satırı ekler, önce yedek alır.",
-            ClaudeBagDurumu.BaskaSatirVar => "Claude Code'da başka bir durum satırı kullanıyorsun, ona dokunulmadı. Limitler bu yüzden görünmüyor.",
-            ClaudeBagDurumu.Okunamadi => "Claude Code ayar dosyası okunamadı, limitler görünmüyor.",
-            _ when l is null or { BesSaat: null, Hafta: null } => "Bağlı. Limitler, terminalde açılan Claude Code ilk yanıtını verince görünür.",
-            _ => $"Son bilgi: {kayit!.Okundu.ToString("d MMM HH:mm", Tr)}",
+            ClaudeBagDurumu.Yok => Dil.C("Üyelik limitinden ne kadar kaldığını görmek için Claude Code'a bağla. Ayar dosyasına bir durum satırı ekler, önce yedek alır."),
+            ClaudeBagDurumu.BaskaSatirVar => Dil.C("Claude Code'da başka bir durum satırı kullanıyorsun, ona dokunulmadı. Limitler bu yüzden görünmüyor."),
+            ClaudeBagDurumu.Okunamadi => Dil.C("Claude Code ayar dosyası okunamadı, limitler görünmüyor."),
+            _ when l is null or { BesSaat: null, Hafta: null } => Dil.C("Bağlı. Limitler, terminalde açılan Claude Code ilk yanıtını verince görünür."),
+            _ => Dil.B($"Son bilgi: {kayit!.Okundu.ToString("d MMM HH:mm", Tr)}"),
         };
     }
 
@@ -148,21 +148,21 @@ internal sealed class PanelModeli : Bildiren
     {
         var claude = _oturumlar.Select(o => (o.Son, new GunlukSatiri(Saat(o.Son), "Claude", o.Ad, $"{Kisa(o.Token)} token")));
         var gemini = _gemini.Gunluk.Kayitlar.Select(k => (k.Zaman, new GunlukSatiri(Saat(k.Zaman), "Gemini",
-            k.Nereden == "komut" ? $"{k.Is} (komut satırı)" : k.Is, k.Hata.Length > 0 ? k.Hata : $"{Kisa(k.Girdi + k.Cikti)} token")));
+            k.Nereden == "komut" ? Dil.B($"{k.Is} (komut satırı)") : k.Is, k.Hata.Length > 0 ? k.Hata : $"{Kisa(k.Girdi + k.Cikti)} token")));
         Gunluk = [.. claude.Concat(gemini).OrderByDescending(x => x.Item1).Take(EnFazlaSatir).Select(x => x.Item2)];
     }
 
     private static string Saat(DateTime z) => z.ToString(z.Date == DateTime.Today ? "HH:mm" : "d MMM", Tr);
 
     private static string Yaz(LimitPenceresi? l) =>
-        l is null ? "" : string.Create(Tr, $"%{Kalan(l):0} kaldı, {(l.Sifirlanma.Date == DateTime.Today ? l.Sifirlanma.ToString("HH:mm", Tr) : l.Sifirlanma.ToString("d MMM HH:mm", Tr))} sıfırlanır");
+        l is null ? "" : Dil.B($"%{Kalan(l):0} kaldı, {(l.Sifirlanma.Date == DateTime.Today ? l.Sifirlanma.ToString("HH:mm", Tr) : l.Sifirlanma.ToString("d MMM HH:mm", Tr))} sıfırlanır");
 
     private static double Kalan(LimitPenceresi? l) => l is null ? 0 : Math.Clamp(100 - l.Yuzde, 0, 100);
 
     private static string Kisa(long s) => s switch
     {
-        >= 1_000_000 => string.Create(Tr, $"{s / 1e6:0.#} milyon"),
-        >= 1_000 => string.Create(Tr, $"{s / 1e3:0.#} bin"),
+        >= 1_000_000 => Dil.B($"{s / 1e6:0.#} milyon"),
+        >= 1_000 => Dil.B($"{s / 1e3:0.#} bin"),
         _ => s.ToString(Tr),
     };
 }

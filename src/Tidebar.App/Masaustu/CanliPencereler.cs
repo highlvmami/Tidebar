@@ -22,8 +22,8 @@ internal sealed class CanliPencereler(Baglam baglam) : IModul
 
     public void Baslat() => baglam.KomutKaynaklari.Add(_komutlar = () =>
     [
-        new("pencere-kucult", "Öndeki pencereyi canlı kutuya çevir", "\uE8A7", Kutula),
-        new("istif", _istif is null ? "Pencereleri kenara diz" : "Kenar istifini kapat", "\uE7C4", IstifCevir),
+        new("pencere-kucult", Dil.C("Öndeki pencereyi canlı kutuya çevir"), "\uE8A7", Kutula),
+        new("istif", _istif is null ? Dil.C("Pencereleri kenara diz") : Dil.C("Kenar istifini kapat"), "\uE7C4", IstifCevir),
     ]);
 
     public void Durdur()
@@ -99,12 +99,12 @@ internal sealed class CanliKutu : Window
         (WindowStyle, ResizeMode, ShowInTaskbar, ShowActivated, Topmost, WindowStartupLocation) = (WindowStyle.None, ResizeMode.NoResize, false, false, true, WindowStartupLocation.Manual);
         SetResourceReference(BackgroundProperty, "Zemin");
         SetResourceReference(ForegroundProperty, "Metin");
-        Title = "Tidebar canlı pencereler";
+        Title = Dil.C("Tidebar canlı pencereler");
         var liste = new StackPanel { Margin = new Thickness(Ara, 0, Ara, 0) };
-        if (pencereler.Count == 0) liste.Children.Add(new Gorsel.Bos("\uE78A", "Arkada pencere yok"));
+        if (pencereler.Count == 0) liste.Children.Add(new Gorsel.Bos("\uE78A", Dil.C("Arkada pencere yok")));
         foreach (var p in pencereler)
         {
-            var kapat = Simge("\uE711", sagda ? "Kutuyu kapat" : "İstifi kapat", sagda ? () => Ac(p) : Close, 22);
+            var kapat = Simge("\uE711", sagda ? Dil.C("Kutuyu kapat") : Dil.C("İstifi kapat"), sagda ? () => Ac(p) : Close, 22);
             DockPanel.SetDock(kapat, Dock.Right);
             var d = new Button { Style = Kaynak<Style>("SatirDugmesi"), Height = Boy, Width = En };
             AutomationProperties.SetName(d, p.Baslik);

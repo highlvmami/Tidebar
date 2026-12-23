@@ -22,8 +22,8 @@ internal sealed class BaslatPenceresi : KatmanPenceresi
 
     public BaslatPenceresi(Ekran ekran, Baglam baglam, UygulamaDeposu depo) : base(ekran, baglam.Gorunum)
     {
-        Title = "Tidebar başlat menüsü";
-        AutomationProperties.SetName(this, "Başlat menüsü");
+        Title = Dil.C("Tidebar başlat menüsü");
+        AutomationProperties.SetName(this, Dil.C("Başlat menüsü"));
         _baglam = baglam;
         Olc(baglam.Ayarlar.Simdiki.BaslatGorunumu);
         _icerik = new BaslatIcerigi(baglam, depo, Kapan, IcerikEni, DuzenDegisti) { Height = _boy, Width = IcerikEni, VerticalAlignment = VerticalAlignment.Top };

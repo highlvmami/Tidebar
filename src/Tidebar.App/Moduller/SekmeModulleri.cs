@@ -21,7 +21,7 @@ internal sealed class SayacModulu(Baglam baglam) : IModul
     public void Baslat()
     {
         _hizmet = new SayacHizmeti(baglam);
-        _sekme = new AdaSekmesi("sayac", "Sayaç", "\uE916", () => new SayacIcerik(_hizmet));
+        _sekme = new AdaSekmesi("sayac", Dil.C("Sayaç"), "\uE916", () => new SayacIcerik(_hizmet));
         baglam.SekmeEkle(_sekme);
     }
 
@@ -40,7 +40,7 @@ internal sealed class TelefonModulu(Baglam baglam) : IModul
     public void Baslat()
     {
         _hizmet = new TelefonHizmeti(baglam);
-        _sekme = new AdaSekmesi("telefon", "Telefondan dosya al", "\uE8EA", () => new TelefonIcerik(_hizmet));
+        _sekme = new AdaSekmesi("telefon", Dil.C("Telefondan dosya al"), "\uE8EA", () => new TelefonIcerik(_hizmet));
         baglam.SekmeEkle(_sekme);
     }
 
@@ -59,7 +59,7 @@ internal sealed class PanoModulu(Baglam baglam) : IModul
     public void Baslat()
     {
         _izleyici = new PanoIzleyici { ParolaAtla = () => baglam.Bayrak("pano-parola") };
-        _sekme = new AdaSekmesi("pano", "Pano geçmişi", "\uE77F", () => new PanoIcerik(_izleyici.Gecmis));
+        _sekme = new AdaSekmesi("pano", Dil.C("Pano geçmişi"), "\uE77F", () => new PanoIcerik(_izleyici.Gecmis));
         baglam.SekmeEkle(_sekme);
     }
 
@@ -79,7 +79,7 @@ internal sealed class RafModulu : IModul
     public RafModulu(Baglam baglam)
     {
         _baglam = baglam;
-        _sekme = new AdaSekmesi("raf", "Dosya rafı", "\uE8B7", () => new RafIcerik(_raf)) { DosyaAl = _raf.Ekle };
+        _sekme = new AdaSekmesi("raf", Dil.C("Dosya rafı"), "\uE8B7", () => new RafIcerik(_raf)) { DosyaAl = _raf.Ekle };
     }
 
     public void Baslat() => _baglam.SekmeEkle(_sekme);

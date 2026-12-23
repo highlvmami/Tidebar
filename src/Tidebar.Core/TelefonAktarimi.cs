@@ -95,26 +95,26 @@ public sealed class TelefonAktarimi : IDisposable
         {
             while ((son = tampon.AsSpan(0, dolu).IndexOf("\r\n\r\n"u8)) < 0)
             {
-                if (dolu == tampon.Length) return Yanit(431, "Başlık çok uzun");
+                if (dolu == tampon.Length) return Yanit(431, Dil.C("Başlık çok uzun"));
                 var n = await akis.ReadAsync(tampon.AsMemory(dolu), sure.Token);
-                if (n == 0) return Yanit(400, "Eksik istek");
+                if (n == 0) return Yanit(400, Dil.C("Eksik istek"));
                 dolu += n;
             }
         }
 
         var satirlar = Encoding.ASCII.GetString(tampon, 0, son).Split("\r\n");
         var ilk = satirlar[0].Split(' ');
-        if (ilk.Length != 3) return Yanit(400, "Bozuk istek");
+        if (ilk.Length != 3) return Yanit(400, Dil.C("Bozuk istek"));
         var yol = ilk[1].Split('?', 2);
         var parca = yol[0].Split('/'); // "", anahtar, "" veya "yukle"
-        if (parca.Length != 3 || !CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(parca[1]), Encoding.ASCII.GetBytes(_anahtar))) return Yanit(404, "Bulunamadı");
-        if (ilk[0] == "GET" && parca[2].Length == 0) return Yanit(200, _kumanda is null ? Sayfa : Sayfa.Replace("<!--kumanda-->", KumandaSayfasi), "text/html");
-        if (ilk[0] == "POST" && _kumanda is not null && KumandaKomutlari.Contains(parca[2])) { _kumanda(parca[2]); return Yanit(200, "Tamam"); }
-        if (ilk[0] != "POST" || parca[2] != "yukle") return Yanit(404, "Bulunamadı");
+        if (parca.Length != 3 || !CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(parca[1]), Encoding.ASCII.GetBytes(_anahtar))) return Yanit(404, Dil.C("Bulunamadı"));
+        if (ilk[0] == "GET" && parca[2].Length == 0) return Yanit(200, Cevir(_kumanda is null ? Sayfa : Sayfa.Replace("<!--kumanda-->", KumandaSayfasi)), "text/html");
+        if (ilk[0] == "POST" && _kumanda is not null && KumandaKomutlari.Contains(parca[2])) { _kumanda(parca[2]); return Yanit(200, Dil.C("Tamam")); }
+        if (ilk[0] != "POST" || parca[2] != "yukle") return Yanit(404, Dil.C("Bulunamadı"));
 
         var boyYazisi = satirlar.Skip(1).Select(s => s.Split(':', 2)).FirstOrDefault(s => s.Length == 2 && s[0].Trim().Equals("Content-Length", StringComparison.OrdinalIgnoreCase))?[1].Trim();
-        if (!long.TryParse(boyYazisi, NumberStyles.None, CultureInfo.InvariantCulture, out var boy)) return Yanit(411, "Boy bilinmiyor");
-        if (boy > EnBuyukDosya) return Yanit(413, "Dosya çok büyük");
+        if (!long.TryParse(boyYazisi, NumberStyles.None, CultureInfo.InvariantCulture, out var boy)) return Yanit(411, Dil.C("Boy bilinmiyor"));
+        if (boy > EnBuyukDosya) return Yanit(413, Dil.C("Dosya çok büyük"));
 
         var ad = yol.Length == 2 && yol[1].StartsWith("ad=", StringComparison.Ordinal) ? Uri.UnescapeDataString(yol[1][3..]) : "";
         return await Kaydet(akis, tampon.AsMemory(son + 4, (int)Math.Min(dolu - son - 4, boy)), boy, GuvenliAd(ad));
@@ -123,7 +123,7 @@ public sealed class TelefonAktarimi : IDisposable
     private async Task<byte[]> Kaydet(NetworkStream akis, ReadOnlyMemory<byte> bas, long boy, string ad)
     {
         Directory.CreateDirectory(_klasor);
-        if (new DriveInfo(Path.GetPathRoot(Path.GetFullPath(_klasor))!).AvailableFreeSpace < boy + 200_000_000) return Yanit(507, "Bilgisayarda yer yok");
+        if (new DriveInfo(Path.GetPathRoot(Path.GetFullPath(_klasor))!).AvailableFreeSpace < boy + 200_000_000) return Yanit(507, Dil.C("Bilgisayarda yer yok"));
         var gecici = Path.Combine(_klasor, $"{Guid.NewGuid():N}.parca");
         var tampon = ArrayPool<byte>.Shared.Rent(131072);
         try
@@ -135,14 +135,14 @@ public sealed class TelefonAktarimi : IDisposable
                 {
                     using var sure = Sure(VeriSuresi);
                     var n = await akis.ReadAsync(tampon.AsMemory(0, (int)Math.Min(tampon.Length, kalan)), sure.Token);
-                    if (n == 0) return Yanit(400, "Yarım kaldı");
+                    if (n == 0) return Yanit(400, Dil.C("Yarım kaldı"));
                     await dosya.WriteAsync(tampon.AsMemory(0, n), _dur.Token);
                     kalan -= n;
                 }
             }
             var hedef = Tasi(gecici, ad);
             Geldi?.Invoke(hedef);
-            return Yanit(200, "Tamam");
+            return Yanit(200, Dil.C("Tamam"));
         }
         finally
         {
@@ -191,8 +191,16 @@ public sealed class TelefonAktarimi : IDisposable
     private static byte[] Yanit(int kod, string govde, string tur = "text/plain")
     {
         var g = Encoding.UTF8.GetBytes(govde);
-        var b = Encoding.ASCII.GetBytes($"HTTP/1.1 {kod} {(kod == 200 ? "OK" : "Hata")}\r\nContent-Type: {tur}; charset=utf-8\r\nContent-Length: {g.Length}\r\nConnection: close\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'\r\n\r\n");
+        var b = Encoding.ASCII.GetBytes($"HTTP/1.1 {kod} {(kod == 200 ? "OK" : Dil.C("Hata"))}\r\nContent-Type: {tur}; charset=utf-8\r\nContent-Length: {g.Length}\r\nConnection: close\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'\r\n\r\n");
         return [.. b, .. g];
+    }
+
+    private static string Cevir(string sayfa)
+    {
+        if (!Dil.Ingilizce) return sayfa;
+        foreach (var m in (string[])["<h2>Kumanda</h2>", ">Çal veya duraklat<", ">Ses azalt<", ">Ses artır<", ">Slayt geri<", ">Slayt ileri<", ">Bilgisayarı kilitle<", ">Önceki<", ">Sonraki<", "lang=\"tr\"", "Tidebar'a gönder",
+            "Bilgisayara göndermek istediğin dosyaları seç.", ">Dosya seç<", ": gönderiliyor", "\"gönderildi\"", "\": %\"+Math.floor(100*e.loaded/e.total)", ": gönderilemedi"]) sayfa = sayfa.Replace(m, Dil.C(m));
+        return sayfa;
     }
 
     private const string KumandaSayfasi = """

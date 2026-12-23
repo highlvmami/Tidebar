@@ -27,11 +27,11 @@ internal sealed partial class PanoIcerik : UserControl
     {
         Liste.ItemsSource = _gecmis.Ogeler.Select(m => new Oge(m, PanoGecmisi.Ozet(m))).ToList();
         Temizle.IsEnabled = _gecmis.Ogeler.Count > 0;
-        Durum.Text = _gecmis.Ogeler.Count > 0 ? "Yeniden kopyalamak için tıkla" : "Kopyaladığın metinler burada görünür";
+        Durum.Text = _gecmis.Ogeler.Count > 0 ? Dil.C("Yeniden kopyalamak için tıkla") : Dil.C("Kopyaladığın metinler burada görünür");
     }
 
     private void KopyalaTikla(object s, RoutedEventArgs e) =>
-        Durum.Text = Pano.Yaz(((Oge)((Button)s).DataContext).Metin) ? "Kopyalandı" : "Pano meşgul, yeniden dene";
+        Durum.Text = Pano.Yaz(((Oge)((Button)s).DataContext).Metin) ? Dil.C("Kopyalandı") : Dil.C("Pano meşgul, yeniden dene");
 
     private void SilTikla(object s, RoutedEventArgs e) => _gecmis.Sil(((Oge)((Button)s).DataContext).Metin);
     private void TemizleTikla(object s, RoutedEventArgs e) => _gecmis.Temizle();

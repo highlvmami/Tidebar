@@ -29,7 +29,7 @@ public static partial class DovizHesabi
     {
         var k = lira.ToDictionary(x => x.Kod, x => x.Lira);
         k["TRY"] = 1;
-        return k.TryGetValue(s.Kaynak, out var a) && k.TryGetValue(s.Hedef, out var b) ? $"{(s.Miktar * a / b).ToString("N2", Tr)} {(s.Hedef == "TRY" ? "TL" : s.Hedef)}" : null;
+        return k.TryGetValue(s.Kaynak, out var a) && k.TryGetValue(s.Hedef, out var b) ? $"{(s.Miktar * a / b).ToString("N2", Dil.Kultur)} {(s.Hedef == "TRY" ? "TL" : s.Hedef)}" : null;
     }
 
     /// <summary>Türkçe yazım: nokta binlik, virgül kesir. "12.50" gibi üç haneli olmayan nokta kesir sayılır.</summary>

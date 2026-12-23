@@ -46,10 +46,10 @@ internal sealed class IzgaraModulu(Baglam baglam) : IModul
 
     private IEnumerable<Komut.Komut> Komutlar()
     {
-        (string, string, Izgara.Oran)[] yerler = [("sol", "Pencereyi sol yarıya al", new(0, 0, 0.5, 1)), ("sag", "Pencereyi sağ yarıya al", new(0.5, 0, 1, 1)), ("orta", "Pencereyi ortaya al", new(0.15, 0.08, 0.85, 0.92))];
+        (string, string, Izgara.Oran)[] yerler = [("sol", Dil.C("Pencereyi sol yarıya al"), new(0, 0, 0.5, 1)), ("sag", Dil.C("Pencereyi sağ yarıya al"), new(0.5, 0, 1, 1)), ("orta", Dil.C("Pencereyi ortaya al"), new(0.15, 0.08, 0.85, 0.92))];
         foreach (var (k, ad, o) in yerler) yield return new("pencere-" + k, ad, "\uE78A", () => { if (Hedef() is { } p) PencereDuzeni.Yerlestir(p.Tutamac, Izgara.Cevir(o, EkranBul(p.Tutamac).CalismaAlani)); }, Aramada: true);
-        yield return new("izgara-ciz", "Kendi pencere ızgaranı çiz", "\uE80A", () => Yan.AracPenceresi.Goster(() => new IzgaraCizPenceresi(baglam)));
-        yield return new("pencere-dose", "Pencereleri ızgaraya döşe", "\uF0E2", Dose);
+        yield return new("izgara-ciz", Dil.C("Kendi pencere ızgaranı çiz"), "\uE80A", () => Yan.AracPenceresi.Goster(() => new IzgaraCizPenceresi(baglam)));
+        yield return new("pencere-dose", Dil.C("Pencereleri ızgaraya döşe"), "\uF0E2", Dose);
     }
 
     /// <summary>Arama kutusu kapandıktan sonra öndeki, yoksa listenin en üstündeki pencere.</summary>
@@ -158,11 +158,11 @@ internal sealed class DuzenModulu(Baglam baglam) : IModul
 
     private IEnumerable<Komut.Komut> Komutlar()
     {
-        yield return new("duzen-kaydet", "Pencere düzenini kaydet", "\uE74E", Kaydet);
+        yield return new("duzen-kaydet", Dil.C("Pencere düzenini kaydet"), "\uE74E", Kaydet);
         foreach (var d in baglam.Yan.Veri.Duzenler)
         {
-            yield return new("duzen:" + d.Ad, $"Düzeni kur: {d.Ad}", "\uE78A", () => Kur(d));
-            yield return new("duzen-sil:" + d.Ad, $"Düzeni sil: {d.Ad}", "\uE74D", () => baglam.Yan.Degistir(v => v.Duzenler.Remove(d)), Aramada: true);
+            yield return new("duzen:" + d.Ad, Dil.B($"Düzeni kur: {d.Ad}"), "\uE78A", () => Kur(d));
+            yield return new("duzen-sil:" + d.Ad, Dil.B($"Düzeni sil: {d.Ad}"), "\uE74D", () => baglam.Yan.Degistir(v => v.Duzenler.Remove(d)), Aramada: true);
         }
     }
 
@@ -170,10 +170,10 @@ internal sealed class DuzenModulu(Baglam baglam) : IModul
     {
         // Ad sorulurken öne gelen pencere sırayı bozmasın diye önce yerler alınır.
         var yerler = Yerler(baglam);
-        if (yerler.Count == 0) { baglam.AdadaGoster("Kaydedilecek açık pencere yok"); return; }
-        if (MasaustuModulleri.Sor("Düzenin adı", $"Düzen {baglam.Yan.Veri.Duzenler.Count + 1}") is not { } ad) return;
+        if (yerler.Count == 0) { baglam.AdadaGoster(Dil.C("Kaydedilecek açık pencere yok")); return; }
+        if (MasaustuModulleri.Sor(Dil.C("Düzenin adı"), Dil.B($"Düzen {baglam.Yan.Veri.Duzenler.Count + 1}")) is not { } ad) return;
         baglam.Yan.Degistir(v => { v.Duzenler.RemoveAll(d => d.Ad == ad); v.Duzenler.Add(new PencereKaydi(ad, yerler)); });
-        baglam.AdadaGoster($"{ad} kaydedildi, {yerler.Count} pencere");
+        baglam.AdadaGoster(Dil.B($"{ad} kaydedildi, {yerler.Count} pencere"));
     }
 
     /// <summary>Küçültülmemiş pencerelerin yerleri.</summary>
@@ -193,6 +193,6 @@ internal sealed class DuzenModulu(Baglam baglam) : IModul
             if (y.Kapli) PencereDuzeni.Kapla(p);
         }
         var eksik = eslesen.Count(e => e < 0);
-        baglam.AdadaGoster(eksik == 0 ? $"{d.Ad} kuruldu" : $"{d.Ad} kuruldu, {eksik} pencere açık değil");
+        baglam.AdadaGoster(eksik == 0 ? Dil.B($"{d.Ad} kuruldu") : Dil.B($"{d.Ad} kuruldu, {eksik} pencere açık değil"));
     }
 }

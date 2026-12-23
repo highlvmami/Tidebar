@@ -39,12 +39,12 @@ internal sealed partial class PanelIcerigi : UserControl
         Isler.IsEnabled = false;
         SonucAlani.Visibility = Visibility.Visible;
         KopyalaDugmesi.Visibility = Visibility.Collapsed;
-        Sonuc.Text = "Gemini çalışıyor...";
+        Sonuc.Text = Dil.C("Gemini çalışıyor...");
         try
         {
             var (tamam, metin) = await _model.Calistir(i, Metin.Text);
             Sonuc.Text = metin;
-            KopyalaDugmesi.Content = "Kopyala";
+            KopyalaDugmesi.Content = Dil.C("Kopyala");
             KopyalaDugmesi.Visibility = tamam ? Visibility.Visible : Visibility.Collapsed;
         }
         finally { Isler.IsEnabled = true; }
@@ -55,9 +55,9 @@ internal sealed partial class PanelIcerigi : UserControl
         try
         {
             Clipboard.SetText(Sonuc.Text);
-            KopyalaDugmesi.Content = "Kopyalandı";
+            KopyalaDugmesi.Content = Dil.C("Kopyalandı");
         }
         // Panoyu o an başka bir uygulama tutuyor olabilir.
-        catch (COMException) { KopyalaDugmesi.Content = "Kopyalanamadı, yeniden dene"; }
+        catch (COMException) { KopyalaDugmesi.Content = Dil.C("Kopyalanamadı, yeniden dene"); }
     }
 }

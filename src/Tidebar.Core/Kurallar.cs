@@ -17,7 +17,7 @@ public sealed class KuralMotoru
 {
     private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
     private static readonly string[] KulaklikAdlari = ["kulaklık", "headphone", "headset", "earphone", "buds", "airpods", "earbuds"];
-    private static readonly string[] Gunler = ["paz", "pzt", "sal", "çar", "per", "cum", "cmt"];
+    private static readonly string[] Gunler = ["paz", "pzt", "sal", "çar", "per", "cum", "cmt"], IngilizceGunler = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
     // Bilgisayar uykudayken kaçan saat kuralı, uyanınca saatler sonra çalışmasın.
     private static readonly TimeSpan GecKalma = TimeSpan.FromMinutes(5);
     private KuralDurumu? _onceki;
@@ -35,20 +35,22 @@ public sealed class KuralMotoru
         var p = s.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (p.Length is 0 or > 2 || !TimeOnly.TryParseExact(p[^1].Replace('.', ':'), ["H:mm", "HH:mm"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var saat)) return null;
         if (p.Length == 1) return ([], saat);
-        var g = p[0].ToLower(Tr).Split(',').Select(x => Array.IndexOf(Gunler, x)).ToList();
+        var g = p[0].ToLower(Tr).Split(',').Select(x => Math.Max(Array.IndexOf(Gunler, x), Array.IndexOf(IngilizceGunler, x))).ToList();
         return g.Contains(-1) ? null : ([.. g.Select(x => (DayOfWeek)x)], saat);
     }
 
     /// <summary>Yanlış yazılmış değer için açıklama, doğruysa null.</summary>
     public static string? Hata(Tetik t, string deger) => t switch
     {
-        Tetik.Saat when SaatOku(deger) is null => "Saati 09:00 veya pzt,sal 09:00 biçiminde yaz.",
-        Tetik.Uygulama when deger.Trim().Length == 0 => "Programın adını yaz, örnek: spotify.exe",
-        Tetik.Wifi when deger.Trim().Length == 0 => "Ağın adını yaz.",
-        Tetik.Sarj when deger.Trim().ToLower(Tr) is not ("takılınca" or "çıkınca") => "takılınca veya çıkınca yaz.",
-        Tetik.Pil when !int.TryParse(deger, out var p) || p is < 5 or > 95 => "5 ile 95 arasında yüzde yaz.",
+        Tetik.Saat when SaatOku(deger) is null => Dil.C("Saati 09:00 veya pzt,sal 09:00 biçiminde yaz."),
+        Tetik.Uygulama when deger.Trim().Length == 0 => Dil.C("Programın adını yaz, örnek: spotify.exe"),
+        Tetik.Wifi when deger.Trim().Length == 0 => Dil.C("Ağın adını yaz."),
+        Tetik.Sarj when SarjaMi(deger) is null => Dil.C("takılınca veya çıkınca yaz."),
+        Tetik.Pil when !int.TryParse(deger, out var p) || p is < 5 or > 95 => Dil.C("5 ile 95 arasında yüzde yaz."),
         _ => null,
     };
+
+    private static bool? SarjaMi(string s) => s.Trim().ToLowerInvariant() switch { "takılınca" or "plugged in" => true, "çıkınca" or "unplugged" => false, _ => null };
 
     private static bool SaatGeldi(string deger, DateTime once, DateTime simdi)
     {
@@ -70,7 +72,7 @@ public sealed class KuralMotoru
             Tetik.Wifi => v.Length > 0 && d.Wifi?.ToLower(Tr) == v,
             Tetik.Kulaklik => d.SesAygiti?.ToLower(Tr) is { } a && (v.Length > 0 ? a.Contains(v) : KulaklikAdlari.Any(a.Contains)),
             Tetik.Uygulama => d.Uygulamalar.Contains(k.Deger.Trim().EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? k.Deger.Trim() : k.Deger.Trim() + ".exe"),
-            Tetik.Sarj => d.Sarjda == (v == "takılınca"),
+            Tetik.Sarj => d.Sarjda == SarjaMi(v),
             Tetik.Pil => !d.Sarjda && d.Pil <= (int.TryParse(v, out var p) ? p : -1),
             _ => false,
         };
@@ -80,9 +82,9 @@ public sealed class KuralMotoru
 /// <summary>"parlaklığı 40 yap", "sesi 30 yap", "ders modunu aç" gibi yazıları komuta çevirir.</summary>
 public static partial class DogalKomut
 {
-    [System.Text.RegularExpressions.GeneratedRegex(@"^(ses|parlak)\p{L}*\s+(?:yüzde\s+|%\s*)?(\d{1,3})\s*%?(?:\s*(?:e|a|ye|ya)?\s*(?:yap|getir|al|ayarla))?$")]
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(?:set\s+)?(ses|parlak|volume|brightness)\p{L}*\s+(?:to\s+|yüzde\s+|%\s*)?(\d{1,3})\s*%?(?:\s*(?:e|a|ye|ya)?\s*(?:yap|getir|al|ayarla))?$")]
     private static partial System.Text.RegularExpressions.Regex Duzey();
-    [System.Text.RegularExpressions.GeneratedRegex(@"^(.+?)\s+(?:modunu?|profilini?|modu|profili)(?:\s+(?:aç|başlat|kur))?$")]
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(.+?)\s+(?:modunu?|profilini?|modu|profili|mode|profile)(?:\s+(?:aç|başlat|kur))?$")]
     private static partial System.Text.RegularExpressions.Regex Mod();
 
     public static (string Kimlik, string Ad)? Coz(string metin, IEnumerable<string> profiller)
@@ -90,10 +92,10 @@ public static partial class DogalKomut
         var tr = CultureInfo.GetCultureInfo("tr-TR");
         var m = metin.Trim().ToLower(tr);
         if (Duzey().Match(m) is { Success: true } d && int.Parse(d.Groups[2].Value) is var n and <= 100)
-            return d.Groups[1].Value == "ses" ? ($"ses:{n}", $"Sesi %{n} yap") : ($"parlaklik:{n}", $"Parlaklığı %{n} yap");
-        if (m is "sesi kapat" or "sessiz" or "sustur") return ("sessiz", "Sesi kapat");
-        if (m is "sesi aç") return ("sesli", "Sesi aç");
-        if (Mod().Match(m) is { Success: true } p && profiller.FirstOrDefault(x => x.ToLower(tr) == p.Groups[1].Value) is { } ad) return ("profil:" + ad, $"{ad} profilini aç");
+            return d.Groups[1].Value is "ses" or "volume" ? ($"ses:{n}", Dil.B($"Sesi %{n} yap")) : ($"parlaklik:{n}", Dil.B($"Parlaklığı %{n} yap"));
+        if (m is "sesi kapat" or "sessiz" or "sustur" or "mute") return ("sessiz", Dil.C("Sesi kapat"));
+        if (m is "sesi aç" or "unmute") return ("sesli", Dil.C("Sesi aç"));
+        if (Mod().Match(m) is { Success: true } p && profiller.FirstOrDefault(x => x.ToLower(tr) == p.Groups[1].Value) is { } ad) return ("profil:" + ad, Dil.B($"{ad} profilini aç"));
         return null;
     }
 }

@@ -35,7 +35,7 @@ internal sealed partial class PilIcerik : UserControl
     {
         Baslik.Text = Bilgisayar();
         var mod = await Task.Run(GucModu.Oku);
-        Mod.Text = mod is null ? "" : $"Güç modu: {mod}";
+        Mod.Text = mod is null ? "" : Dil.B($"Güç modu: {mod}");
         var liste = await AygitlariOku();
         Aygitlar.ItemsSource = liste;
         AygitYok.Visibility = liste.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -43,13 +43,13 @@ internal sealed partial class PilIcerik : UserControl
 
     private static string Bilgisayar()
     {
-        if (PowerManager.BatteryStatus == BatteryStatus.NotPresent) return "Bu bilgisayarda pil yok";
+        if (PowerManager.BatteryStatus == BatteryStatus.NotPresent) return Dil.C("Bu bilgisayarda pil yok");
         var kalan = PowerManager.RemainingDischargeTime;
-        var ek = PowerManager.BatteryStatus == BatteryStatus.Charging ? "şarj oluyor"
-            : PowerManager.PowerSupplyStatus != PowerSupplyStatus.NotPresent ? "fişte"
+        var ek = PowerManager.BatteryStatus == BatteryStatus.Charging ? Dil.C("şarj oluyor")
+            : PowerManager.PowerSupplyStatus != PowerSupplyStatus.NotPresent ? Dil.C("fişte")
             // Windows süreyi henüz hesaplamadıysa çok büyük bir değer verir.
-            : kalan > TimeSpan.Zero && kalan < TimeSpan.FromDays(2) ? $"yaklaşık {(int)kalan.TotalHours} sa {kalan.Minutes} dk kaldı" : "pilde";
-        return $"Bilgisayar %{PowerManager.RemainingChargePercent}, {ek}";
+            : kalan > TimeSpan.Zero && kalan < TimeSpan.FromDays(2) ? Dil.B($"yaklaşık {(int)kalan.TotalHours} sa {kalan.Minutes} dk kaldı") : "pilde";
+        return Dil.B($"Bilgisayar %{PowerManager.RemainingChargePercent}, {ek}");
     }
 
     private static async Task<List<Aygit>> AygitlariOku()
@@ -62,7 +62,7 @@ internal sealed partial class PilIcerik : UserControl
                 .Where(g => g.Any(a => a.Properties.GetValueOrDefault(Bagli) is true))
                 .Select(g => g.FirstOrDefault(a => a.Properties.GetValueOrDefault(Duzey) is byte))
                 .OfType<DeviceInformation>()
-                .Select(a => new Aygit(a.Name.Replace(" Hands-Free AG", ""), $"%{a.Properties[Duzey]}"))
+                .Select(a => new Aygit(a.Name.Replace(" Hands-Free AG", ""), Dil.B($"%{a.Properties[Duzey]}")))
                 .OrderBy(a => a.Ad)];
         }
         catch (Exception h) when (h is COMException or ArgumentException or UnauthorizedAccessException) { return []; }

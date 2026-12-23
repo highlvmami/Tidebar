@@ -1,8 +1,8 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.SesIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:g="clr-namespace:Tidebar.App.Gorsel">
     <Grid Margin="16,10,10,4">
-        <TextBlock x:Name="Bos" Text="Ses çıkışı bulunamadı" FontSize="{DynamicResource YaziNormal}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+        <TextBlock x:Name="Bos" Text="{g:Dil 'Ses çıkışı bulunamadı'}" FontSize="{DynamicResource YaziNormal}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
             <ItemsControl x:Name="Satirlar" Focusable="False" Margin="0,0,8,0">
                 <ItemsControl.ItemTemplate>

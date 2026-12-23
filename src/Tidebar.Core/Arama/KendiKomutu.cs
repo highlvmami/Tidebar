@@ -8,12 +8,12 @@ public sealed record KendiKomutu(string Ad, string Hedef, string Arguman = "")
     /// <returns>Sorun yoksa null.</returns>
     public static string? Denetle(string ad, string hedef, Func<string, bool> varMi)
     {
-        if (ad.Trim().Length == 0) return "Komuta bir ad ver";
+        if (ad.Trim().Length == 0) return Dil.C("Komuta bir ad ver");
         var h = hedef.Trim().Trim('"');
-        if (h.Length == 0) return "Açılacak uygulamayı, klasörü veya adresi yaz";
-        if (Web(h)) return Uri.TryCreate(h.Replace("{}", "x"), UriKind.Absolute, out _) ? null : "Bu adres geçerli değil";
-        if (!Path.IsPathFullyQualified(h)) return "Tam yol veya https:// ile başlayan adres yaz";
-        return varMi(h) ? null : "Bu dosya veya klasör yok";
+        if (h.Length == 0) return Dil.C("Açılacak uygulamayı, klasörü veya adresi yaz");
+        if (Web(h)) return Uri.TryCreate(h.Replace("{}", "x"), UriKind.Absolute, out _) ? null : Dil.C("Bu adres geçerli değil");
+        if (!Path.IsPathFullyQualified(h)) return Dil.C("Tam yol veya https:// ile başlayan adres yaz");
+        return varMi(h) ? null : Dil.C("Bu dosya veya klasör yok");
     }
 
     public static bool Web(string hedef) => hedef.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || hedef.StartsWith("http://", StringComparison.OrdinalIgnoreCase);

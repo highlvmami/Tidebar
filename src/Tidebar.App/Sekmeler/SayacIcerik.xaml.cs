@@ -45,7 +45,7 @@ internal sealed partial class SayacIcerik : UserControl
         Su.Yaz(_alan != Alan.Sayac || s.Tur == SayacTuru.Kronometre || !s.Calisiyor && !s.Duraklatildi ? 0 : s.Tur == SayacTuru.Pomodoro && s.Asama != PomodoroAsamasi.Odak ? 1 - gecen : gecen, s.Calisiyor);
         if (_alan == Alan.Adli) AdlilariYaz();
         AlarmKapat.IsEnabled = s.AlarmYerel is not null;
-        AlarmDurumu.Text = s.AlarmYerel is { } a ? $"{(a.Date == DateTime.Today ? "Bugün" : "Yarın")} {a:HH:mm} için kurulu" : "Kurulu alarm yok";
+        AlarmDurumu.Text = s.AlarmYerel is { } a ? Dil.B($"{(a.Date == DateTime.Today ? Dil.C("Bugün") : Dil.C("Yarın"))} {a:HH:mm} için kurulu") : Dil.C("Kurulu alarm yok");
         foreach (var d in Turler.Children.OfType<RadioButton>().Where(d => d.Tag is not null))
         {
             d.IsChecked = _alan == Alan.Sayac && Enum.Parse<SayacTuru>((string)d.Tag) == s.Tur;
@@ -54,13 +54,13 @@ internal sealed partial class SayacIcerik : UserControl
         }
         Azalt.Visibility = Artir.Visibility = s.Tur == SayacTuru.GeriSayim && !s.Calisiyor ? Visibility.Visible : Visibility.Hidden;
         Atla.Visibility = s.Tur == SayacTuru.Pomodoro ? Visibility.Visible : Visibility.Collapsed;
-        Baslat.Content = s.Calisiyor ? "Duraklat" : s.Duraklatildi ? "Sürdür" : "Başlat";
+        Baslat.Content = s.Calisiyor ? Dil.C("Duraklat") : s.Duraklatildi ? Dil.C("Sürdür") : Dil.C("Başlat");
         Sifirla.IsEnabled = s.Calisiyor || s.Duraklatildi;
         Aciklama.Text = s.Tur switch
         {
-            SayacTuru.Pomodoro => $"{SayacHizmeti.AsamaAdi(s.Asama)} · {s.BitenOdak} odak tamamlandı",
-            SayacTuru.GeriSayim => "Süre dolunca haber verir",
-            _ => "Geçen süre",
+            SayacTuru.Pomodoro => Dil.B($"{SayacHizmeti.AsamaAdi(s.Asama)} · {s.BitenOdak} odak tamamlandı"),
+            SayacTuru.GeriSayim => Dil.C("Süre dolunca haber verir"),
+            _ => Dil.C("Geçen süre"),
         };
     }
 
@@ -72,8 +72,8 @@ internal sealed partial class SayacIcerik : UserControl
     {
         if (e.Key != System.Windows.Input.Key.Enter) return;
         e.Handled = true;
-        if (_hizmet.AdliEkle(AdliMetin.Text)) { AdliMetin.Clear(); AdliIpucu.Text = "Adı ve süresi, örneğin çay 5"; }
-        else { AdliMetin.Clear(); AdliIpucu.Text = _hizmet.Adlilar.Count >= AdliSayaclar.EnCok ? "En çok 12 sayaç çalışır" : "Süresini de yaz: çay 5, ödev 1 saat 20 dk"; }
+        if (_hizmet.AdliEkle(AdliMetin.Text)) { AdliMetin.Clear(); AdliIpucu.Text = Dil.C("Adı ve süresi, örneğin çay 5"); }
+        else { AdliMetin.Clear(); AdliIpucu.Text = _hizmet.Adlilar.Count >= AdliSayaclar.EnCok ? Dil.C("En çok 12 sayaç çalışır") : Dil.C("Süresini de yaz: çay 5, ödev 1 saat 20 dk"); }
     }
 
     private void AdlilariYaz()
@@ -87,7 +87,7 @@ internal sealed partial class SayacIcerik : UserControl
             foreach (var s in sirali)
             {
                 var satir = new DockPanel { Tag = s, Margin = new Thickness(4, 1, 0, 1) };
-                var (sil, kalan, ad) = (Simge("\uE711", $"Durdur: {s.Ad}", () => _hizmet.AdliSil(s), 26), Yazi("", 15, kalin: true), Yazi(s.Ad, 13));
+                var (sil, kalan, ad) = (Simge("\uE711", Dil.B($"Durdur: {s.Ad}"), () => _hizmet.AdliSil(s), 26), Yazi("", 15, kalin: true), Yazi(s.Ad, 13));
                 kalan.Margin = new Thickness(10, 0, 8, 0);
                 DockPanel.SetDock(sil, Dock.Right);
                 DockPanel.SetDock(kalan, Dock.Right);
@@ -108,7 +108,7 @@ internal sealed partial class SayacIcerik : UserControl
     {
         var oldu = false;
         _hizmet.Yap(s => oldu = s.AlarmKur(AlarmSaati.Text));
-        if (oldu) AlarmSaati.Clear(); else AlarmDurumu.Text = "Saati 07:30 gibi yaz";
+        if (oldu) AlarmSaati.Clear(); else AlarmDurumu.Text = Dil.C("Saati 07:30 gibi yaz");
     }
     private void AzaltTikla(object o, RoutedEventArgs e) => _hizmet.Yap(s => s.DakikaDegistir(-1));
     private void ArtirTikla(object o, RoutedEventArgs e) => _hizmet.Yap(s => s.DakikaDegistir(5));

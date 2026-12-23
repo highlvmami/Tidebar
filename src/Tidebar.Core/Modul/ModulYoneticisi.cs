@@ -47,7 +47,7 @@ public sealed class ModulYoneticisi : IDisposable
         kayit.RemoveAll(z => Simdi() - z > CokmePenceresi);
         kayit.Add(Simdi());
         Durdur(kimlik);
-        if (kayit.Count >= EnFazlaCokme) _hatalar[kimlik] = $"Üst üste {EnFazlaCokme} kez çöktü. {hata.Message}";
+        if (kayit.Count >= EnFazlaCokme) _hatalar[kimlik] = Dil.B($"Üst üste {EnFazlaCokme} kez çöktü. {hata.Message}");
         Uygula();
         return true;
     }

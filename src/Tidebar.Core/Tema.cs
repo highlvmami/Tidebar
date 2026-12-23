@@ -7,6 +7,10 @@ namespace Tidebar.Core;
 public sealed record Tema(string Ad, string Zemin, string Kart, string Kenar, string Metin, string Soluk, string Vurgu, string Uyari,
     double Cam = 0.69, double Kose = 1, string Yazi = "Segoe UI Variable Text, Segoe UI")
 {
+    /// <summary>Ekranda yazan ad. Hazır temaların <see cref="Ad"/>'ı ayarlarda saklandığı için her dilde Türkçedir.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string Gorunen => Hazir.Contains(this) ? Dil.C(Ad, "tema") : Ad;
+    public static string GorunenAd(string ad) => Hazir.FirstOrDefault(t => t.Ad == ad)?.Gorunen ?? ad;
+
     public static readonly IReadOnlyList<Tema> Hazir =
     [
         new("Deniz", "#0A1F2E", "#112B3D", "#3A6078", "#EAF6F5", "#A3BFCA", "#5EEAD4", "#FBBF77"),
@@ -147,15 +151,15 @@ public static class Zamanli
     /// <summary>Mevsimin veya özel günün vurgu rengi.</summary>
     public static (string Ad, string Renk) Mevsim(DateOnly g) => (g.Month, g.Day) switch
     {
-        (4, 23) => ("23 Nisan", "#FF5A5F"),
-        (5, 19) => ("19 Mayıs", "#FF5A5F"),
-        (8, 30) => ("30 Ağustos", "#FF5A5F"),
-        (10, 29) => ("29 Ekim", "#FF5A5F"),
-        (12, >= 30) or (1, 1) => ("Yılbaşı", "#FFD166"),
-        (12 or 1 or 2, _) => ("Kış", "#9BD8FF"),
-        (3 or 4 or 5, _) => ("İlkbahar", "#FF9EC4"),
-        (6 or 7 or 8, _) => ("Yaz", "#FFD447"),
-        _ => ("Sonbahar", "#FF9A4D"),
+        (4, 23) => (Dil.C("23 Nisan"), "#FF5A5F"),
+        (5, 19) => (Dil.C("19 Mayıs"), "#FF5A5F"),
+        (8, 30) => (Dil.C("30 Ağustos"), "#FF5A5F"),
+        (10, 29) => (Dil.C("29 Ekim"), "#FF5A5F"),
+        (12, >= 30) or (1, 1) => (Dil.C("Yılbaşı"), "#FFD166"),
+        (12 or 1 or 2, _) => (Dil.C("Kış"), "#9BD8FF"),
+        (3 or 4 or 5, _) => (Dil.C("İlkbahar"), "#FF9EC4"),
+        (6 or 7 or 8, _) => (Dil.C("Yaz"), "#FFD447"),
+        _ => (Dil.C("Sonbahar"), "#FF9A4D"),
     };
 
     /// <summary>Güneşin gölgesi: sabah sola, akşam sağa uzar. Kaydırma -1 ile 1, uzama 1 ile 1.8 arası. Gece gölge kısadır.</summary>

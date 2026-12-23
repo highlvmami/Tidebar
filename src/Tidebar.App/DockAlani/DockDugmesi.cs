@@ -99,7 +99,7 @@ internal sealed class DockDugmesi : Button
         {
             _sesSimgesi = new TextBlock { FontFamily = (FontFamily)Application.Current.FindResource("Simgeler"), FontSize = 11, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             _sesSimgesi.SetResourceReference(TextBlock.ForegroundProperty, "Metin");
-            _ses = new Border { Width = 20, Height = 20, CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, -4, -4, 0), Child = _sesSimgesi, ToolTip = "Tıkla: sustur. Tekerlek: sesini ayarla." };
+            _ses = new Border { Width = 20, Height = 20, CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, -4, -4, 0), Child = _sesSimgesi, ToolTip = Dil.C("Tıkla: sustur. Tekerlek: sesini ayarla.") };
             _ses.SetResourceReference(Border.BackgroundProperty, "Zemin");
             _ses.SetResourceReference(Border.BorderBrushProperty, "Vurgu");
             _ses.PreviewMouseLeftButtonDown += (_, e) => { e.Handled = true; sustur(); };
@@ -114,7 +114,7 @@ internal sealed class DockDugmesi : Button
     {
         var cizgi = new Rectangle { Width = 2, RadiusX = 1, RadiusY = 1, Margin = new Thickness(0, 6, 0, AltPay + 6), HorizontalAlignment = HorizontalAlignment.Center };
         cizgi.SetResourceReference(Shape.FillProperty, "Ortu38");
-        return new DockDugmesi(kimlik, "Ayraç", 14, cizgi) { Ayrac = true, _cizgi = cizgi };
+        return new DockDugmesi(kimlik, Dil.C("Ayraç"), 14, cizgi) { Ayrac = true, _cizgi = cizgi };
     }
     private Rectangle? _cizgi;
 
@@ -150,7 +150,7 @@ internal sealed class DockDugmesi : Button
         var sis = new ScaleTransform(1, 1, 23, 24);
         var govde = new Path { Data = Geometry.Parse("M13.5,17.5 L15.4,35.6 Q15.7,38 18,38 L28,38 Q30.3,38 30.6,35.6 L32.5,17.5 M20,22.5 L20.7,33 M26,22.5 L25.3,33") };
         var kapak = new Path { Data = Geometry.Parse("M11.5,14 L34.5,14 M18.8,14 L18.8,11 Q18.8,9 20.8,9 L25.2,9 Q27.2,9 27.2,11 L27.2,14"), RenderTransform = don };
-        var d = new DockDugmesi(kimlik, "Çöp kutusu", boyut, new Viewbox { Margin = new Thickness(0, 0, 0, AltPay), Child = new Canvas { Width = 46, Height = 46, RenderTransform = sis, Children = { govde, kapak } } }) { _kapak = don, _sis = sis };
+        var d = new DockDugmesi(kimlik, Dil.C("Çöp kutusu"), boyut, new Viewbox { Margin = new Thickness(0, 0, 0, AltPay), Child = new Canvas { Width = 46, Height = 46, RenderTransform = sis, Children = { govde, kapak } } }) { _kapak = don, _sis = sis };
         foreach (var p in (Path[])[govde, kapak])
         {
             (p.StrokeThickness, p.StrokeStartLineCap, p.StrokeEndLineCap, p.StrokeLineJoin) = (2.2, PenLineCap.Round, PenLineCap.Round, PenLineJoin.Round);
@@ -227,7 +227,7 @@ internal sealed class DockDugmesi : Button
         var acik = oge.Pencereler.Count;
         if (_gostergeHali != (acik, onde, bicim)) { _gostergeHali = (acik, onde, bicim); GostergeCiz(acik, onde, bicim); }
         AdAyarla(oge.Ad);
-        AutomationProperties.SetItemStatus(this, acik == 0 ? "kapalı" : acik == 1 ? "açık" : $"{acik} pencere açık");
+        AutomationProperties.SetItemStatus(this, acik == 0 ? Dil.C("kapalı") : acik == 1 ? Dil.C("açık") : Dil.B($"{acik} pencere açık"));
     }
 
     private void GostergeCiz(int acik, bool onde, DockGosterge bicim)

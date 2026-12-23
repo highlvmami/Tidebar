@@ -17,15 +17,15 @@ internal sealed partial class CeviriIcerik : UserControl
         IsVisibleChanged += (_, _) => { if (IsVisible && Dugmeler.IsEnabled) Durum.Text = Hazir(); };
     }
 
-    private string Hazir() => _gemini.AnahtarVar ? "Düğmeye basınca metin Gemini'ye gider" : "Önce sağ kenardaki panelden Gemini anahtarını ekle";
+    private string Hazir() => _gemini.AnahtarVar ? Dil.C("Düğmeye basınca metin Gemini'ye gider") : Dil.C("Önce sağ kenardaki panelden Gemini anahtarını ekle");
 
     private async Task Cevir(GeminiIsi i)
     {
         Dugmeler.IsEnabled = Kopyala.IsEnabled = false;
-        Durum.Text = "Çevriliyor...";
+        Durum.Text = Dil.C("Çevriliyor...");
         try
         {
-            var (tamam, metin) = await _gemini.Calistir(i, Yazi.Text, "Ada");
+            var (tamam, metin) = await _gemini.Calistir(i, Yazi.Text, Dil.C("Ada"));
             Sonuc.Text = tamam ? metin : "";
             Kopyala.IsEnabled = tamam;
             Durum.Text = tamam ? Hazir() : metin;
@@ -35,5 +35,5 @@ internal sealed partial class CeviriIcerik : UserControl
 
     private async void TurkceTikla(object s, RoutedEventArgs e) => await Cevir(GeminiProtokolu.Turkceye);
     private async void IngilizceTikla(object s, RoutedEventArgs e) => await Cevir(GeminiProtokolu.Ingilizceye);
-    private void KopyalaTikla(object s, RoutedEventArgs e) => Durum.Text = Pano.Yaz(Sonuc.Text) ? "Kopyalandı" : "Pano meşgul, yeniden dene";
+    private void KopyalaTikla(object s, RoutedEventArgs e) => Durum.Text = Pano.Yaz(Sonuc.Text) ? Dil.C("Kopyalandı") : Dil.C("Pano meşgul, yeniden dene");
 }

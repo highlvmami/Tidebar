@@ -100,7 +100,7 @@ internal sealed class BeklemeModulu(Baglam baglam) : IModul
     {
         _tik.Tick += Bak;
         _tik.Start();
-        baglam.KomutKaynaklari.Add(_komutlar = () => [new("bekleme", "Bekleme ekranını göster", "\uE7F4", Goster)]);
+        baglam.KomutKaynaklari.Add(_komutlar = () => [new("bekleme", Dil.C("Bekleme ekranını göster"), "\uE7F4", Goster)]);
     }
 
     public void Durdur()
@@ -146,7 +146,7 @@ internal sealed class BeklemePenceresi : Window
 
     public BeklemePenceresi(Ekran e, Action kapat)
     {
-        (WindowStyle, ResizeMode, ShowInTaskbar, Topmost, WindowStartupLocation, Cursor, Title) = (WindowStyle.None, ResizeMode.NoResize, false, true, WindowStartupLocation.Manual, Cursors.None, "Tidebar bekleme ekranı");
+        (WindowStyle, ResizeMode, ShowInTaskbar, Topmost, WindowStartupLocation, Cursor, Title) = (WindowStyle.None, ResizeMode.NoResize, false, true, WindowStartupLocation.Manual, Cursors.None, Dil.C("Tidebar bekleme ekranı"));
         (Left, Top, Width, Height) = (e.Alan.Sol / e.Olcek, e.Alan.Ust / e.Olcek, e.Alan.Genislik / e.Olcek, e.Alan.Yukseklik / e.Olcek);
         var (z, v) = (Tema.Hazir[0], Palet.Tek.Vurgu);
         Background = new SolidColorBrush(Color.FromRgb(4, 12, 19));

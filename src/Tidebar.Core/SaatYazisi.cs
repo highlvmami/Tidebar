@@ -10,11 +10,22 @@ public static class SaatYazisi
     private static readonly string[] Yonelme = ["on ikiye", "bire", "ikiye", "üçe", "dörde", "beşe", "altıya", "yediye", "sekize", "dokuza", "ona", "on bire"];
     private static readonly string[] Dakikalar = ["", "beş", "on", "çeyrek", "yirmi", "yirmi beş"];
 
+    private static readonly string[] Ingilizce = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven"];
+    private static readonly string[] IngilizceDakikalar = ["", "five", "ten", "quarter", "twenty", "twenty-five"];
+
     /// <summary>"üçü çeyrek geçiyor", "dörde on var", "yarım". En yakın beş dakikaya yuvarlar.</summary>
     public static string Yazili(TimeOnly t)
     {
         var d = (int)Math.Round((t.Hour * 60 + t.Minute) / 5.0, MidpointRounding.AwayFromZero) * 5 % 1440;
         var (s, dk) = (d / 60 % 12, d % 60);
+        if (Dil.Ingilizce)
+            return dk switch
+            {
+                0 => $"{Ingilizce[s]} o'clock",
+                30 => $"half past {Ingilizce[s]}",
+                < 30 => $"{IngilizceDakikalar[dk / 5]} past {Ingilizce[s]}",
+                _ => $"{IngilizceDakikalar[(60 - dk) / 5]} to {Ingilizce[(s + 1) % 12]}",
+            };
         return dk switch
         {
             0 => $"saat {Yalin[s]}",

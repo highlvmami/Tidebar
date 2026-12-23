@@ -15,7 +15,7 @@ namespace Tidebar.App.Moduller;
 /// <summary>Bir uygulama kamerayı veya mikrofonu kullanmaya başlayınca haber verir.</summary>
 internal sealed class KullanimUyarisiModulu(Baglam baglam) : IModul
 {
-    private static readonly (string Yetenek, string Ad, string Simge)[] Izlenen = [("webcam", "Kamera", "\uE722"), ("microphone", "Mikrofon", "\uE720")];
+    private static readonly (string Yetenek, string Ad, string Simge)[] Izlenen = [("webcam", Dil.C("Kamera"), "\uE722"), ("microphone", Dil.C("Mikrofon"), "\uE720")];
     private readonly Dispatcher _dongu = Dispatcher.CurrentDispatcher;
     private readonly List<KayitIzleyici> _izleyiciler = [];
     private readonly Dictionary<string, HashSet<string>> _once = [];
@@ -39,8 +39,8 @@ internal sealed class KullanimUyarisiModulu(Baglam baglam) : IModul
         var yeni = simdi.Except(_once[yetenek]).ToList();
         var kapandi = simdi.Count == 0 && _once[yetenek].Count > 0;
         _once[yetenek] = simdi;
-        if (yeni.Count > 0) baglam.AdadaGoster(new AdaIletisi($"{ad} açık: {string.Join(", ", yeni)}", simge));
-        else if (kapandi) baglam.AdadaGoster(new AdaIletisi($"{ad} kapandı", simge));
+        if (yeni.Count > 0) baglam.AdadaGoster(new AdaIletisi(Dil.B($"{ad} açık: {string.Join(", ", yeni)}"), simge));
+        else if (kapandi) baglam.AdadaGoster(new AdaIletisi(Dil.B($"{ad} kapandı"), simge));
     }
 }
 
@@ -69,11 +69,11 @@ internal sealed class OneriModulu(Baglam baglam) : IModul
         if (o.Tur == OneriTuru.Sonuc)
         {
             _bizim = o.Deger;
-            baglam.AdadaGoster(new AdaIletisi(Pano.Yaz(o.Deger) ? "Kopyalandı" : "Pano meşgul", "\uE8C8"));
+            baglam.AdadaGoster(new AdaIletisi(Pano.Yaz(o.Deger) ? Dil.C("Kopyalandı") : Dil.C("Pano meşgul"), "\uE8C8"));
             return;
         }
         try { Process.Start(new ProcessStartInfo(o.Deger) { UseShellExecute = true })?.Dispose(); }
-        catch (Win32Exception) { baglam.AdadaGoster("Bağlantı açılamadı"); }
+        catch (Win32Exception) { baglam.AdadaGoster(Dil.C("Bağlantı açılamadı")); }
     }
 }
 
@@ -129,7 +129,7 @@ internal sealed class IndirmeModulu(Baglam baglam) : IModul
 
     private void Bitti(string yol)
     {
-        baglam.AdadaGoster(new AdaIletisi($"İndi: {Path.GetFileName(yol)}", "\uE896"));
+        baglam.AdadaGoster(new AdaIletisi(Dil.B($"İndi: {Path.GetFileName(yol)}"), "\uE896"));
         Yaz();
     }
 
@@ -192,13 +192,13 @@ internal sealed class BaglantiModulu(Baglam baglam) : IModul
         if (!var_) { _koptu ??= DateTime.UtcNow; _tik.Start(); return; }
         _tik.Stop();
         baglam.HapYaz("baglanti", null);
-        if (_koptu is { } k && DateTime.UtcNow - k > Esik) baglam.AdadaGoster(new AdaIletisi($"İnternet geldi, {Indirme.Sure(DateTime.UtcNow - k)} sürdü", "\uE701"));
+        if (_koptu is { } k && DateTime.UtcNow - k > Esik) baglam.AdadaGoster(new AdaIletisi(Dil.B($"İnternet geldi, {Indirme.Sure(DateTime.UtcNow - k)} sürdü"), "\uE701"));
         _koptu = null;
     }
 
     private void Say()
     {
-        if (_koptu is { } k && DateTime.UtcNow - k > Esik) baglam.HapYaz("baglanti", $"Kopuk {Indirme.Sure(DateTime.UtcNow - k)}");
+        if (_koptu is { } k && DateTime.UtcNow - k > Esik) baglam.HapYaz("baglanti", Dil.B($"Kopuk {Indirme.Sure(DateTime.UtcNow - k)}"));
     }
 }
 
@@ -221,12 +221,12 @@ internal sealed class MolaModulu(Baglam baglam) : IModul
         if (_calisma < MolaDakikasi && _su < SuDakikasi || baglam.Izleyici.OyunVar || baglam.Izleyici.TamEkran != 0 || KullanimDurumu.KayitVeyaGorusme) return;
         if (_calisma >= MolaDakikasi)
         {
-            baglam.AdadaGoster(new AdaIletisi($"{_calisma} dakikadır ekrandasın, kısa bir mola ver", "\uEC32"));
+            baglam.AdadaGoster(new AdaIletisi(Dil.B($"{_calisma} dakikadır ekrandasın, kısa bir mola ver"), "\uEC32"));
             _calisma = 0;
         }
         else
         {
-            baglam.AdadaGoster(new AdaIletisi("Bir bardak su iç", "\uEB42"));
+            baglam.AdadaGoster(new AdaIletisi(Dil.C("Bir bardak su iç"), "\uEB42"));
             _su = 0;
         }
     }

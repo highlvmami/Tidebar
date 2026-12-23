@@ -40,16 +40,16 @@ public static class EklentiOkuyucu
     {
         Eklenti? e;
         try { e = JsonSerializer.Deserialize<Eklenti>(File.ReadAllText(Path.Combine(klasor, DosyaAdi)), Secenek); }
-        catch (JsonException h) { return (null, $"{DosyaAdi} okunamadı, satır {h.LineNumber + 1}."); }
-        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { return (null, $"{DosyaAdi} açılamadı."); }
-        if (e is null || string.IsNullOrWhiteSpace(e.Ad)) return (null, "Eklentinin adı yok.");
-        if (e.Komutlar is not { Count: > 0 and <= 30 }) return (null, "En az bir, en çok otuz komut olmalı.");
+        catch (JsonException h) { return (null, Dil.B($"{DosyaAdi} okunamadı, satır {h.LineNumber + 1}.")); }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { return (null, Dil.B($"{DosyaAdi} açılamadı.")); }
+        if (e is null || string.IsNullOrWhiteSpace(e.Ad)) return (null, Dil.C("Eklentinin adı yok."));
+        if (e.Komutlar is not { Count: > 0 and <= 30 }) return (null, Dil.C("En az bir, en çok otuz komut olmalı."));
         foreach (var k in e.Komutlar)
         {
-            if (string.IsNullOrWhiteSpace(k?.Ad)) return (null, "Adı olmayan komut var.");
-            if (k.Program.Length > 0 == k.Komutlar.Count > 0) return (null, $"{k.Ad}: ya program ya komut listesi yazılmalı.");
-            if (AdresMi(k.Program) ? !k.Program.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || k.Adada || k.Dakika > 0 : k.Program.Contains("://")) return (null, $"{k.Ad}: yalnızca https adresi açılabilir.");
-            if (k.Dakika < 0 || k.Dakika > 0 && k.Program.Length == 0) return (null, $"{k.Ad}: dakika yalnızca programla kullanılır.");
+            if (string.IsNullOrWhiteSpace(k?.Ad)) return (null, Dil.C("Adı olmayan komut var."));
+            if (k.Program.Length > 0 == k.Komutlar.Count > 0) return (null, Dil.B($"{k.Ad}: ya program ya komut listesi yazılmalı."));
+            if (AdresMi(k.Program) ? !k.Program.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || k.Adada || k.Dakika > 0 : k.Program.Contains("://")) return (null, Dil.B($"{k.Ad}: yalnızca https adresi açılabilir."));
+            if (k.Dakika < 0 || k.Dakika > 0 && k.Program.Length == 0) return (null, Dil.B($"{k.Ad}: dakika yalnızca programla kullanılır."));
         }
         return (e, "");
     }
@@ -85,6 +85,6 @@ public static class EklentiOkuyucu
 
     /// <summary>İzin penceresinde gösterilen, komutun tam olarak ne yaptığı.</summary>
     public static string Anlat(EklentiKomutu k) =>
-        k.Komutlar.Count > 0 ? "Tidebar komutu: " + string.Join(", ", k.Komutlar)
-        : (AdresMi(k.Program) ? "Adres açar: " : "Program çalıştırır: ") + string.Join(' ', [k.Program, .. k.Argumanlar]) + (k.Dakika > 0 ? $" ({k.Dakika} dakikada bir)" : "");
+        k.Komutlar.Count > 0 ? Dil.C("Tidebar komutu: ") + string.Join(", ", k.Komutlar)
+        : (AdresMi(k.Program) ? Dil.C("Adres açar: ") : Dil.C("Program çalıştırır: ")) + string.Join(' ', [k.Program, .. k.Argumanlar]) + (k.Dakika > 0 ? Dil.B($" ({k.Dakika} dakikada bir)") : "");
 }

@@ -1,6 +1,10 @@
 namespace Tidebar.Core;
 
-public sealed record DunyaSehri(string Ad, string Dilim);
+/// <param name="Ad">Ayarlarda saklanan ad, her dilde Türkçedir. Ekranda <see cref="Gorunen"/> yazılır.</param>
+public sealed record DunyaSehri(string Ad, string Dilim)
+{
+    public string Gorunen => Dil.C(Ad);
+}
 
 /// <summary>Dünya saatleri için şehirler. Saat dilimleri Windows'tan gelir, internete çıkmaz.</summary>
 public static class Dunya
@@ -21,7 +25,7 @@ public static class Dunya
         new("Buenos Aires", "America/Argentina/Buenos_Aires"), new("São Paulo", "America/Sao_Paulo"),
     ];
 
-    public static IReadOnlyList<DunyaSehri> Ara(string aranan) => [.. UygulamaArama.Ara(Sehirler, aranan, s => s.Ad).Take(6)];
+    public static IReadOnlyList<DunyaSehri> Ara(string aranan) => [.. UygulamaArama.Ara(Sehirler, aranan, s => s.Gorunen).Take(6)];
 
     /// <returns>O şehirde saat ve buradan farkı. Windows dilimi tanımıyorsa null.</returns>
     public static (DateTime Saat, string Fark)? Bak(DunyaSehri s, DateTime utc, TimeZoneInfo burasi)
@@ -29,9 +33,9 @@ public static class Dunya
         if (!TimeZoneInfo.TryFindSystemTimeZoneById(s.Dilim, out var d)) return null;
         var (orada, burada) = (TimeZoneInfo.ConvertTimeFromUtc(utc, d), TimeZoneInfo.ConvertTimeFromUtc(utc, burasi));
         var fark = orada - burada;
-        var gun = orada.Date == burada.Date ? "Bugün" : orada.Date > burada.Date ? "Yarın" : "Dün";
+        var gun = orada.Date == burada.Date ? Dil.C("Bugün") : orada.Date > burada.Date ? Dil.C("Yarın") : Dil.C("Dün");
         var mutlak = fark.Duration();
-        var saat = mutlak.Minutes == 0 ? $"{(int)mutlak.TotalHours} saat" : $"{(int)mutlak.TotalHours} saat {mutlak.Minutes} dakika";
-        return (orada, fark == TimeSpan.Zero ? $"{gun}, saat aynı" : $"{gun}, {saat} {(fark > TimeSpan.Zero ? "ileride" : "geride")}");
+        var saat = mutlak.Minutes == 0 ? Dil.B($"{(int)mutlak.TotalHours} saat") : Dil.B($"{(int)mutlak.TotalHours} saat {mutlak.Minutes} dakika");
+        return (orada, fark == TimeSpan.Zero ? Dil.B($"{gun}, saat aynı") : $"{gun}, {saat} {(fark > TimeSpan.Zero ? Dil.C("ileride") : Dil.C("geride"))}");
     }
 }

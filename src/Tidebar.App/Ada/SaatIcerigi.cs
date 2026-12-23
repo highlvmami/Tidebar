@@ -17,8 +17,8 @@ namespace Tidebar.App.Ada;
 /// <summary>Saat sekmesi. Saate tıklayınca sıradaki yüze geçer: rakam, ibre, yazı, ikili ve kum saati.</summary>
 internal sealed class SaatIcerigi : StackPanel
 {
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
-    private static readonly string[] Adlar = ["Rakamlı", "İbreli", "Yazıyla", "İkili", "Kum saati"];
+    private static readonly CultureInfo Tr = Dil.Kultur;
+    private static readonly string[] Adlar = [Dil.C("Rakamlı"), Dil.C("İbreli"), Dil.C("Yazıyla"), Dil.C("İkili"), Dil.C("Kum saati")];
     private readonly Baglam _b;
     private readonly ContentControl _yer = new() { Height = 104, Focusable = false };
     private readonly TextBlock _tarih = Yazi("", 14, soluk: true);
@@ -30,7 +30,7 @@ internal sealed class SaatIcerigi : StackPanel
     {
         _b = b;
         VerticalAlignment = VerticalAlignment.Center;
-        _dugme = new Button { Content = _yer, Style = Kaynak<Style>("SatirDugmesi"), HorizontalAlignment = HorizontalAlignment.Center, ToolTip = "Başka saat yüzü için tıkla" };
+        _dugme = new Button { Content = _yer, Style = Kaynak<Style>("SatirDugmesi"), HorizontalAlignment = HorizontalAlignment.Center, ToolTip = Dil.C("Başka saat yüzü için tıkla") };
         _dugme.Click += (_, _) => b.Ayarlar.Degistir(a => a.SaatYuzu = (SaatYuzu)(((int)a.SaatYuzu + 1) % Adlar.Length));
         _tarih.HorizontalAlignment = HorizontalAlignment.Center;
         _tarih.Margin = new Thickness(0, 4, 0, 0);
@@ -63,7 +63,7 @@ internal sealed class SaatIcerigi : StackPanel
     {
         var n = DateTime.Now;
         _tarih.Text = n.ToString("d MMMM yyyy, dddd", Tr);
-        AutomationProperties.SetName(_dugme, $"Saat {n:HH:mm}, {Adlar[(int)_b.Ayarlar.Simdiki.SaatYuzu]} yüz");
+        AutomationProperties.SetName(_dugme, Dil.B($"Saat {n:HH:mm}, {Adlar[(int)_b.Ayarlar.Simdiki.SaatYuzu]} yüz"));
         _yaz();
     }
 
@@ -112,7 +112,7 @@ internal sealed class SaatIcerigi : StackPanel
         return (sutunlar, () =>
         {
             var d = SaatYazisi.Ikili(TimeOnly.FromDateTime(DateTime.Now));
-            for (var s = 0; s < 4; s++) for (var i = 0; i < kutular[s].Length; i++) kutular[s][i].SetResourceReference(Border.BackgroundProperty, (d[s] >> i & 1) == 1 ? "Vurgu" : "Ortu26");
+            for (var s = 0; s < 4; s++) for (var i = 0; i < kutular[s].Length; i++) kutular[s][i].SetResourceReference(Border.BackgroundProperty, (d[s] >> i & 1) == 1 ? Dil.C("Vurgu") : "Ortu26");
         });
     }
 

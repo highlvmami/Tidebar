@@ -1,14 +1,14 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.HavaIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:s="clr-namespace:Tidebar.App.Sekmeler"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:g="clr-namespace:Tidebar.App.Gorsel">
     <Grid>
     <s:HavaSahnesi x:Name="Sahne" Visibility="{Binding Visibility, ElementName=Tahmin}" />
     <Grid Margin="22,10,18,2">
         <DockPanel x:Name="Arama" Visibility="Collapsed">
             <DockPanel DockPanel.Dock="Top" Margin="0,4,0,0">
-                <Button DockPanel.Dock="Right" Content="Ara" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="AraTikla" />
-                <TextBox x:Name="Sehir" Style="{StaticResource Kutu}" MaxLength="80" KeyDown="SehirTusu" AutomationProperties.Name="Şehir" />
+                <Button DockPanel.Dock="Right" Content="{g:Dil 'Ara'}" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="AraTikla" />
+                <TextBox x:Name="Sehir" Style="{StaticResource Kutu}" MaxLength="80" KeyDown="SehirTusu" AutomationProperties.Name="{g:Dil 'Şehir'}" />
             </DockPanel>
             <TextBlock x:Name="AramaDurumu" DockPanel.Dock="Top" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" TextWrapping="Wrap" Margin="2,6,0,2" />
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
@@ -26,9 +26,9 @@
         <DockPanel x:Name="Tahmin" Visibility="Collapsed">
             <DockPanel DockPanel.Dock="Bottom">
                 <Button DockPanel.Dock="Right" Style="{StaticResource SatirDugmesi}" Click="KaynakTikla">
-                    <TextBlock Text="Veri: Open-Meteo.com" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" TextDecorations="Underline" />
+                    <TextBlock Text="{g:Dil 'Veri: Open-Meteo.com'}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" TextDecorations="Underline" />
                 </Button>
-                <Button Style="{StaticResource SatirDugmesi}" HorizontalAlignment="Left" Margin="-8,0,0,0" Click="DegistirTikla" ToolTip="Şehri değiştir">
+                <Button Style="{StaticResource SatirDugmesi}" HorizontalAlignment="Left" Margin="-8,0,0,0" Click="DegistirTikla" ToolTip="{g:Dil 'Şehri değiştir'}">
                     <TextBlock x:Name="Yer" FontSize="{DynamicResource YaziKucuk}" MaxWidth="200" TextTrimming="CharacterEllipsis" />
                 </Button>
             </DockPanel>

@@ -35,11 +35,11 @@ internal sealed class AlanSecici : Window
         _goruntu.Freeze();
         (WindowStyle, ResizeMode, ShowInTaskbar, Topmost, Cursor) = (WindowStyle.None, ResizeMode.NoResize, false, true, Cursors.Cross);
         WindowStartupLocation = WindowStartupLocation.Manual;
-        Title = renk ? "Tidebar renk seçici" : "Tidebar alan seçimi";
+        Title = renk ? Dil.C("Tidebar renk seçici") : Dil.C("Tidebar alan seçimi");
         var (en, boy) = (_ekran.Alan.Genislik / _ekran.Olcek, _ekran.Alan.Yukseklik / _ekran.Olcek);
         _cerceve.BorderBrush = Yan.Arayuz.Kaynak<Brush>("Vurgu");
         _etiket = new Border { Background = Yan.Arayuz.Kaynak<Brush>("Zemin"), Kose = 9, Padding = new Thickness(10, 6, 10, 6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, IsHitTestVisible = false, Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { _ornek, _yazi } } };
-        _yazi.Text = renk ? "Bir renge tıkla, Esc vazgeçer" : "Alanı sürükleyerek seç, Esc vazgeçer";
+        _yazi.Text = renk ? Dil.C("Bir renge tıkla, Esc vazgeçer") : Dil.C("Alanı sürükleyerek seç, Esc vazgeçer");
         _etiket.Margin = new Thickness(en / 2 - 130, 40, 0, 0);
         foreach (var k in _karartma) { k.Fill = new SolidColorBrush(Color.FromArgb(110, 0, 0, 0)); _karartmaAlani.Children.Add(k); }
         if (!renk) Karart(new Rect(0, 0, 0, 0), en, boy);

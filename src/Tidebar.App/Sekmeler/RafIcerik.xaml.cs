@@ -35,7 +35,7 @@ internal sealed partial class RafIcerik : UserControl
     {
         Liste.ItemsSource = _raf.Yollar.Select(y => new Oge(y, Path.GetFileName(y) is { Length: > 0 } ad ? ad : y, IkonDeposu.Al(y))).ToList();
         Bosalt.IsEnabled = _raf.Yollar.Count > 0;
-        Durum.Text = _raf.Yollar.Count > 0 ? "Dosyayı buradan istediğin yere sürükle" : "Dosyaları buraya sürükleyip bırak";
+        Durum.Text = _raf.Yollar.Count > 0 ? Dil.C("Dosyayı buradan istediğin yere sürükle") : Dil.C("Dosyaları buraya sürükleyip bırak");
     }
 
     private void Basildi(object s, MouseButtonEventArgs e) => _basilan = e.GetPosition(this);
@@ -55,7 +55,7 @@ internal sealed partial class RafIcerik : UserControl
     private bool Var(Oge o)
     {
         if (File.Exists(o.Yol) || Directory.Exists(o.Yol)) return true;
-        Durum.Text = $"{o.Ad} artık yerinde değil";
+        Durum.Text = Dil.B($"{o.Ad} artık yerinde değil");
         return false;
     }
 
@@ -63,7 +63,7 @@ internal sealed partial class RafIcerik : UserControl
     {
         if (!Var(o)) return;
         try { Process.Start(i)?.Dispose(); }
-        catch (Win32Exception) { Durum.Text = $"{o.Ad} açılamadı"; }
+        catch (Win32Exception) { Durum.Text = Dil.B($"{o.Ad} açılamadı"); }
     }
 
     private void AcTikla(object s, RoutedEventArgs e)

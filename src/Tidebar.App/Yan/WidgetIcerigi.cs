@@ -16,9 +16,9 @@ namespace Tidebar.App.Yan;
 /// <summary>Sağ paneldeki panonun ve masaüstü kutularının ortak içerikleri.</summary>
 internal static class WidgetIcerigi
 {
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo Tr = Dil.Kultur;
     public static readonly IReadOnlyList<(string Tur, string Ad)> Turler =
-        [("saat", "Saat"), ("takvim", "Takvim"), ("hava", "Hava durumu"), ("is", "Yapılacaklar"), ("gun", "Yaklaşan gün"), ("ders", "Sıradaki ders"), ("sistem", "Sistem"), ("aliskanlik", "Alışkanlıklar"), ("kelime", "Kelime"), ("doviz", "Döviz")];
+        [("saat", Dil.C("Saat")), ("takvim", Dil.C("Takvim")), ("hava", Dil.C("Hava durumu")), ("is", Dil.C("Yapılacaklar")), ("gun", Dil.C("Yaklaşan gün")), ("ders", Dil.C("Sıradaki ders")), ("sistem", Dil.C("Sistem")), ("aliskanlik", Dil.C("Alışkanlıklar")), ("kelime", Dil.C("Kelime")), ("doviz", Dil.C("Döviz"))];
 
     /// <param name="genis">İki sütunluk veya büyük kutu.</param>
     public static FrameworkElement Olustur(Baglam baglam, string tur, bool genis)
@@ -32,15 +32,15 @@ internal static class WidgetIcerigi
                 Periyodik(s, TimeSpan.FromSeconds(1), () => (saat.Text, gun.Text) = (DateTime.Now.ToString("HH:mm"), DateTime.Now.ToString("d MMMM dddd")));
                 return s;
             case "sistem":
-                var (cpu, ram) = (Yazi("İşlemci", 13), Yazi("Bellek", 13));
+                var (cpu, ram) = (Yazi(Dil.C("İşlemci"), 13), Yazi(Dil.C("Bellek"), 13));
                 var p = Dikey(cpu, ram);
                 SistemOlcer? olcer = null;
                 p.Unloaded += (_, _) => { olcer?.Dispose(); olcer = null; };
-                Periyodik(p, TimeSpan.FromSeconds(2), () => { var o = (olcer ??= new SistemOlcer()).Oku(); (cpu.Text, ram.Text) = (o.Cpu is { } c ? $"İşlemci %{c:0}" : "İşlemci ölçülüyor", $"Bellek %{100.0 * o.BellekDolu / Math.Max(1, o.BellekToplam):0}"); });
+                Periyodik(p, TimeSpan.FromSeconds(2), () => { var o = (olcer ??= new SistemOlcer()).Oku(); (cpu.Text, ram.Text) = (o.Cpu is { } c ? Dil.B($"İşlemci %{c:0}") : Dil.C("İşlemci ölçülüyor"), Dil.B($"Bellek %{100.0 * o.BellekDolu / Math.Max(1, o.BellekToplam):0}")); });
                 return p;
             case "gun":
                 return baglam.Notlar.Gunler.FirstOrDefault(g => g.Tarih >= bugun) is { } yakin
-                    ? Dikey(Yazi(Notlar.Kalan(yakin.Tarih, bugun), 20, kalin: true), Yazi(yakin.Ad, 12, soluk: true)) : Uzun("Yaklaşan gün yok. Adanın notlar sekmesinden ekle.", soluk: true);
+                    ? Dikey(Yazi(Notlar.Kalan(yakin.Tarih, bugun), 20, kalin: true), Yazi(yakin.Ad, 12, soluk: true)) : Uzun(Dil.C("Yaklaşan gün yok. Adanın notlar sekmesinden ekle."), soluk: true);
             case "is":
                 var isler = new StackPanel();
                 void IsYaz()
@@ -52,7 +52,7 @@ internal static class WidgetIcerigi
                         k.Checked += (_, _) => { baglam.Notlar.IsCevir(i); Dispatcher.CurrentDispatcher.InvokeAsync(IsYaz); };
                         isler.Children.Add(k);
                     }
-                    if (isler.Children.Count == 0) isler.Children.Add(Uzun("Yapılacak iş yok, keyfine bak.", soluk: true));
+                    if (isler.Children.Count == 0) isler.Children.Add(Uzun(Dil.C("Yapılacak iş yok, keyfine bak."), soluk: true));
                 }
                 IsYaz();
                 return Kaydir(isler);
@@ -60,13 +60,13 @@ internal static class WidgetIcerigi
                 var kel = Kelimeler.Gunun(bugun)[0];
                 return Dikey(Yazi(kel.Ingilizce, 17, kalin: true), Uzun($"{kel.Turkce}. {kel.Ornek}", 12, soluk: true));
             case "doviz":
-                var kurlar = Uzun("Yükleniyor...", 12.5);
+                var kurlar = Uzun(Dil.C("Yükleniyor..."), 12.5);
                 kurlar.Loaded += async (_, _) => kurlar.Text = await Kurlar();
                 return kurlar;
             case "aliskanlik":
-                return Kaydir(Dikey([.. baglam.Yan.Veri.Aliskanliklar.Select(a => Yazi($"{(a.Gunler.Contains(bugun) ? "✓" : "○")} {a.Ad}")), .. baglam.Yan.Veri.Aliskanliklar.Count == 0 ? [Uzun("Alışkanlık eklenmedi", soluk: true)] : Array.Empty<UIElement>()]));
+                return Kaydir(Dikey([.. baglam.Yan.Veri.Aliskanliklar.Select(a => Yazi($"{(a.Gunler.Contains(bugun) ? "✓" : "○")} {a.Ad}")), .. baglam.Yan.Veri.Aliskanliklar.Count == 0 ? [Uzun(Dil.C("Alışkanlık eklenmedi"), soluk: true)] : Array.Empty<UIElement>()]));
             case "ders":
-                return DersProgrami.Siradaki(baglam.Yan.Veri.Dersler, DateTime.Now) is { } d ? Dikey(Yazi(d.Ders.Ad, 15, kalin: true), Yazi($"{(d.Suruyor ? "Sürüyor, bitiş" : d.Bas.ToString("dddd"))} {(d.Suruyor ? d.Ders.Bit : d.Ders.Bas):HH:mm}", 12, soluk: true)) : Uzun("Ders eklenmedi", soluk: true);
+                return DersProgrami.Siradaki(baglam.Yan.Veri.Dersler, DateTime.Now) is { } d ? Dikey(Yazi(d.Ders.Ad, 15, kalin: true), Yazi($"{(d.Suruyor ? Dil.C("Sürüyor, bitiş") : d.Bas.ToString("dddd"))} {(d.Suruyor ? d.Ders.Bit : d.Ders.Bas):HH:mm}", 12, soluk: true)) : Uzun(Dil.C("Ders eklenmedi"), soluk: true);
             case "takvim": return Takvim(baglam);
             case "hava": return Hava(baglam);
             default: return Yazi("");
@@ -83,7 +83,7 @@ internal static class WidgetIcerigi
     }
 
     private static async Task<string> Kurlar() =>
-        await Komut.DovizHizmeti.Al() is { } k ? string.Join("\n", k.Select(x => $"{x.Kod} {x.Lira:0.00} TL")) : "Kurlar alınamadı";
+        await Komut.DovizHizmeti.Al() is { } k ? string.Join("\n", k.Select(x => $"{x.Kod} {x.Lira:0.00} TL")) : Dil.C("Kurlar alınamadı");
 
     private static FrameworkElement Takvim(Baglam b)
     {
@@ -97,7 +97,7 @@ internal static class WidgetIcerigi
             yazilan = bugun;
             ad.Text = Tr.TextInfo.ToTitleCase(bugun.ToString("MMMM yyyy", Tr));
             g.Children.Clear();
-            foreach (var h in (string[])["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"]) g.Children.Add(Hucre(h, soluk: true));
+            foreach (var h in (string[])[Dil.C("Pt"), Dil.C("Sa"), Dil.C("Ça"), Dil.C("Pe"), Dil.C("Cu"), Dil.C("Ct"), Dil.C("Pz")]) g.Children.Add(Hucre(h, soluk: true));
             var ilk = new DateOnly(bugun.Year, bugun.Month, 1);
             for (var i = 0; i < ((int)ilk.DayOfWeek + 6) % 7; i++) g.Children.Add(new Border());
             for (var d = ilk; d.Month == ilk.Month; d = d.AddDays(1))
@@ -129,12 +129,12 @@ internal static class WidgetIcerigi
         var s = Dikey(derece, durum, ayrinti);
         async void Yenile()
         {
-            if (b.Ayarlar.Simdiki.HavaKonumu is not { } yer) { (derece.Text, durum.Text) = ("", "Adanın hava sekmesinden şehrini seç."); return; }
-            if (HavaHizmeti.Elde(b.Ayarlar) is null) durum.Text = "Yükleniyor...";
+            if (b.Ayarlar.Simdiki.HavaKonumu is not { } yer) { (derece.Text, durum.Text) = ("", Dil.C("Adanın hava sekmesinden şehrini seç.")); return; }
+            if (HavaHizmeti.Elde(b.Ayarlar) is null) durum.Text = Dil.C("Yükleniyor...");
             await HavaHizmeti.Tazele(b.Ayarlar);
-            if (HavaHizmeti.Elde(b.Ayarlar) is not { } t) { durum.Text = "Hava durumu alınamadı"; return; }
+            if (HavaHizmeti.Elde(b.Ayarlar) is not { } t) { durum.Text = Dil.C("Hava durumu alınamadı"); return; }
             (derece.Text, durum.Text) = (HavaHizmeti.Derece(t.Sicaklik), $"{HavaProtokolu.Kod(t.Kod).Ad}, {yer.Ad.Split(',')[0]}");
-            ayrinti.Text = string.Join("\n", t.Gunler.Take(4).Select((g, i) => $"{(i == 0 ? "Bugün" : g.Tarih.ToString("dddd", Tr))}: {HavaHizmeti.Derece(g.EnYuksek)} / {HavaHizmeti.Derece(g.EnDusuk)}{(g.Yagis is { } y and > 0 ? $", yağış %{y}" : "")}"));
+            ayrinti.Text = string.Join("\n", t.Gunler.Take(4).Select((g, i) => $"{(i == 0 ? Dil.C("Bugün") : g.Tarih.ToString("dddd", Tr))}: {HavaHizmeti.Derece(g.EnYuksek)} / {HavaHizmeti.Derece(g.EnDusuk)}{(g.Yagis is { } y and > 0 ? Dil.B($", yağış %{y}") : "")}"));
             sahne.Yaz(t.Kod, DateTime.Now.Hour is < 7 or >= 19);
         }
         Periyodik(s, TimeSpan.FromMinutes(5), Yenile);

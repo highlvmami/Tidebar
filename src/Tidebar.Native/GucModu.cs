@@ -21,12 +21,12 @@ public static unsafe partial class GucModu
             _ = PowerUnregisterFromEffectivePowerModeNotifications(kayit);
             return geldi ? s_mod switch
             {
-                0 => "Pil tasarrufu",
-                1 => "En iyi güç verimliliği",
-                2 => "Dengeli",
-                3 => "Yüksek performans",
-                4 => "En iyi performans",
-                5 => "Oyun modu",
+                0 => Dil.C("Pil tasarrufu"),
+                1 => Dil.C("En iyi güç verimliliği"),
+                2 => Dil.C("Dengeli"),
+                3 => Dil.C("Yüksek performans"),
+                4 => Dil.C("En iyi performans"),
+                5 => Dil.C("Oyun modu"),
                 _ => null,
             } : null;
         }

@@ -11,19 +11,19 @@
     </UserControl.Resources>
     <DockPanel Margin="18,8,12,4">
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
-            <RadioButton x:Name="IsTuru" Content="Yapılacaklar" Style="{StaticResource Tur}" IsChecked="True" Checked="TurSecildi" />
-            <RadioButton x:Name="NotTuru" Content="Not" Style="{StaticResource Tur}" Checked="TurSecildi" />
-            <RadioButton x:Name="GunTuru" Content="Sınavlar" Style="{StaticResource Tur}" Checked="TurSecildi" />
+            <RadioButton x:Name="IsTuru" Content="{g:Dil 'Yapılacaklar'}" Style="{StaticResource Tur}" IsChecked="True" Checked="TurSecildi" />
+            <RadioButton x:Name="NotTuru" Content="{g:Dil 'Not'}" Style="{StaticResource Tur}" Checked="TurSecildi" />
+            <RadioButton x:Name="GunTuru" Content="{g:Dil 'Sınavlar'}" Style="{StaticResource Tur}" Checked="TurSecildi" />
         </StackPanel>
 
         <Grid>
             <TextBox x:Name="Not" Style="{StaticResource Kutu}" Margin="0,0,6,4" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="20000" VerticalContentAlignment="Top"
-                     VerticalScrollBarVisibility="Auto" TextChanged="NotDegisti" AutomationProperties.Name="Hızlı not" Visibility="Collapsed" />
+                     VerticalScrollBarVisibility="Auto" TextChanged="NotDegisti" AutomationProperties.Name="{g:Dil 'Hızlı not'}" Visibility="Collapsed" />
 
             <DockPanel x:Name="IsAlani">
                 <DockPanel DockPanel.Dock="Bottom" Margin="0,4,6,4">
-                    <Button DockPanel.Dock="Right" Content="Ekle" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="IsEkleTikla" />
-                    <TextBox x:Name="YeniIs" Style="{StaticResource Kutu}" MaxLength="200" KeyDown="IsTusu" AutomationProperties.Name="Yeni iş" />
+                    <Button DockPanel.Dock="Right" Content="{g:Dil 'Ekle'}" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="IsEkleTikla" />
+                    <TextBox x:Name="YeniIs" Style="{StaticResource Kutu}" MaxLength="200" KeyDown="IsTusu" AutomationProperties.Name="{g:Dil 'Yeni iş'}" />
                 </DockPanel>
                 <Grid>
                     <g:Bos Sikisik="True" x:Name="IsYok" Simge="&#xE73E;" Metin="Yapılacak iş yok" Dugme="İlk işi ekle" Tikla="IlkIs" />
@@ -32,7 +32,7 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <DockPanel>
-                                        <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="IsSilTikla" AutomationProperties.Name="İşi sil">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="IsSilTikla" AutomationProperties.Name="{g:Dil 'İşi sil'}">
                                             <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE711;" />
                                         </Button>
                                         <Button Style="{StaticResource SatirDugmesi}" Click="IsTikla" AutomationProperties.Name="{Binding Metin}">
@@ -58,10 +58,10 @@
 
             <DockPanel x:Name="GunAlani" Visibility="Collapsed">
                 <DockPanel DockPanel.Dock="Bottom" Margin="0,4,6,4">
-                    <Button DockPanel.Dock="Right" Content="Ekle" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="GunEkleTikla" />
+                    <Button DockPanel.Dock="Right" Content="{g:Dil 'Ekle'}" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="GunEkleTikla" />
                     <TextBox x:Name="GunTarihi" DockPanel.Dock="Right" Style="{StaticResource Kutu}" Width="96" Margin="8,0,0,0" MaxLength="20" KeyDown="GunTusu"
-                             ToolTip="Örnek: 15.06 veya 15 haziran" AutomationProperties.Name="Tarih, örneğin 15.06" />
-                    <TextBox x:Name="GunAdi" Style="{StaticResource Kutu}" MaxLength="200" KeyDown="GunTusu" ToolTip="Dersin veya sınavın adı" AutomationProperties.Name="Dersin veya sınavın adı" />
+                             ToolTip="{g:Dil 'Örnek: 15.06 veya 15 haziran'}" AutomationProperties.Name="{g:Dil 'Tarih, örneğin 15.06'}" />
+                    <TextBox x:Name="GunAdi" Style="{StaticResource Kutu}" MaxLength="200" KeyDown="GunTusu" ToolTip="{g:Dil 'Dersin veya sınavın adı'}" AutomationProperties.Name="{g:Dil 'Dersin veya sınavın adı'}" />
                 </DockPanel>
                 <Grid>
                     <g:Bos Sikisik="True" x:Name="GunYok" Simge="&#xE787;" Metin="Sınavının adını ve tarihini yaz, örneğin 15.06" Dugme="İlk günü ekle" Tikla="IlkGun" />
@@ -70,7 +70,7 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <DockPanel Height="30">
-                                        <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="GunSilTikla" AutomationProperties.Name="Günü sil">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="GunSilTikla" AutomationProperties.Name="{g:Dil 'Günü sil'}">
                                             <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE711;" />
                                         </Button>
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding Kalan}" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,8,0" />

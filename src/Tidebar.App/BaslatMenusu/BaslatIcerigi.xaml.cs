@@ -78,7 +78,7 @@ internal sealed partial class BaslatIcerigi : UserControl
         List<object> sabitler = araniyor ? [] : SabitleriBul();
         Sabitler.ItemsSource = sabitler;
         SabitAlani.Visibility = sabitler.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        ListeBasligi.Text = araniyor ? "Sonuçlar" : "Bütün uygulamalar";
+        ListeBasligi.Text = araniyor ? Dil.C("Sonuçlar") : Dil.C("Bütün uygulamalar");
 
         var liste = new List<object>();
         if (araniyor) liste.AddRange(UygulamaArama.Ara(_depo.Uygulamalar, Arama.Text, u => u.Ad));
@@ -94,7 +94,7 @@ internal sealed partial class BaslatIcerigi : UserControl
         Liste.ItemsSource = liste;
         if (araniyor && liste.Count > 0) Sec(0);
         else if (liste.Count > 0) Liste.ScrollIntoView(liste[0]);
-        BulunamadiYazisi.Text = $"\"{Arama.Text.Trim()}\" adında uygulama yok";
+        BulunamadiYazisi.Text = Dil.B($"\"{Arama.Text.Trim()}\" adında uygulama yok");
         Bulunamadi.Visibility = araniyor && liste.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -199,16 +199,16 @@ internal sealed partial class BaslatIcerigi : UserControl
         {
             e.Handled = true;
             var gm = new ContextMenu { PlacementTarget = (UIElement)s };
-            foreach (var o in g.Ogeler) DockAlani.DockEkleri.Ekle(gm, $"Gruptan çıkar: {o.Ad}", () => { _baglam.Ayarlar.Degistir(a => BaslatDuzeni.Cikar(a, g.Ad, o.Yol)); Doldur(); });
+            foreach (var o in g.Ogeler) DockAlani.DockEkleri.Ekle(gm, Dil.B($"Gruptan çıkar: {o.Ad}"), () => { _baglam.Ayarlar.Degistir(a => BaslatDuzeni.Cikar(a, g.Ad, o.Yol)); Doldur(); });
             gm.Items.Add(new Separator());
-            DockAlani.DockEkleri.Ekle(gm, "Grubu dağıt", () => { _baglam.Ayarlar.Degistir(a => BaslatDuzeni.Dagit(a, g.Ad)); Doldur(); });
+            DockAlani.DockEkleri.Ekle(gm, Dil.C("Grubu dağıt"), () => { _baglam.Ayarlar.Degistir(a => BaslatDuzeni.Dagit(a, g.Ad)); Doldur(); });
             gm.IsOpen = true;
             return;
         }
         if (((FrameworkElement)s).DataContext is not Uygulama u) return;
         e.Handled = true;
         var sabit = _baglam.Ayarlar.Simdiki.BaslatSabitleri.Any(x => Ayni(x.Yol, u.Yol));
-        var m = new MenuItem { Header = sabit ? "Sabitlenenlerden kaldır" : "Sabitle" };
+        var m = new MenuItem { Header = sabit ? Dil.C("Sabitlenenlerden kaldır") : Dil.C("Sabitle") };
         m.Click += (_, _) =>
         {
             _baglam.Ayarlar.Degistir(a =>
@@ -227,21 +227,21 @@ internal sealed partial class BaslatIcerigi : UserControl
 
     private void Ac(Uygulama u) => Baslat(u.Ad, "explorer.exe", $"\"{u.Yol}\"");
 
-    private void Belgeler(object s, RoutedEventArgs e) => Baslat("Belgeler", Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments));
-    private void Indirilenler(object s, RoutedEventArgs e) => Baslat("İndirilenler", "explorer.exe", "shell:Downloads");
-    private void WindowsAyarlari(object s, RoutedEventArgs e) => Baslat("Windows ayarları", "ms-settings:");
-    private void DosyalardaAra(object s, RoutedEventArgs e) => Baslat("Arama", "search-ms:query=" + Uri.EscapeDataString(Arama.Text.Trim()));
+    private void Belgeler(object s, RoutedEventArgs e) => Baslat(Dil.C("Belgeler"), Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments));
+    private void Indirilenler(object s, RoutedEventArgs e) => Baslat(Dil.C("İndirilenler"), "explorer.exe", "shell:Downloads");
+    private void WindowsAyarlari(object s, RoutedEventArgs e) => Baslat(Dil.C("Windows ayarları"), "ms-settings:");
+    private void DosyalardaAra(object s, RoutedEventArgs e) => Baslat(Dil.C("Arama"), "search-ms:query=" + Uri.EscapeDataString(Arama.Text.Trim()));
 
     private void Baslat(string ad, string dosya, string arguman = "")
     {
         _kapat();
-        if (!UygulamaDeposu.Ac(dosya, arguman)) _baglam.AdadaGoster($"{ad} açılamadı");
+        if (!UygulamaDeposu.Ac(dosya, arguman)) _baglam.AdadaGoster(Dil.B($"{ad} açılamadı"));
     }
 
     private void Kilitle(object s, RoutedEventArgs e) { _kapat(); Guc.Kilitle(); }
     private void Uyku(object s, RoutedEventArgs e) { _kapat(); Guc.Uyut(); }
-    private void YenidenBaslat(object s, RoutedEventArgs e) => OnayIste("Yeniden başlatılsın mı?", Guc.YenidenBaslat);
-    private void Kapat(object s, RoutedEventArgs e) => OnayIste("Bilgisayar kapansın mı?", Guc.Kapat);
+    private void YenidenBaslat(object s, RoutedEventArgs e) => OnayIste(Dil.C("Yeniden başlatılsın mı?"), Guc.YenidenBaslat);
+    private void Kapat(object s, RoutedEventArgs e) => OnayIste(Dil.C("Bilgisayar kapansın mı?"), Guc.Kapat);
 
     private void OnayIste(string soru, Action yap)
     {

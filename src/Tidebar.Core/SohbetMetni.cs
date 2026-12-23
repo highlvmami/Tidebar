@@ -14,9 +14,9 @@ public static class SohbetMetni
         foreach (var (ben, metin) in gecmis.Reverse())
         {
             if ((boy += metin.Length) > EnUzunGecmis) break;
-            parcalar.Insert(0, $"{(ben ? "Kullanıcı" : "Sen")}: {metin}");
+            parcalar.Insert(0, $"{(ben ? Dil.C("Kullanıcı") : Dil.C("Sen"))}: {metin}");
         }
         if (parcalar.Count == 0) return soru;
-        return new StringBuilder("Önceki konuşma:\n").AppendJoin('\n', parcalar).Append("\n\nKullanıcının yeni mesajı: ").Append(soru).ToString();
+        return new StringBuilder(Dil.C("Önceki konuşma:\n")).AppendJoin('\n', parcalar).Append(Dil.C("\n\nKullanıcının yeni mesajı: ")).Append(soru).ToString();
     }
 }

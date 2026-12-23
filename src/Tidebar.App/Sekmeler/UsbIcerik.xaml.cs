@@ -23,8 +23,8 @@ internal sealed partial class UsbIcerik : UserControl
         {
             try
             {
-                var ad = string.IsNullOrEmpty(d.VolumeLabel) ? "USB sürücü" : d.VolumeLabel;
-                liste.Add(new Surucu(d.Name[0], $"{ad} ({d.Name[..2]})", 1 - (double)d.TotalFreeSpace / d.TotalSize, $"{Indirme.Boyut(d.TotalFreeSpace)} boş, toplam {Indirme.Boyut(d.TotalSize)}"));
+                var ad = string.IsNullOrEmpty(d.VolumeLabel) ? Dil.C("USB sürücü") : d.VolumeLabel;
+                liste.Add(new Surucu(d.Name[0], $"{ad} ({d.Name[..2]})", 1 - (double)d.TotalFreeSpace / d.TotalSize, Dil.B($"{Indirme.Boyut(d.TotalFreeSpace)} boş, toplam {Indirme.Boyut(d.TotalSize)}")));
             }
             catch (IOException) { } // Tam okurken çıkarıldı.
         }
@@ -35,8 +35,8 @@ internal sealed partial class UsbIcerik : UserControl
     {
         var surucu = (Surucu)((FrameworkElement)s).DataContext;
         IsEnabled = false;
-        Durum.Text = "Çıkarılıyor...";
-        try { Durum.Text = await Task.Run(() => UsbSurucu.Cikar(surucu.Harf)) ?? $"{surucu.Ad} çıkarıldı, sökebilirsin"; }
+        Durum.Text = Dil.C("Çıkarılıyor...");
+        try { Durum.Text = await Task.Run(() => UsbSurucu.Cikar(surucu.Harf)) ?? Dil.B($"{surucu.Ad} çıkarıldı, sökebilirsin"); }
         finally { IsEnabled = true; }
         Yenile();
     }

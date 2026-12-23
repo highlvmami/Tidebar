@@ -63,7 +63,7 @@ internal sealed class DosyaOnizleme : Window
         return new StackPanel
         {
             VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
-            Children = { new Image { Source = IkonDeposu.Al(dosya), Width = 96, Height = 96, Margin = new Thickness(0, 0, 0, 14) }, Arayuz.Yazi(b.Name, 16, kalin: true), Arayuz.Yazi(b.Exists ? $"{b.Length / 1024.0 / 1024:0.##} MB, {b.LastWriteTime:d MMMM yyyy HH:mm}" : "Dosya bulunamadı", 13, soluk: true) },
+            Children = { new Image { Source = IkonDeposu.Al(dosya), Width = 96, Height = 96, Margin = new Thickness(0, 0, 0, 14) }, Arayuz.Yazi(b.Name, 16, kalin: true), Arayuz.Yazi(b.Exists ? $"{b.Length / 1024.0 / 1024:0.##} MB, {b.LastWriteTime:d MMMM yyyy HH:mm}" : Dil.C("Dosya bulunamadı"), 13, soluk: true) },
         };
     }
 }

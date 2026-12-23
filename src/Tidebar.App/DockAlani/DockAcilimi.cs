@@ -63,8 +63,8 @@ internal static class DockAcilimi
         FrameworkElement BaslikYap()
         {
             if (adlandir is null) return new TextBlock { Text = baslik, Boy = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(6, 0, 0, 8) };
-            var y = new TextBox { Text = baslik, Boy = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 8), MaxLength = 30, Style = (Style)Application.Current.FindResource("Kutu"), ToolTip = "Grubun adını değiştir" };
-            AutomationProperties.SetName(y, "Grubun adı");
+            var y = new TextBox { Text = baslik, Boy = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 8), MaxLength = 30, Style = (Style)Application.Current.FindResource("Kutu"), ToolTip = Dil.C("Grubun adını değiştir") };
+            AutomationProperties.SetName(y, Dil.C("Grubun adı"));
             y.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) { e.Handled = true; kapat(); } };
             // Pencere kapanırken de yazılan ad kaybolmasın.
             y.Unloaded += (_, _) => { if (y.Text.Trim() is { Length: > 0 } ad && ad != baslik) adlandir(ad); };

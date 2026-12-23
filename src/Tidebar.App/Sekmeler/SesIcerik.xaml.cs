@@ -16,8 +16,8 @@ internal sealed class SesSatiri(string ad, Action<double> yaz, Action<bool>? sus
     public string Ad => ad;
     public bool Susar => sustur is not null;
     public string Simge => !Susar ? "\uE706" : _sessiz ? "\uE74F" : "\uE767";
-    public string Ipucu => !Susar ? ad : _sessiz ? $"{ad}: sesi aç" : $"{ad}: sesi kapat";
-    public string Yazi => $"%{_duzey:0}";
+    public string Ipucu => !Susar ? ad : _sessiz ? Dil.B($"{ad}: sesi aç") : Dil.B($"{ad}: sesi kapat");
+    public string Yazi => Dil.B($"%{_duzey:0}");
 
     public double Duzey
     {
@@ -51,13 +51,13 @@ internal sealed partial class SesIcerik : UserControl
 {
     private static readonly Dictionary<string, string> Adlar = new(StringComparer.OrdinalIgnoreCase)
     {
-        [""] = "Sistem sesleri", ["msedge"] = "Edge", ["msedgewebview2"] = "Web içeriği", ["vlc"] = "VLC", ["obs64"] = "OBS", ["ms-teams"] = "Teams",
+        [""] = "Sistem sesleri", ["msedge"] = "Edge", ["msedgewebview2"] = Dil.C("Web içeriği"), ["vlc"] = "VLC", ["obs64"] = "OBS", ["ms-teams"] = "Teams",
     };
 
     private readonly ObservableCollection<SesSatiri> _satirlar = [];
     private readonly Dictionary<string, SesSatiri> _uygulamalar = [];
-    private readonly SesSatiri _genel = new("Genel ses", Ses.DuzeyYaz, Ses.SessizYaz);
-    private readonly SesSatiri _parlaklik = new("Parlaklık", d => Parlaklik.Yaz((int)Math.Round(d * 100)), null);
+    private readonly SesSatiri _genel = new(Dil.C("Genel ses"), Ses.DuzeyYaz, Ses.SessizYaz);
+    private readonly SesSatiri _parlaklik = new(Dil.C("Parlaklık"), d => Parlaklik.Yaz((int)Math.Round(d * 100)), null);
     private readonly DispatcherTimer _tik = new() { Interval = TimeSpan.FromSeconds(2) };
 
     public SesIcerik()

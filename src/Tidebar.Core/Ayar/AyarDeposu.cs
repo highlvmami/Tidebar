@@ -114,7 +114,7 @@ public sealed class AyarDeposu
 
     private static Ayarlar Coz(string metin)
     {
-        var kok = JsonNode.Parse(metin) as JsonObject ?? throw new JsonException("Ayar dosyası bir nesne değil.");
+        var kok = JsonNode.Parse(metin) as JsonObject ?? throw new JsonException(Dil.C("Ayar dosyası bir nesne değil."));
         var sema = kok[nameof(Ayarlar.SemaSurumu)]?.GetValue<int>() ?? 1;
         for (; sema < Ayarlar.GuncelSema; sema++)
         {

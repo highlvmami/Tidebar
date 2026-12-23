@@ -14,20 +14,20 @@ internal static class TemelSekmeler
     [
         // Özet açıksa ada onunla açılır.
         .. baglam.Sekmeler.Where(s => s.Kimlik == "ozet"),
-        new("saat", "Saat", "\uE823", () => new SaatIcerigi(baglam)),
+        new("saat", Dil.C("Saat"), "\uE823", () => new SaatIcerigi(baglam)),
         .. baglam.Sekmeler.Where(s => s.Kimlik != "ozet"),
-        new("hizli", "Hızlı işlemler", "\uE945", () => HizliIcerik(baglam)),
-        new("hakkinda", "Hakkında", "\uE946", HakkindaIcerigi),
+        new("hizli", Dil.C("Hızlı işlemler"), "\uE945", () => HizliIcerik(baglam)),
+        new("hakkinda", Dil.C("Hakkında"), "\uE946", HakkindaIcerigi),
     ];
 
     private static StackPanel HizliIcerik(Baglam baglam)
     {
         var cubuk = new CheckBox { Style = (Style)Application.Current.FindResource("Anahtar") };
-        AutomationProperties.SetName(cubuk, "Windows görev çubuğunu gizle");
+        AutomationProperties.SetName(cubuk, Dil.C("Windows görev çubuğunu gizle"));
         void Oku() => cubuk.IsChecked = baglam.Ayarlar.Simdiki.Moduller.GetValueOrDefault("gorev-cubugu");
         cubuk.Click += (_, _) => baglam.Ayarlar.Degistir(a => a.Moduller["gorev-cubugu"] = cubuk.IsChecked == true);
 
-        var ayarlar = new Button { Content = "Ayarları aç", Style = (Style)Application.Current.FindResource("Dugme"), Margin = new Thickness(0, 14, 0, 0) };
+        var ayarlar = new Button { Content = Dil.C("Ayarları aç"), Style = (Style)Application.Current.FindResource("Dugme"), Margin = new Thickness(0, 14, 0, 0) };
         ayarlar.Click += (_, _) => baglam.AyarlariAc();
 
         DockPanel.SetDock(cubuk, Dock.Right);
@@ -37,7 +37,7 @@ internal static class TemelSekmeler
             Margin = new Thickness(26, 0, 26, 0),
             Children =
             {
-                new DockPanel { Children = { cubuk, new TextBlock { Text = "Windows görev çubuğunu gizle", VerticalAlignment = VerticalAlignment.Center } } },
+                new DockPanel { Children = { cubuk, new TextBlock { Text = Dil.C("Windows görev çubuğunu gizle"), VerticalAlignment = VerticalAlignment.Center } } },
                 ayarlar,
             },
         };
@@ -53,8 +53,8 @@ internal static class TemelSekmeler
         Children =
         {
             new TextBlock { Text = $"{UygulamaBilgisi.Ad} {UygulamaBilgisi.Surum}", Boy = 20, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center },
-            new TextBlock { Text = "Acil çıkış: Ctrl+Alt+Shift+Q", Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center },
-            new TextBlock { Text = "MIT lisansı © 2026 Muhammet Oruçoğlu", Boy = 12, Opacity = 0.8, Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center },
+            new TextBlock { Text = Dil.C("Acil çıkış: Ctrl+Alt+Shift+Q"), Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center },
+            new TextBlock { Text = Dil.C("MIT lisansı © 2026 Muhammet Oruçoğlu"), Boy = 12, Opacity = 0.8, Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center },
         },
     };
 }

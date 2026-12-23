@@ -18,7 +18,7 @@ namespace Tidebar.App.Sekmeler;
 /// </summary>
 internal sealed partial class KameraIcerik : UserControl
 {
-    private const string Aciklama = "Görüntü yalnızca burada görünür, kaydedilmez. Ada kapanınca kamera da kapanır.";
+    private static readonly string Aciklama = Dil.C("Görüntü yalnızca burada görünür, kaydedilmez. Ada kapanınca kamera da kapanır.");
     private MediaCapture? _kamera;
     private MediaFrameReader? _okuyucu;
     private WriteableBitmap? _resim;
@@ -37,10 +37,10 @@ internal sealed partial class KameraIcerik : UserControl
     private async void AcTikla(object s, RoutedEventArgs e)
     {
         Ac.IsEnabled = false;
-        Durum.Text = "Kamera açılıyor...";
+        Durum.Text = Dil.C("Kamera açılıyor...");
         try { await Baslat(); }
-        catch (UnauthorizedAccessException) { await Kapat("Kamera izni kapalı. Windows ayarlarında Gizlilik, Kamera bölümünden masaüstü uygulamalarına izin ver."); }
-        catch (Exception h) when (h is COMException or InvalidOperationException or ArgumentException) { await Kapat("Kamera açılamadı. Başka bir uygulama kullanıyor veya kapağı kapalı olabilir."); }
+        catch (UnauthorizedAccessException) { await Kapat(Dil.C("Kamera izni kapalı. Windows ayarlarında Gizlilik, Kamera bölümünden masaüstü uygulamalarına izin ver.")); }
+        catch (Exception h) when (h is COMException or InvalidOperationException or ArgumentException) { await Kapat(Dil.C("Kamera açılamadı. Başka bir uygulama kullanıyor veya kapağı kapalı olabilir.")); }
         finally { Ac.IsEnabled = true; }
     }
 

@@ -1,20 +1,20 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.CeviriIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:g="clr-namespace:Tidebar.App.Gorsel">
     <DockPanel Margin="18,12,18,4">
         <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <StackPanel x:Name="Dugmeler" DockPanel.Dock="Left" Orientation="Horizontal">
-                <Button Content="Türkçeye" Style="{StaticResource KucukDugme}" Click="TurkceTikla" />
-                <Button Content="İngilizceye" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="IngilizceTikla" />
+                <Button Content="{g:Dil 'Türkçeye'}" Style="{StaticResource KucukDugme}" Click="TurkceTikla" />
+                <Button Content="{g:Dil 'İngilizceye'}" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="IngilizceTikla" />
             </StackPanel>
-            <Button x:Name="Kopyala" DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="30" Height="30" IsEnabled="False" Click="KopyalaTikla" ToolTip="Çeviriyi kopyala" AutomationProperties.Name="Çeviriyi kopyala">
+            <Button x:Name="Kopyala" DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="30" Height="30" IsEnabled="False" Click="KopyalaTikla" ToolTip="{g:Dil 'Çeviriyi kopyala'}" AutomationProperties.Name="{g:Dil 'Çeviriyi kopyala'}">
                 <TextBlock Style="{StaticResource Simge}" FontSize="15" Text="&#xE8C8;" />
             </Button>
             <TextBlock x:Name="Durum" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" Margin="10,0" TextWrapping="Wrap" VerticalAlignment="Center" />
         </DockPanel>
         <UniformGrid Rows="1">
-            <TextBox x:Name="Yazi" Style="{StaticResource Kutu}" Margin="0,0,5,0" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="5000" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Çevrilecek metin" />
-            <TextBox x:Name="Sonuc" Style="{StaticResource Kutu}" Margin="5,0,0,0" IsReadOnly="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Çeviri" />
+            <TextBox x:Name="Yazi" Style="{StaticResource Kutu}" Margin="0,0,5,0" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="5000" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{g:Dil 'Çevrilecek metin'}" />
+            <TextBox x:Name="Sonuc" Style="{StaticResource Kutu}" Margin="5,0,0,0" IsReadOnly="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{g:Dil 'Çeviri'}" />
         </UniformGrid>
     </DockPanel>
 </UserControl>

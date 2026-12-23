@@ -76,13 +76,13 @@
         <Border DockPanel.Dock="Top" Background="{StaticResource Ortu26}" CornerRadius="{DynamicResource KoseOrta}" Padding="14,0" Height="44">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,-8,0">
-                    <Button x:Name="DuzenListe" Style="{StaticResource Simgeli}" Content="&#xE8FD;" ToolTip="Liste görünümü" Tag="Liste" Click="DuzenSec" />
-                    <Button x:Name="DuzenIzgara" Style="{StaticResource Simgeli}" Content="&#xE80A;" ToolTip="Izgara görünümü" Tag="Izgara" Click="DuzenSec" />
-                    <Button x:Name="DuzenTam" Style="{StaticResource Simgeli}" Content="&#xE740;" ToolTip="Tam ekran görünüm" Tag="TamEkran" Click="DuzenSec" />
+                    <Button x:Name="DuzenListe" Style="{StaticResource Simgeli}" Content="&#xE8FD;" ToolTip="{g:Dil 'Liste görünümü'}" Tag="Liste" Click="DuzenSec" />
+                    <Button x:Name="DuzenIzgara" Style="{StaticResource Simgeli}" Content="&#xE80A;" ToolTip="{g:Dil 'Izgara görünümü'}" Tag="Izgara" Click="DuzenSec" />
+                    <Button x:Name="DuzenTam" Style="{StaticResource Simgeli}" Content="&#xE740;" ToolTip="{g:Dil 'Tam ekran görünüm'}" Tag="TamEkran" Click="DuzenSec" />
                 </StackPanel>
                 <TextBlock Text="&#xE721;" FontFamily="{StaticResource Simgeler}" FontSize="16" VerticalAlignment="Center" Opacity="0.8" />
                 <Grid Margin="12,0,0,0">
-                    <TextBlock Text="Uygulama ara" FontSize="{DynamicResource YaziOrta}" VerticalAlignment="Center" Opacity="0.7" IsHitTestVisible="False">
+                    <TextBlock Text="{g:Dil 'Uygulama ara'}" FontSize="{DynamicResource YaziOrta}" VerticalAlignment="Center" Opacity="0.7" IsHitTestVisible="False">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -94,7 +94,7 @@
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
-                    <TextBox x:Name="Arama" AutomationProperties.Name="Uygulama ara" FontSize="{DynamicResource YaziOrta}"
+                    <TextBox x:Name="Arama" AutomationProperties.Name="{g:Dil 'Uygulama ara'}" FontSize="{DynamicResource YaziOrta}"
                              Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
                              CaretBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
                              TextChanged="AramaDegisti" PreviewKeyDown="AramaTusu">
@@ -111,24 +111,24 @@
         </Border>
 
         <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" LastChildFill="False">
-            <Button Style="{StaticResource Duz}" Content="Belgeler" Click="Belgeler" />
-            <Button Style="{StaticResource Duz}" Content="İndirilenler" Click="Indirilenler" />
-            <Button Style="{StaticResource Duz}" Content="Windows ayarları" Click="WindowsAyarlari" />
+            <Button Style="{StaticResource Duz}" Content="{g:Dil 'Belgeler'}" Click="Belgeler" />
+            <Button Style="{StaticResource Duz}" Content="{g:Dil 'İndirilenler'}" Click="Indirilenler" />
+            <Button Style="{StaticResource Duz}" Content="{g:Dil 'Windows ayarları'}" Click="WindowsAyarlari" />
             <StackPanel x:Name="GucDugmeleri" DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button Style="{StaticResource Simgeli}" Content="&#xE72E;" ToolTip="Kilitle" Click="Kilitle" />
-                <Button Style="{StaticResource Simgeli}" Content="&#xE708;" ToolTip="Uyku" Click="Uyku" />
-                <Button Style="{StaticResource Simgeli}" Content="&#xE777;" ToolTip="Yeniden başlat" Click="YenidenBaslat" />
-                <Button Style="{StaticResource Simgeli}" Content="&#xE7E8;" ToolTip="Bilgisayarı kapat" Click="Kapat" />
+                <Button Style="{StaticResource Simgeli}" Content="&#xE72E;" ToolTip="{g:Dil 'Kilitle'}" Click="Kilitle" />
+                <Button Style="{StaticResource Simgeli}" Content="&#xE708;" ToolTip="{g:Dil 'Uyku'}" Click="Uyku" />
+                <Button Style="{StaticResource Simgeli}" Content="&#xE777;" ToolTip="{g:Dil 'Yeniden başlat'}" Click="YenidenBaslat" />
+                <Button Style="{StaticResource Simgeli}" Content="&#xE7E8;" ToolTip="{g:Dil 'Bilgisayarı kapat'}" Click="Kapat" />
             </StackPanel>
             <StackPanel x:Name="Onay" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
                 <TextBlock x:Name="OnayYazisi" VerticalAlignment="Center" Margin="0,0,8,0" />
-                <Button Style="{StaticResource Duz}" Content="Evet" FontWeight="SemiBold" Click="OnayVerildi" />
-                <Button x:Name="OnayVazgec" Style="{StaticResource Duz}" Content="Vazgeç" Click="OnayIptal" />
+                <Button Style="{StaticResource Duz}" Content="{g:Dil 'Evet'}" FontWeight="SemiBold" Click="OnayVerildi" />
+                <Button x:Name="OnayVazgec" Style="{StaticResource Duz}" Content="{g:Dil 'Vazgeç'}" Click="OnayIptal" />
             </StackPanel>
         </DockPanel>
 
         <StackPanel x:Name="SabitAlani" DockPanel.Dock="Top" Margin="0,16,0,0">
-            <TextBlock Text="Sabitlenenler" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" Opacity="0.8" Margin="12,0,0,6" />
+            <TextBlock Text="{g:Dil 'Sabitlenenler'}" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" Opacity="0.8" Margin="12,0,0,6" />
             <ItemsControl x:Name="Sabitler" Focusable="False">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -154,7 +154,7 @@
 
         <TextBlock x:Name="ListeBasligi" DockPanel.Dock="Top" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" Opacity="0.8" Margin="12,16,0,4" />
         <Grid>
-            <ListBox x:Name="Liste" AutomationProperties.Name="Uygulamalar" Background="Transparent" BorderThickness="0" Focusable="False"
+            <ListBox x:Name="Liste" AutomationProperties.Name="{g:Dil 'Uygulamalar'}" Background="Transparent" BorderThickness="0" Focusable="False"
                      Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
@@ -195,7 +195,7 @@
             </ListBox>
             <StackPanel x:Name="Bulunamadi" VerticalAlignment="Center" Visibility="Collapsed">
                 <TextBlock x:Name="BulunamadiYazisi" HorizontalAlignment="Center" FontSize="{DynamicResource YaziNormal}" Opacity="0.8" TextTrimming="CharacterEllipsis" />
-                <Button Style="{StaticResource Duz}" Content="Dosyalarda ara" HorizontalAlignment="Center" Margin="0,8,0,0" Click="DosyalardaAra" />
+                <Button Style="{StaticResource Duz}" Content="{g:Dil 'Dosyalarda ara'}" HorizontalAlignment="Center" Margin="0,8,0,0" Click="DosyalardaAra" />
             </StackPanel>
         </Grid>
     </DockPanel>

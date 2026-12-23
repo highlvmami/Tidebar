@@ -80,17 +80,17 @@ public static class HavaProtokolu
     /// <summary>Dünya Meteoroloji Örgütü'nün hava kodları.</summary>
     public static (string Simge, string Ad) Kod(int kod) => kod switch
     {
-        0 => ("☀", "Açık"),
-        1 => ("🌤", "Az bulutlu"),
-        2 => ("⛅", "Parçalı bulutlu"),
-        3 => ("☁", "Kapalı"),
-        45 or 48 => ("🌫", "Sisli"),
-        >= 51 and <= 57 => ("🌦", "Çiseleme"),
-        >= 61 and <= 67 => ("🌧", "Yağmurlu"),
-        >= 71 and <= 77 => ("🌨", "Kar yağışlı"),
-        >= 80 and <= 82 => ("🌧", "Sağanak"),
-        85 or 86 => ("🌨", "Kar sağanağı"),
-        >= 95 => ("⛈", "Gök gürültülü"),
-        _ => ("☁", "Bilinmiyor"),
+        0 => ("☀", Dil.C("Açık", "hava")),
+        1 => ("🌤", Dil.C("Az bulutlu")),
+        2 => ("⛅", Dil.C("Parçalı bulutlu")),
+        3 => ("☁", Dil.C("Kapalı", "hava")),
+        45 or 48 => ("🌫", Dil.C("Sisli")),
+        >= 51 and <= 57 => ("🌦", Dil.C("Çiseleme")),
+        >= 61 and <= 67 => ("🌧", Dil.C("Yağmurlu")),
+        >= 71 and <= 77 => ("🌨", Dil.C("Kar yağışlı")),
+        >= 80 and <= 82 => ("🌧", Dil.C("Sağanak")),
+        85 or 86 => ("🌨", Dil.C("Kar sağanağı")),
+        >= 95 => ("⛈", Dil.C("Gök gürültülü")),
+        _ => ("☁", Dil.C("Bilinmiyor")),
     };
 }

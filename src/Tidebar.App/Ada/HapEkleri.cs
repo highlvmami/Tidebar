@@ -12,8 +12,8 @@ namespace Tidebar.App.Ada;
 /// <summary>Kapalı adada saatin yanında yazabilen kısa bilgiler.</summary>
 internal static class HapEkleri
 {
-    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
-    public static readonly IReadOnlyList<(string Kimlik, string Ad)> Secenekler = [("", "Yalnızca saat"), ("hava", "Hava"), ("pil", "Pil"), ("ders", "Sıradaki ders"), ("tarih", "Tarih")];
+    private static readonly CultureInfo Tr = Dil.Kultur;
+    public static readonly IReadOnlyList<(string Kimlik, string Ad)> Secenekler = [("", Dil.C("Yalnızca saat")), ("hava", Dil.C("Hava")), ("pil", Dil.C("Pil")), ("ders", Dil.C("Sıradaki ders")), ("tarih", Dil.C("Tarih"))];
 
     /// <param name="yenile">Hava sonradan gelince yeniden yazmak için.</param>
     /// <returns>Simge ve yazı; gösterecek bir şey yoksa null.</returns>
@@ -27,7 +27,7 @@ internal static class HapEkleri
                 if (b.Ayarlar.Simdiki.HavaKonumu is not null) _ = Tazele();
                 return HavaHizmeti.Elde(b.Ayarlar) is { } t ? (HavaSimgesi(t), HavaHizmeti.Derece(t.Sicaklik)) : null;
             case "pil":
-                return PowerManager.BatteryStatus == BatteryStatus.NotPresent ? null : ("\uE83F", $"%{PowerManager.RemainingChargePercent}");
+                return PowerManager.BatteryStatus == BatteryStatus.NotPresent ? null : ("\uE83F", Dil.B($"%{PowerManager.RemainingChargePercent}"));
             case "ders":
                 return DersProgrami.Siradaki(b.Yan.Veri.Dersler, DateTime.Now) is { } d && d.Bas - DateTime.Now < TimeSpan.FromHours(18) ? ("\uE7BE", d.Suruyor ? d.Ders.Ad : $"{d.Bas:HH:mm} {d.Ders.Ad}") : null;
             case "tarih":
@@ -52,14 +52,14 @@ internal static class HapMenusu
     public static ContextMenu Olustur(Baglam b)
     {
         var m = new ContextMenu();
-        DockEkleri.Ekle(m, "Müziği çal veya duraklat", () => b.KomutCalistir("muzik"));
+        DockEkleri.Ekle(m, Dil.C("Müziği çal veya duraklat"), () => b.KomutCalistir("muzik"));
         var sessiz = Ses.Oku()?.Sessiz == true;
-        DockEkleri.Ekle(m, sessiz ? "Sesi aç" : "Sesi kapat", () => b.KomutCalistir(sessiz ? "sesli" : "sessiz"));
-        if (b.SayacCevir is { } cevir) DockEkleri.Ekle(m, "Pomodoro veya sayacı başlat, duraklat", cevir);
-        if (b.Bayrak("ekran-goruntu")) DockEkleri.Ekle(m, "Ekran görüntüsü al", () => b.KomutCalistir("goruntu"));
-        DockEkleri.Ekle(m, "Ayarlar", b.AyarlariAc);
+        DockEkleri.Ekle(m, sessiz ? Dil.C("Sesi aç") : Dil.C("Sesi kapat"), () => b.KomutCalistir(sessiz ? "sesli" : "sessiz"));
+        if (b.SayacCevir is { } cevir) DockEkleri.Ekle(m, Dil.C("Pomodoro veya sayacı başlat, duraklat"), cevir);
+        if (b.Bayrak("ekran-goruntu")) DockEkleri.Ekle(m, Dil.C("Ekran görüntüsü al"), () => b.KomutCalistir("goruntu"));
+        DockEkleri.Ekle(m, Dil.C("Ayarlar"), b.AyarlariAc);
         m.Items.Add(new Separator());
-        var ek = new MenuItem { Header = "Saatin yanında göster" };
+        var ek = new MenuItem { Header = Dil.C("Saatin yanında göster") };
         foreach (var (kimlik, ad) in HapEkleri.Secenekler)
         {
             var o = DockEkleri.Ekle(ek, ad, () =>

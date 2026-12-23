@@ -45,7 +45,7 @@ internal sealed class CanliModulu(Baglam baglam) : IModul
     private void Arayuzde(Action i) => _dongu.InvokeAsync(() => { if (!_durdu) i(); });
 
     private void SesDegisti(double duzey, bool sessiz) => Arayuzde(() =>
-        baglam.AdadaGoster(new AdaIletisi(sessiz ? "Sessiz" : $"%{duzey * 100:0}", sessiz ? "\uE74F" : "\uE767", sessiz ? 0 : duzey)));
+        baglam.AdadaGoster(new AdaIletisi(sessiz ? Dil.C("Sessiz") : Dil.B($"%{duzey * 100:0}"), sessiz ? "\uE74F" : "\uE767", sessiz ? 0 : duzey)));
 
     private void ParlaklikDegisti(int yuzde)
     {
@@ -53,7 +53,7 @@ internal sealed class CanliModulu(Baglam baglam) : IModul
         _sonParlaklik = yuzde;
         // İlk bildirim o anki değerdir. Fiş takılıp çıkarılınca Windows parlaklığı kendisi değiştirir; onu şarj iletisi anlatır.
         if (once < 0 || once == yuzde || Parlaklik.YeniYazildi || Environment.TickCount64 - _gucDegisti < 3000) return;
-        baglam.AdadaGoster(new AdaIletisi($"%{yuzde}", "\uE706", yuzde / 100.0));
+        baglam.AdadaGoster(new AdaIletisi(Dil.B($"%{yuzde}"), "\uE706", yuzde / 100.0));
     }
 
     private void GucDegisti(object? s, object e) => Arayuzde(() =>
@@ -63,14 +63,14 @@ internal sealed class CanliModulu(Baglam baglam) : IModul
         _gucDegisti = Environment.TickCount64;
         if (PowerManager.BatteryStatus == BatteryStatus.NotPresent) return;
         var pil = PowerManager.RemainingChargePercent;
-        baglam.AdadaGoster(new AdaIletisi(_fiste ? $"Şarja takıldı, %{pil}" : $"Pilde çalışıyor, %{pil}", _fiste ? "\uEA93" : "\uE83F"));
+        baglam.AdadaGoster(new AdaIletisi(_fiste ? Dil.B($"Şarja takıldı, %{pil}") : Dil.B($"Pilde çalışıyor, %{pil}"), _fiste ? "\uEA93" : "\uE83F"));
     });
 
     private void PilDegisti(object? s, object e) => Arayuzde(() =>
     {
         var once = _sonPil;
         _sonPil = PowerManager.RemainingChargePercent;
-        if (!Fiste() && PilUyarilari.Any(u => once > u && _sonPil <= u)) baglam.AdadaGoster(new AdaIletisi($"Pil azaldı, %{_sonPil}", "\uE851"));
+        if (!Fiste() && PilUyarilari.Any(u => once > u && _sonPil <= u)) baglam.AdadaGoster(new AdaIletisi(Dil.B($"Pil azaldı, %{_sonPil}"), "\uE851"));
     });
 
     private void CikisDegisti(object s, DefaultAudioRenderDeviceChangedEventArgs e)

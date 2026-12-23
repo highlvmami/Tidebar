@@ -355,7 +355,7 @@ public static class EmojiListesi
     public static IReadOnlyList<Im>? Ara(string metin, int enCok)
     {
         var p = metin.Trim().Split(' ', 2, StringSplitOptions.TrimEntries);
-        var l = p[0].ToLowerInvariant() switch { "emoji" => Emoji, "sembol" or "simge" => Sembol, _ => null };
+        var l = p[0].ToLowerInvariant() switch { "emoji" => Emoji, "sembol" or "simge" or "symbol" => Sembol, _ => null };
         if (l is null) return null;
         return p.Length == 1 || p[1].Length == 0 ? [.. l.Take(enCok)] : [.. UygulamaArama.Ara(l, p[1], i => i.Ad).Take(enCok)];
     }

@@ -73,8 +73,12 @@ public sealed class Notlar
     /// <summary>"15.6", "15.06.2027" veya "15 haziran" yazılabilir. Yılı yazılmayan ve geçmiş kalan gün gelecek yıla sayılır.</summary>
     public static DateOnly? TarihOku(string metin, DateOnly bugun)
     {
-        var tr = CultureInfo.GetCultureInfo("tr-TR");
         metin = metin.Trim().Replace('/', '.').Replace('-', '.');
+        return TarihOku(metin, bugun, CultureInfo.GetCultureInfo("tr-TR")) ?? TarihOku(metin, bugun, CultureInfo.InvariantCulture);
+    }
+
+    private static DateOnly? TarihOku(string metin, DateOnly bugun, CultureInfo tr)
+    {
         if (DateOnly.TryParseExact(metin, ["d.M.yyyy", "d.M.yy", "d MMMM yyyy", "d MMM yyyy"], tr, DateTimeStyles.None, out var t)) return t;
         // Artık yılın 29 Şubat'ı da tanınsın diye önce bu yıl, sonra gelecek yıl denenir.
         foreach (var yil in (int[])[bugun.Year, bugun.Year + 1])
@@ -84,10 +88,10 @@ public sealed class Notlar
 
     public static string Kalan(DateOnly tarih, DateOnly bugun) => (tarih.DayNumber - bugun.DayNumber) switch
     {
-        0 => "Bugün",
-        1 => "Yarın",
-        < 0 => "Geçti",
-        var g => $"{g} gün",
+        0 => Dil.C("Bugün"),
+        1 => Dil.C("Yarın"),
+        < 0 => Dil.C("Geçti"),
+        var g => Dil.B($"{g} gün"),
     };
 
     private bool Kaydet()

@@ -47,5 +47,5 @@ internal static class HavaHizmeti
     }
 
     // Eksi sıfır yazılmasın.
-    public static string Derece(double d) => ((int)Math.Round(d, MidpointRounding.AwayFromZero)).ToString(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")) + "°";
+    public static string Derece(double d) => ((int)Math.Round(d, MidpointRounding.AwayFromZero)).ToString(Dil.Kultur) + "°";
 }

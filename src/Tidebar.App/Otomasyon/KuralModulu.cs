@@ -46,7 +46,7 @@ internal sealed class KuralModulu(Baglam baglam) : IModul
 
     private void Calistir(Kural k)
     {
-        baglam.AdadaGoster(new Ada.AdaIletisi($"Kural çalıştı: {k.Ad}", "\uE945"));
+        baglam.AdadaGoster(new Ada.AdaIletisi(Dil.B($"Kural çalıştı: {k.Ad}"), "\uE945"));
         foreach (var c in k.Komutlar) baglam.KomutCalistir(c);
     }
 

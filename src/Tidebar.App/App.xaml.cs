@@ -97,7 +97,7 @@ public partial class App : Application
         // İlk kurulumda yenilikler yerine kurulum sihirbazı açılır.
         if (son is null) { baglam.KomutCalistir("kurulum"); return; }
         var notlar = SurumNotlari.Arasi(NotlarPenceresi.Notlar, son, UygulamaBilgisi.Surum);
-        if (notlar.Count > 0) new NotlarPenceresi("Yenilikler", notlar).Show();
+        if (notlar.Count > 0) new NotlarPenceresi(Dil.C("Yenilikler"), notlar).Show();
     }
 
     protected override void OnExit(ExitEventArgs e)
@@ -116,7 +116,7 @@ public partial class App : Application
     private async Task<ApiYaniti> ApiCalistir(ApiIstegi istek)
     {
         if (istek.Komut != ApiProtokolu.Gemini) return HemenCalistir(istek);
-        if (!_baglam!.Ayarlar.Simdiki.KomuttanGemini) return new(false, "Komut satırından Gemini kapalı. Tidebar ayarlarında Gelişmiş bölümünden aç.");
+        if (!_baglam!.Ayarlar.Simdiki.KomuttanGemini) return new(false, Dil.C("Komut satırından Gemini kapalı. Tidebar ayarlarında Gelişmiş bölümünden aç."));
         var (tamam, metin) = await _baglam.Gemini.Calistir(GeminiProtokolu.Sor, istek.Metin ?? "", "komut");
         return new(tamam, metin);
     }
@@ -127,19 +127,19 @@ public partial class App : Application
         {
             case ApiProtokolu.Ada:
                 var metin = ApiProtokolu.Temizle(istek.Metin ?? "");
-                if (metin.Length == 0) return new(false, "Gösterilecek metin yok.");
-                return _baglam!.AdadaGoster(metin) ? new(true, "") : new(false, "Ada kapalı.");
+                if (metin.Length == 0) return new(false, Dil.C("Gösterilecek metin yok."));
+                return _baglam!.AdadaGoster(metin) ? new(true, "") : new(false, Dil.C("Ada kapalı."));
             case ApiProtokolu.Basarili or ApiProtokolu.Basarisiz:
                 var iyi = istek.Komut == ApiProtokolu.Basarili;
-                return _baglam!.AdadaGoster(new Ada.AdaIletisi(ApiProtokolu.Temizle(istek.Metin ?? ""), iyi ? "\uE73E" : "\uE783", Basarili: iyi)) ? new(true, "") : new(false, "Ada kapalı.");
+                return _baglam!.AdadaGoster(new Ada.AdaIletisi(ApiProtokolu.Temizle(istek.Metin ?? ""), iyi ? "\uE73E" : "\uE783", Basarili: iyi)) ? new(true, "") : new(false, Dil.C("Ada kapalı."));
             case ApiProtokolu.Durum:
                 var calisan = _moduller!.Tanimlar.Where(t => _moduller.Durum(t) == ModulDurumu.Calisiyor).Select(t => t.Ad);
-                return new(true, $"Tidebar {UygulamaBilgisi.Surum}, çalışan modüller: {string.Join(", ", calisan)}");
+                return new(true, Dil.B($"Tidebar {UygulamaBilgisi.Surum}, çalışan modüller: {string.Join(", ", calisan)}"));
             case ApiProtokolu.AyarlariAc:
                 AyarlariGoster();
                 return new(true, "");
             default:
-                return new(false, "Bilinmeyen komut.");
+                return new(false, Dil.C("Bilinmeyen komut."));
         }
     }
 
