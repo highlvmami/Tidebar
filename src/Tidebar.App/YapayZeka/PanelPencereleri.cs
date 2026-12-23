@@ -29,7 +29,6 @@ internal sealed class KulpPenceresi : KatmanPenceresi
         AutomationProperties.SetName(dugme, Dil.C("Yapay zekâ paneli"));
         dugme.Click += (_, _) => ac(ekran);
         Govde.Child = new Grid { Children = { _dolu, _yazilar, dugme } };
-        ToolTip = Dil.C("Claude ve Gemini");
         MouseEnter += (_, _) => { Genislet(true); _ = _model.LimitYenile(); };
         MouseLeave += (_, _) => Genislet(false);
         _model.PropertyChanged += Degisti;
@@ -64,6 +63,8 @@ internal sealed class KulpPenceresi : KatmanPenceresi
         _yazilar.Children.Clear();
         if (genis && _model.BesSaatVar) Satir(_model.BesSaatYuzde, Dil.C("5 saat"), _model.BesSaatAz);
         if (genis && _model.HaftaVar) Satir(_model.HaftaYuzde, Dil.C("hafta"), _model.HaftaAz);
+        // İpucu yüzdelerin üstünü örterdi; yalnızca yüzde yokken çıkar.
+        ToolTip = _model.LimitVar ? null : Dil.C("Claude ve Gemini");
         AutomationProperties.SetHelpText(this, _model.Ozet);
         Yerles(genis ? En : _genis ? 14 : Dar);
     }
