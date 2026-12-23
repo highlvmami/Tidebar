@@ -364,6 +364,6 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | GL1 | Hafif mod düğmesi | yapıldı | Hızlı ayarlarda ve aramada; kapatınca önceki seçimler geri gelir |
 | GL2 | Bellek diyeti | yapıldı | Paneller açıldıktan sonra 194 MB yerine 85 MB ölçüldü, ayarlardan kapatılabilir |
 | GL3 | Sağlık sayfası | yapıldı | Ayarlardan veya aramadan "sağlık" ile açılır |
-| GL8 | İngilizce arayüz | bekliyor |  |
+| GL8 | İngilizce arayüz | yapıldı | Sürüm notları, komut satırı aracı, günlük kayıtları ve emoji adları Türkçe kalır |
 | GL9 | Tanıtım sayfası | bekliyor |  |
-| GL12 | winget ile kurulum | bekliyor |  |
+| GL12 | winget ile kurulum | bekliyor | Paket tanımını üreten `araclar/winget.ps1` hazır. İlk sürüm yayımlanınca winget deposuna gönderilecek |
