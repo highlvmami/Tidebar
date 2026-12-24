@@ -415,7 +415,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
                 l.Add(AnahtarSatiri("dock"));
                 l.Add(SecimSatiri(Dil.C("Dock'un yeri"), DockMenusu.Kenarlar, (int)A.DockKenar, (a, i) => a.DockKenar = (DockKenar)i));
                 l.Add(SecimSatiri(Dil.C("Zemin"), DockMenusu.Zeminler, (int)A.DockZemini, (a, i) => a.DockZemini = (DockZemini)i));
-                l.Add(SecimSatiri(Dil.C("Ne zaman gizlensin"), [Dil.C("Üstüne pencere gelince"), Dil.C("Her zaman"), Dil.C("Hiçbir zaman")], (int)A.DockGizlenme, (a, i) => a.DockGizlenme = (DockGizlenme)i));
+                l.Add(SecimSatiri(Dil.C("Ne zaman gizlensin"), [Dil.C("Üstüne pencere gelince"), Dil.C("Her zaman"), Dil.C("Hiçbir zaman"), Dil.C("Hiçbir zaman, pencereler önünde bitsin")], (int)A.DockGizlenme, (a, i) => a.DockGizlenme = (DockGizlenme)i));
                 break;
             case "panel":
                 l.Add(AnahtarSatiri("sol-panel"));
@@ -613,8 +613,8 @@ internal sealed class YonetimPenceresi : AracPenceresi
         // Ortadaki noktalar uygulamaları anlatır.
         var yatay = A.DockKenar == DockKenar.Alt;
         var dock = Dizi([.. Simgeler(DockOgeleri(bas)), "\uECCC", "\uECCC", "\uECCC", .. Simgeler(DockOgeleri(son))], 12, yatay, yatay ? double.NaN : 24);
-        if (yatay && kose.Any(Acik)) Bolge("dock", Dil.C("Sol alt köşe"), Acik("dock"), 32, Boy - 38, 74, 30, Dizi(Simgeler(DockOgeleri(kose)), 12, true, double.NaN));
-        if (yatay) Bolge("dock", "Dock", Acik("dock"), En / 2 - 125, Boy - 38, 250, 30, dock);
+        if (yatay && kose.Any(Acik)) Bolge("dock", Dil.C("Sol alt köşe"), Acik("dock"), 32, Boy - 38, 88, 30, Dizi(Simgeler(DockOgeleri(kose)), 12, true, double.NaN));
+        if (yatay) Bolge("dock", "Dock", Acik("dock"), En / 2 - 111, Boy - 38, 222, 30, dock);
         else Bolge("dock", "Dock", Acik("dock"), A.DockKenar == DockKenar.Sol ? 6 : En - 38, 32, 32, 196, dock);
 
         var hizli = Simgeler(Yerlesim.Hizli(A).Select(k => HizliBolumler.First(h => h.Kimlik == k)).Select(h => new Oge(h.Kimlik, h.Ad, h.Simge, !A.HizliGizli.Contains(h.Kimlik), _ => { })));

@@ -39,7 +39,7 @@ public static class Yerlesim
         VarsayilanSag = ["sag-widget", "sag-sohbet", "sag-not", "sag-aliskanlik", "sag-kelime", "sag-ses", "sag-ekran"],
         VarsayilanDockBas = [],
         VarsayilanDockSon = ["dock-w-akilli", "dock-w-sarki", "dock-w-hava", "dock-w-pil", "dock-w-saat", "dock-w-durum"],
-        VarsayilanDockKose = ["dock-cop", "dock-indirilen", "dock-muzik"],
+        VarsayilanDockKose = ["dock-ayarlar", "dock-cop", "dock-indirilen", "dock-muzik"],
         VarsayilanHizli = ["baglanti", "hafif", "ses", "kisayol", "pil"],
         VarsayilanBaslat = ["sabit", "liste", "kisayol", "guc"];
 
@@ -113,13 +113,13 @@ public static class Yerlesim
     /// <summary>Hazır yerleşimler. Açılacakları yazar; listede olmayan sekme ve dock eki kapanır, ada ve paneller yerinde kalır.</summary>
     public static readonly IReadOnlyList<(string Ad, string Aciklama, string[] Acik)> Hazirlar =
     [
-        ("Sade", "Yalnızca en gerekli sekmeler.", ["ozet", "muzik", "takvim", "sol-uygulama", "sag-widget", "sag-not", "dock-cop"]),
+        ("Sade", "Yalnızca en gerekli sekmeler.", ["ozet", "muzik", "takvim", "sol-uygulama", "sag-widget", "sag-not", "dock-cop", "dock-ayarlar"]),
         ("Öğrenci", "Dersler, notlar, sayaç ve kelimeler önde.",
-            ["ozet", "sayac", "notlar", "takvim", "muzik", "hesap", "ceviri", "sol-ders", "sol-dosya", "sol-uygulama", "sol-liste", "sag-not", "sag-kelime", "sag-aliskanlik", "sag-widget", "sag-ses", "dock-muzik", "dock-indirilen", "dock-cop"]),
+            ["ozet", "sayac", "notlar", "takvim", "muzik", "hesap", "ceviri", "sol-ders", "sol-dosya", "sol-uygulama", "sol-liste", "sag-not", "sag-kelime", "sag-aliskanlik", "sag-widget", "sag-ses", "dock-muzik", "dock-indirilen", "dock-cop", "dock-ayarlar"]),
         ("Oyuncu", "Sistem, oyunlar, müzik ve ses önde.",
-            ["ozet", "sistem", "muzik", "oyunlar", "ses", "pil", "sol-uygulama", "sol-alan", "sol-liste", "sag-widget", "sag-ekran", "sag-ses", "dock-muzik", "dock-indirilen", "dock-cop"]),
+            ["ozet", "sistem", "muzik", "oyunlar", "ses", "pil", "sol-uygulama", "sol-alan", "sol-liste", "sag-widget", "sag-ekran", "sag-ses", "dock-muzik", "dock-indirilen", "dock-cop", "dock-ayarlar"]),
         ("Yazılımcı", "Projeler, kod parçacıkları, GitHub ve sistem önde.",
-            ["ozet", "sistem", "pano", "muzik", "notlar", "sayac", "sol-proje", "sol-kod", "sol-github", "sol-alan", "sol-dosya", "sag-sohbet", "sag-not", "sag-ekran", "sag-widget", "dock-muzik", "dock-indirilen", "dock-cop"]),
+            ["ozet", "sistem", "pano", "muzik", "notlar", "sayac", "sol-proje", "sol-kod", "sol-github", "sol-alan", "sol-dosya", "sag-sohbet", "sag-not", "sag-ekran", "sag-widget", "dock-muzik", "dock-indirilen", "dock-cop", "dock-ayarlar"]),
     ];
 
     /// <summary>Hazır yerleşimi şimdiki durumdan üretir. Sıra, hazır listedeki sıradır.</summary>

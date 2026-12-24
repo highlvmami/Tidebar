@@ -419,3 +419,10 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN20 | Araçlar sol alt köşede | yapıldı | Çöp kutusu, indirilenler ve müzik düğmesi ayrı bir grupta; yerleri Yönetim ekranından değişir, dock yandaysa dock'a geçer |
 | YN21 | Yapay zekâ paneli yenilendi | yapıldı | Oturumlar, Limit, Bugün, 7 gün ve 30 gün sekmeleri; Codex yalnızca kaydı varsa görünür, Gemini API'si kalan kotayı vermediği için istek sayısı yazılır |
 | YN22 | Gemini'nin kalan limiti | yapıldı | Google'ın Antigravity komut satırı aracı kuruluysa üyelik limiti okunur, yalnızca panel açıkken ve en sık beş dakikada bir; ücretsiz planda yalnızca haftalık limit gelir, 5 saatlik alan gerçek hesapla denenmedi |
+| YN23 | Dock: dolu zemin | yapıldı | Dock'un ve sol alt grubun camı en az %90 dolu; parça doluluğu elle seçildiyse o geçerli |
+| YN24 | Pencereler dock'un önünde biter | yapıldı | Windows'un belgeli uygulama çubuğu yolu (SHAppBarMessage); kapanınca veya çökünce yer kendiliğinden geri gelir. Eski ayarlarda "Üstüne pencere gelince" seçiliyse buna geçer |
+| YN25 | Uygulama adı ikonun üstünde | yapıldı | Ad 1,6 saniye görünür, dock genişlemez |
+| YN26 | Dock: bölüm çizgileri | yapıldı | Sabitlenenler, yalnızca açık olanlar ve durum bölümü ayrılır; çizgiler sürüklenmez, ayara yazılmaz |
+| YN27 | Dock: aynı kutuda ikonlar | yapıldı | Kendisi kare olan ikon kutuyu doldurur, ötekiler ortasında durur |
+| YN28 | Dock: sırayla gelen ikonlar | yapıldı | Hareketi azalt açıkken çalışmaz |
+| YN29 | Dock: ayarlar düğmesi | yapıldı | Sol alt grupta; sağ tıkla yönetim ekranı |

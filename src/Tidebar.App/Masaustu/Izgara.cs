@@ -47,7 +47,7 @@ internal sealed class IzgaraModulu(Baglam baglam) : IModul
     private IEnumerable<Komut.Komut> Komutlar()
     {
         (string, string, Izgara.Oran)[] yerler = [("sol", Dil.C("Pencereyi sol yarıya al"), new(0, 0, 0.5, 1)), ("sag", Dil.C("Pencereyi sağ yarıya al"), new(0.5, 0, 1, 1)), ("orta", Dil.C("Pencereyi ortaya al"), new(0.15, 0.08, 0.85, 0.92))];
-        foreach (var (k, ad, o) in yerler) yield return new("pencere-" + k, ad, "\uE78A", () => { if (Hedef() is { } p) PencereDuzeni.Yerlestir(p.Tutamac, Izgara.Cevir(o, EkranBul(p.Tutamac).CalismaAlani)); }, Aramada: true);
+        foreach (var (k, ad, o) in yerler) yield return new("pencere-" + k, ad, "\uE78A", () => { if (Hedef() is { } p) PencereDuzeni.Yerlestir(p.Tutamac, Izgara.Cevir(o, EkranBul(p.Tutamac).PencereAlani)); }, Aramada: true);
         yield return new("izgara-ciz", Dil.C("Kendi pencere ızgaranı çiz"), "\uE80A", () => Yan.AracPenceresi.Goster(() => new IzgaraCizPenceresi(baglam)));
         yield return new("pencere-dose", Dil.C("Pencereleri ızgaraya döşe"), "\uF0E2", Dose);
     }
@@ -68,7 +68,7 @@ internal sealed class IzgaraModulu(Baglam baglam) : IModul
         foreach (var g in Pencereler(baglam).Where(p => PencereDuzeni.Al(p.Tutamac) is { Kucuk: false }).GroupBy(p => EkranBul(p.Tutamac).Tutamac))
         {
             var l = g.Take(9).ToList();
-            var a = EkranBul(l[0].Tutamac).CalismaAlani;
+            var a = EkranBul(l[0].Tutamac).PencereAlani;
             foreach (var (p, o) in l.Zip(Izgara.Dose(l.Count))) PencereDuzeni.Yerlestir(p.Tutamac, Izgara.Cevir(o, a));
         }
     }
@@ -115,7 +115,7 @@ internal sealed class IzgaraModulu(Baglam baglam) : IModul
     private void Goster(Ekran ekran)
     {
         _ekran = ekran;
-        _alanlar = [.. Duzen().Select(o => Izgara.Cevir(o, ekran.CalismaAlani))];
+        _alanlar = [.. Duzen().Select(o => Izgara.Cevir(o, ekran.PencereAlani))];
         var tuval = new Canvas();
         _kutular = [.. _alanlar.Select(a =>
         {

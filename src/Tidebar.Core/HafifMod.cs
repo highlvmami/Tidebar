@@ -7,7 +7,7 @@ public static class HafifMod
     public static readonly IReadOnlyList<string> Susler =
     [
         "tema-dalga", "gorsel-leke", "gorsel-kirilma", "gorsel-dalga", "gorsel-golge", "gorsel-gren", "gorsel-crt", "isik-donus", "cam-okunur", "tema-pencere",
-        "dock-golge", "dock-toz", "dock-hale", "dock-su", "dock-onizleme", "ada-hareket", "dalga", "imlec-iz",
+        "dock-golge", "dock-toz", "dock-hale", "dock-su", "dock-onizleme", "dock-sirali", "ada-hareket", "dalga", "imlec-iz",
     ];
 
     public static bool Acik(Ayar.Ayarlar a) => a.HafifModKaydi is not null;

@@ -17,7 +17,7 @@ namespace Tidebar.App.DockAlani;
 internal sealed class DockEkleri : IDisposable
 {
     public const string Cop = "*cop";
-    private const string Muzik = "*muzik", Indirilen = "*indirilen";
+    private const string Muzik = "*muzik", Indirilen = "*indirilen", Ayar = "*ayarlar";
     private readonly Baglam _baglam;
     private readonly Action _degisti;
     private readonly DispatcherTimer _copTik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(60) };
@@ -85,7 +85,7 @@ internal sealed class DockEkleri : IDisposable
         "dock-w-akilli" => AkilliBak() is not null,
         "dock-w-pil" => Windows.System.Power.PowerManager.BatteryStatus != Windows.System.Power.BatteryStatus.NotPresent,
         _ => true,
-    }).Select(e => e switch { "dock-muzik" => Muzik, "dock-indirilen" => Indirilen, "dock-cop" => Cop, _ => KutuOneki + e["dock-w-".Length..] });
+    }).Select(e => e switch { "dock-muzik" => Muzik, "dock-indirilen" => Indirilen, "dock-cop" => Cop, "dock-ayarlar" => Ayar, _ => KutuOneki + e["dock-w-".Length..] });
 
     public DockDugmesi Olustur(string kimlik, double boyut, Action<ContextMenu, DockDugmesi> menuAc)
     {
@@ -96,6 +96,7 @@ internal sealed class DockEkleri : IDisposable
         {
             if (kimlik == Muzik) _medya?.CalDuraklat();
             else if (kimlik == Cop) Ac("explorer.exe", "shell:RecycleBinFolder");
+            else if (kimlik == Ayar) _baglam.AyarlariAc();
             else IndirilenAc(d);
         };
         if (kimlik == Indirilen) _indirilen = d;
@@ -316,6 +317,7 @@ internal sealed class DockEkleri : IDisposable
                 d.SimgeYaz("\uE896", n == 0 ? Dil.C("İndirilenler") : Dil.B($"İndirilenler, {n} indirme sürüyor"));
                 d.Indiriyor(n);
                 break;
+            case Ayar: d.SimgeYaz("\uE713", Dil.C("Tidebar ayarları")); break;
             case Cop: d.CopYaz(_copOge == 0 ? Dil.C("Çöp kutusu boş") : Dil.B($"Çöp kutusu, {_copOge} öğe"), 1 + Math.Min(0.35, _copOge / 150.0)); break;
         }
     }
@@ -371,6 +373,11 @@ internal sealed class DockEkleri : IDisposable
                 if (CopKutusu.Bak() is { Oge: 0 }) Sesler.Cal(SesTuru.Kagit);
                 CopaBak();
             }).IsEnabled = _copOge > 0;
+        }
+        else if (kimlik == Ayar)
+        {
+            Ekle(m, Dil.C("Tidebar ayarları"), _baglam.AyarlariAc);
+            Ekle(m, Dil.C("Tidebar yönetimi"), () => _baglam.KomutCalistir("yonetim"));
         }
         else return null;
         return m;

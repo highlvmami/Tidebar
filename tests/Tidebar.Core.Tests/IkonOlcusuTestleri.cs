@@ -27,7 +27,8 @@ public class IkonOlcusuTestleri
     {
         var p = new byte[20 * 20 * 4];
         for (var y = 4; y < 8; y++) for (var x = 10; x < 20; x++) p[(y * 20 + x) * 4 + 3] = 255;
-        var (yeni, kenar) = IkonOlcusu.Esitle(p, 20, 20)!.Value;
+        var (yeni, kenar, kare) = IkonOlcusu.Esitle(p, 20, 20)!.Value;
+        Assert.False(kare);
         Assert.Equal(11, kenar);
         Assert.Equal(40, Enumerable.Range(0, kenar * kenar).Count(i => yeni[i * 4 + 3] == 255));
         Assert.Equal(255, yeni[(3 * kenar + 0) * 4 + 3]);
@@ -38,6 +39,8 @@ public class IkonOlcusuTestleri
     {
         var dolu = Enumerable.Repeat((byte)255, 100 * 100 * 4).ToArray();
         Assert.InRange(IkonOlcusu.Esitle(dolu, 100, 100)!.Value.Kenar, 112, 113);
+        var kutuda = IkonOlcusu.Esitle(dolu, 100, 100, kutuda: true)!.Value;
+        Assert.Equal((100, true), (kutuda.Kenar, kutuda.Kare));
         Assert.Null(IkonOlcusu.Esitle(new byte[400], 10, 10));
     }
 }

@@ -6,6 +6,13 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Sol alttaki gruba Tidebar ayarlarını açan bir düğme geldi.
+- Dock ortaya çıkarken ikonlar birbiri ardına hafifçe yaylanarak geliyor.
+- Bütün uygulama ikonları aynı yuvarlak kutunun içinde duruyor.
+- Dock'ta sabitlediklerin, yalnızca açık olan uygulamalar ve saat bölümü ince çizgilerle ayrıldı.
+- Uygulama değiştirince adı ikonun yanında değil üstünde kısa süre görünür, dock artık yerinden oynamaz.
+- Dock hep açık durur, büyütülen pencereler onun önünde biter ve alt kısımları örtülmez. Eskisi gibi gizlenmesini istersen "Dock ne zaman gizlensin" ayarından seçebilirsin.
+- Dock'un zemini koyulaştı, arkasındaki yazılar artık ikonlara karışmıyor. İstersen "Dock: dolu zemin" ayarından kapatabilirsin.
 - Yapay zekâ panelinde Gemini'nin kalan limiti ve sıfırlanma süresi de görünür. Bunun için Google'ın Antigravity komut satırı aracının kurulu olması gerekir.
 - Sağ üstteki yapay zekâ paneli yenilendi: kalan limit ve sıfırlanma süresi, bugünkü, 7 ve 30 günlük token sayısı ve günlük sütunlar. Codex kuruluysa o da görünür.
 - Çöp kutusu, indirilenler ve müzik düğmesi artık ekranın sol alt köşesinde ayrı bir grupta durur. İstersen Tidebar yönetimi ekranından dock'a geri alabilirsin.

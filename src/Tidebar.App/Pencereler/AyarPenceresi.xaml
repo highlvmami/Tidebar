@@ -271,6 +271,7 @@
                                     <ComboBoxItem Content="{g:Dil 'Üstüne pencere gelince'}" />
                                     <ComboBoxItem Content="{g:Dil 'Her zaman'}" />
                                     <ComboBoxItem Content="{g:Dil 'Hiçbir zaman'}" />
+                                    <ComboBoxItem Content="{g:Dil 'Hiçbir zaman, pencereler önünde bitsin'}" />
                                 </ComboBox>
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Text="{g:Dil 'Dock ne zaman gizlensin'}" />

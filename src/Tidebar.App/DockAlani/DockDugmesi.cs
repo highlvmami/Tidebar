@@ -26,7 +26,7 @@ internal sealed class DockDugmesi : Button
         SetBinding(ForegroundProperty, new System.Windows.Data.Binding(nameof(Foreground)) { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(Window), 1) });
         Cursor = Cursors.Hand;
         _kok = new Grid { Background = Brushes.Transparent, Children = { _hale, gorsel, _gosterge } };
-        Content = _dis = new Grid { Background = Brushes.Transparent, Children = { _kok } };
+        Content = _kok;
         RenderTransform = _zipla;
         AdAyarla(ad);
     }
@@ -43,41 +43,44 @@ internal sealed class DockDugmesi : Button
     public DockKlasoru? Klasoru { get; private init; }
     /// <summary>Sıra değişince eski yerinden yenisine kayması.</summary>
     public Yay Kay { get; } = new(0, sertlik: 380, sonum: 32);
-    /// <summary>İkonun sağına eklenen yazının eni. Öndeki uygulamada açılır.</summary>
-    public Yay Ek { get; } = new(0, sertlik: 260, sonum: 30);
-    private readonly Grid _kok, _dis;
-    private TextBlock? _yazi;
+    /// <summary>Dock ortaya çıkarken ikonun ekran kenarına doğru uzaklığı.</summary>
+    public Yay Gel { get; } = new(0, sertlik: 420, sonum: 24);
+    private double _gelBekle;
+    private readonly Grid _kok;
 
-    /// <summary>Uygulamanın adını ikonun yanında gösterir veya gizler. Eni yay açar.</summary>
-    public void Etiketle(bool acik)
+    /// <summary>Düğmeleri kenardan sırayla getirir.</summary>
+    public static void SiraylaGetir(IReadOnlyList<DockDugmesi> l, double uzaklik)
     {
-        if (!acik) { Ek.Hedef = 0; return; }
-        if (_yazi is null)
+        var ara = Math.Min(0.03, 0.32 / Math.Max(1, l.Count));
+        for (var i = 0; i < l.Count; i++) { l[i].Gel.Atla(uzaklik); l[i]._gelBekle = 0.02 + i * ara; }
+    }
+
+    /// <returns>Hareket sürüyor mu.</returns>
+    public bool GelIlerle(double saniye)
+    {
+        if (_gelBekle > 0)
         {
-            _yazi = new TextBlock { FontSize = 13, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left, TextTrimming = TextTrimming.CharacterEllipsis, IsHitTestVisible = false, MaxWidth = EtiketSiniri };
-            _dis.Children.Add(_yazi);
+            _gelBekle -= saniye;
+            if (_gelBekle > 0) return true;
+            Gel.Hedef = 0;
         }
-        _yazi.Text = Ad;
-        // Gizli yazı sıfır ölçülür; en eksiye düşer ve yandaki düğme ikonun üstüne binerdi.
-        _yazi.Visibility = Visibility.Visible;
-        _yazi.Measure(new Size(EtiketSiniri + 40, double.PositiveInfinity));
-        Ek.Hedef = Math.Ceiling(Math.Clamp(_yazi.DesiredSize.Width - _yazi.Margin.Left, 0, EtiketSiniri)) + 16;
+        Gel.Ilerle(saniye);
+        return !Gel.Durdu;
     }
-    private const double EtiketSiniri = 132;
 
-    /// <summary>Düğmeyi yatay dock'ta boylar: ikon solda kare kalır, yazı kalan yere sığar.</summary>
-    public void Boyla(double ikon)
+    public void Boyla(double ikon) => (Width, Height) = (ikon * Oran, ikon + AltPay);
+
+    /// <summary>Bütün ikonların arkasındaki ortak kutu.</summary>
+    private static Viewbox KutuCiz(double kose, UIElement? ic = null)
     {
-        var ek = Math.Max(0, Ek.Deger);
-        (Width, Height) = (ikon * Oran + ek, ikon + AltPay);
-        if (_yazi is null) return;
-        var var_ = ek > 0.5;
-        (_kok.Width, _kok.HorizontalAlignment) = var_ ? (ikon, HorizontalAlignment.Left) : (double.NaN, HorizontalAlignment.Stretch);
-        _yazi.Visibility = var_ ? Visibility.Visible : Visibility.Collapsed;
-        _yazi.Margin = new Thickness(ikon + 6, 0, 0, AltPay);
-        _yazi.Opacity = Math.Clamp((ek - 14) / 34, 0, 1);
-        _dis.ClipToBounds = var_ && !Ek.Durdu;
+        var b = new Border { Width = 46, Height = 46, CornerRadius = new CornerRadius(kose), BorderThickness = new Thickness(1), Child = ic };
+        b.SetResourceReference(Border.BackgroundProperty, "Ortu26");
+        b.SetResourceReference(Border.BorderBrushProperty, "Ortu1A");
+        return new Viewbox { Margin = new Thickness(0, 0, 0, AltPay), Child = b };
     }
+
+    public void Kutula(double kose) => _kok.Children.Insert(0, KutuCiz(kose));
+
     private Border? _baloncuk, _ses;
     private TextBlock? _sesSimgesi;
 
@@ -101,7 +104,8 @@ internal sealed class DockDugmesi : Button
     {
         // Gölge güneşle birlikte sabah bir yana, akşam öbür yana uzar.
         if (_golge is not null) _golge.RenderTransform = new TransformGroup { Children = { new ScaleTransform(gunes.Uza, 1, 20, 4), new TranslateTransform(gunes.Kaydir * 13, 0) } };
-        if (_golge is not null) _golge.Visibility = _yansima!.Visibility = golge ? Visibility.Visible : Visibility.Collapsed;
+        if (_golge is not null) _golge.Visibility = golge ? Visibility.Visible : Visibility.Collapsed;
+        if (_yansima is not null) _yansima.Visibility = golge ? Visibility.Visible : Visibility.Collapsed;
         if (_toz is not null) _toz.Visibility = toz ? Visibility.Visible : Visibility.Collapsed;
         _hale.Opacity = yuk < 0.08 ? 0 : Math.Min(0.9, yuk * 1.4);
     }
@@ -306,7 +310,8 @@ internal sealed class DockDugmesi : Button
         return new DockDugmesi(kimlik, ad, boyut, new Viewbox { Child = new Grid { Width = 46, Height = 46, Children = { yazi } }, Margin = new Thickness(0, 0, 0, AltPay) }) { _simge = yazi };
     }
 
-    public static DockDugmesi Uygulama(DockOgesi oge, double boyut)
+    /// <param name="kutu">Ortak kutunun köşesi, 46 birimlik ikona göre. null: ikon kutusuz durur.</param>
+    public static DockDugmesi Uygulama(DockOgesi oge, double boyut, double? kutu)
     {
         UIElement gorsel;
         FrameworkElement? golge = null, yansima = null, toz = null;
@@ -315,6 +320,20 @@ internal sealed class DockDugmesi : Button
             var resim = new Image { Source = ikon, Margin = new Thickness(2, 2, 2, AltPay) };
             RenderOptions.SetBitmapScalingMode(resim, BitmapScalingMode.HighQuality);
             golge = new Ellipse { Height = 9, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(3, 0, 3, AltPay - 5), Visibility = Visibility.Collapsed, Fill = new RadialGradientBrush([new(Color.FromArgb(150, 0, 0, 0), 0), new(Color.FromArgb(0, 0, 0, 0), 1)]) };
+            if (kutu is { } kose)
+            {
+                // Kendisi kare olan ikon kutuyu doldurur, ötekiler ortasında durur.
+                var kare = IkonDeposu.KareMi(oge.Yol);
+                resim.Margin = new Thickness(kare ? 0 : 6);
+                toz = TozOlustur(ikon);
+                toz.Margin = resim.Margin;
+                var ic = new Grid { Children = { resim, toz } };
+                if (kare) ic.Clip = new RectangleGeometry(new Rect(0, 0, 44, 44), Math.Max(0, kose - 1), Math.Max(0, kose - 1));
+                // Kutu yarı saydam olduğu için gölge altında değil, hemen aşağısında durur.
+                (golge.Height, golge.Margin) = (7, new Thickness(3, 0, 3, AltPay - 7));
+                gorsel = new Grid { Children = { golge, KutuCiz(kose, ic) } };
+                return Bitir();
+            }
             yansima = new Rectangle { Height = AltPay - 1, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(2, 0, 2, 0), Opacity = 0.28, Visibility = Visibility.Collapsed, Fill = new ImageBrush(ikon) { Viewbox = new Rect(0, 0.8, 1, 0.2), RelativeTransform = new ScaleTransform(1, -1, 0.5, 0.5) } };
             toz = TozOlustur(ikon);
             gorsel = new Grid { Children = { golge, resim, yansima, toz } };
@@ -323,10 +342,9 @@ internal sealed class DockDugmesi : Button
         {
             gorsel = new Viewbox { Margin = new Thickness(6, 6, 6, AltPay), Child = new TextBlock { Text = oge.Ad[..1].ToUpper(), FontWeight = FontWeights.Bold } };
         }
-        var d = new DockDugmesi(oge.Yol, oge.Ad, boyut, gorsel);
-        (d._golge, d._yansima, d._toz) = (golge, yansima, toz);
-        d.Oge = oge;
-        return d;
+        return Bitir();
+
+        DockDugmesi Bitir() => new(oge.Yol, oge.Ad, boyut, gorsel) { _golge = golge, _yansima = yansima, _toz = toz, Oge = oge };
     }
 
     public void Guncelle(DockOgesi oge, bool onde, DockGosterge bicim)

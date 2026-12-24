@@ -251,7 +251,7 @@ internal sealed class CiftModulu(Baglam baglam) : IModul
             (sol, sag) = Bul(c);
         }
         if (sol is null || sag is null) { baglam.AdadaGoster(Dil.B($"{c.Ad}: uygulamalardan biri açılmadı")); return; }
-        var a = IzgaraModulu.EkranBul(sol.Tutamac).CalismaAlani;
+        var a = IzgaraModulu.EkranBul(sol.Tutamac).PencereAlani;
         var orta = a.Sol + (int)((a.Sag - a.Sol) * Math.Clamp(c.Oran, PencereIsleri.EnAz, PencereIsleri.EnCok));
         PencereDuzeni.Yerlestir(sol.Tutamac, new Dikdortgen(a.Sol, a.Ust, orta, a.Alt));
         PencereDuzeni.Yerlestir(sag.Tutamac, new Dikdortgen(orta, a.Ust, a.Sag, a.Alt));

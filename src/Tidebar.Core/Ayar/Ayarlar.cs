@@ -5,12 +5,15 @@ public enum DockGizlenme
     /// <summary>Öndeki pencere dock'un üstüne gelince gizlenir.</summary>
     Akilli,
     HerZaman,
+    /// <summary>Pencerelerin üstünde kalır.</summary>
     Kapali,
+    /// <summary>Hep görünür, büyütülen pencereler dock'un önünde biter.</summary>
+    YerAyir,
 }
 
 public sealed class Ayarlar
 {
-    public const int GuncelSema = 1;
+    public const int GuncelSema = 2;
 
     public int SemaSurumu { get; set; } = GuncelSema;
 
@@ -42,7 +45,7 @@ public sealed class Ayarlar
     /// <summary>Eşleşmiş araçlar (örneğin Claude Code) komut satırından Gemini'ye iş verebilsin mi.</summary>
     public bool KomuttanGemini { get; set; }
 
-    public DockGizlenme DockGizlenme { get; set; }
+    public DockGizlenme DockGizlenme { get; set; } = DockGizlenme.YerAyir;
 
     /// <summary>null: henüz kurulmadı, ilk açılışta görev çubuğundaki sabitlerden doldurulur.</summary>
     public List<SabitUygulama>? DockSabitleri { get; set; }

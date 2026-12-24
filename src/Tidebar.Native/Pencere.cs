@@ -14,6 +14,9 @@ public static partial class Pencere
     public static void KatmanYap(nint p, bool odaklanir = false) =>
         SetWindowLongPtrW(p, GWL_EXSTYLE, GetWindowLongPtrW(p, GWL_EXSTYLE) | WS_EX_TOOLWINDOW | (odaklanir ? 0 : WS_EX_NOACTIVATE));
 
+    /// <summary>Windows'un bütün üst düzey pencerelere yolladığı adlandırılmış iletinin numarası.</summary>
+    public static uint IletiAdi(string ad) => RegisterWindowMessageW(ad);
+
     /// <summary>Tıklanınca öne geçmeyen pencereye yazı yazarken geçici olarak izin verir.</summary>
     public static void OdakIzni(nint p, bool izin)
     {
@@ -55,5 +58,6 @@ public static partial class Pencere
     [LibraryImport("user32.dll")] private static partial nint SetWindowLongPtrW(nint p, int dizin, nint deger);
     [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool SetWindowPos(nint p, nint sonra, int x, int y, int g, int b, uint bayrak);
+    [LibraryImport("user32.dll", StringMarshalling = StringMarshalling.Utf16)] private static partial uint RegisterWindowMessageW(string ad);
     [LibraryImport("dwmapi.dll")] private static partial int DwmSetWindowAttribute(nint p, int oznitelik, ref int deger, int boyut);
 }

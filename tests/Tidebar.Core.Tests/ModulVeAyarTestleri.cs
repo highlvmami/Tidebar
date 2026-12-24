@@ -19,6 +19,18 @@ public sealed class ModulVeAyarTestleri : IDisposable
     private static ModulTanimi Tanim(string kimlik, IModul m, bool acik = true, ModulEtiketi etiket = ModulEtiketi.Yok) =>
         new(kimlik, kimlik, "", acik, etiket, () => m);
 
+    [Theory]
+    [InlineData("Akilli", 1, DockGizlenme.YerAyir)]
+    [InlineData("HerZaman", 1, DockGizlenme.HerZaman)]
+    [InlineData("Kapali", 1, DockGizlenme.Kapali)]
+    [InlineData("Akilli", 2, DockGizlenme.Akilli)]
+    public void Eski_ayarda_dock_yer_ayirmaya_gecer_secilen_korunur(string eski, int sema, DockGizlenme beklenen)
+    {
+        File.WriteAllText(AyarYolu, $$"""{"SemaSurumu":{{sema}},"DockGizlenme":"{{eski}}"}""");
+        var a = new AyarDeposu(AyarYolu).Simdiki;
+        Assert.Equal((beklenen, Ayarlar.GuncelSema), (a.DockGizlenme, a.SemaSurumu));
+    }
+
     [Fact]
     public void Kapali_modul_hic_olusturulmaz()
     {

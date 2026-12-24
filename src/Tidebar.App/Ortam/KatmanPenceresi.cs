@@ -223,6 +223,10 @@ public abstract class KatmanPenceresi : Window
         GorunumUygula();
     }
 
+    /// <summary>Camın inemeyeceği doluluk. Kullanıcı bu parçanın doluluğunu kendisi seçtiyse geçmez.</summary>
+    protected virtual double EnAzDoluluk => 0;
+    protected void CamYenile() { if (_cam is not null) _cam.Renk = CamRengi; }
+
     private Windows.UI.Color CamRengi
     {
         get
@@ -230,7 +234,7 @@ public abstract class KatmanPenceresi : Window
             var t = Palet.Tek.Tema;
             var p = _gorunum.Parca(Parca);
             var (r, g, b) = p.Zemin(t);
-            var cam = p.Doluluk(t);
+            var cam = p.Cam is null ? Math.Max(p.Doluluk(t), EnAzDoluluk) : p.Doluluk(t);
             return Windows.UI.Color.FromArgb((byte)((_isik is { } i ? t.GerekenCam(i, (r, g, b), cam) : cam) * 255 * _solma), r, g, b);
         }
     }

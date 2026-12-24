@@ -78,7 +78,7 @@ internal sealed class IzgaraCizPenceresi : AracPenceresi
     public IzgaraCizPenceresi(Baglam b) : base(Dil.C("Tidebar pencere ızgarası"), 760, 600)
     {
         _b = b;
-        var a = Ekran.Hepsi().First(e => e.Ana).CalismaAlani;
+        var a = Ekran.Hepsi().First(e => e.Ana).PencereAlani;
         (_tuval.Width, _tuval.Height) = (700, 700.0 * a.Yukseklik / a.Genislik);
         System.Windows.Automation.AutomationProperties.SetName(_tuval, Dil.C("Izgara çizim alanı"));
         _tuval.MouseLeftButtonDown += (_, e) => { _bas = e.GetPosition(_tuval); _tuval.CaptureMouse(); Taslak(e.GetPosition(_tuval)); };

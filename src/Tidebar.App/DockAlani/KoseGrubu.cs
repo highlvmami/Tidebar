@@ -59,7 +59,8 @@ internal sealed class KoseGrubu : KatmanPenceresi
         (_baglam, _liste, _kare) = (baglam, liste, Kare);
         Title = Dil.C("Tidebar araç grubu");
         AutomationProperties.SetName(Govde, Dil.C("Araçlar"));
-        _etiket = new Border { Child = _etiketYazisi, Padding = new Thickness(10, 5, 10, 6), Kose = 8, Background = new SolidColorBrush(Color.FromArgb(240, 9, 28, 41)), Visibility = Visibility.Collapsed, IsHitTestVisible = false };
+        _etiket = new Border { Child = _etiketYazisi, Padding = new Thickness(10, 5, 10, 6), Kose = 8, BorderThickness = new Thickness(1), Visibility = Visibility.Collapsed, IsHitTestVisible = false };
+        DockPenceresi.EtiketRengi(_etiket);
         ((Grid)Content).Children.Add(_tuval);
         _tuval.Children.Add(_serit);
         _tuval.Children.Add(_etiket);
@@ -69,6 +70,7 @@ internal sealed class KoseGrubu : KatmanPenceresi
         MouseLeave += (_, _) => ImlecCikti();
         _serit.MouseEnter += (_, _) => { _gizlenme.Stop(); GizliligeGec(false); };
         _gizlenme.Tick += (_, _) => { _gizlenme.Stop(); GizlilikHesapla(); };
+        IsVisibleChanged += (_, e) => { if ((bool)e.NewValue) SiraylaGetir(); };
         AllowDrop = true;
         PreviewDragEnter += (_, _) => { _gizlenme.Stop(); GizliligeGec(false); };
         PreviewDragOver += (_, e) => Cop?.KapakAc(e.Data.GetDataPresent(DataFormats.FileDrop) && Math.Abs(e.GetPosition(_tuval).X - Orta(Cop)) < 60);
@@ -83,6 +85,15 @@ internal sealed class KoseGrubu : KatmanPenceresi
         Yenile();
         _kayma.Atla(_kayma.Hedef);
         Yerles();
+    }
+
+    protected override double EnAzDoluluk => _baglam.Bayrak("dock-koyu") ? DockPenceresi.EnAzDockDolulugu : 0;
+
+    private void SiraylaGetir()
+    {
+        if (AnimasyonMotoru.HareketAzalt || _kayma.Hedef > 0 || !_baglam.Bayrak("dock-sirali")) return;
+        DockDugmesi.SiraylaGetir(_dugmeler, GovdeBoyu);
+        Oynat();
     }
 
     private DockDugmesi? Cop => _dugmeler.Find(d => d.Kimlik == DockEkleri.Cop);
@@ -143,6 +154,7 @@ internal sealed class KoseGrubu : KatmanPenceresi
             _dugmeler.Add(d);
         }
         foreach (var d in eski.Values) { _tuval.Children.Remove(d); if (_ustundeki == d) (_ustundeki, _etiket.Visibility) = (null, Visibility.Collapsed); }
+        CamYenile();
         GizlilikHesapla();
         BoyutlariHedefle();
     }
@@ -221,7 +233,7 @@ internal sealed class KoseGrubu : KatmanPenceresi
         GizliligeGec(_baglam.Ayarlar.Simdiki.DockGizlenme switch
         {
             DockGizlenme.HerZaman => true,
-            DockGizlenme.Kapali => false,
+            DockGizlenme.Kapali or DockGizlenme.YerAyir => false,
             _ => AcikPencereler.OndekiOrtuyorMu(Alan()),
         });
     }
@@ -238,6 +250,7 @@ internal sealed class KoseGrubu : KatmanPenceresi
         var hedef = gizli ? Sakli : 0;
         if (_kayma.Hedef == hedef) return;
         _kayma.Hedef = hedef;
+        if (!gizli) SiraylaGetir();
         if (AnimasyonMotoru.HareketAzalt) _kayma.Atla(hedef);
         Oynat();
     }
@@ -252,7 +265,7 @@ internal sealed class KoseGrubu : KatmanPenceresi
     {
         _kayma.Ilerle(saniye);
         var suruyor = !_kayma.Durdu;
-        foreach (var d in _dugmeler) { d.Boyut.Ilerle(saniye); suruyor |= !d.Boyut.Durdu; }
+        foreach (var d in _dugmeler) { d.Boyut.Ilerle(saniye); suruyor |= d.GelIlerle(saniye) || !d.Boyut.Durdu; }
         Yerles();
         return suruyor;
     }
@@ -269,7 +282,8 @@ internal sealed class KoseGrubu : KatmanPenceresi
         foreach (var d in _dugmeler)
         {
             d.Boyla(d.Boyut.Deger);
-            var ust = PencereBoyu - DockPenceresi.AltBosluk - 3 - d.Height + k;
+            var ust = PencereBoyu - DockPenceresi.AltBosluk - 3 - d.Height + k + d.Gel.Deger;
+            d.Opacity = 1 - Math.Clamp(d.Gel.Deger / GovdeBoyu, 0, 1);
             Canvas.SetLeft(d, x);
             Canvas.SetTop(d, ust);
             if (d == _ustundeki)

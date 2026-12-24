@@ -16,7 +16,11 @@ public sealed class AyarDeposu
     };
 
     /// <summary>n. öğe, n+1 numaralı şemayı n+2'ye taşır.</summary>
-    private static readonly Action<JsonObject>[] Tasimalar = [];
+    private static readonly Action<JsonObject>[] Tasimalar =
+    [
+        // 1: dock artık varsayılan olarak kendine yer ayırır. Kendisi seçilmiş öteki davranışlar kalır.
+        kok => { if (kok[nameof(Ayarlar.DockGizlenme)]?.ToString() == nameof(DockGizlenme.Akilli)) kok[nameof(Ayarlar.DockGizlenme)] = nameof(DockGizlenme.YerAyir); },
+    ];
 
     private const int EnFazlaGecmis = 20;
     private const string GecmisBicimi = "yyyyMMdd-HHmmss-fff";

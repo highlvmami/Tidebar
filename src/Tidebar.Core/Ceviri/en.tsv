@@ -1904,7 +1904,6 @@ Süren sayaç veya indirme, çalan şarkı ya da yaklaşan ders. Gösterecek bir
 Dock: durum parçası	Dock: status piece
 Saat, internet, ses ve pil bir arada. Tıklayınca hızlı ayarlar açılır, üstünde tekerlek sesi ayarlar, orta tık sesi kapatır.	Clock, internet, sound and battery together. Click for quick settings, scroll to change the volume, middle click to mute.
 Dock: öndeki uygulamanın adı	Dock: name of the front app
-Kullandığın uygulamanın ikonu genişler ve adı yanında yazar.	The icon of the app you are using widens and shows its name.
 Dock: kayan vurgu	Dock: sliding highlight
 Öndeki uygulamanın arkasındaki ışıklı zemin, uygulama değişince yenisine kayar.	The lit background behind the front app slides to the new one when you switch.
 Dock: eş boy ikonlar	Dock: equal size icons
@@ -2256,3 +2255,15 @@ Boşta, son iş {0:HH:mm}	Idle, last active {0:HH:mm}
 {0} gün {1} sa	{0} d {1} h
 Kalan limit, Antigravity'de açık olan Google hesabından okunur. Buraya girdiğin anahtarla sorulanlar bu limitten düşmez.	The remaining limit is read from the Google account signed in to Antigravity. Questions sent with the key you entered here do not count against it.
 Google, API anahtarı için kalan kotayı vermiyor. Google'ın Antigravity komut satırı aracını kurup hesabınla girersen kalan limit burada görünür.	Google does not report the remaining quota for an API key. Install Google's Antigravity command line tool and sign in to see the remaining limit here.
+Uygulama değiştirince adı kısa süre ikonunun üstünde görünür. Dock yerinden oynamaz.	When you switch apps, the name shows briefly above its icon. The dock does not move.
+Dock: ayarlar düğmesi	Dock: settings button
+Sol alttaki grupta Tidebar ayarlarını açar. Sağ tıkla yönetim ekranı da açılır.	Opens Tidebar settings from the bottom left group. Right-click for the management screen.
+Dock: dolu zemin	Dock: solid background
+Dock'un arkasındaki yazılar görünmez, ikonlar net kalır. Dock'un doluluğunu kendin ayarladıysan o geçerlidir.	Text behind the dock stays hidden and icons stay clear. If you set the dock's opacity yourself, that is used.
+Dock: aynı kutuda ikonlar	Dock: icons in the same tile
+Bütün uygulama ikonları aynı yuvarlak kutunun içinde durur, farklı biçimler göze batmaz.	All app icons sit in the same rounded tile, so odd shapes do not stand out.
+Dock: bölüm çizgileri	Dock: section lines
+Sabitlenenler, yalnızca açık olanlar ve saatin olduğu bölüm ince bir çizgiyle ayrılır.	Pinned apps, apps that are only open, and the clock section are separated by a thin line.
+Dock: sırayla gelen ikonlar	Dock: icons arrive in turn
+Dock ortaya çıkarken ikonlar birbiri ardına hafifçe yaylanarak gelir.	When the dock appears, icons spring in one after another.
+Hiçbir zaman, pencereler önünde bitsin	Never, windows stop before it

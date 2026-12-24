@@ -8,7 +8,7 @@ public readonly record struct Dikdortgen(int Sol, int Ust, int Sag, int Alt)
     public int Yukseklik => Alt - Ust;
 }
 
-/// <summary>Bir monitör. Ölçüler fiziksel pikseldir. Çalışma alanı görev çubuğunun dışında kalan yerdir.</summary>
+/// <summary>Bir monitör. Ölçüler fiziksel pikseldir. Çalışma alanı görev çubuğunun dışında kalan yerdir; dock'un kendi ayırdığı şerit içinde sayılır.</summary>
 public sealed partial record Ekran(nint Tutamac, Dikdortgen Alan, Dikdortgen CalismaAlani, double Olcek, bool Ana)
 {
     public static unsafe IReadOnlyList<Ekran> Hepsi()
@@ -20,6 +20,16 @@ public sealed partial record Ekran(nint Tutamac, Dikdortgen Alan, Dikdortgen Cal
         return liste;
     }
 
+    /// <summary>Uygulama pencerelerinin sığacağı yer: dock yer ayırıyorsa onun da dışı.</summary>
+    public Dikdortgen PencereAlani
+    {
+        get
+        {
+            var bilgi = new MONITORINFO { cbSize = Marshal.SizeOf<MONITORINFO>() };
+            return GetMonitorInfoW(Tutamac, ref bilgi) ? bilgi.rcWork : CalismaAlani;
+        }
+    }
+
     public static nint PencereninEkrani(nint pencere) => MonitorFromWindow(pencere, 2);
 
     [UnmanagedCallersOnly]
@@ -28,7 +38,7 @@ public sealed partial record Ekran(nint Tutamac, Dikdortgen Alan, Dikdortgen Cal
         var bilgi = new MONITORINFO { cbSize = Marshal.SizeOf<MONITORINFO>() };
         if (!GetMonitorInfoW(ekran, ref bilgi)) return 1;
         if (GetDpiForMonitor(ekran, 0, out var dpi, out _) != 0) dpi = 96;
-        ((List<Ekran>)GCHandle.FromIntPtr(veri).Target!).Add(new Ekran(ekran, bilgi.rcMonitor, bilgi.rcWork, dpi / 96.0, (bilgi.dwFlags & 1) != 0));
+        ((List<Ekran>)GCHandle.FromIntPtr(veri).Target!).Add(new Ekran(ekran, bilgi.rcMonitor, AyrilanYer.Geri(ekran, bilgi.rcWork), dpi / 96.0, (bilgi.dwFlags & 1) != 0));
         return 1;
     }
 

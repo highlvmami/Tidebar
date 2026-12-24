@@ -55,7 +55,8 @@ public class YerlesimTestleri
         (bas, son, kose) = Yerlesim.Dock(a);
         Assert.Equal(["dock-cop"], bas);
         Assert.Equal("dock-muzik", son[0]);
-        Assert.Equal(["dock-w-saat", "dock-indirilen"], kose);
+        // Sonradan eklenen düğme kayıtlı sırada yoktur, grubun sonuna gelir.
+        Assert.Equal(["dock-w-saat", "dock-ayarlar", "dock-indirilen"], kose);
     }
 
     [Fact]
