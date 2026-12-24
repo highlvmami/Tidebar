@@ -4,6 +4,7 @@
     <DockPanel Margin="16,10,10,4">
         <DockPanel DockPanel.Dock="Top" Margin="8,0,8,4">
             <Button x:Name="Bosalt" DockPanel.Dock="Right" Content="{g:Dil 'Rafı boşalt'}" Style="{StaticResource KucukDugme}" Click="BosaltTikla" />
+            <Button x:Name="Telefona" DockPanel.Dock="Right" Content="{g:Dil 'Telefona yolla'}" Style="{StaticResource KucukDugme}" Margin="0,0,8,0" Click="TelefonaTikla" />
             <TextBlock x:Name="Durum" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
         </DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
@@ -21,6 +22,7 @@
                                 <ContextMenu>
                                     <MenuItem Header="{g:Dil 'Aç'}" Click="AcTikla" />
                                     <MenuItem Header="{g:Dil 'Klasörde göster'}" Click="KlasorTikla" />
+                                    <MenuItem Header="{g:Dil 'Telefona yolla'}" Click="OgeTelefonaTikla" />
                                     <MenuItem Header="{g:Dil 'Raftan çıkar (dosya silinmez)'}" Click="CikarTikla" />
                                 </ContextMenu>
                             </Button.ContextMenu>

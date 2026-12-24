@@ -215,6 +215,14 @@ public sealed class Baglam : IDisposable
     public void CizgiYaz(double? oran) { if (Cizgi == oran) return; Cizgi = oran; CizgiDegisti?.Invoke(); }
 
     /// <summary>Adayı istenen sekmede açar.</summary>
+    /// <summary>Süren indirme sayısı. İndirme takibi kapalıysa sıfırdır.</summary>
+    public int IndirmeSayisi { get; set; }
+
+    /// <summary>Dosyaları telefonun indirebileceği listeye koyar. Modül kapalıysa null.</summary>
+    public Action<IEnumerable<string>>? TelefonaYolla { get; set; }
+    /// <summary>Dosyaları rafa koyar, asıllarını oynatmaz. Modül kapalıysa null.</summary>
+    public Action<IEnumerable<string>>? RafaKoy { get; set; }
+
     public event Action<string>? SekmeIstendi;
     public void SekmeIste(string kimlik) => SekmeIstendi?.Invoke(kimlik);
 

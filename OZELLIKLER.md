@@ -380,3 +380,11 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | DO2 | Dock durum parçası | yapıldı | Saat, internet, ses ve pil; tıklama, tekerlek ve orta tık |
 | DO3 | Dock akıllı bölme | yapıldı | Sıra: süren iş, çalan şarkı, üç saat içindeki ders |
 | DO4 | Eş boy ikonlar ve kayan vurgu | yapıldı | İki ayrı ayar |
+| DO5 | Dock'ta dosya bırakma yerleri | yapıldı | Raf, telefon ve onaylı çöp kutusu; yalnızca alttaki dock'ta |
+| DO6 | Gizlenince incelen dock | yapıldı | Ayrı kapatılır |
+| DO7 | İndirme halkası | yapıldı | Tarayıcılar toplam boyu bildirmediği için yüzde yerine sayı ve dönen halka |
+| DO8 | Uygulamanın pencereleri birlikte | yapıldı | Sağ tık menüsü ve Shift ile tıklama |
+| SN3 | Telefonla ortak pano | yapıldı | Bağlantı açıkken, düğmeye basınca |
+| SN4 | Telefonda not ve görevler | yapıldı | Notlar sekmesindekiler |
+| SN5 | Bilgisayardan telefona dosya | yapıldı | Yalnızca seçilen dosyalar görünür |
+| SN6 | Web sayfasını telefonda sürdürme | yapıldı | Adres yalnızca komut verilince okunur |

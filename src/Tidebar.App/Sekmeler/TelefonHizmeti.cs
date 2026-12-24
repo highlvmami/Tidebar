@@ -40,18 +40,54 @@ internal sealed class TelefonHizmeti : IDisposable
         if (YerelAdres() is not { } ip) return Dil.C("Yerel ağ bulunamadı. Bilgisayarı Wi-Fi'a bağla.");
 #endif
         var dagitici = Dispatcher.CurrentDispatcher;
-        try { _aktarim = new TelefonAktarimi(Klasor, ip, _baglam.Bayrak("telefon-kumanda") ? k => dagitici.BeginInvoke(() => Kumanda(k)) : null); }
+        try { _aktarim = new TelefonAktarimi(Klasor, ip, _baglam.Bayrak("telefon-kumanda") ? k => dagitici.BeginInvoke(() => Kumanda(k)) : null, Kopru(dagitici)); }
         catch (SocketException) { return Dil.C("Bağlantı açılamadı, yeniden dene."); }
+        _aktarim.Gonderildi += yol => dagitici.BeginInvoke(() =>
+        {
+            Uzat();
+            _baglam.AdadaGoster(new AdaIletisi(Dil.B($"Telefona indi: {Path.GetFileName(yol)}"), "\uE8EA"));
+        });
         _aktarim.Geldi += yol => dagitici.BeginInvoke(() =>
         {
             SonDosya = yol;
-            if (_aktarim is not null) { _kapan.Stop(); _kapan.Start(); }
+            Uzat();
             _baglam.AdadaGoster(new AdaIletisi(Dil.B($"Geldi: {Path.GetFileName(yol)}"), "\uE8EA"));
             Degisti?.Invoke();
         });
         _kapan.Start();
         Degisti?.Invoke();
         return null;
+    }
+
+    private void Uzat() { if (_aktarim is not null) { _kapan.Stop(); _kapan.Start(); } }
+
+    /// <summary>Telefona inecek dosyaları ekler. Bağlantı kapalıysa açar.</summary>
+    /// <returns>Açılamadıysa nedeni.</returns>
+    public string? Yolla(IEnumerable<string> dosyalar)
+    {
+        if (Ac() is { } hata) return hata;
+        _aktarim!.Paylas(dosyalar);
+        Uzat();
+        Degisti?.Invoke();
+        return null;
+    }
+    public IReadOnlyList<string> Yollananlar => _aktarim?.Paylasilanlar ?? [];
+    public void YollananlariBosalt() { _aktarim?.PaylasimiBosalt(); Degisti?.Invoke(); }
+
+    private TelefonKoprusu Kopru(Dispatcher d)
+    {
+        // Modül sonradan kapatılırsa açık kalan sayfa da çalışmaz.
+        Task Yap(string bayrak, Action i) => d.InvokeAsync(() => { if (_aktarim is null || !_baglam.Bayrak(bayrak)) return; Uzat(); i(); }).Task;
+        var (pano, not) = (_baglam.Bayrak("telefon-pano"), _baglam.Bayrak("telefon-not"));
+        return new TelefonKoprusu
+        {
+            PanoAl = pano ? () => d.InvokeAsync(() => _baglam.Bayrak("telefon-pano") ? Pano.Oku(_baglam.Bayrak("pano-parola")) : null).Task : null,
+            PanoYaz = pano ? m => Yap("telefon-pano", () => { if (Pano.Yaz(m)) _baglam.AdadaGoster(new AdaIletisi(Dil.C("Telefondan panoya metin geldi"), "\uE77F")); }) : null,
+            ListeAl = not ? () => d.InvokeAsync(() => System.Text.Json.JsonSerializer.Serialize(new { not = _baglam.Bayrak("telefon-not") ? _baglam.Notlar.Not : "", isler = _baglam.Bayrak("telefon-not") ? _baglam.Notlar.Isler.Select(i => new { metin = i.Metin, bitti = i.Bitti }).ToArray() : [] })).Task : null,
+            NotEkle = not ? m => Yap("telefon-not", () => _baglam.Notlar.NotaEkle(m)) : null,
+            IsEkle = not ? m => Yap("telefon-not", () => _baglam.Notlar.IsEkle(m)) : null,
+            IsCevir = not ? (n, m) => Yap("telefon-not", () => { var l = _baglam.Notlar.Isler; if (n < l.Count && l[n].Metin == m) _baglam.Notlar.IsCevir(l[n]); }) : null,
+        };
     }
 
     private void Kumanda(string komut)

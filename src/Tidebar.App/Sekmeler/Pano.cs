@@ -15,6 +15,17 @@ internal static class Pano
     public static bool Yaz(string metin) => Dene(() => Clipboard.SetDataObject(metin, copy: true));
     public static bool Yaz(BitmapSource resim) => Dene(() => Clipboard.SetImage(resim));
 
+    /// <summary>Panodaki metin. Parola yöneticisinin gizlediği veya parolaya benzeyen metinde null.</summary>
+    public static string? Oku(bool parolaAtla)
+    {
+        try
+        {
+            if (Clipboard.GetDataObject() is not { } v || PanoIzleyici.Gizli(v) || !v.GetDataPresent(DataFormats.UnicodeText)) return null;
+            return v.GetData(DataFormats.UnicodeText) is string { Length: > 0 } m && !(parolaAtla && PanoGecmisi.ParolayaBenzer(m)) ? m : null;
+        }
+        catch (Exception h) when (h is ExternalException or OutOfMemoryException) { return null; }
+    }
+
     private static bool Dene(Action i)
     {
         try { i(); return true; }
@@ -74,7 +85,7 @@ internal sealed class PanoIzleyici : IDisposable
     }
 
     /// <summary>Parola yöneticileri kopyaladıkları metni bu işaretlerle geçmişe kapatır.</summary>
-    private static bool Gizli(IDataObject v) =>
+    internal static bool Gizli(IDataObject v) =>
         v.GetDataPresent("ExcludeClipboardContentFromMonitorProcessing")
         || v.GetDataPresent("CanIncludeInClipboardHistory") && v.GetData("CanIncludeInClipboardHistory") is MemoryStream m && m.ReadByte() == 0;
 }

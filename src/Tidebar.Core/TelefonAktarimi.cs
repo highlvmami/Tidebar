@@ -7,6 +7,20 @@ using System.Text;
 
 namespace Tidebar.Core;
 
+/// <summary>Telefon sayfasının bilgisayardan okuyup yazabildikleri. Verilmeyen bölüm sayfada çıkmaz. İşler başka iş parçacığından çağrılır.</summary>
+public sealed class TelefonKoprusu
+{
+    /// <summary>Bilgisayarın panosundaki metin. Gizli işaretli metinde null döner.</summary>
+    public Func<Task<string?>>? PanoAl { get; init; }
+    public Func<string, Task>? PanoYaz { get; init; }
+    /// <summary>Not ve görevler, JSON olarak.</summary>
+    public Func<Task<string>>? ListeAl { get; init; }
+    public Func<string, Task>? NotEkle { get; init; }
+    public Func<string, Task>? IsEkle { get; init; }
+    /// <summary>Sırası ve metni verilen görevi bitirir veya geri alır. Metin tutmuyorsa liste arada değişmiştir, dokunulmaz.</summary>
+    public Func<int, string, Task>? IsCevir { get; init; }
+}
+
 /// <summary>
 /// Telefonun tarayıcısından yerel ağ üzerinden dosya alan küçük sunucu. Yalnızca kullanıcı başlatınca çalışır,
 /// adresinde her açılışta değişen gizli bir anahtar vardır ve yerel ağ dışından gelen bağlantıyı kabul etmez.
@@ -14,7 +28,7 @@ namespace Tidebar.Core;
 public sealed class TelefonAktarimi : IDisposable
 {
     public const long EnBuyukDosya = 4L * 1024 * 1024 * 1024;
-    private const int EnUzunBaslik = 8192, AyniAnda = 4;
+    private const int EnUzunBaslik = 8192, AyniAnda = 4, EnUzunMetin = 65536;
     private static readonly TimeSpan BaslikSuresi = TimeSpan.FromSeconds(10), VeriSuresi = TimeSpan.FromSeconds(60);
 
     private readonly string _klasor;
@@ -24,12 +38,15 @@ public sealed class TelefonAktarimi : IDisposable
     private readonly SemaphoreSlim _sira = new(AyniAnda);
 
     private readonly Action<string>? _kumanda;
+    private readonly TelefonKoprusu _kopru;
+    private readonly List<string> _paylasilan = [];
     public static readonly IReadOnlySet<string> KumandaKomutlari = new HashSet<string> { "cal", "onceki", "sonraki", "sesartir", "sesazalt", "geri", "ileri", "kilitle" };
 
     /// <param name="adres">Dinlenecek tek adres; bütün ağ kartları açılmaz.</param>
     /// <param name="kumanda">Verilirse sayfada kumanda düğmeleri çıkar. Yalnızca <see cref="KumandaKomutlari"/> gelir, başka iş parçacığından çağrılır.</param>
-    public TelefonAktarimi(string klasor, IPAddress adres, Action<string>? kumanda = null)
+    public TelefonAktarimi(string klasor, IPAddress adres, Action<string>? kumanda = null, TelefonKoprusu? kopru = null)
     {
+        _kopru = kopru ?? new();
         _kumanda = kumanda;
         _klasor = klasor;
         _dinleyici = new TcpListener(adres, 0);
@@ -39,6 +56,11 @@ public sealed class TelefonAktarimi : IDisposable
     }
 
     public string Adres { get; }
+
+    /// <summary>Telefona inebilecek dosyalar. Yalnızca buraya eklenenler görünür, başka dosyaya ulaşılamaz.</summary>
+    public IReadOnlyList<string> Paylasilanlar { get { lock (_paylasilan) return [.. _paylasilan]; } }
+    public void Paylas(IEnumerable<string> dosyalar) { lock (_paylasilan) foreach (var d in dosyalar) if (File.Exists(d) && !_paylasilan.Contains(d, StringComparer.OrdinalIgnoreCase)) _paylasilan.Add(d); }
+    public void PaylasimiBosalt() { lock (_paylasilan) _paylasilan.Clear(); }
 
     /// <summary>Tamamlanan dosyanın yolu. Başka iş parçacığından gelir.</summary>
     public event Action<string>? Geldi;
@@ -71,7 +93,7 @@ public sealed class TelefonAktarimi : IDisposable
             {
                 if (istemci.Client.RemoteEndPoint is not IPEndPoint uzak || !Yerel(uzak.Address)) return;
                 await using var akis = istemci.GetStream();
-                var yanit = await Isle(akis);
+                if (await Isle(akis) is not { } yanit) return;
                 using var sure = Sure(BaslikSuresi);
                 await akis.WriteAsync(yanit, sure.Token);
             }
@@ -87,7 +109,8 @@ public sealed class TelefonAktarimi : IDisposable
         return s;
     }
 
-    private async Task<byte[]> Isle(NetworkStream akis)
+    /// <returns>Gönderilecek yanıt. Dosya zaten akışa yazıldıysa null.</returns>
+    private async Task<byte[]?> Isle(NetworkStream akis)
     {
         var tampon = new byte[EnUzunBaslik];
         int dolu = 0, son;
@@ -108,16 +131,79 @@ public sealed class TelefonAktarimi : IDisposable
         var yol = ilk[1].Split('?', 2);
         var parca = yol[0].Split('/'); // "", anahtar, "" veya "yukle"
         if (parca.Length != 3 || !CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(parca[1]), Encoding.ASCII.GetBytes(_anahtar))) return Yanit(404, Dil.C("Bulunamadı"));
-        if (ilk[0] == "GET" && parca[2].Length == 0) return Yanit(200, Cevir(_kumanda is null ? Sayfa : Sayfa.Replace("<!--kumanda-->", KumandaSayfasi)), "text/html");
+        if (ilk[0] == "GET" && parca[2].Length == 0) return Yanit(200, SayfaKur(), "text/html");
         if (ilk[0] == "POST" && _kumanda is not null && KumandaKomutlari.Contains(parca[2])) { _kumanda(parca[2]); return Yanit(200, Dil.C("Tamam")); }
-        if (ilk[0] != "POST" || parca[2] != "yukle") return Yanit(404, Dil.C("Bulunamadı"));
+        if (ilk[0] == "GET") return await Ver(akis, parca[2], yol.Length == 2 ? yol[1] : "");
+        if (ilk[0] != "POST" || parca[2] is not ("yukle" or "pano" or "not" or "is" or "iscevir")) return Yanit(404, Dil.C("Bulunamadı"));
 
         var boyYazisi = satirlar.Skip(1).Select(s => s.Split(':', 2)).FirstOrDefault(s => s.Length == 2 && s[0].Trim().Equals("Content-Length", StringComparison.OrdinalIgnoreCase))?[1].Trim();
         if (!long.TryParse(boyYazisi, NumberStyles.None, CultureInfo.InvariantCulture, out var boy)) return Yanit(411, Dil.C("Boy bilinmiyor"));
+        if (parca[2] != "yukle") return await MetinAl(akis, parca[2], yol.Length == 2 ? yol[1] : "", tampon.AsMemory(son + 4, (int)Math.Min(dolu - son - 4, boy)), boy);
         if (boy > EnBuyukDosya) return Yanit(413, Dil.C("Dosya çok büyük"));
 
         var ad = yol.Length == 2 && yol[1].StartsWith("ad=", StringComparison.Ordinal) ? Uri.UnescapeDataString(yol[1][3..]) : "";
         return await Kaydet(akis, tampon.AsMemory(son + 4, (int)Math.Min(dolu - son - 4, boy)), boy, GuvenliAd(ad));
+    }
+
+    private async Task<byte[]?> Ver(NetworkStream akis, string ne, string sorgu)
+    {
+        switch (ne)
+        {
+            case "pano" when _kopru.PanoAl is { } al: return await al() is { } m ? Yanit(200, m) : Yanit(204, "");
+            case "liste" when _kopru.ListeAl is { } liste: return Yanit(200, await liste(), "application/json");
+            case "dosyalar":
+                return Yanit(200, System.Text.Json.JsonSerializer.Serialize(Paylasilanlar.Select((d, i) => new { n = i, ad = Path.GetFileName(d) })), "application/json");
+            case "indir" when sorgu.StartsWith("n=", StringComparison.Ordinal) && int.TryParse(sorgu[2..], NumberStyles.None, CultureInfo.InvariantCulture, out var n) && Paylasilanlar is var l && n < l.Count:
+                await using (var dosya = new FileStream(l[n], FileMode.Open, FileAccess.Read, FileShare.Read, 131072, useAsync: true))
+                {
+                    var ad = Uri.EscapeDataString(Path.GetFileName(l[n]));
+                    await akis.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: {dosya.Length}\r\nContent-Disposition: attachment; filename*=UTF-8''{ad}\r\nConnection: close\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n\r\n"), _dur.Token);
+                    var tampon = ArrayPool<byte>.Shared.Rent(131072);
+                    try
+                    {
+                        for (int k; (k = await dosya.ReadAsync(tampon, _dur.Token)) > 0;)
+                        {
+                            using var sure = Sure(VeriSuresi);
+                            await akis.WriteAsync(tampon.AsMemory(0, k), sure.Token);
+                        }
+                    }
+                    finally { ArrayPool<byte>.Shared.Return(tampon); }
+                }
+                Gonderildi?.Invoke(l[n]);
+                return null;
+            default: return Yanit(404, Dil.C("Bulunamadı"));
+        }
+    }
+
+    /// <summary>Telefona inen dosya. Başka iş parçacığından gelir.</summary>
+    public event Action<string>? Gonderildi;
+
+    private async Task<byte[]> MetinAl(NetworkStream akis, string ne, string sorgu, ReadOnlyMemory<byte> bas, long boy)
+    {
+        if (boy is <= 0 or > EnUzunMetin) return Yanit(413, Dil.C("Metin çok uzun"));
+        var veri = new byte[boy];
+        bas.CopyTo(veri);
+        using (var sure = Sure(BaslikSuresi)) await akis.ReadExactlyAsync(veri.AsMemory(bas.Length), sure.Token);
+        var metin = Encoding.UTF8.GetString(veri);
+        var i = ne switch
+        {
+            "pano" => _kopru.PanoYaz?.Invoke(metin),
+            "not" => _kopru.NotEkle?.Invoke(metin),
+            "is" => _kopru.IsEkle?.Invoke(metin),
+            _ => int.TryParse(sorgu.StartsWith("n=", StringComparison.Ordinal) ? sorgu[2..] : "", NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? _kopru.IsCevir?.Invoke(n, metin) : null,
+        };
+        if (i is null) return Yanit(404, Dil.C("Bulunamadı"));
+        await i;
+        return Yanit(200, Dil.C("Tamam"));
+    }
+
+    private string SayfaKur()
+    {
+        var s = Sayfa.Replace("<!--dosya-->", DosyaSayfasi);
+        if (_kopru.PanoAl is not null) s = s.Replace("<!--pano-->", PanoSayfasi);
+        if (_kopru.ListeAl is not null) s = s.Replace("<!--liste-->", ListeSayfasi);
+        if (_kumanda is not null) s = s.Replace("<!--kumanda-->", KumandaSayfasi);
+        return Cevir(s);
     }
 
     private async Task<byte[]> Kaydet(NetworkStream akis, ReadOnlyMemory<byte> bas, long boy, string ad)
@@ -191,7 +277,7 @@ public sealed class TelefonAktarimi : IDisposable
     private static byte[] Yanit(int kod, string govde, string tur = "text/plain")
     {
         var g = Encoding.UTF8.GetBytes(govde);
-        var b = Encoding.ASCII.GetBytes($"HTTP/1.1 {kod} {(kod == 200 ? "OK" : Dil.C("Hata"))}\r\nContent-Type: {tur}; charset=utf-8\r\nContent-Length: {g.Length}\r\nConnection: close\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'\r\n\r\n");
+        var b = Encoding.ASCII.GetBytes($"HTTP/1.1 {kod} {(kod is 200 or 204 ? "OK" : Dil.C("Hata"))}\r\nContent-Type: {tur}; charset=utf-8\r\nContent-Length: {g.Length}\r\nConnection: close\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'\r\n\r\n");
         return [.. b, .. g];
     }
 
@@ -199,19 +285,47 @@ public sealed class TelefonAktarimi : IDisposable
     {
         if (!Dil.Ingilizce) return sayfa;
         foreach (var m in (string[])["<h2>Kumanda</h2>", ">Çal veya duraklat<", ">Ses azalt<", ">Ses artır<", ">Slayt geri<", ">Slayt ileri<", ">Bilgisayarı kilitle<", ">Önceki<", ">Sonraki<", "lang=\"tr\"", "Tidebar'a gönder",
-            "Bilgisayara göndermek istediğin dosyaları seç.", ">Dosya seç<", ": gönderiliyor", "\"gönderildi\"", "\": %\"+Math.floor(100*e.loaded/e.total)", ": gönderilemedi"]) sayfa = sayfa.Replace(m, Dil.C(m));
+            "Bilgisayara göndermek istediğin dosyaları seç.", ">Dosya seç<", ": gönderiliyor", "\"gönderildi\"", "\": %\"+Math.floor(100*e.loaded/e.total)", ": gönderilemedi", "<h2>Bilgisayardan gelenler</h2>", "<h2>Ortak pano</h2>", ">Bilgisayardakini al<", ">Bilgisayara gönder<", ">Kopyala<", "\"Kopyalanan metin yok\"", "<h2>Notlar ve görevler</h2>", ">Göreve ekle<", ">Nota ekle<", "placeholder=\"Yaz\"", "\"Gönderildi\"", "\"Bağlantı kapandı\""]) sayfa = sayfa.Replace(m, Dil.C(m));
         return sayfa;
     }
 
     private const string KumandaSayfasi = """
-        <h2>Kumanda</h2><style>button{font:inherit;font-weight:600;background:#112b3d;color:#eaf6f5;border:1px solid #3a6078;border-radius:14px;padding:16px 8px;width:46%;margin:1%}button:active{background:#5eead4;color:#0a1f2e}</style>
+        <h2>Kumanda</h2>
         <div onclick="if(event.target.id)fetch(event.target.id,{method:'POST'})"><button id="onceki">Önceki</button><button id="sonraki">Sonraki</button><button id="cal" style="width:94%">Çal veya duraklat</button><button id="sesazalt">Ses azalt</button><button id="sesartir">Ses artır</button><button id="geri">Slayt geri</button><button id="ileri">Slayt ileri</button><button id="kilitle" style="width:94%">Bilgisayarı kilitle</button></div>
+        """;
+
+    // Telefondaki sayfa şifresiz bağlantıda açılır; tarayıcı orada pano iznini vermez, bu yüzden metin kutudan kopyalanır.
+    private const string PanoSayfasi = """
+        <h2>Ortak pano</h2><textarea id="pm" rows="3" placeholder="Yaz"></textarea><button id="pa">Bilgisayardakini al</button><button id="pg">Bilgisayara gönder</button><button id="pk" style="width:94%">Kopyala</button><p id="pd"></p>
+        <script>
+        pa.onclick=async()=>{try{const r=await fetch("pano");pm.value=r.status==200?await r.text():"";pd.textContent=r.status==200?"":"Kopyalanan metin yok"}catch{pd.textContent="Bağlantı kapandı"}};
+        pg.onclick=async()=>{if(!pm.value)return;try{const r=await fetch("pano",{method:"POST",body:pm.value});pd.textContent=r.ok?"Gönderildi":await r.text()}catch{pd.textContent="Bağlantı kapandı"}};
+        pk.onclick=()=>{pm.focus();pm.setSelectionRange(0,pm.value.length);document.execCommand("copy")};
+        </script>
+        """;
+
+    private const string DosyaSayfasi = """
+        <div id="gb" hidden><h2>Bilgisayardan gelenler</h2><div id="gl"></div></div>
+        <script>
+        let gs="";async function gelen(){if(document.hidden)return;try{const t=await(await fetch("dosyalar")).text();if(t==gs)return;gs=t;const j=JSON.parse(t);gb.hidden=!j.length;gl.replaceChildren(...j.map(d=>{const a=document.createElement("a");a.href="indir?n="+d.n;a.textContent=d.ad;return a}))}catch{}}
+        gelen();setInterval(gelen,4000);
+        </script>
+        """;
+
+    private const string ListeSayfasi = """
+        <h2>Notlar ve görevler</h2><textarea id="nm" rows="2" placeholder="Yaz"></textarea><button id="ni">Göreve ekle</button><button id="nn">Nota ekle</button><div id="nl"></div><p id="np" class="g" style="white-space:pre-wrap" hidden></p>
+        <script>
+        async function liste(){try{const j=await(await fetch("liste")).json();nl.replaceChildren(...j.isler.map((i,n)=>{const p=document.createElement("p");p.className=i.bitti?"g b":"g";p.textContent=(i.bitti?"\u2713 ":"\u25CB ")+i.metin;p.onclick=()=>yolla("iscevir?n="+n,i.metin);return p}));np.textContent=j.not;np.hidden=!j.not}catch{}}
+        async function yolla(y,m){try{await fetch(y,{method:"POST",body:m});await liste()}catch{}}
+        ni.onclick=async()=>{if(nm.value.trim()){await yolla("is",nm.value);nm.value=""}};nn.onclick=async()=>{if(nm.value.trim()){await yolla("not",nm.value);nm.value=""}};
+        liste();document.addEventListener("visibilitychange",()=>{if(!document.hidden)liste()});
+        </script>
         """;
 
     private const string Sayfa = """
         <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tidebar'a gönder</title>
-        <style>body{font:17px system-ui;background:#0a1f2e;color:#eaf6f5;margin:0;padding:32px 20px;text-align:center}label{display:block;background:#5eead4;color:#0a1f2e;font-weight:600;padding:18px;border-radius:16px;margin:24px 0}input{position:absolute;opacity:0}p{margin:10px 0;word-break:break-word}</style>
-        <h1>Tidebar</h1><p>Bilgisayara göndermek istediğin dosyaları seç.</p><label>Dosya seç<input id="d" type="file" multiple></label><div id="l"></div><!--kumanda-->
+        <style>body{font:17px system-ui;background:#0a1f2e;color:#eaf6f5;margin:0;padding:32px 20px;text-align:center}label{display:block;background:#5eead4;color:#0a1f2e;font-weight:600;padding:18px;border-radius:16px;margin:24px 0}input{position:absolute;opacity:0}p{margin:10px 0;word-break:break-word}h2{font-size:20px;margin:36px 0 12px}button{font:inherit;font-weight:600;background:#112b3d;color:#eaf6f5;border:1px solid #3a6078;border-radius:14px;padding:16px 8px;width:46%;margin:1%}button:active{background:#5eead4;color:#0a1f2e}textarea{box-sizing:border-box;width:94%;font:inherit;background:#112b3d;color:#eaf6f5;border:1px solid #3a6078;border-radius:14px;padding:14px}a,.g{display:block;box-sizing:border-box;width:94%;margin:8px auto;padding:14px;background:#112b3d;border-radius:14px;color:#5eead4;text-align:left;word-break:break-word;text-decoration:none}.g{color:#eaf6f5}.b{opacity:.55;text-decoration:line-through}</style>
+        <h1>Tidebar</h1><p>Bilgisayara göndermek istediğin dosyaları seç.</p><label>Dosya seç<input id="d" type="file" multiple></label><div id="l"></div><!--dosya--><!--pano--><!--liste--><!--kumanda-->
         <script>
         d.onchange=async()=>{for(const f of d.files){const p=document.createElement("p");l.append(p);p.textContent=f.name+": gönderiliyor";
         await new Promise(b=>{const x=new XMLHttpRequest();x.open("POST","yukle?ad="+encodeURIComponent(f.name));

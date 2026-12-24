@@ -19,13 +19,17 @@ internal sealed partial class NotIcerik : UserControl
         InitializeComponent();
         _notlar = notlar;
         _kaydet.Tick += (_, _) => NotKaydet();
-        IsVisibleChanged += (_, _) => { if (IsVisible) Yaz(); else NotKaydet(); };
-        Unloaded += (_, _) => NotKaydet();
+        IsVisibleChanged += (_, _) =>
+        {
+            _notlar.Degisti -= Yaz;
+            if (IsVisible) { Yaz(); _notlar.Degisti += Yaz; } else NotKaydet();
+        };
+        Unloaded += (_, _) => { _notlar.Degisti -= Yaz; NotKaydet(); };
     }
 
     private void Yaz()
     {
-        if (!_kaydet.IsEnabled && Not.Text != _notlar.Not) Not.Text = _notlar.Not;
+        if (!_kaydet.IsEnabled && Not.Text != _notlar.Not) { Not.Text = _notlar.Not; Not.CaretIndex = Not.Text.Length; }
         Isler.ItemsSource = _notlar.Isler.OrderBy(i => i.Bitti).ToList();
         IsYok.Visibility = _notlar.Isler.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var bugun = DateOnly.FromDateTime(DateTime.Now);

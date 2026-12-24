@@ -17,9 +17,12 @@ internal sealed partial class RafIcerik : UserControl
     private readonly DosyaRafi _raf;
     private Point? _basilan;
 
-    public RafIcerik(DosyaRafi raf)
+    private readonly Ortam.Baglam _baglam;
+
+    public RafIcerik(DosyaRafi raf, Ortam.Baglam baglam)
     {
         InitializeComponent();
+        _baglam = baglam;
         _raf = raf;
         IsVisibleChanged += (_, _) =>
         {
@@ -34,7 +37,8 @@ internal sealed partial class RafIcerik : UserControl
     private void Yaz()
     {
         Liste.ItemsSource = _raf.Yollar.Select(y => new Oge(y, Path.GetFileName(y) is { Length: > 0 } ad ? ad : y, IkonDeposu.Al(y))).ToList();
-        Bosalt.IsEnabled = _raf.Yollar.Count > 0;
+        Bosalt.IsEnabled = Telefona.IsEnabled = _raf.Yollar.Count > 0;
+        Telefona.Visibility = _baglam.TelefonaYolla is null ? Visibility.Collapsed : Visibility.Visible;
         Durum.Text = _raf.Yollar.Count > 0 ? Dil.C("Dosyayı buradan istediğin yere sürükle") : Dil.C("Dosyaları buraya sürükleyip bırak");
     }
 
@@ -79,5 +83,7 @@ internal sealed partial class RafIcerik : UserControl
     }
 
     private void CikarTikla(object s, RoutedEventArgs e) => _raf.Cikar(((Oge)((FrameworkElement)s).DataContext).Yol);
+    private void TelefonaTikla(object s, RoutedEventArgs e) => _baglam.TelefonaYolla?.Invoke(_raf.Yollar);
+    private void OgeTelefonaTikla(object s, RoutedEventArgs e) => _baglam.TelefonaYolla?.Invoke([((Oge)((FrameworkElement)s).DataContext).Yol]);
     private void BosaltTikla(object s, RoutedEventArgs e) => _raf.Bosalt();
 }

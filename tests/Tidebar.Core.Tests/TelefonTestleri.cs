@@ -28,6 +28,46 @@ public sealed class TelefonTestleri : IDisposable
     }
 
     [Fact]
+    public async Task Yalnizca_paylasilan_dosya_iner()
+    {
+        Directory.CreateDirectory(Path.Combine(_kok, "p"));
+        var d = Path.Combine(_kok, "p", "ödev notu.txt");
+        await File.WriteAllTextAsync(d, "merhaba");
+        Assert.Equal("[]", await _istemci.GetStringAsync(_s.Adres + "dosyalar"));
+        Assert.Equal(HttpStatusCode.NotFound, (await _istemci.GetAsync(_s.Adres + "indir?n=0")).StatusCode);
+        _s.Paylas([d, d, Path.Combine(_kok, "yok.txt")]);
+        Assert.Contains("\"n\":0", await _istemci.GetStringAsync(_s.Adres + "dosyalar"));
+        var y = await _istemci.GetAsync(_s.Adres + "indir?n=0");
+        Assert.Equal("merhaba", await y.Content.ReadAsStringAsync());
+        Assert.Equal("ödev notu.txt", y.Content.Headers.ContentDisposition!.FileNameStar);
+        foreach (var n in new[] { "1", "-1", "x", "0/../../a" }) Assert.Equal(HttpStatusCode.NotFound, (await _istemci.GetAsync(_s.Adres + "indir?n=" + n)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Pano_ve_liste_yalnizca_kopru_verilince_calisir()
+    {
+        Assert.DoesNotContain("Ortak pano", await _istemci.GetStringAsync(_s.Adres));
+        foreach (var y in new[] { "pano", "liste" }) Assert.Equal(HttpStatusCode.NotFound, (await _istemci.GetAsync(_s.Adres + y)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _istemci.PostAsync(_s.Adres + "not", new StringContent("a"))).StatusCode);
+
+        string? pano = null;
+        var isler = new List<string>();
+        using var s = new TelefonAktarimi(_kok, IPAddress.Loopback, kopru: new()
+        {
+            PanoAl = () => Task.FromResult(pano), PanoYaz = m => { pano = m; return Task.CompletedTask; },
+            ListeAl = () => Task.FromResult("{}"), IsEkle = m => { isler.Add(m); return Task.CompletedTask; }, IsCevir = (n, m) => { isler.Add($"{n}{m}"); return Task.CompletedTask; },
+        });
+        Assert.Contains("Ortak pano", await _istemci.GetStringAsync(s.Adres));
+        Assert.Equal(HttpStatusCode.NoContent, (await _istemci.GetAsync(s.Adres + "pano")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await _istemci.PostAsync(s.Adres + "pano", new StringContent("çğı"))).StatusCode);
+        Assert.Equal("çğı", await _istemci.GetStringAsync(s.Adres + "pano"));
+        await _istemci.PostAsync(s.Adres + "is", new StringContent("süt al"));
+        await _istemci.PostAsync(s.Adres + "iscevir?n=2", new StringContent("x"));
+        Assert.Equal(["süt al", "2x"], isler);
+        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, (await _istemci.PostAsync(s.Adres + "pano", new StringContent(new string('a', 70000)))).StatusCode);
+    }
+
+    [Fact]
     public async Task Yanlis_anahtar_reddedilir()
     {
         var kok = new Uri(_s.Adres).GetLeftPart(UriPartial.Authority);

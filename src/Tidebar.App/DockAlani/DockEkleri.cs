@@ -63,6 +63,7 @@ internal sealed class DockEkleri : IDisposable
             else if (kimlik == Cop) Ac("explorer.exe", "shell:RecycleBinFolder");
             else IndirilenAc(d);
         };
+        if (kimlik == Indirilen) _indirilen = d;
         if (kimlik == Cop)
         {
             d.MouseEnter += (_, _) => CopaBak();
@@ -72,7 +73,7 @@ internal sealed class DockEkleri : IDisposable
             {
                 // Kaynak uygulama dosyayı kendisi silmesin; taşıma işini Windows'un çöp kutusu yapar.
                 (e.Handled, e.Effects) = (true, DragDropEffects.None);
-                if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } f) d.Dispatcher.InvokeAsync(() => CopeAt(d, f));
+                if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } f) d.Dispatcher.InvokeAsync(() => { CopeAt(Window.GetWindow(d)!, f); d.KapakAc(false); });
                 else d.KapakAc(false);
             };
         }
@@ -93,16 +94,15 @@ internal sealed class DockEkleri : IDisposable
         DosyalariAc(d, l, klasor);
     }
 
-    private void CopeAt(DockDugmesi d, string[] dosyalar)
+    public void CopeAt(Window sahip, string[] dosyalar)
     {
         var ne = dosyalar.Length == 1 ? $"\"{Path.GetFileName(dosyalar[0].TrimEnd('\\'))}\"" : Dil.B($"{dosyalar.Length} öğe");
-        if (MessageBox.Show(Window.GetWindow(d)!, Dil.B($"{ne} çöp kutusuna taşınsın mı? Çöp kutusundan geri alabilirsin."), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+        if (MessageBox.Show(sahip, Dil.B($"{ne} çöp kutusuna taşınsın mı? Çöp kutusundan geri alabilirsin."), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
         {
             if (CopKutusu.At(dosyalar)) Sesler.Cal(SesTuru.Kagit);
             else _baglam.AdadaGoster(Dil.C("Çöp kutusuna taşınamadı"));
             CopaBak();
         }
-        d.KapakAc(false);
     }
 
     private readonly List<DockDugmesi> _kutular = [];
@@ -141,6 +141,8 @@ internal sealed class DockEkleri : IDisposable
     private (string Simge, string Ad) _ag = ("\uE774", "");
     private (double Duzey, bool Sessiz)? _sesi;
     private bool _durumAcik, _akilliVar;
+    private DockDugmesi? _indirilen;
+    private int _sonIndirme;
 
     private DockDugmesi DurumDugmesi(double boyut)
     {
@@ -233,6 +235,7 @@ internal sealed class DockEkleri : IDisposable
 
     private void AkilliDegisti()
     {
+        if (_indirilen is not null && _sonIndirme != _baglam.IndirmeSayisi) { _sonIndirme = _baglam.IndirmeSayisi; Guncelle(_indirilen); }
         if (!_baglam.Bayrak("dock-w-akilli")) return;
         if (AkilliBak() is not null != _akilliVar) { _degisti(); return; }
         if (_kutular.Find(k => k.Kimlik == Akilli) is { } d) Guncelle(d);
@@ -273,7 +276,11 @@ internal sealed class DockEkleri : IDisposable
         switch (d.Kimlik)
         {
             case Muzik: d.SimgeYaz(_medya?.Caliyor == true ? "\uE769" : "\uE768", _medya?.Sarki is { Length: > 0 } s ? s : Dil.C("Müzik")); break;
-            case Indirilen: d.SimgeYaz("\uE896", Dil.C("İndirilenler")); break;
+            case Indirilen:
+                var n = _baglam.IndirmeSayisi;
+                d.SimgeYaz("\uE896", n == 0 ? Dil.C("İndirilenler") : Dil.B($"İndirilenler, {n} indirme sürüyor"));
+                d.Indiriyor(n);
+                break;
             case Cop: d.CopYaz(_copOge == 0 ? Dil.C("Çöp kutusu boş") : Dil.B($"Çöp kutusu, {_copOge} öğe"), 1 + Math.Min(0.35, _copOge / 150.0)); break;
         }
     }

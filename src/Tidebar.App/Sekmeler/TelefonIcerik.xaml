@@ -8,11 +8,14 @@
         <DockPanel>
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
                 <Button x:Name="AcKapat" Content="{g:Dil 'Başlat'}" Style="{StaticResource KucukDugme}" Click="AcKapatTikla" />
+                <Button Content="{g:Dil 'Dosya yolla'}" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Click="DosyaSecTikla" />
+                <Button x:Name="Vazgec" Content="{g:Dil 'Listeyi boşalt'}" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Visibility="Collapsed" Click="VazgecTikla" />
                 <Button x:Name="KlasorDugmesi" Content="{g:Dil 'Klasörü aç'}" Style="{StaticResource KucukDugme}" Margin="8,0,0,0" Visibility="Collapsed" Click="KlasorTikla" />
             </StackPanel>
             <StackPanel>
                 <TextBlock x:Name="Baslik" FontSize="{DynamicResource YaziOrta}" FontWeight="SemiBold" />
                 <TextBlock x:Name="Aciklama" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" Margin="0,6,0,0" TextWrapping="Wrap" />
+                <TextBlock x:Name="Giden" FontSize="{DynamicResource YaziKucuk}" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" />
                 <TextBlock x:Name="Son" FontSize="{DynamicResource YaziKucuk}" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" />
             </StackPanel>
         </DockPanel>

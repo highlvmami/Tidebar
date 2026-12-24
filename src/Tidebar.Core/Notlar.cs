@@ -36,6 +36,9 @@ public sealed class Notlar
         _k = Oku(dosya);
     }
 
+    /// <summary>Not, görev veya gün değişti. Başka yerden eklenince açık sekme de yenilensin.</summary>
+    public event Action? Degisti;
+
     public string Not => _k.Not;
     public IReadOnlyList<YapilacakIs> Isler => _k.Isler;
     public IReadOnlyList<OnemliGun> Gunler => _k.Gunler;
@@ -46,6 +49,13 @@ public sealed class Notlar
         if (_k.Not == metin) return true;
         _k.Not = metin;
         return Kaydet();
+    }
+
+    /// <summary>Notun sonuna yeni satır olarak ekler.</summary>
+    public bool NotaEkle(string metin)
+    {
+        metin = metin.Trim();
+        return metin.Length > 0 && NotYaz(_k.Not.Trim().Length == 0 ? metin : _k.Not.TrimEnd() + "\n" + metin);
     }
 
     public bool IsEkle(string metin)
@@ -96,8 +106,11 @@ public sealed class Notlar
 
     private bool Kaydet()
     {
-        try { Dosya.AtomikYaz(_dosya, JsonSerializer.Serialize(_k)); return true; }
-        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { return false; }
+        bool oldu;
+        try { Dosya.AtomikYaz(_dosya, JsonSerializer.Serialize(_k)); oldu = true; }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { oldu = false; }
+        Degisti?.Invoke();
+        return oldu;
     }
 
     private static Kayit Oku(string dosya)

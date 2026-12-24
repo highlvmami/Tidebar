@@ -6,6 +6,14 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- "Açık sayfayı telefonda sürdür" komutu tarayıcındaki sayfayı QR kod yapar.
+- Bilgisayardan telefona dosya yollayabilirsin.
+- Notların ve görevlerin telefonda görünür, oradan da eklenir.
+- Telefon sayfasından bilgisayarın panosunu alabilir ve panoya metin yollayabilirsin.
+- Birden çok penceresi olan uygulamayı sağ tıklayıp hepsini öne getirebilir, yan yana dizebilir veya küçültebilirsin.
+- İndirme sürerken İndirilenler ikonunun çevresinde halka döner, köşesinde indirme sayısı yazar.
+- Pencere dock'u örtünce dock kaybolmak yerine ince bir çizgiye dönüşür.
+- Dosyayı dock'un üstüne sürükleyince raf, telefon ve çöp kutusu yerleri çıkar. Çöpe atmadan önce sorar.
 - Dock ikonları aynı boyda durur, öndeki uygulamanın arkasındaki vurgu uygulama değişince kayar.
 - Dock'taki akıllı bölme süren sayacı, çalan şarkıyı veya yaklaşan dersi gösterir. Gerek yoksa kaybolur.
 - Saat, internet, ses ve pil dock'un sağında tek parçada. Tıklayınca hızlı ayarlar açılır, tekerlek sesi ayarlar.

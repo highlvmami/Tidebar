@@ -28,6 +28,7 @@ internal static class TemelKomutlar
         if (b.Bayrak("ekran-kayit")) yield return new("kayit", b.EkranAraclari.Kaydediyor ? Dil.C("Ekran kaydını durdur") : Dil.C("Ekranı kaydet"), "\uE714", () => { if (b.EkranAraclari.Kaydediyor) b.EkranAraclari.Dur(); else _ = b.EkranAraclari.Kayit(); });
         if (b.Bayrak("ekran-renk")) yield return new("renk", Dil.C("Ekrandan renk seç"), "\uEF3C", () => _ = b.EkranAraclari.Renk());
         if (b.Bayrak("ekran-ocr")) yield return new("ocr", Dil.C("Ekrandaki yazıyı kopyala"), "\uE8D2", () => _ = b.EkranAraclari.Oku());
+        if (b.Sekmeler.Any(s => s.Kimlik == "qr")) yield return new("sayfa-qr", Dil.C("Açık sayfayı telefonda sürdür"), "\uE8EA", () => Sekmeler.SayfaAdresi.TelefonaAktar(b));
         yield return new("tema-studyosu", Dil.C("Tema stüdyosu"), "\uE790", () => TemaStudyosu.Goster(b));
         foreach (var t in Tema.Hazir.Concat(b.Ayarlar.Simdiki.OzelTemalar))
             yield return new("tema:" + t.Ad, Dil.B($"Tema: {t.Gorunen}"), "\uE790", () => b.Ayarlar.Degistir(a => a.Tema = t.Ad), Aramada: true);

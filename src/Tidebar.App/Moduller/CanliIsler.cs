@@ -105,6 +105,7 @@ internal sealed class IndirmeModulu(Baglam baglam) : IModul
         _durdu = true;
         _izleyici?.Dispose();
         _tik.Stop();
+        baglam.IndirmeSayisi = 0;
         baglam.HapYaz("indirme", null);
     }
 
@@ -137,6 +138,7 @@ internal sealed class IndirmeModulu(Baglam baglam) : IModul
     {
         long toplam = 0;
         var etkin = false;
+        var adet = 0;
         foreach (var (yol, i) in _isler)
         {
             var boy = Boy(yol);
@@ -144,10 +146,12 @@ internal sealed class IndirmeModulu(Baglam baglam) : IModul
             // Duraklatılan indirme saatin yerini işgal etmesin.
             if (DateTime.UtcNow - i.Artti > Durgun) continue;
             etkin = true;
+            adet++;
             toplam += boy;
         }
         _tik.IsEnabled = _isler.Count > 0;
         _tik.Interval = TimeSpan.FromSeconds(etkin ? 1 : 15);
+        baglam.IndirmeSayisi = adet;
         baglam.HapYaz("indirme", etkin ? $"\u2193 {Indirme.Boyut(toplam)}" : null);
     }
 

@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using Tidebar.App.Ada;
 using Tidebar.App.Ortam;
 using Tidebar.Core;
 using Tidebar.Core.Ayar;
@@ -19,7 +20,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
 {
     protected override string Parca => "dock";
 
-    private const double YanPay = 10, AltBosluk = 8, KenarSeridi = 3, AyracEni = 12, IkonPayi = 17;
+    private const double YanPay = 10, AltBosluk = 8, KenarSeridi = 3, InceSerit = 6, InceBoy = 5, InceEn = 190, AyracEni = 12, IkonPayi = 17;
     /// <summary>"En büyük ikon" ayarı bu boydaki dock'a göre yazılır; dock küçülünce büyüme de küçülür.</summary>
     private const double OlcuBoyu = 46;
     private double TamBoy => _bicim.Boy;
@@ -110,8 +111,18 @@ internal sealed class DockPenceresi : KatmanPenceresi
         _onizlemeGecikme.Tick += (_, _) => OnizlemeAc();
         _onizlemeBak.Tick += (_, _) => OnizlemeyeBak();
         AllowDrop = true;
+        _birakmaKapan.Tick += (_, _) => BirakmaKapat();
         PreviewDragEnter += (_, _) => { _gizlenme.Stop(); GizliligeGec(false); };
-        PreviewDragOver += (_, e) => CopeYaklasti(e.GetPosition(_tuval), e.Data.GetDataPresent(DataFormats.FileDrop));
+        PreviewDragOver += (_, e) =>
+        {
+            var dosya = e.Data.GetDataPresent(DataFormats.FileDrop);
+            CopeYaklasti(e.GetPosition(_tuval), dosya);
+            if (!dosya) return;
+            BirakmaAc();
+            _birakmaKapan.Stop();
+            _birakmaKapan.Start();
+        };
+        PreviewDrop += (_, _) => Dispatcher.InvokeAsync(BirakmaKapat);
         DragLeave += (_, _) => { _gizlenme.Start(); CopeYaklasti(default, false); };
         Palet.Tek.Degisti += AyarDegisti;
         _egri = Egri();
@@ -124,6 +135,10 @@ internal sealed class DockPenceresi : KatmanPenceresi
 
     /// <summary>Görev çubuğu görünüyorsa dock onun üstünde, gizliyse ekranın dibinde durur.</summary>
     private int Taban => Ekran.CalismaAlani.Alt;
+
+    /// <summary>Gizlenince kenarda ince bir çizgi kalsın mı.</summary>
+    private bool Ince => _baglam.Bayrak("dock-ince") && !Govdesiz;
+    private double Serit => Ince ? InceSerit : KenarSeridi;
 
     private bool Dikey => _bicim.Kenar != DockKenar.Alt;
     /// <summary>Büyüyen ikonlara ve etikete ayrılan yer; yanda etiket ikonun yanına yazılır.</summary>
@@ -164,6 +179,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         _ekler.Dispose();
         OnizlemeKapat();
         _gizlenme.Stop();
+        _birakmaKapan.Stop();
         base.OnClosed(e);
     }
 
@@ -378,7 +394,12 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var d = DockDugmesi.Uygulama(oge, TamBoy);
         d.MouseUp += (_, e) => { if (e.ChangedButton == MouseButton.Middle) { e.Handled = true; _liste.Ac(d.Oge!); } };
         d.MouseWheel += (_, e) => { e.Handled = true; Tekerlek(d, e.Delta > 0 ? 1 : -1); };
-        d.Click += (_, _) => _liste.Tiklandi(d.Oge!);
+        d.Click += (_, _) =>
+        {
+            // Shift ile tıklayınca uygulamanın bütün pencereleri birlikte gelir.
+            if (Keyboard.Modifiers == ModifierKeys.Shift && d.Oge!.Pencereler.Count > 1) HepsiniGetir(d.Oge);
+            else _liste.Tiklandi(d.Oge!);
+        };
         d.MouseRightButtonUp += (_, e) => { e.Handled = true; MenuAc(d); };
         d.AllowDrop = true;
         d.DragOver += (_, e) => { e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy & e.AllowedEffects : DragDropEffects.None; e.Handled = true; };
@@ -389,6 +410,19 @@ internal sealed class DockPenceresi : KatmanPenceresi
             if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } f) _liste.DosyayiAc(d.Oge!, f);
         };
         return d;
+    }
+
+    private static void HepsiniGetir(DockOgesi oge)
+    {
+        // Listenin başı en öndeki penceredir; sondan başlanınca sıraları korunur.
+        foreach (var p in oge.Pencereler.Reverse()) AcikPencereler.OneGetir(p.Tutamac);
+    }
+
+    private void HepsiniDiz(DockOgesi oge)
+    {
+        var l = oge.Pencereler.Take(9).ToList();
+        foreach (var (p, o) in l.Zip(Izgara.Dose(l.Count))) PencereDuzeni.Yerlestir(p.Tutamac, Izgara.Cevir(o, Ekran.CalismaAlani));
+        HepsiniGetir(oge with { Pencereler = l });
     }
 
     private DockDugmesi KlasorDugmesi(DockKlasoru k)
@@ -454,6 +488,65 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private void CopeYaklasti(Point p, bool dosya)
     {
         if (_dugmeler.Find(d => d.Kimlik == DockEkleri.Cop) is { } c) c.KapakAc(dosya && Math.Abs(Ana(p) - (Dikey ? Canvas.GetTop(c) + c.Height / 2 : Canvas.GetLeft(c) + c.Width / 2)) < 95);
+    }
+
+    private readonly DispatcherTimer _birakmaKapan = new() { Interval = TimeSpan.FromMilliseconds(500) };
+    private StackPanel? _birakma;
+
+    /// <summary>Dosya dock'un üstüne sürüklenince çıkan yerler: raf, telefon ve çöp kutusu.</summary>
+    private void BirakmaAc()
+    {
+        if (_birakma is not null || Dikey || !_baglam.Bayrak("dock-birakma")) return;
+        _birakma = new StackPanel { Orientation = Orientation.Horizontal };
+        if (_baglam.RafaKoy is { } raf) Yer("\uE8B7", Dil.C("Rafa koy"), l => { raf(l); _baglam.AdadaGoster(new AdaIletisi(l.Length == 1 ? Dil.C("Dosya rafa kondu") : Dil.B($"{l.Length} dosya rafa kondu"), "\uE8B7")); });
+        if (_baglam.TelefonaYolla is { } telefon) Yer("\uE8EA", Dil.C("Telefona yolla"), telefon);
+        Yer("\uE74D", Dil.C("Çöp kutusuna at"), l => _ekler.CopeAt(this, l));
+        _birakma.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        Canvas.SetLeft(_birakma, (Eksen - _birakma.DesiredSize.Width) / 2);
+        Canvas.SetTop(_birakma, UstPay - 78);
+        Panel.SetZIndex(_birakma, 3);
+        _tuval.Children.Add(_birakma);
+        if (!AnimasyonMotoru.HareketAzalt)
+        {
+            var kay = new TranslateTransform();
+            _birakma.RenderTransform = kay;
+            var yumusak = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+            kay.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(22, 0, TimeSpan.FromMilliseconds(190)) { EasingFunction = yumusak });
+            _birakma.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150)));
+        }
+
+        void Yer(string simge, string ad, Action<string[]> yap)
+        {
+            var s = new TextBlock { Text = simge, FontSize = 20, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
+            s.SetResourceReference(StyleProperty, "Simge");
+            var b = new Border
+            {
+                Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { s, new TextBlock { Text = ad, Boy = 13, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center } } },
+                Padding = new Thickness(18, 0, 18, 0), Height = 58, Margin = new Thickness(5, 0, 5, 0), Kose = 16, BorderThickness = new Thickness(1.5), AllowDrop = true,
+            };
+            b.SetResourceReference(Border.BackgroundProperty, "Zemin");
+            b.SetResourceReference(Border.BorderBrushProperty, "Ortu38");
+            AutomationProperties.SetName(b, ad);
+            b.DragEnter += (_, _) => b.SetResourceReference(Border.BorderBrushProperty, "Vurgu");
+            b.DragLeave += (_, _) => b.SetResourceReference(Border.BorderBrushProperty, "Ortu38");
+            b.DragOver += (_, e) => { e.Handled = true; e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy & e.AllowedEffects : DragDropEffects.None; };
+            b.Drop += (_, e) =>
+            {
+                // Kaynak uygulama dosyayı taşımasın; işi burası yapar.
+                (e.Handled, e.Effects) = (true, DragDropEffects.None);
+                if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } l) Dispatcher.InvokeAsync(() => { BirakmaKapat(); yap(l); });
+            };
+            _birakma!.Children.Add(b);
+        }
+    }
+
+    private void BirakmaKapat()
+    {
+        _birakmaKapan.Stop();
+        if (_birakma is null) return;
+        _tuval.Children.Remove(_birakma);
+        _birakma = null;
+        if (!IsMouseOver) ImlecCikti();
     }
 
     private static bool Dizilir(DockDugmesi d) => d.Ayrac || d.Oge?.Sabit == true;
@@ -581,6 +674,13 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var oge = d.Oge!;
         var menu = new ContextMenu();
         foreach (var p in oge.Pencereler) Ekle(p.Baslik.Length > 60 ? p.Baslik[..57] + "..." : p.Baslik, () => AcikPencereler.OneGetir(p.Tutamac));
+        if (oge.Pencereler.Count > 1)
+        {
+            menu.Items.Add(new Separator());
+            Ekle(Dil.C("Hepsini öne getir"), () => HepsiniGetir(oge));
+            Ekle(Dil.C("Hepsini yan yana diz"), () => HepsiniDiz(oge));
+            Ekle(Dil.C("Hepsini küçült"), () => { foreach (var p in oge.Pencereler) AcikPencereler.Kucult(p.Tutamac); });
+        }
         if (oge.Pencereler.Count > 0) menu.Items.Add(new Separator());
         Ekle(oge.Pencereler.Count > 0 ? Dil.C("Yeni pencere") : Dil.C("Aç"), () => _liste.Ac(oge));
         Ekle(oge.Sabit ? Dil.C("Dock'tan kaldır") : Dil.C("Dock'a sabitle"), () =>
@@ -620,7 +720,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         if (_surukleniyor) return;
         if (_kayma.Hedef > 0)
         {
-            if (_bicim.Kenar switch { DockKenar.Sol => p.X <= KenarSeridi, DockKenar.Sag => p.X >= PencereBoyu - KenarSeridi, _ => p.Y >= PencereBoyu - KenarSeridi }) GizliligeGec(false);
+            if (_bicim.Kenar switch { DockKenar.Sol => p.X <= Serit, DockKenar.Sag => p.X >= PencereBoyu - Serit, _ => p.Y >= PencereBoyu - Serit }) GizliligeGec(false);
             return;
         }
         if (_imlec == Ana(p)) return;
@@ -733,12 +833,15 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var boyutlar = _dugmeler.Select(d => AnaBoy(d, d.Boyut.Deger) + (Dikey ? 0 : d.Ek.Deger - d.Ek.Hedef)).ToArray();
         var sollar = DockYerlesimi.SolKenarlar(boyutlar, Aralik, Eksen / 2);
         var k = _kayma.Deger;
+        // Gizlenirken gövde ince bir çizgiye dönüşür, ikonlar solarak aşağı iner.
+        var ince = Ince ? Math.Clamp(k / (GovdeBoyu + AltBosluk + 4), 0, 1) : 0;
         // İkonların kenara bakan yüzü.
         var taban = AltBosluk + (Dikey ? (GovdeBoyu - _normal) / 2 : 3);
         for (var i = 0; i < _dugmeler.Count; i++)
         {
             var d = _dugmeler[i];
             var b = d.Boyut.Deger;
+            d.Opacity = 1 - Math.Min(1, ince * 1.5);
             if (d.Ayrac) (d.Width, d.Height) = Dikey ? (_normal, AyracEni) : (AyracEni, _normal + DockDugmesi.AltPay);
             else if (Dikey) (d.Width, d.Height) = (b, b + DockDugmesi.AltPay);
             else d.Boyla(b);
@@ -768,6 +871,21 @@ internal sealed class DockPenceresi : KatmanPenceresi
             _ => new Rect(sol, UstPay + k, en, GovdeBoyu),
         };
         var kose = _bicim.Zemin == DockZemini.TekHap ? GovdeBoyu / 2 : KoseCapi;
+        if (ince > 0)
+        {
+            double A(double x, double y) => x + (y - x) * ince;
+            var (boy, uzun) = (A(GovdeBoyu, InceBoy), A(en, Math.Min(en, InceEn)));
+            var (kenarda, bas) = (A(AltBosluk, 2), sol + (en - uzun) / 2);
+            govde = _bicim.Kenar switch
+            {
+                DockKenar.Sol => new Rect(kenarda, bas, boy, uzun),
+                DockKenar.Sag => new Rect(PencereBoyu - kenarda - boy, bas, boy, uzun),
+                _ => new Rect(bas, PencereBoyu - kenarda - boy, uzun, boy),
+            };
+            kose = Math.Min(kose, boy / 2);
+            _vurgu.Opacity = 1 - Math.Min(1, ince * 1.5);
+        }
+        else _vurgu.Opacity = 1;
         if (Govdesiz) SekilAyarla(govde.X, govde.Y, 0, 0, 0);
         else SekilAyarla(govde.X, govde.Y, govde.Width, govde.Height, kose);
         if (_su.Visibility == Visibility.Visible)
@@ -780,7 +898,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         }
 
         // Gövde çizilmeyince ikonların arası da imleci tutsun diye şerit bütün dock'u kaplar.
-        var kalin = Govdesiz && _kayma.Hedef == 0 ? GovdeBoyu + AltBosluk : KenarSeridi;
+        var kalin = Govdesiz && _kayma.Hedef == 0 ? GovdeBoyu + AltBosluk : _kayma.Hedef > 0 ? Serit : KenarSeridi;
         (_serit.Width, _serit.Height) = Dikey ? (kalin, en) : (en, kalin);
         Canvas.SetLeft(_serit, _bicim.Kenar switch { DockKenar.Sol => 0, DockKenar.Sag => PencereBoyu - kalin, _ => sol });
         Canvas.SetTop(_serit, Dikey ? sol : PencereBoyu - kalin);

@@ -11,9 +11,13 @@ internal sealed partial class QrIcerik : UserControl
 {
     private BitmapSource? _kod;
 
+    /// <summary>Sekme açılınca kutuya yazılacak metin, örneğin açık web sayfası.</summary>
+    internal static string? Bekleyen { get; set; }
+
     public QrIcerik()
     {
         InitializeComponent();
+        IsVisibleChanged += (_, _) => { if (IsVisible && Bekleyen is { } b) { Bekleyen = null; Yazi.Text = b; } };
         Yenile();
     }
 

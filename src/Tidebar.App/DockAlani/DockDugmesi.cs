@@ -142,6 +142,35 @@ internal sealed class DockDugmesi : Button
         _sesSimgesi!.Text = sessiz ? "\uE74F" : "\uE767";
     }
 
+    private Grid? _halka;
+    private TextBlock? _halkaSayisi;
+
+    /// <summary>İndirme sürerken ikonun çevresinde dönen yay ve köşede indirme sayısı.</summary>
+    public void Indiriyor(int adet)
+    {
+        if (adet == 0) { if (_halka is not null) { _kok.Children.Remove(_halka); _halka = null; } return; }
+        if (_halka is null)
+        {
+            var yay = new Path { Data = Geometry.Parse("M23,3 A20,20 0 1 1 3,23"), StrokeThickness = 3, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round };
+            yay.SetResourceReference(Shape.StrokeProperty, "Vurgu");
+            var don = new RotateTransform(0, 23, 23);
+            yay.RenderTransform = don;
+            if (!Tidebar.Render.AnimasyonMotoru.HareketAzalt)
+            {
+                var a = new System.Windows.Media.Animation.DoubleAnimation(0, 360, TimeSpan.FromSeconds(1.6)) { RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever };
+                System.Windows.Media.Animation.Timeline.SetDesiredFrameRate(a, 24);
+                don.BeginAnimation(RotateTransform.AngleProperty, a);
+            }
+            _halkaSayisi = new TextBlock { FontSize = 11, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            _halkaSayisi.SetResourceReference(TextBlock.ForegroundProperty, "Zemin");
+            var rozet = new Border { MinWidth = 17, Height = 17, Padding = new Thickness(4, 0, 4, 0), CornerRadius = new CornerRadius(8.5), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Child = _halkaSayisi };
+            rozet.SetResourceReference(Border.BackgroundProperty, "Vurgu");
+            _halka = new Grid { IsHitTestVisible = false, Children = { new Viewbox { Margin = new Thickness(0, 0, 0, AltPay), Child = new Canvas { Width = 46, Height = 46, Children = { yay } } }, rozet } };
+            _kok.Children.Add(_halka);
+        }
+        _halkaSayisi!.Text = adet.ToString();
+    }
+
     public bool SesUstunde => _ses?.IsMouseOver == true;
 
     public static DockDugmesi AyracYap(string kimlik)

@@ -1909,3 +1909,48 @@ Dock: kayan vurgu	Dock: sliding highlight
 Öndeki uygulamanın arkasındaki ışıklı zemin, uygulama değişince yenisine kayar.	The lit background behind the front app slides to the new one when you switch.
 Dock: eş boy ikonlar	Dock: equal size icons
 İkonların kenarındaki boşluğu atar, hepsi aynı boyda durur.	Trims the empty edge of icons so they all look the same size.
+Telefona indi: {0}	Sent to phone: {0}
+Telefondan panoya metin geldi	Text arrived from the phone
+Klasör yollanamaz, içindeki dosyaları seç	Folders cannot be sent, pick the files inside
+Hepsini telefona yolla	Send all to phone
+Telefona yolla	Send to phone
+Telefonda inmeyi bekliyor: {0}	Waiting on the phone: {0}
+Telefonda inmeyi bekleyen: {0} dosya	Waiting on the phone: {0} files
+Telefona yollanacak dosyalar	Files to send to the phone
+Telefonla dosya, pano ve not paylaş	Share files, clipboard and notes with your phone
+Dosya yolla	Send file
+Listeyi boşalt	Clear list
+Açık sayfa bulunamadı. Adresi kopyalayıp yeniden dene.	No open page found. Copy the address and try again.
+Açık sayfayı telefonda sürdür	Continue the open page on your phone
+Telefonla ortak pano	Shared clipboard with phone
+Telefon bağlantısı açıkken telefonun sayfasından bilgisayarın panosu alınır ve panoya metin yollanır. Parola yöneticisinin kopyaladığı metin gitmez.	While the phone connection is open, the phone page can read the computer's clipboard and send text to it. Text copied by a password manager is never sent.
+Telefonda not ve görevler	Notes and tasks on the phone
+Telefon bağlantısı açıkken Notlar sekmesindeki not ve görevler telefonda görünür, oradan da eklenir.	While the phone connection is open, the note and tasks in the Notes tab show on the phone and can be added from there.
+Metin çok uzun	Text is too long
+İndirilenler, {0} indirme sürüyor	Downloads, {0} in progress
+Rafa koy	Put on shelf
+Dosya rafa kondu	File is on the shelf
+{0} dosya rafa kondu	{0} files are on the shelf
+Çöp kutusuna at	Move to recycle bin
+Hepsini öne getir	Bring all to front
+Hepsini yan yana diz	Arrange all side by side
+Hepsini küçült	Minimise all
+Dock: dosya bırakma yerleri	Dock: file drop spots
+Dosyayı dock'un üstüne sürükleyince raf, telefon ve çöp kutusu yerleri çıkar. Çöpe atmadan önce sorar.	Drag a file over the dock to see spots for the shelf, phone and recycle bin. It asks before moving to the bin.
+Dock: gizlenince ince çizgi	Dock: thin line when hidden
+Pencere dock'un üstüne gelince dock kaybolmaz, ekranın kenarında ince bir çizgiye dönüşür. Üstüne gelince yeniden açılır.	When a window covers the dock it turns into a thin line at the edge instead of disappearing. Hover to open it again.
+<h2>Bilgisayardan gelenler</h2>	<h2>From the computer</h2>
+<h2>Ortak pano</h2>	<h2>Shared clipboard</h2>
+>Bilgisayardakini al<	>Get from computer<
+>Bilgisayara gönder<	>Send to computer<
+>Kopyala<	>Copy<
+"Kopyalanan metin yok"	"No copied text"
+<h2>Notlar ve görevler</h2>	<h2>Notes and tasks</h2>
+>Göreve ekle<	>Add task<
+>Nota ekle<	>Add to note<
+placeholder="Yaz"	placeholder="Write"
+"Gönderildi"	"Sent"
+"Bağlantı kapandı"	"Connection closed"
+Telefon	Phone
+Telefon sekmesi	Phone tab
+Aynı Wi-Fi'daki telefon QR kodu okutup dosya gönderir ve alır. Gelen dosyalar İndirilenler içindeki Tidebar klasörüne gelir. Bağlantı yalnızca sen başlatınca açılır.	A phone on the same Wi-Fi scans the QR code to send and receive files. Incoming files go to the Tidebar folder in Downloads. The connection only opens when you start it.
