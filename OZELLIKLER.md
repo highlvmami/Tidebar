@@ -373,3 +373,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN18 | Küçük dock ve dock boyu ayarı | yapıldı | Varsayılan 36, aralık 28-56 |
 | YN3 | Adanın boyu ve köşeleri | yapıldı | Yönetim ekranında dört sürgü: kapalı en ve boy, açık en, köşe |
 | YN5 | Her parçaya ayrı renk ve saydamlık | yapıldı | Ada, dock, yan paneller, menüler. Yazı okunmayacaksa renk temaya yaklaşır |
+| YN6 | Kısayol tuşlarını seçme | yapıldı | Dört genel kısayol. Acil çıkış ve sahne kısayolları sabit |

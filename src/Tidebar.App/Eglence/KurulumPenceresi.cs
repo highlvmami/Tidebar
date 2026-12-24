@@ -18,6 +18,8 @@ internal sealed class KurulumPenceresi : AracPenceresi
 
     public KurulumPenceresi(Baglam b) : base(Dil.C("Tidebar kurulumu"), 560, 640) { _b = b; Yaz(); }
 
+    private string Tus(string kimlik) => Kisayol.Al(_b.Ayarlar.Simdiki.Kisayollar, kimlik).Gorunen;
+
     private void Yaz()
     {
         Liste.Children.Clear();
@@ -26,7 +28,7 @@ internal sealed class KurulumPenceresi : AracPenceresi
         {
             case 0:
                 Baslik(Dil.C("Tidebar'a hoş geldin"), Dil.C("Birkaç seçim yapalım. Hepsini sonra ayarlardan değiştirebilirsin."));
-                foreach (var (k, a) in ((string, string)[])[(Dil.C("Ekranın üstündeki ada"), Dil.C("Üstüne gelince sekmeler açılır")), (Dil.C("Windows+Alt+A"), Dil.C("Arama ve komut kutusu")), (Dil.C("Windows+Alt+Boşluk"), Dil.C("Başlat menüsü")), ("Windows+Alt+X", Dil.C("Panik tuşu, her şeyi gizler")), ("Ctrl+Alt+Shift+Q", Dil.C("Acil çıkış, Tidebar kapanır ve görev çubuğu geri gelir"))])
+                foreach (var (k, a) in ((string, string)[])[(Dil.C("Ekranın üstündeki ada"), Dil.C("Üstüne gelince sekmeler açılır")), (Tus("arama"), Dil.C("Arama ve komut kutusu")), (Tus("baslat"), Dil.C("Başlat menüsü")), (Tus("panik"), Dil.C("Panik tuşu, her şeyi gizler")), ("Ctrl+Alt+Shift+Q", Dil.C("Acil çıkış, Tidebar kapanır ve görev çubuğu geri gelir"))])
                     Liste.Children.Add(Kart(Satir(k, a, null)));
                 break;
             case 1:

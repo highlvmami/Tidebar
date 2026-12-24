@@ -134,6 +134,7 @@ public partial class AyarPenceresi : Window
     }
 
     private void Yonetim_Click(object s, RoutedEventArgs e) => Model.Baglam.KomutCalistir("yonetim");
+    private void Kisayollar_Click(object s, RoutedEventArgs e) => Model.Baglam.KomutCalistir("kisayollar");
     private void Saglik_Click(object s, RoutedEventArgs e) => Model.Baglam.KomutCalistir("saglik");
     private void IzgaraCiz_Click(object s, RoutedEventArgs e) => Yan.AracPenceresi.Goster(() => new Masaustu.IzgaraCizPenceresi(Model.Baglam));
     private void Studyo_Click(object s, RoutedEventArgs e) => Gorsel.TemaStudyosu.Goster(Model.Baglam);

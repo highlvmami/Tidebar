@@ -11,33 +11,22 @@ namespace Tidebar.App.Gizlilik;
 /// <summary>Windows+Alt+X: pencereleri küçültür, sesi kapatır, notları gizler ve seçilen dosyayı açar. İkinci basış geri getirir.</summary>
 internal sealed class PanikModulu(Baglam baglam) : IModul
 {
-    private const int KisayolKimligi = 0x7B03;
-    private KisayolTusu? _kisayol;
+    private GenelKisayol? _kisayol;
     private List<nint>? _kucultulen;
     private bool _sesAcikti;
     private Func<IEnumerable<Komut.Komut>>? _komutlar;
 
     public void Baslat()
     {
-        _kisayol = KisayolTusu.WinAlt(KisayolKimligi, 'X');
-        if (_kisayol is null) baglam.AdadaGoster(Dil.C("Windows+Alt+X başka bir uygulamada, panik tuşu alınamadı"));
-        ComponentDispatcher.ThreadFilterMessage += Geldi;
+        _kisayol = new GenelKisayol(baglam, "panik", Cevir);
         baglam.KomutKaynaklari.Add(_komutlar = () => [new("panik", _kucultulen is null ? Dil.C("Panik: her şeyi gizle") : Dil.C("Panikten çık"), "\uE7BA", Cevir)]);
     }
 
     public void Durdur()
     {
-        ComponentDispatcher.ThreadFilterMessage -= Geldi;
         _kisayol?.Dispose();
         baglam.KomutKaynaklari.Remove(_komutlar!);
         if (_kucultulen is not null) Cevir();
-    }
-
-    private void Geldi(ref MSG i, ref bool islendi)
-    {
-        if (i.message != KisayolTusu.Ileti || i.wParam != KisayolKimligi) return;
-        islendi = true;
-        Cevir();
     }
 
     private void Cevir()

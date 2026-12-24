@@ -180,7 +180,7 @@ Aramada seçili dosyanın içi yanda görünür. Buluttaki dosya indirilmez.	Sho
 Arama: alışkanlığa göre sırala	Search: sort by habit
 Sık seçtiğin sonuçlar üste çıkar. Yalnızca neyi kaç kez seçtiğin bu bilgisayarda tutulur, yazdıkların tutulmaz.	Results you pick often move up. Only what you picked and how often is kept on this computer, never what you typed.
 Başlat menüsü	Start menu
-Dock'taki Başlat düğmesi veya Windows+Alt+Boşluk ile açılır. Kapalıyken düğme Windows'un menüsünü açar.	Opens with the Start button in the dock or Windows+Alt+Space. When off, the button opens the Windows menu.
+Dock'taki Başlat düğmesi veya kısayoluyla açılır, ilk hâli Windows+Alt+Boşluk. Kapalıyken düğme Windows'un menüsünü açar.	Opens with the Start button in the dock or its shortcut, Windows+Alt+Space at first. When off, the button opens the Windows menu.
 Hızlı ayarlar	Quick settings
 Dock'taki hızlı ayarlar düğmesiyle açılır: ses, parlaklık, Wi-Fi, Bluetooth ve pil. Kapalıyken düğme Windows'un panelini açar.	Opens with the quick settings button in the dock: sound, brightness, Wi-Fi, Bluetooth and battery. When off, the button opens the Windows panel.
 Claude ve Gemini paneli	Claude and Gemini panel
@@ -349,9 +349,7 @@ Tidebar'a hoş geldin	Welcome to Tidebar
 Birkaç seçim yapalım. Hepsini sonra ayarlardan değiştirebilirsin.	Let's pick a few things. You can change them all later in settings.
 Ekranın üstündeki ada	The island at the top of the screen
 Üstüne gelince sekmeler açılır	Hover over it to open the tabs
-Windows+Alt+A	Windows+Alt+A
 Arama ve komut kutusu	Search and command box
-Windows+Alt+Boşluk	Windows+Alt+Space
 Panik tuşu, her şeyi gizler	Panic key, hides everything
 Acil çıkış, Tidebar kapanır ve görev çubuğu geri gelir	Emergency exit, Tidebar closes and the taskbar comes back
 Tema seç	Choose a theme
@@ -414,7 +412,6 @@ Bekleyen sunucu yok. Bir geliştirme sunucusu başlatınca burada görünür.	No
 Açık bağlantı yok.	No open connections.
 {0} numaralı kapıyı kullanan {1} kapatılsın mı? Kaydedilmemiş işi varsa kaybolur.	Close {1}, which is using port {0}? Unsaved work will be lost.
 Program kapatılamadı.	The program could not be closed.
-Windows+Alt+X başka bir uygulamada, panik tuşu alınamadı	Windows+Alt+X is used by another app, the panic key is unavailable
 Panik: her şeyi gizle	Panic: hide everything
 Panikten çık	Leave panic mode
 Açık	On
@@ -516,7 +513,6 @@ Odakta uyar	Warn during focus
 Pomodoro sürerken bu uygulamayı açarsan ada hafifçe hatırlatır	The island gently reminds you if you open this app during a pomodoro
 Odak sürüyor. {0} biraz bekleyebilir mi?	You are focusing. Can {0} wait a little?
 {0} odaklandın, puanın {1}	You focused for {0}, your score is {1}
-Windows+Alt+A başka bir uygulamada, arama kısayolsuz çalışıyor	Windows+Alt+A is used by another app, search works without a shortcut
 Arama ve komutlar	Search and commands
 Kendi komutların	Your own commands
 Arama sırasını sıfırla	Reset search order
@@ -544,7 +540,6 @@ Klasör boş	The folder is empty
 \nDosya bulutta, önizlemek için indirilmedi	\nThe file is in the cloud and was not downloaded for preview
 Dosya boş	The file is empty
 {0} bayt	{0} bytes
-Windows+Alt+F başka bir uygulamada, harfler arama kutusundan açılır	Windows+Alt+F is used by another app, letters open from the search box
 Düğmelere harf koy	Put letters on buttons
 Bu pencerede harf konacak düğme bulunamadı	No buttons to label in this window
 Tidebar harfler	Tidebar letters
@@ -581,11 +576,11 @@ Hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar. Pencere başlığ
 Farenin gittiği yol	Mouse distance
 İmlecin kaç metre gittiğini sayar, nereye gittiğini kaydetmez.	Counts how many metres the pointer travels, not where it goes.
 Harflerle faresiz kullanım	Letters instead of the mouse
-Windows+Alt+F ile öndeki pencerenin düğmelerinde harfler çıkar, harfi yazınca basılır.	Windows+Alt+F shows letters on the buttons of the front window; type a letter to press its button.
+Kısayoluyla (ilk hâli Windows+Alt+F) öndeki pencerenin düğmelerinde harfler çıkar, harfi yazınca basılır.	Its shortcut (Windows+Alt+F at first) shows letters on the buttons of the front window; type a letter to press its button.
 Telefondan kumanda	Remote control from phone
 Telefondan dosya alma açıkken aynı sayfada müzik, ses ve sunum düğmeleri çıkar.	While receiving files from the phone is on, the same page shows music, sound and presentation buttons.
 Panik tuşu	Panic key
-Windows+Alt+X pencereleri küçültür, sesi ve notları kapatır, seçtiğin dosyayı açar. Yeniden basınca geri gelir.	Windows+Alt+X minimises windows, mutes sound, hides notes and opens the file you chose. Press again to bring everything back.
+Kısayolu (ilk hâli Windows+Alt+X) pencereleri küçültür, sesi ve notları kapatır, seçtiğin dosyayı açar. Yeniden basınca geri gelir.	Its shortcut (Windows+Alt+X at first) minimises windows, mutes sound, hides notes and opens the file you chose. Press again to bring everything back.
 Ekran paylaşımında gizle	Hide during screen sharing
 Tidebar'ın notları, adası ve panelleri ekran görüntüsünde, kayıtta ve paylaşımda görünmez.	Tidebar's notes, island and panels do not appear in screenshots, recordings or screen sharing.
 Panoda parolayı atla	Skip passwords in the clipboard
@@ -632,7 +627,7 @@ Düzen {0}	Layout {0}
 Bekleme ekranını göster	Show the idle screen
 Tidebar bekleme ekranı	Tidebar idle screen
 Tidebar masaüstü kutuları	Tidebar desktop boxes
-Windows+Alt+A ile açılır. Uygulama, dosya adı, komut ve hesap arar. Dosyaların içine bakmaz.	Opens with Windows+Alt+A. Searches apps, file names, commands and calculations. Does not look inside files.
+Kısayoluyla açılır, ilk hâli Windows+Alt+A. Uygulama, dosya adı, komut ve hesap arar. Dosyaların içine bakmaz.	Opens with its shortcut, Windows+Alt+A at first. Searches apps, file names, commands and calculations. Does not look inside files.
 Pencere ızgarası	Window grid
 Pencereyi sürüklerken Shift'e basınca alanlar görünür, bıraktığın alana yerleşir.	Hold Shift while dragging a window to see the areas; it fits into the one you drop it on.
 Sallayınca diğerlerini küçült	Shake to minimise others
@@ -1619,7 +1614,7 @@ Sol alt	Bottom left
 Sol alt köşe	Bottom left corner
 Sağ alt	Bottom right
 Sağ alt köşe	Bottom right corner
-Windows+Alt+X basılınca açılacak dosya veya adres, örneğin ders notun. Boş bırakırsan yalnızca pencereler gizlenir.	File or address to open with Windows+Alt+X, for example your lecture notes. Leave empty to only hide windows.
+Panik tuşuna basılınca açılacak dosya veya adres, örneğin ders notun. Boş bırakırsan yalnızca pencereler gizlenir.	File or address to open with the panic key, for example your lecture notes. Leave empty to only hide windows.
 Ses paketi	Sound pack
 Etkileşim sesleri açıkken kullanılan tını. Seçince bir örnek çalar.	The tone used for interaction sounds. Plays a sample when you choose one.
 Oyun koruması	Game protection
@@ -1836,12 +1831,29 @@ Kapalı ada eni	Closed island width
 Kapalı ada boyu	Closed island height
 Açık ada eni	Open island width
 Köşe yuvarlaklığı	Corner roundness
-Bu yerin görünümünü sıfırla	Reset the look of this area
-Bu renk başlat menüsünde ve aramada da kullanılır.	The start menu and search use this colour too.
-Zeminin doluluğu	Background opacity
-Yazılar okunsun diye çok açık veya çok koyu renkler temaya yaklaştırılır, parlak zeminde doluluk kendiliğinden artar.	To keep text readable, colours that are too light or too dark move towards the theme, and opacity rises by itself over bright backgrounds.
-Turkuaz	Teal
-Amber	Amber
-Pembe	Pink
-Gri	Grey
-Kendi rengin	Your own colour
+Bu yerin görünümünü sıfırla	Reset the look of this area
+Bu renk başlat menüsünde ve aramada da kullanılır.	The start menu and search use this colour too.
+Zeminin doluluğu	Background opacity
+Yazılar okunsun diye çok açık veya çok koyu renkler temaya yaklaştırılır, parlak zeminde doluluk kendiliğinden artar.	To keep text readable, colours that are too light or too dark move towards the theme, and opacity rises by itself over bright backgrounds.
+Turkuaz	Teal
+Amber	Amber
+Pembe	Pink
+Gri	Grey
+Kendi rengin	Your own colour
+Boşluk	Space
+Harf, rakam, boşluk veya F tuşu seç.	Choose a letter, number, space or an F key.
+Windows veya Alt ile birlikte en az iki yardımcı tuş kullan.	Use at least two modifier keys, including Windows or Alt.
+Bu kısayolu Tidebar başka bir iş için kullanıyor.	Tidebar already uses this shortcut for something else.
+Ctrl+Alt, Türkçe klavyede AltGr yerine geçer. Yanına Shift veya Windows ekle.	Ctrl+Alt acts as AltGr on some keyboards. Add Shift or Windows.
+{0} başka bir uygulamada. {1} için başka tuş seçebilirsin.	{0} is used by another app. You can choose another shortcut for {1}.
+Tidebar kısayolları	Tidebar shortcuts
+Kısayollar	Shortcuts
+Değiştirmek için tuşların yazdığı düğmeye bas, sonra yeni tuşlara birlikte bas. Vazgeçmek için Esc.	To change one, click its keys, then press the new keys together. Press Esc to cancel.
+Tuşlara bas...	Press the keys...
+Varsayılana dön: {0}	Back to default: {0}
+Kaydettiğin sahneyi kurar, değişmez.	Sets up your saved scene, fixed.
+Acil çıkış her zaman çalışsın diye değişmez.	Emergency exit, fixed so that it always works.
+Bu tuşlar zaten şunun için ayarlı: {0}	These keys are already set for: {0}
+Bu tuşları Windows veya başka bir uygulama kullanıyor.	Windows or another app uses these keys.
+Kısayol tuşlarını değiştir	Change shortcut keys
+Kısayol tuşları	Shortcut keys

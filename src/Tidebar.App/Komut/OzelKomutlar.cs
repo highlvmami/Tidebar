@@ -18,9 +18,9 @@ internal static class OzelKomutlar
         new("kurallar", Dil.C("Kurallar"), Dil.C("Saat, Wi-Fi, kulaklık, uygulama ve şarja göre komut çalıştırır. Kuralları arama kutusundaki Kurallar ve profiller komutuyla eklersin."), true, ModulEtiketi.OyundaKapan, () => new KuralModulu(b)),
         new("ekran-suresi", Dil.C("Ekran süresi"), Dil.C("Hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar. Pencere başlığı ve içerik kaydedilmez."), false, ModulEtiketi.OyundaKapan, () => new SureModulu(b)),
         new("fare-yolu", Dil.C("Farenin gittiği yol"), Dil.C("İmlecin kaç metre gittiğini sayar, nereye gittiğini kaydetmez."), false, ModulEtiketi.OyundaKapan, () => new FareYoluModulu(b)),
-        new("harfler", Dil.C("Harflerle faresiz kullanım"), Dil.C("Windows+Alt+F ile öndeki pencerenin düğmelerinde harfler çıkar, harfi yazınca basılır."), true, ModulEtiketi.OyundaKapan, () => new HarfModulu(b)),
+        new("harfler", Dil.C("Harflerle faresiz kullanım"), Dil.C("Kısayoluyla (ilk hâli Windows+Alt+F) öndeki pencerenin düğmelerinde harfler çıkar, harfi yazınca basılır."), true, ModulEtiketi.OyundaKapan, () => new HarfModulu(b)),
         new("telefon-kumanda", Dil.C("Telefondan kumanda"), Dil.C("Telefondan dosya alma açıkken aynı sayfada müzik, ses ve sunum düğmeleri çıkar."), false, ModulEtiketi.OyundaKapan, () => new BayrakModulu(b, "telefon-kumanda")),
-        new("panik", Dil.C("Panik tuşu"), Dil.C("Windows+Alt+X pencereleri küçültür, sesi ve notları kapatır, seçtiğin dosyayı açar. Yeniden basınca geri gelir."), true, ModulEtiketi.OyundaKapan, () => new PanikModulu(b)),
+        new("panik", Dil.C("Panik tuşu"), Dil.C("Kısayolu (ilk hâli Windows+Alt+X) pencereleri küçültür, sesi ve notları kapatır, seçtiğin dosyayı açar. Yeniden basınca geri gelir."), true, ModulEtiketi.OyundaKapan, () => new PanikModulu(b)),
         new("gorunmez", Dil.C("Ekran paylaşımında gizle"), Dil.C("Tidebar'ın notları, adası ve panelleri ekran görüntüsünde, kayıtta ve paylaşımda görünmez."), false, ModulEtiketi.Yok, () => new GorunmezModulu()),
         new("pano-parola", Dil.C("Panoda parolayı atla"), Dil.C("Parolaya benzeyen metinler pano geçmişine alınmaz. Parola yöneticilerinin işaretlediği metinler zaten alınmaz."), true, ModulEtiketi.Yok, () => new BayrakModulu(b, "pano-parola")),
     ];
@@ -30,6 +30,7 @@ internal static class OzelKomutlar
         yield return new("kurallar", Dil.C("Kurallar ve profiller"), "\uE945", () => AracPenceresi.Goster(() => new KuralPenceresi(b)));
         yield return new("indirilenler", Dil.C("İndirilenleri düzenle"), "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
         yield return new("yonetim", Dil.C("Tidebar yönetimi"), "\uE70F", () => AracPenceresi.Goster(() => new Pencereler.YonetimPenceresi(b)));
+        yield return new("kisayollar", Dil.C("Kısayol tuşlarını değiştir"), "\uE765", () => AracPenceresi.Goster(() => new Pencereler.KisayolPenceresi(b)));
         yield return new("saglik", Dil.C("Tidebar sağlık sayfası"), "\uE95E", () => AracPenceresi.Goster(() => new Pencereler.SaglikPenceresi(b)));
         yield return new("hafif-mod", Core.HafifMod.Acik(b.Ayarlar.Simdiki) ? Dil.C("Hafif moddan çık") : Dil.C("Hafif moda geç"), "\uE945", b.HafifModCevir);
         yield return new("istatistik", Dil.C("Ekran süresi ve karne"), "\uE9D2", () => AracPenceresi.Goster(() => new IstatistikPenceresi(b)));

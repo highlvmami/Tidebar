@@ -79,6 +79,8 @@ dotnet run --project src/Tidebar.App
 | `Ctrl+Alt+Shift+1` ile `9` | Kaydettiğin sahneyi kurar |
 | `Windows+Alt+X` | Panik tuşu: her şeyi gizler, yeniden basınca geri getirir |
 
+Başlat, arama, harf ve panik kısayollarını Ayarlar'daki **Kısayol tuşları** düğmesinden değiştirebilirsin; tablodakiler ilk hâlleridir.
+
 Acil çıkışı arayüzden ayrı bir bekçi süreç dinler, bu yüzden arayüz donsa bile çalışır. Tidebar çökerse bekçi görev çubuğunu kendiliğinden geri getirir. Kısayolu başka bir uygulama almışsa Tidebar görev çubuğunu hiç gizlemez.
 
 Tidebar açıkken bir kez daha çalıştırırsan ayarlar penceresi açılır.

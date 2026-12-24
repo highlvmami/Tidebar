@@ -20,18 +20,15 @@ namespace Tidebar.App.Komut;
 /// <summary>Windows+Alt+A ile açılan arama ve komut kutusu.</summary>
 internal sealed class AramaModulu(Baglam baglam) : IModul
 {
-    private const int KisayolKimligi = 0x7B02;
     private readonly DosyaArama _dosyalar = new(() => [.. baglam.Yan.Veri.FavoriKlasorler, .. baglam.Yan.Veri.ProjeKokleri]);
-    private KisayolTusu? _kisayol;
+    private GenelKisayol? _kisayol;
     private AramaPenceresi? _pencere;
     private Func<IEnumerable<Komut>>? _kaynak;
     private readonly AramaGecmisi _gecmis = new(Yollar.Varsayilan.AramaGecmisi);
 
     public void Baslat()
     {
-        _kisayol = KisayolTusu.WinAlt(KisayolKimligi, 'A');
-        if (_kisayol is null) baglam.AdadaGoster(Dil.C("Windows+Alt+A başka bir uygulamada, arama kısayolsuz çalışıyor"));
-        ComponentDispatcher.ThreadFilterMessage += Geldi;
+        _kisayol = new GenelKisayol(baglam, "arama", AcKapat);
         baglam.KomutKaynaklari.Add(_kaynak = () =>
         [
             new("arama", Dil.C("Arama ve komutlar"), "\uE721", AcKapat, Aramada: true),
@@ -42,18 +39,10 @@ internal sealed class AramaModulu(Baglam baglam) : IModul
 
     public void Durdur()
     {
-        ComponentDispatcher.ThreadFilterMessage -= Geldi;
         _kisayol?.Dispose();
         _pencere?.Kapan();
         baglam.KomutKaynaklari.Remove(_kaynak!);
         _dosyalar.Bosalt();
-    }
-
-    private void Geldi(ref MSG i, ref bool islendi)
-    {
-        if (i.message != KisayolTusu.Ileti || i.wParam != KisayolKimligi) return;
-        islendi = true;
-        AcKapat();
     }
 
     private void AcKapat()

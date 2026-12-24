@@ -6,17 +6,13 @@ namespace Tidebar.Native;
 public sealed partial class KisayolTusu : IDisposable
 {
     public const int Ileti = 0x0312; // WM_HOTKEY
-    private const uint MOD_ALT = 1, MOD_WIN = 8, MOD_NOREPEAT = 0x4000, VK_SPACE = 0x20;
+    private const uint MOD_ALT = 1, MOD_NOREPEAT = 0x4000;
     private readonly int _kimlik;
 
     private KisayolTusu(int kimlik) => _kimlik = kimlik;
 
-    /// <summary>Windows+Alt+Boşluk. Alt+Boşluk arama uygulamalarında yaygın olduğu için alınmaz. Başka bir uygulama almışsa null. İleti çağıran iş parçacığına gelir.</summary>
-    public static KisayolTusu? WinAltBosluk(int kimlik) =>
-        RegisterHotKey(0, kimlik, MOD_WIN | MOD_ALT | MOD_NOREPEAT, VK_SPACE) ? new KisayolTusu(kimlik) : null;
-
-    /// <summary>Windows+Alt+tuş. Başka bir uygulama almışsa null.</summary>
-    public static KisayolTusu? WinAlt(int kimlik, uint tus) => RegisterHotKey(0, kimlik, MOD_WIN | MOD_ALT | MOD_NOREPEAT, tus) ? new KisayolTusu(kimlik) : null;
+    /// <summary>Verilen yardımcı tuşlar (Alt 1, Ctrl 2, Shift 4, Windows 8) ve tuş. Başka bir uygulama almışsa null. İleti çağıran iş parçacığına gelir.</summary>
+    public static KisayolTusu? Al(int kimlik, uint degistirici, uint tus) => RegisterHotKey(0, kimlik, degistirici | MOD_NOREPEAT, tus) ? new KisayolTusu(kimlik) : null;
 
     /// <summary>Ctrl+Alt+Shift+tuş. Başka bir uygulama almışsa null.</summary>
     public static KisayolTusu? CtrlAltShift(int kimlik, uint tus) => RegisterHotKey(0, kimlik, 2 | MOD_ALT | 4 | MOD_NOREPEAT, tus) ? new KisayolTusu(kimlik) : null;

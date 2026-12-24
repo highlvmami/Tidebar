@@ -15,34 +15,23 @@ namespace Tidebar.App.Komut;
 /// <summary>Windows+Alt+F: öndeki pencerenin düğmelerine harf koyar, harfi yazınca basar. Klavye yalnızca harfler ekrandayken ve Tidebar'ın kendi penceresinden okunur.</summary>
 internal sealed class HarfModulu(Baglam baglam) : IModul
 {
-    private const int KisayolKimligi = 0x7B04;
     private static readonly TimeSpan Sure = TimeSpan.FromSeconds(4);
-    private KisayolTusu? _kisayol;
+    private GenelKisayol? _kisayol;
     private Window? _pencere;
     private bool _ariyor;
     private Func<IEnumerable<Komut>>? _komutlar;
 
     public void Baslat()
     {
-        _kisayol = KisayolTusu.WinAlt(KisayolKimligi, 'F');
-        if (_kisayol is null) baglam.AdadaGoster(Dil.C("Windows+Alt+F başka bir uygulamada, harfler arama kutusundan açılır"));
-        ComponentDispatcher.ThreadFilterMessage += Geldi;
+        _kisayol = new GenelKisayol(baglam, "harfler", () => { if (_pencere is not null) _pencere.Close(); else Ac(); });
         baglam.KomutKaynaklari.Add(_komutlar = () => [new("harfler", Dil.C("Düğmelere harf koy"), "\uE765", Ac)]);
     }
 
     public void Durdur()
     {
-        ComponentDispatcher.ThreadFilterMessage -= Geldi;
         _kisayol?.Dispose();
         baglam.KomutKaynaklari.Remove(_komutlar!);
         _pencere?.Close();
-    }
-
-    private void Geldi(ref MSG i, ref bool islendi)
-    {
-        if (i.message != KisayolTusu.Ileti || i.wParam != KisayolKimligi) return;
-        islendi = true;
-        if (_pencere is not null) _pencere.Close(); else Ac();
     }
 
     private async void Ac()

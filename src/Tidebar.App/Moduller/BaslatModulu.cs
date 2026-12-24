@@ -8,33 +8,22 @@ namespace Tidebar.App.Moduller;
 
 internal sealed class BaslatModulu(Baglam baglam) : IModul
 {
-    private const int KisayolKimligi = 0x7B01;
     private UygulamaDeposu? _depo;
-    private KisayolTusu? _kisayol;
+    private GenelKisayol? _kisayol;
     private BaslatPenceresi? _pencere;
 
     public void Baslat()
     {
         _depo = baglam.Uygulamalar;
-        // Başka bir uygulama bu kısayolu almışsa menü dock düğmesiyle açılmaya devam eder.
-        _kisayol = KisayolTusu.WinAltBosluk(KisayolKimligi);
-        ComponentDispatcher.ThreadFilterMessage += IletiGeldi;
+        _kisayol = new GenelKisayol(baglam, "baslat", () => AcKapat(Ekran.Hepsi().First(e => e.Ana)));
         baglam.BaslatMenusu = AcKapat;
     }
 
     public void Durdur()
     {
         baglam.BaslatMenusu = null;
-        ComponentDispatcher.ThreadFilterMessage -= IletiGeldi;
         _kisayol?.Dispose();
         _pencere?.Kapan();
-    }
-
-    private void IletiGeldi(ref MSG ileti, ref bool islendi)
-    {
-        if (ileti.message != KisayolTusu.Ileti || ileti.wParam != KisayolKimligi) return;
-        islendi = true;
-        AcKapat(Ekran.Hepsi().First(e => e.Ana));
     }
 
     private void AcKapat(Ekran ekran)

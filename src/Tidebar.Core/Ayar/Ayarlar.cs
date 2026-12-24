@@ -159,4 +159,7 @@ public sealed class Ayarlar
 
     /// <summary>Parça kimliği → temadan ayrılan renk ve doluluk.</summary>
     public Dictionary<string, ParcaBicimi> ParcaBicimleri { get; set; } = [];
+
+    /// <summary>Kısayol kimliği → "Win+Alt+A". Listede olmayan varsayılanını kullanır.</summary>
+    public Dictionary<string, string> Kisayollar { get; set; } = [];
 }

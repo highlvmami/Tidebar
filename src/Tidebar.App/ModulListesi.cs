@@ -251,7 +251,7 @@ internal static class ModulListesi
             Dil.C("Sık seçtiğin sonuçlar üste çıkar. Yalnızca neyi kaç kez seçtiğin bu bilgisayarda tutulur, yazdıkların tutulmaz."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new BayrakModulu(baglam, "arama-ogren")),
         new("baslat", Dil.C("Başlat menüsü"),
-            Dil.C("Dock'taki Başlat düğmesi veya Windows+Alt+Boşluk ile açılır. Kapalıyken düğme Windows'un menüsünü açar."),
+            Dil.C("Dock'taki Başlat düğmesi veya kısayoluyla açılır, ilk hâli Windows+Alt+Boşluk. Kapalıyken düğme Windows'un menüsünü açar."),
             VarsayilanAcik: true, ModulEtiketi.OyundaKapan, () => new BaslatModulu(baglam)),
         new("hizli-ayarlar", Dil.C("Hızlı ayarlar"),
             Dil.C("Dock'taki hızlı ayarlar düğmesiyle açılır: ses, parlaklık, Wi-Fi, Bluetooth ve pil. Kapalıyken düğme Windows'un panelini açar."),

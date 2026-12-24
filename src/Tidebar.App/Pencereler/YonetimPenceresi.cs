@@ -61,7 +61,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
 
         var alt = Sarmal(
             Dugme(Dil.C("Tema stüdyosu"), () => TemaStudyosu.Goster(b)), Dugme(Dil.C("Widget galerisi"), () => b.KomutCalistir("widget-galerisi")),
-            Dugme(Dil.C("Kurallar ve profiller"), () => b.KomutCalistir("kurallar")), Dugme(Dil.C("Sağlık sayfası"), () => b.KomutCalistir("saglik")), Dugme(Dil.C("Bütün ayarlar"), b.AyarlariAc));
+            Dugme(Dil.C("Kurallar ve profiller"), () => b.KomutCalistir("kurallar")), Dugme(Dil.C("Kısayol tuşları"), () => b.KomutCalistir("kisayollar")), Dugme(Dil.C("Sağlık sayfası"), () => b.KomutCalistir("saglik")), Dugme(Dil.C("Bütün ayarlar"), b.AyarlariAc));
         alt.Margin = new Thickness(0, 10, 0, 0);
         DockPanel.SetDock(alt, Dock.Bottom);
 
