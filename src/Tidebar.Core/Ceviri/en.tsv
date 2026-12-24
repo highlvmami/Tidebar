@@ -1830,3 +1830,10 @@ kaldı	left
 hafta	week
 Dock boyu	Dock size
 Kalan limit Claude Code'dan soruluyor. Görünmezse terminalde bir kez claude yazıp giriş yap.	Asking Claude Code for the remaining limit. If it does not appear, run claude once in a terminal and sign in.
+Ayarlara dön	Back to options
+Boyut ve renk	Size and colour
+Kapalı ada eni	Closed island width
+Kapalı ada boyu	Closed island height
+Açık ada eni	Open island width
+Köşe yuvarlaklığı	Corner roundness
+Bu yerin görünümünü sıfırla	Reset the look of this area

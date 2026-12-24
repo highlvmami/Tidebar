@@ -150,4 +150,10 @@ public sealed class Ayarlar
     public List<string> HizliGizli { get; set; } = [];
 
     public List<KayitliYerlesim> Yerlesimler { get; set; } = [];
+
+    /// <summary>Kapalı adanın eni ve boyu, açık adanın eni ve köşelerin yuvarlaklığı (yüzde).</summary>
+    public int AdaHapEni { get; set; } = 132;
+    public int AdaHapBoyu { get; set; } = 34;
+    public int AdaKartEni { get; set; } = 440;
+    public int AdaKose { get; set; } = 100;
 }

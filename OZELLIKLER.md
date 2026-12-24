@@ -371,3 +371,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN16 | Müzik pikabı | yapıldı | Müzik sekmesinde büyük, kapalı adada küçük. Kapağı oynatıcı vermezse nota simgesi görünür |
 | YN17 | Kalan Claude limiti | yapıldı | Claude Code'un kendi komutundan okunur, token harcamaz. Gemini üyeliğinin kotası okunamıyor |
 | YN18 | Küçük dock ve dock boyu ayarı | yapıldı | Varsayılan 36, aralık 28-56 |
+| YN3 | Adanın boyu ve köşeleri | yapıldı | Yönetim ekranında dört sürgü: kapalı en ve boy, açık en, köşe |

@@ -17,14 +17,20 @@ namespace Tidebar.App.Ada;
 internal sealed class AdaPenceresi : KatmanPenceresi
 {
     private const double CubukEni = 110, Pay = 24, UstBosluk = 8;
-    private static readonly Size Hap = new(132, 34), Kart = new(440, 232), Panel = new(640, 420), Nokta = new(16, 16);
+    private static readonly Size IlkHap = new(132, 34), Panel = new(640, 420), Nokta = new(16, 16);
     private static readonly System.Windows.Media.Brush Yesil = System.Windows.Media.Brushes.LightGreen, Kirmizi = System.Windows.Media.Brushes.Salmon,
         Mavi = Firca(0x7C, 0xC4, 0xFF), Turuncu = Firca(0xFF, 0xB0, 0x4D);
     private static System.Windows.Media.SolidColorBrush Firca(byte r, byte g, byte b) { var f = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(r, g, b)); f.Freeze(); return f; }
     private static readonly TimeSpan IletiSuresi = TimeSpan.FromSeconds(5), GostergeSuresi = TimeSpan.FromSeconds(1.8);
 
     private readonly Baglam _baglam;
-    private readonly Yay _en = new(Hap.Width), _boy = new(Hap.Height), _kose = new(Hap.Height / 2);
+    private const double KartBoyu = 232, KartKosesi = 30, PanelKosesi = 36;
+    private (int HapEni, int HapBoyu, int KartEni, int Kose) _olcu;
+    private Size Hap => new(_olcu.HapEni, _olcu.HapBoyu);
+    private Size Kart => new(_olcu.KartEni, KartBoyu);
+    private double HapKosesi => Hap.Height / 2 * _olcu.Kose / 100;
+    internal static (int HapEni, int HapBoyu, int KartEni, int Kose) OlcuAl(Core.Ayar.Ayarlar a) => (Math.Clamp(a.AdaHapEni, 110, 260), Math.Clamp(a.AdaHapBoyu, 28, 46), Math.Clamp(a.AdaKartEni, 380, 620), Math.Clamp(a.AdaKose, 0, 100));
+    private readonly Yay _en = new(IlkHap.Width), _boy = new(IlkHap.Height), _kose = new(IlkHap.Height / 2);
     private readonly Yay _acik = new(0, sertlik: 260, sonum: 30, esik: 0.002);
     private readonly DonenYazi _saat = new();
     // Saatin yanındaki seçmeli bilgi: hava, pil, sıradaki ders veya tarih.
@@ -33,7 +39,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private readonly StackPanel _saatSatiri;
     private readonly System.Windows.Media.ScaleTransform _cizgiOran = new(0, 1);
     private readonly Border _cizgi;
-    private double _hapEni = Hap.Width;
+    private double _hapEni = IlkHap.Width;
     private readonly PilHalkasi _halka = new() { Margin = new Thickness(-1) }; // Gövdenin kenar çizgisinin üstüne oturur.
     private readonly DalgaCubuklari _dalga = new() { Margin = new Thickness(0, 0, 12, 0) };
     // Müzik çalarken solda duran küçük pikap. Çubuklarla aynı anda çizilir, ayrıca kare harcamaz.
@@ -78,6 +84,12 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     public AdaPenceresi(Ekran ekran, Baglam baglam, IReadOnlyList<AdaSekmesi> sekmeler) : base(ekran, baglam.Gorunum)
     {
         _baglam = baglam;
+        _olcu = OlcuAl(baglam.Ayarlar.Simdiki);
+        _hapEni = Hap.Width;
+        baglam.HapEniYaz(_hapEni);
+        _en.Atla(Hap.Width);
+        _boy.Atla(Hap.Height);
+        _kose.Atla(HapKosesi);
         Title = Dil.C("Tidebar adası");
         AutomationProperties.SetName(Govde, Dil.C("Dinamik ada"));
         _kare = Kare;
@@ -136,7 +148,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         baglam.SekmeIstendi += _sekmeIste;
 
         Govde.ClipToBounds = true;
-        _pikapKutusu = new Viewbox { Child = _pikap, Height = PikapBoyu, Margin = new Thickness(9, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
+        _pikapKutusu = new Viewbox { Child = _pikap, Height = Math.Min(PikapBoyu, Hap.Height - 8), Margin = new Thickness(9, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
         Govde.Child = new Grid { Children = { _halka, _dalga, _pikapKutusu, _yuz, _hapIcerik, _cizgi, _kartIcerik } };
         Govde.MouseEnter += (_, _) => Planla(true, 110);
         Govde.MouseLeave += (_, _) => Planla(false, 320);
@@ -180,6 +192,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         CanliYaz();
         baglam.AdaCanliDegisti += CanliYaz;
         baglam.Ayarlar.Degisti += Tasi;
+        baglam.Ayarlar.Degisti += OlcuDegisti;
         baglam.Ayarlar.Degisti += SaatiYaz;
         baglam.CizgiDegisti += CizgiyiYaz;
         CizgiyiYaz();
@@ -328,6 +341,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         Saat.Dakika -= SaatiYaz;
         Saat.Dakika -= NefesAl;
         _baglam.Ayarlar.Degisti -= Tasi;
+        _baglam.Ayarlar.Degisti -= OlcuDegisti;
         _baglam.Ayarlar.Degisti -= SaatiYaz;
         _baglam.CizgiDegisti -= CizgiyiYaz;
         _baglam.SekmeIstendi -= _sekmeIste;
@@ -376,6 +390,17 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _ekSimge.Visibility = _ek.Visibility = ek is null ? Visibility.Collapsed : Visibility.Visible;
         HapEniniOlc();
         NoktayaBak();
+    }
+
+    private void OlcuDegisti()
+    {
+        var o = OlcuAl(_baglam.Ayarlar.Simdiki);
+        if (o == _olcu) return;
+        _olcu = o;
+        _hapIcerik.Height = Hap.Height - 2;
+        _pikapKutusu.Height = Math.Min(PikapBoyu, Hap.Height - 8);
+        HapEniniOlc();
+        Hedefle();
     }
 
     /// <summary>Hap, içindeki yazıya göre genişler. Küçük değişikliklerde yerinden oynamaz.</summary>
@@ -605,7 +630,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         // Kapanırken içerik eski boyunda kalır, yalnızca solar.
         if (_buyuk) (_kartIcerik.Width, _kartIcerik.Height) = (b.Width - 2, b.Height - 2);
         (_en.Hedef, _boy.Hedef) = (b.Width, b.Height);
-        _kose.Hedef = _buyuk ? _panel ? 36 : 30 : b.Height / 2;
+        _kose.Hedef = _buyuk ? (_panel ? PanelKosesi : KartKosesi) * _olcu.Kose / 100 : _nokta ? b.Height / 2 : HapKosesi;
         _acik.Hedef = _buyuk ? 1 : 0;
         foreach (var y in (Yay[])[_en, _boy, _kose]) Hareket.Ayarla(y, _buyuk || _iletiSatiri.Visibility == Visibility.Visible);
         (_acik.Sertlik, _acik.Sonum) = _buyuk ? (260, 30) : (520, 44);
@@ -638,6 +663,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _kartIcerik.Opacity = Math.Max(0, a * 1.6 - 0.6);
         _kartIcerik.Visibility = a > 0.02 ? Visibility.Visible : Visibility.Collapsed;
         var kose = Math.Min(_kose.Deger, Math.Min(_en.Deger, _boy.Deger) / 2);
+        _halka.Kose = kose * Palet.Tek.Tema.Kose;
         var n = 1 + 0.01 * Math.Sin(Math.PI * _nefes / NefesSuresi);
         var (en, boy) = (_en.Deger * n, _boy.Deger * n);
         SekilAyarla(Pay + (Panel.Width - en) / 2 + _x.Deger, Math.Max(0, UstBosluk + _y.Deger), en, boy, kose);

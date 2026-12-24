@@ -43,7 +43,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
     private string _bolge = "ada";
     private string? _odak;
     private Point? _basilan;
-    private bool _bekliyor, _kapandi;
+    private bool _bekliyor, _kapandi, _surgude, _bicimde;
 
     public YonetimPenceresi(Baglam b) : base(Dil.C("Tidebar yönetimi"), 960, 780)
     {
@@ -85,7 +85,8 @@ internal sealed class YonetimPenceresi : AracPenceresi
     /// <summary>Bir işte ayar birkaç kez değişebilir; ekran bir kez yenilenir.</summary>
     private void Planla()
     {
-        if (_bekliyor) return;
+        // Sürgü kayarken ekran yenilenirse sürgü imlecin altından kaçar.
+        if (_bekliyor || _surgude) return;
         _bekliyor = true;
         Dispatcher.InvokeAsync(() => { _bekliyor = false; if (!_kapandi) Yaz(); });
     }
@@ -378,7 +379,15 @@ internal sealed class YonetimPenceresi : AracPenceresi
         };
         var l = _secenekler.Children;
         l.Add(Yazi(ad, 18, kalin: true));
-        l.Add(Uzun(aciklama, soluk: true));
+        if (_bolge != "kose")
+        {
+            var gecis = Dugme(_bicimde ? Dil.C("Ayarlara dön") : Dil.C("Boyut ve renk"), () => { _bicimde = !_bicimde; Yaz(); });
+            (gecis.HorizontalAlignment, gecis.Margin) = (HorizontalAlignment.Left, new Thickness(0, 6, 0, 4));
+            if (_bicimde) { l.Add(gecis); BicimYaz(l); return; }
+            l.Add(Uzun(aciklama, soluk: true));
+            l.Add(gecis);
+        }
+        else l.Add(Uzun(aciklama, soluk: true));
         switch (_bolge)
         {
             case "ada":
@@ -402,6 +411,57 @@ internal sealed class YonetimPenceresi : AracPenceresi
         var git = Dugme(Dil.C("Bu bölümün bütün ayarları"), () => _b.AyarBolumuAc(ayar));
         (git.HorizontalAlignment, git.Margin) = (HorizontalAlignment.Left, new Thickness(0, 8, 0, 0));
         l.Add(git);
+    }
+
+    /// <summary>Seçili yerin boyu, köşesi ve rengi.</summary>
+    private void BicimYaz(UIElementCollection l)
+    {
+        if (_bolge == "ada")
+        {
+            l.Add(SurguSatiri(Dil.C("Kapalı ada eni"), 110, 260, A.AdaHapEni, (a, d) => a.AdaHapEni = d));
+            l.Add(SurguSatiri(Dil.C("Kapalı ada boyu"), 28, 46, A.AdaHapBoyu, (a, d) => a.AdaHapBoyu = d));
+            l.Add(SurguSatiri(Dil.C("Açık ada eni"), 380, 620, A.AdaKartEni, (a, d) => a.AdaKartEni = d));
+            l.Add(SurguSatiri(Dil.C("Köşe yuvarlaklığı"), 0, 100, A.AdaKose, (a, d) => a.AdaKose = d, "%"));
+        }
+        if (_bolge == "dock") l.Add(SurguSatiri(Dil.C("Dock boyu"), 28, 56, A.DockBoyu, (a, d) => a.DockBoyu = d));
+        var sifirla = Dugme(Dil.C("Bu yerin görünümünü sıfırla"), () =>
+        {
+            var ilk = new Ayarlar();
+            _b.Ayarlar.Degistir(a =>
+            {
+                if (_bolge == "ada") (a.AdaHapEni, a.AdaHapBoyu, a.AdaKartEni, a.AdaKose) = (ilk.AdaHapEni, ilk.AdaHapBoyu, ilk.AdaKartEni, ilk.AdaKose);
+                if (_bolge == "dock") a.DockBoyu = ilk.DockBoyu;
+            });
+        });
+        (sifirla.HorizontalAlignment, sifirla.Margin) = (HorizontalAlignment.Left, new Thickness(0, 8, 0, 0));
+        l.Add(sifirla);
+    }
+
+    /// <summary>Sürgü durunca kaydeder; her adımda dosyaya yazmaz.</summary>
+    private DockPanel SurguSatiri(string ad, int enAz, int enCok, int deger, Action<Ayarlar, int> yaz, string birim = "")
+    {
+        string Metin(double d) => birim == "%" ? Dil.B($"%{d:0}") : $"{d:0}";
+        var sayi = Yazi(Metin(deger), soluk: true);
+        (sayi.Width, sayi.TextAlignment, sayi.VerticalAlignment) = (40, TextAlignment.Right, VerticalAlignment.Center);
+        var s = new Slider { Minimum = enAz, Maximum = enCok, Value = deger, SmallChange = 1, LargeChange = Math.Max(1, (enCok - enAz) / 10), Width = 190, IsSnapToTickEnabled = true, TickFrequency = 1, VerticalAlignment = VerticalAlignment.Center };
+        AutomationProperties.SetName(s, ad);
+        var bekle = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
+        void Kaydet()
+        {
+            if (!bekle.IsEnabled) return;
+            bekle.Stop();
+            _surgude = true;
+            try { _b.Ayarlar.Degistir(a => yaz(a, (int)s.Value)); }
+            finally { _surgude = false; }
+        }
+        bekle.Tick += (_, _) => Kaydet();
+        s.ValueChanged += (_, _) => { sayi.Text = Metin(s.Value); bekle.Stop(); bekle.Start(); };
+        s.Unloaded += (_, _) => Kaydet();
+        DockPanel.SetDock(sayi, Dock.Right);
+        DockPanel.SetDock(s, Dock.Right);
+        var y = Yazi(ad);
+        y.VerticalAlignment = VerticalAlignment.Center;
+        return new DockPanel { Margin = new Thickness(0, 4, 0, 4), Children = { sayi, s, y } };
     }
 
     private DockPanel AnahtarSatiri(string modul, string? ad = null)

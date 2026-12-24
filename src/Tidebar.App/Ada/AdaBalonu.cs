@@ -13,11 +13,13 @@ namespace Tidebar.App.Ada;
 /// <summary>Aynı anda iki iş varsa adanın yanında kopup duran ikinci küçük hap. Ada büyüyünce geri çekilir.</summary>
 internal sealed class AdaBalonu : KatmanPenceresi
 {
-    private const double UstBosluk = 8, Yukseklik = 34, EnGenis = 190, Ara = 8, Pay = 6;
+    private const double UstBosluk = 8, IlkBoy = 34, EnGenis = 190, Ara = 8, Pay = 6;
     private readonly Baglam _baglam;
+    /// <summary>Adanın kapalı boyuyla aynıdır.</summary>
+    private double Yukseklik => AdaPenceresi.OlcuAl(_baglam.Ayarlar.Simdiki).HapBoyu;
     private readonly TextBlock _yazi = new() { Boy = 13, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly Yay _acik = new(0, sertlik: 240, sonum: 22, esik: 0.002);
-    private readonly Yay _en = new(Yukseklik);
+    private readonly Yay _en = new(IlkBoy);
     /// <summary>Adayla arasındaki boyun: 1 kalın, 0 kopmuş.</summary>
     private readonly Yay _boyun = new(0, sertlik: 50, sonum: 14, esik: 0.01);
     private readonly Func<double, bool> _kare;
@@ -99,6 +101,6 @@ internal sealed class AdaBalonu : KatmanPenceresi
         var aralik = x - Yukseklik;
         var kalin = acik && aralik > 0 ? Yukseklik * 0.7 * _boyun.Deger : 0;
         BagAyarla(kalin > 2.5 ? new Rect(Yukseklik - 8, UstBosluk + (Yukseklik - kalin) / 2, Math.Max(1, aralik + 14), kalin) : Rect.Empty);
-        SekilAyarla(x, UstBosluk + (Yukseklik - boy) / 2, en, boy, boy / 2);
+        SekilAyarla(x, UstBosluk + (Yukseklik - boy) / 2, en, boy, boy / 2 * AdaPenceresi.OlcuAl(_baglam.Ayarlar.Simdiki).Kose / 100);
     }
 }

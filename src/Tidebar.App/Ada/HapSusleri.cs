@@ -11,6 +11,10 @@ internal sealed class PilHalkasi : Grid
     private const double Kalinlik = 1.6;
     private readonly Rectangle _cizgi = new() { StrokeThickness = Kalinlik, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round };
     private double? _oran;
+    private double _kose = double.MaxValue;
+
+    /// <summary>Adanın köşe yarıçapı; çizgi aynı eğriyi izler.</summary>
+    public double Kose { set { if (Math.Abs(_kose - value) < 0.2) return; _kose = value; Ciz(); } }
 
     public PilHalkasi()
     {
@@ -30,9 +34,10 @@ internal sealed class PilHalkasi : Grid
     {
         Visibility = _oran is null ? Visibility.Collapsed : Visibility.Visible;
         if (_oran is not { } o || ActualHeight <= Kalinlik || ActualWidth <= ActualHeight) return;
-        var cap = ActualHeight - Kalinlik;
-        _cizgi.RadiusX = _cizgi.RadiusY = cap / 2;
-        var cevre = (2 * (ActualWidth - ActualHeight) + Math.PI * cap) / Kalinlik;
+        var (en, boy) = (ActualWidth - Kalinlik, ActualHeight - Kalinlik);
+        var r = Math.Clamp(_kose, 0, boy / 2);
+        _cizgi.RadiusX = _cizgi.RadiusY = r;
+        var cevre = (2 * (en + boy) - (8 - 2 * Math.PI) * r) / Kalinlik;
         _cizgi.StrokeDashArray = o >= 0.995 ? null : [Math.Max(0.01, cevre * o), cevre];
     }
 }
