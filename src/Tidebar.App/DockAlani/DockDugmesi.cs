@@ -58,8 +58,10 @@ internal sealed class DockDugmesi : Button
             _dis.Children.Add(_yazi);
         }
         _yazi.Text = Ad;
+        // Gizli yazı sıfır ölçülür; en eksiye düşer ve yandaki düğme ikonun üstüne binerdi.
+        _yazi.Visibility = Visibility.Visible;
         _yazi.Measure(new Size(EtiketSiniri + 40, double.PositiveInfinity));
-        Ek.Hedef = Math.Ceiling(Math.Min(EtiketSiniri, _yazi.DesiredSize.Width - _yazi.Margin.Left)) + 16;
+        Ek.Hedef = Math.Ceiling(Math.Clamp(_yazi.DesiredSize.Width - _yazi.Margin.Left, 0, EtiketSiniri)) + 16;
     }
     private const double EtiketSiniri = 132;
 

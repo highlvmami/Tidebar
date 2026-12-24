@@ -226,7 +226,7 @@ internal sealed class DockEkleri : IDisposable
                 var p = Windows.Networking.Connectivity.NetworkInformation.GetInternetConnectionProfile();
                 if (p is null) return ("\uF384", Dil.C("Bağlantı yok"));
                 if (!p.IsWlanConnectionProfile) return ("\uE839", Dil.C("Kablolu bağlantı"));
-                return (p.GetSignalBars() switch { 1 => "\uE872", 2 => "\uE873", 3 => "\uE874", _ => "\uE701" }, p.ProfileName);
+                return (p.GetSignalBars() switch { 1 => "\uE872", 2 => "\uE873", 3 => "\uE874", _ => "\uE701" }, p.ProfileName.Trim());
             }
             catch (Exception h) when (h is System.Runtime.InteropServices.COMException or UnauthorizedAccessException) { return ("\uE774", ""); }
         });

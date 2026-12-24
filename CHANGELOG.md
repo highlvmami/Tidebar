@@ -190,4 +190,5 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 
 ### Düzeltildi
 
+- Bir uygulamaya ikinci kez geçince dock'ta ikonu yandaki parçanın üstüne binmiyor, adı da yeniden görünüyor.
 - Büyük ikonu olmayan uygulamalar dock'ta küçücük ve çerçeveli görünmüyor.
