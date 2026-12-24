@@ -111,12 +111,13 @@ internal sealed class YanPanel : KatmanPenceresi
 {
     protected override string Parca => "panel";
 
-    private const double Genislik = 400, KenarPayi = 12, Esneme = 70, AltPay = 90, Ust = 40, KoseCapi = 22;
+    private readonly double Genislik;
+    private const double KenarPayi = 12, Esneme = 70, AltPay = 90, Ust = 40, KoseCapi = 22;
     /// <summary>Bir satıra sığan sekme.</summary>
     private const int EnCokSekme = 8;
     private readonly bool _sol;
     private readonly double _boy;
-    private readonly Yay _kayma = new(Genislik + KenarPayi, sertlik: 300, sonum: 27) { Hedef = 0 };
+    private readonly Yay _kayma;
     private readonly ContentControl _icerik = new() { Focusable = false };
     private readonly Dictionary<string, FrameworkElement> _acik = [];
     private double? _cekme;
@@ -130,7 +131,9 @@ internal sealed class YanPanel : KatmanPenceresi
         _sol = sol;
         Title = sol ? Dil.C("Tidebar sol panel") : Dil.C("Tidebar sağ panel");
         AutomationProperties.SetName(this, Title);
-        _boy = Math.Min(820, ekran.CalismaAlani.Yukseklik / ekran.Olcek - Ust - AltPay);
+        Genislik = Math.Clamp(baglam.Ayarlar.Simdiki.PanelEni, Core.Ayar.Ayarlar.EnAzPanelEni, Core.Ayar.Ayarlar.EnCokPanelEni);
+        _kayma = new(Genislik + KenarPayi, sertlik: 300, sonum: 27) { Hedef = 0 };
+        _boy = Math.Min(Math.Clamp(baglam.Ayarlar.Simdiki.PanelBoyu, Core.Ayar.Ayarlar.EnAzPanelBoyu, Core.Ayar.Ayarlar.EnCokPanelBoyu), ekran.CalismaAlani.Yukseklik / ekran.Olcek - Ust - AltPay);
         var ad = Arayuz.Yazi("", 15, kalin: true);
         var serit = new System.Windows.Controls.Primitives.UniformGrid { Columns = sekmeler.Count > EnCokSekme ? EnCokSekme : 0, Rows = sekmeler.Count > EnCokSekme ? 0 : 1, Margin = new Thickness(0, 8, 0, 10) };
         foreach (var s in sekmeler)

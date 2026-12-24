@@ -12,7 +12,7 @@ namespace Tidebar.App.Ada;
 internal sealed class DonenYazi : StackPanel
 {
     private const double Yukseklik = 22;
-    private static readonly Duration Sure = TimeSpan.FromMilliseconds(260);
+    private static Duration Sure => Gorsel.Hareket.Sure(260);
     private string _metin = "";
 
     public DonenYazi()

@@ -56,6 +56,14 @@ public sealed class Ayarlar
     /// <summary>Tidebar yazılarının büyüklüğü, 1 normal. Windows'un ölçeğine ek olarak uygulanır.</summary>
     public double YaziBoyu { get; set; } = 1;
     public Yogunluk Yogunluk { get; set; } = Yogunluk.Normal;
+    /// <summary>Bütün Tidebar'ın yazı tipi. Boşsa temanınki.</summary>
+    public string YaziTipi { get; set; } = "";
+    public const int EnAzHiz = 50, EnCokHiz = 200, EnAzPanelEni = 360, EnCokPanelEni = 560, EnAzPanelBoyu = 480, EnCokPanelBoyu = 1200;
+    /// <summary>Animasyonların hızı, yüzde.</summary>
+    public int HareketHizi { get; set; } = 100;
+    /// <summary>Yan panellerin eni ve en fazla boyu. Ekrana sığmayan boy kısalır.</summary>
+    public int PanelEni { get; set; } = 400;
+    public int PanelBoyu { get; set; } = 820;
 
     /// <summary>Gece saatleri: koyu tema, sesin kısılması.</summary>
     public int GeceBas { get; set; } = 21;
@@ -111,6 +119,9 @@ public sealed class Ayarlar
     public List<SabitUygulama> BaslatSabitleri { get; set; } = [];
     public List<DockKlasoru> BaslatGruplari { get; set; } = [];
     public BaslatGorunumu BaslatGorunumu { get; set; }
+    /// <summary>Başlat menüsünün bölümlerinin sırası ve gizlenenleri.</summary>
+    public List<string> BaslatSirasi { get; set; } = [];
+    public List<string> BaslatGizli { get; set; } = [];
 
     /// <summary>Kullanıcının arama kutusu için tanımladığı komutlar.</summary>
     public List<Arama.KendiKomutu> KendiKomutlari { get; set; } = [];

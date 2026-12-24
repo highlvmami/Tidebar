@@ -60,7 +60,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
         DockPanel.SetDock(ust, Dock.Top);
 
         var alt = Sarmal(
-            Dugme(Dil.C("Tema stüdyosu"), () => TemaStudyosu.Goster(b)), Dugme(Dil.C("Widget galerisi"), () => b.KomutCalistir("widget-galerisi")),
+            Dugme(Dil.C("Görünüm paketleri"), () => b.KomutCalistir("gorunum")), Dugme(Dil.C("Tema stüdyosu"), () => TemaStudyosu.Goster(b)), Dugme(Dil.C("Widget galerisi"), () => b.KomutCalistir("widget-galerisi")),
             Dugme(Dil.C("Kurallar ve profiller"), () => b.KomutCalistir("kurallar")), Dugme(Dil.C("Kısayol tuşları"), () => b.KomutCalistir("kisayollar")), Dugme(Dil.C("Sağlık sayfası"), () => b.KomutCalistir("saglik")), Dugme(Dil.C("Bütün ayarlar"), b.AyarlariAc));
         alt.Margin = new Thickness(0, 10, 0, 0);
         DockPanel.SetDock(alt, Dock.Bottom);
@@ -193,6 +193,11 @@ internal sealed class YonetimPenceresi : AracPenceresi
         ("kisayol", Dil.C("Windows kısayolları"), "\uE8FD"), ("pil", Dil.C("Pil"), "\uE83F"),
     ];
 
+    private static readonly (string Kimlik, string Ad, string Simge)[] BaslatBolumleri =
+    [
+        ("sabit", Dil.C("Sabitlenenler"), "\uE718"), ("liste", Dil.C("Bütün uygulamalar"), "\uE8FD"), ("kisayol", Dil.C("Belgeler, İndirilenler ve ayarlar"), "\uE8B7"), ("guc", Dil.C("Güç düğmeleri"), "\uE7E8"),
+    ];
+
     private IReadOnlyList<Oge> PanelOgeleri(IEnumerable<string> l) => [.. l.Select(k => _panelSekmeleri.First(s => s.Kimlik == k)).Select(s => ModulOgesi(s.Kimlik, s.Ad, s.Simge))];
     private IReadOnlyList<Oge> DockOgeleri(IEnumerable<string> l) => [.. l.Select(k => ModulOgesi(k, DockAdi(k)))];
     private string DockAdi(string kimlik) { var ad = (Tanim(kimlik)?.Ad ?? kimlik).Replace("Dock: ", ""); return char.ToUpper(ad[0], Dil.Kultur) + ad[1..]; }
@@ -223,6 +228,11 @@ internal sealed class YonetimPenceresi : AracPenceresi
                 return [new(Dil.C("Hızlı ayarların bölümleri, yukarıdan aşağı"),
                     [.. hizli.Select(k => HizliBolumler.First(h => h.Kimlik == k)).Select(h => GizliOge(h.Kimlik, h.Ad, h.Simge, a => a.HizliGizli, (a, g) => a.HizliGizli = g))],
                     (k, o) => Degistir(a => a.HizliSirasi = Yerlesim.Koy(hizli, k, o)))];
+            case "baslat":
+                var baslat = Yerlesim.Baslat(A);
+                return [new(Dil.C("Başlat menüsünün bölümleri, yukarıdan aşağı"),
+                    [.. baslat.Select(k => BaslatBolumleri.First(h => h.Kimlik == k)).Select(h => GizliOge(h.Kimlik, h.Ad, h.Simge, a => a.BaslatGizli, (a, g) => a.BaslatGizli = g))],
+                    (k, o) => Degistir(a => a.BaslatSirasi = Yerlesim.Koy(baslat, k, o)))];
             default: return [];
         }
     }
@@ -372,6 +382,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
             "dock" => ("Dock", Dil.C("Müzik, saat, pil ve çöp kutusu gibi ekleri uygulamaların önüne veya arkasına koy."), "dock"),
             "panel" => (Dil.C("Yan paneller"), Dil.C("Her sekme iki panelden birinde durabilir. Öteki sütuna sürükleyerek taşı."), "panel"),
             "hizli" => (Dil.C("Hızlı ayarlar"), Dil.C("Dock'taki hızlı ayarlar düğmesiyle açılan kartın bölümleri."), "genel"),
+            "baslat" => (Dil.C("Başlat menüsü"), Dil.C("Bölümleri sırala, istemediğini kapat. Kapalı liste arama yapınca yine çıkar."), "genel"),
             _ => (Dil.C("Köşe kısayolları"), Dil.C("İmleç köşede kısa süre durunca seçtiğin komut çalışır."), "pencere"),
         };
         var l = _secenekler.Children;
@@ -403,6 +414,10 @@ internal sealed class YonetimPenceresi : AracPenceresi
                 l.Add(AnahtarSatiri("sag-panel"));
                 break;
             case "hizli": l.Add(AnahtarSatiri("hizli-ayarlar")); break;
+            case "baslat":
+                l.Add(AnahtarSatiri("baslat"));
+                l.Add(SecimSatiri(Dil.C("Görünümü"), [Dil.C("Liste"), Dil.C("Izgara"), Dil.C("Tam ekran")], (int)A.BaslatGorunumu, (a, i) => a.BaslatGorunumu = (BaslatGorunumu)i));
+                break;
             default: l.Add(AnahtarSatiri("kose")); break;
         }
         var git = Dugme(Dil.C("Bu bölümün bütün ayarları"), () => _b.AyarBolumuAc(ayar));
@@ -421,7 +436,13 @@ internal sealed class YonetimPenceresi : AracPenceresi
             l.Add(SurguSatiri(Dil.C("Köşe yuvarlaklığı"), 0, 100, A.AdaKose, (a, d) => a.AdaKose = d, "%"));
         }
         if (_bolge == "dock") l.Add(SurguSatiri(Dil.C("Dock boyu"), 28, 56, A.DockBoyu, (a, d) => a.DockBoyu = d));
-        if (_bolge == "hizli") l.Add(Uzun(Dil.C("Bu renk başlat menüsünde ve aramada da kullanılır."), 12, soluk: true));
+        if (_bolge == "panel")
+        {
+            l.Add(SurguSatiri(Dil.C("Panel eni"), Ayarlar.EnAzPanelEni, Ayarlar.EnCokPanelEni, A.PanelEni, (a, d) => a.PanelEni = d));
+            l.Add(SurguSatiri(Dil.C("Panel boyu"), Ayarlar.EnAzPanelBoyu, Ayarlar.EnCokPanelBoyu, A.PanelBoyu, (a, d) => a.PanelBoyu = d));
+            l.Add(Uzun(Dil.C("Yeni ölçü panel bir sonraki açılışında görünür. Ekrana sığmayan boy kısalır."), 12, soluk: true));
+        }
+        if (_bolge is "hizli" or "baslat") l.Add(Uzun(Dil.C("Bu renk başlat menüsünde ve aramada da kullanılır."), 12, soluk: true));
         var parca = Parca;
         l.Add(RenkSatiri(parca));
         var dolu = (int)Math.Round((A.ParcaBicimleri.GetValueOrDefault(parca) ?? new()).Doluluk(Palet.Tek.Tema) * 100);
@@ -434,6 +455,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
             {
                 if (_bolge == "ada") (a.AdaHapEni, a.AdaHapBoyu, a.AdaKartEni, a.AdaKose) = (ilk.AdaHapEni, ilk.AdaHapBoyu, ilk.AdaKartEni, ilk.AdaKose);
                 if (_bolge == "dock") a.DockBoyu = ilk.DockBoyu;
+                if (_bolge == "panel") (a.PanelEni, a.PanelBoyu) = (ilk.PanelEni, ilk.PanelBoyu);
                 a.ParcaBicimleri.Remove(parca);
             });
         });
@@ -441,7 +463,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
         l.Add(sifirla);
     }
 
-    private string Parca => _bolge == "hizli" ? "menu" : _bolge;
+    private string Parca => _bolge is "hizli" or "baslat" ? "menu" : _bolge;
 
     private static void Bicim(Ayarlar a, string parca, Action<ParcaBicimi> yaz)
     {
@@ -587,7 +609,9 @@ internal sealed class YonetimPenceresi : AracPenceresi
         else Bolge("dock", "Dock", Acik("dock"), A.DockKenar == DockKenar.Sol ? 6 : En - 38, 32, 32, 196, dock);
 
         var hizli = Simgeler(Yerlesim.Hizli(A).Select(k => HizliBolumler.First(h => h.Kimlik == k)).Select(h => new Oge(h.Kimlik, h.Ad, h.Simge, !A.HizliGizli.Contains(h.Kimlik), _ => { })));
-        Bolge("hizli", Dil.C("Hızlı ayarlar"), Acik("hizli-ayarlar"), En / 2 - 48, 116, 96, 78, Dizi(hizli, 5, yatay: true, en: 72));
+        Bolge("hizli", Dil.C("Hızlı ayarlar"), Acik("hizli-ayarlar"), En / 2 + 8, 116, 96, 78, Dizi(hizli, 5, yatay: true, en: 72));
+        var baslat = Simgeler(Yerlesim.Baslat(A).Select(k => BaslatBolumleri.First(h => h.Kimlik == k)).Select(h => new Oge(h.Kimlik, h.Ad, h.Simge, !A.BaslatGizli.Contains(h.Kimlik), _ => { })));
+        Bolge("baslat", Dil.C("Başlat menüsü"), Acik("baslat"), En / 2 - 104, 116, 96, 78, Dizi(baslat, 5, yatay: true, en: 72));
 
         (double X, double Y)[] koseler = [(4, 4), (En - 28, 4), (4, Boy - 28), (En - 28, Boy - 28)];
         string[] adlar = [Dil.C("Sol üst"), Dil.C("Sağ üst"), Dil.C("Sol alt"), Dil.C("Sağ alt")];

@@ -51,9 +51,35 @@ internal sealed partial class BaslatIcerigi : UserControl
         _depo = depo;
         _kapat = kapat;
         InitializeComponent();
+        BolumleriDiz();
         _depo.Degisti += Doldur;
         Unloaded += (_, _) => _depo.Degisti -= Doldur;
         Doldur();
+    }
+
+    private bool Gizli(string bolum) => _baglam.Ayarlar.Simdiki.BaslatGizli.Contains(bolum);
+
+    /// <summary>Bölümleri kullanıcının sırasıyla dizer. Liste boş yeri doldurur; ondan öncekiler üste, sonrakiler alta oturur.</summary>
+    private void BolumleriDiz()
+    {
+        foreach (UIElement e in (UIElement[])[SabitAlani, KisayolAlani, GucAlani, ListeAlani]) Kok.Children.Remove(e);
+        var satirlar = new List<(FrameworkElement Oge, bool Liste)>();
+        foreach (var k in Yerlesim.Baslat(_baglam.Ayarlar.Simdiki))
+        {
+            if (k == "liste") { satirlar.Add((ListeAlani, true)); continue; }
+            if (Gizli(k)) continue;
+            var alt = k switch { "kisayol" => KisayolAlani, "guc" => GucAlani, _ => null };
+            if (alt is null) { satirlar.Add((SabitAlani, false)); continue; }
+            // Kısa yollar ile güç düğmeleri yan yana gelince tek satıra sığar.
+            if (satirlar.Count > 0 && satirlar[^1].Oge is DockPanel { Tag: "satir", Children.Count: 1 } onceki) { onceki.Children.Add(alt); continue; }
+            satirlar.Add((new DockPanel { Tag = "satir", LastChildFill = false, Margin = new Thickness(0, 12, 0, 0), Children = { alt } }, false));
+        }
+        DockPanel.SetDock(GucAlani, Dock.Right);
+        var liste = satirlar.FindIndex(s => s.Liste);
+        for (var i = 0; i < liste; i++) Ekle(satirlar[i].Oge, Dock.Top);
+        for (var i = satirlar.Count - 1; i > liste; i--) Ekle(satirlar[i].Oge, Dock.Bottom);
+        Kok.Children.Add(ListeAlani);
+        void Ekle(FrameworkElement e, Dock yer) { DockPanel.SetDock(e, yer); Kok.Children.Add(e); }
     }
 
     public void Odaklan() => Arama.Focus();
@@ -78,6 +104,7 @@ internal sealed partial class BaslatIcerigi : UserControl
         List<object> sabitler = araniyor ? [] : SabitleriBul();
         Sabitler.ItemsSource = sabitler;
         SabitAlani.Visibility = sabitler.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        ListeAlani.Visibility = araniyor || !Gizli("liste") ? Visibility.Visible : Visibility.Collapsed;
         ListeBasligi.Text = araniyor ? Dil.C("Sonuçlar") : Dil.C("Bütün uygulamalar");
 
         var liste = new List<object>();

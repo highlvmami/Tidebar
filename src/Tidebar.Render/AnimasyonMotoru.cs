@@ -18,6 +18,9 @@ public static class AnimasyonMotoru
     /// <summary>Hareketi azalt açıkken yaylar hedefe doğrudan gider.</summary>
     public static bool HareketAzalt { get; set; }
 
+    /// <summary>Hareketlerin hızı, 1 normal.</summary>
+    public static double Hiz { get; set; } = 1;
+
     public static bool Calisiyor => s_calisiyor;
 
     /// <summary>Her karede geçen süreyi milisaniye olarak bildirir.</summary>
@@ -50,7 +53,7 @@ public static class AnimasyonMotoru
             var bas = Stopwatch.GetTimestamp();
             var surer = false;
             // Hata veren iş listeden çıkar, yoksa her karede yeniden patlar.
-            try { surer = kare(gecen); }
+            try { surer = kare(gecen * Hiz); }
             finally { if (!surer) Isler.RemoveAt(i); }
             SureOlculdu?.Invoke(sahip, Stopwatch.GetElapsedTime(bas).TotalMilliseconds);
         }

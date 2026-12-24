@@ -13,7 +13,11 @@ namespace Tidebar.App.Gorsel;
 /// <summary>Bütün Tidebar'ın ortak hareket dili: açılan yavaşlayarak durur, kapanan hızlanarak ve daha kısa sürede gider.</summary>
 internal static class Hareket
 {
-    public static readonly TimeSpan Acilis = TimeSpan.FromMilliseconds(240), Kapanis = TimeSpan.FromMilliseconds(150), Ara = TimeSpan.FromMilliseconds(35);
+    public static TimeSpan Acilis => Sure(240);
+    public static TimeSpan Kapanis => Sure(150);
+    public static TimeSpan Ara => Sure(35);
+    /// <summary>Kullanıcının seçtiği hıza göre süre.</summary>
+    public static TimeSpan Sure(double ms) => TimeSpan.FromMilliseconds(ms / AnimasyonMotoru.Hiz);
     private const int EnCokSira = 8;
 
     private static T Donuk<T>(T e) where T : Freezable { e.Freeze(); return e; }
@@ -91,7 +95,7 @@ internal static class Hareket
         else if (!basili && o.ScaleX > 0.999 && !o.HasAnimatedProperties) return;
         // Küçük düğmede daha çok, geniş satırda daha az çöker.
         var en = Math.Max(1, hedef.ActualWidth);
-        var a = new DoubleAnimation(basili ? Math.Clamp(1 - 5 / en, 0.88, 0.985) : 1, basili ? TimeSpan.FromMilliseconds(70) : TimeSpan.FromMilliseconds(300)) { EasingFunction = basili ? Gelis : Yaylan };
+        var a = new DoubleAnimation(basili ? Math.Clamp(1 - 5 / en, 0.88, 0.985) : 1, basili ? Sure(70) : Sure(300)) { EasingFunction = basili ? Gelis : Yaylan };
         if (!basili) a.Completed += (_, _) => { if (o.ScaleX is > 0.999 and < 1.001) { o.BeginAnimation(ScaleTransform.ScaleXProperty, null); o.BeginAnimation(ScaleTransform.ScaleYProperty, null); } };
         o.BeginAnimation(ScaleTransform.ScaleXProperty, a);
         o.BeginAnimation(ScaleTransform.ScaleYProperty, a);

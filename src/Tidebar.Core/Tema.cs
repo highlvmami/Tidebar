@@ -159,11 +159,31 @@ public static class Zamanli
         (8, 30) => (Dil.C("30 Ağustos"), "#FF5A5F"),
         (10, 29) => (Dil.C("29 Ekim"), "#FF5A5F"),
         (12, >= 30) or (1, 1) => (Dil.C("Yılbaşı"), "#FFD166"),
+        (2, 14) => (Dil.C("Sevgililer Günü"), "#FF6B9A"),
+        (3, 8) => (Dil.C("Dünya Kadınlar Günü"), "#B58CFF"),
+        (3, 21) => (Dil.C("Nevruz"), "#7BD88F"),
+        (5, 1) => (Dil.C("1 Mayıs"), "#FF5A5F"),
+        (6, 5) => (Dil.C("Dünya Çevre Günü"), "#7BD88F"),
+        (11, 10) => (Dil.C("10 Kasım"), "#B9C2C9"),
+        (11, 24) => (Dil.C("Öğretmenler Günü"), "#FFB84D"),
+        _ when DiniBayram(g) is { } b => (b, "#5EEAD4"),
         (12 or 1 or 2, _) => (Dil.C("Kış"), "#9BD8FF"),
         (3 or 4 or 5, _) => (Dil.C("İlkbahar"), "#FF9EC4"),
         (6 or 7 or 8, _) => (Dil.C("Yaz"), "#FFD447"),
         _ => (Dil.C("Sonbahar"), "#FF9A4D"),
     };
+
+    /// <summary>Ramazan ve Kurban Bayramı günleri. Hesapla bulunur, resmî takvimden bir gün oynayabilir; yalnızca renk için kullanılır.</summary>
+    private static string? DiniBayram(DateOnly g)
+    {
+        var t = new UmAlQuraCalendar();
+        var z = g.ToDateTime(new TimeOnly(12, 0));
+        if (z < t.MinSupportedDateTime || z > t.MaxSupportedDateTime) return null;
+        return (t.GetMonth(z), t.GetDayOfMonth(z)) switch { (10, <= 3) => Dil.C("Ramazan Bayramı"), (12, >= 10 and <= 13) => Dil.C("Kurban Bayramı"), _ => null };
+    }
+
+    /// <summary>Gün mevsimden ayrı bir ad taşıyorsa o ad.</summary>
+    public static string? OzelGun(DateOnly g) => Mevsim(g).Ad is var ad && ad != Mevsim(new DateOnly(g.Year, g.Month is 12 or 1 or 2 ? 1 : g.Month is <= 5 ? 4 : g.Month is <= 8 ? 7 : 10, 15)).Ad ? ad : null;
 
     /// <summary>Güneşin gölgesi: sabah sola, akşam sağa uzar. Kaydırma -1 ile 1, uzama 1 ile 1.8 arası. Gece gölge kısadır.</summary>
     public static (double Kaydir, double Uza) Golge(double saat)

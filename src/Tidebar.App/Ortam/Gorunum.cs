@@ -70,6 +70,7 @@ public sealed class Gorunum : IDisposable
         YuksekKontrast = SystemParameters.HighContrast;
         CamAcik = CamKatmani.Destekleniyor && !YuksekKontrast && !Pilde && !Bayrak("dusuk-kaynak") && SaydamlikAcik();
         AnimasyonMotoru.EnFazlaKare = Pilde || Bayrak("dusuk-kaynak") ? PildeKare : 0;
+        AnimasyonMotoru.Hiz = Math.Clamp(_ayarlar.Simdiki.HareketHizi, Tidebar.Core.Ayar.Ayarlar.EnAzHiz, Tidebar.Core.Ayar.Ayarlar.EnCokHiz) / 100.0;
         AnimasyonMotoru.HareketAzalt = _ayarlar.Simdiki.HareketAzalt || !SystemParameters.ClientAreaAnimation;
         if (once != (CamAcik, YuksekKontrast, Pilde)) Degisti?.Invoke();
         var parcalar = System.Text.Json.JsonSerializer.Serialize(_ayarlar.Simdiki.ParcaBicimleri);

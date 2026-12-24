@@ -72,7 +72,7 @@
         </DataTemplate>
     </UserControl.Resources>
 
-    <DockPanel Margin="20">
+    <DockPanel x:Name="Kok" Margin="20">
         <Border DockPanel.Dock="Top" Background="{StaticResource Ortu26}" CornerRadius="{DynamicResource KoseOrta}" Padding="14,0" Height="44">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,-8,0">
@@ -110,22 +110,24 @@
             </DockPanel>
         </Border>
 
-        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" LastChildFill="False">
+        <StackPanel x:Name="KisayolAlani" Orientation="Horizontal">
             <Button Style="{StaticResource Duz}" Content="{g:Dil 'Belgeler'}" Click="Belgeler" />
             <Button Style="{StaticResource Duz}" Content="{g:Dil 'İndirilenler'}" Click="Indirilenler" />
             <Button Style="{StaticResource Duz}" Content="{g:Dil 'Windows ayarları'}" Click="WindowsAyarlari" />
-            <StackPanel x:Name="GucDugmeleri" DockPanel.Dock="Right" Orientation="Horizontal">
+        </StackPanel>
+        <StackPanel x:Name="GucAlani" HorizontalAlignment="Right">
+            <StackPanel x:Name="GucDugmeleri" Orientation="Horizontal">
                 <Button Style="{StaticResource Simgeli}" Content="&#xE72E;" ToolTip="{g:Dil 'Kilitle'}" Click="Kilitle" />
                 <Button Style="{StaticResource Simgeli}" Content="&#xE708;" ToolTip="{g:Dil 'Uyku'}" Click="Uyku" />
                 <Button Style="{StaticResource Simgeli}" Content="&#xE777;" ToolTip="{g:Dil 'Yeniden başlat'}" Click="YenidenBaslat" />
                 <Button Style="{StaticResource Simgeli}" Content="&#xE7E8;" ToolTip="{g:Dil 'Bilgisayarı kapat'}" Click="Kapat" />
             </StackPanel>
-            <StackPanel x:Name="Onay" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+            <StackPanel x:Name="Onay" Orientation="Horizontal" Visibility="Collapsed">
                 <TextBlock x:Name="OnayYazisi" VerticalAlignment="Center" Margin="0,0,8,0" />
                 <Button Style="{StaticResource Duz}" Content="{g:Dil 'Evet'}" FontWeight="SemiBold" Click="OnayVerildi" />
                 <Button x:Name="OnayVazgec" Style="{StaticResource Duz}" Content="{g:Dil 'Vazgeç'}" Click="OnayIptal" />
             </StackPanel>
-        </DockPanel>
+        </StackPanel>
 
         <StackPanel x:Name="SabitAlani" DockPanel.Dock="Top" Margin="0,16,0,0">
             <TextBlock Text="{g:Dil 'Sabitlenenler'}" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" Opacity="0.8" Margin="12,0,0,6" />
@@ -152,6 +154,7 @@
             </ItemsControl>
         </StackPanel>
 
+        <DockPanel x:Name="ListeAlani">
         <TextBlock x:Name="ListeBasligi" DockPanel.Dock="Top" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" Opacity="0.8" Margin="12,16,0,4" />
         <Grid>
             <ListBox x:Name="Liste" AutomationProperties.Name="{g:Dil 'Uygulamalar'}" Background="Transparent" BorderThickness="0" Focusable="False"
@@ -198,5 +201,6 @@
                 <Button Style="{StaticResource Duz}" Content="{g:Dil 'Dosyalarda ara'}" HorizontalAlignment="Center" Margin="0,8,0,0" Click="DosyalardaAra" />
             </StackPanel>
         </Grid>
+        </DockPanel>
     </DockPanel>
 </UserControl>

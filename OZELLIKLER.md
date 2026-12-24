@@ -404,3 +404,11 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | PC3 | Sanal masaüstü adları ve renkleri | yapıldı | Yalnızca Tidebar'da görünür; Windows kendi adlarını değiştirmek için açık bir yol vermiyor |
 | PC4 | Masaüstünü düzenleme | yapıldı | Önizleme, onay ve geri alma var; kısayollar yerinde kalır |
 | PC5 | Pencerelerin arkasına bakma | yapıldı | Masaüstü düğmesine basılı tutunca |
+| GR1 | Görünümü tek dosyada paylaşma | yapıldı | Tema, yazı, ölçüler, Başlat bölümleri ve yerleşim; uygulama listesi, not, şehir, kısayol girmez. Yabancı dosya kamera gibi modülleri açamaz |
+| GR2 | Yazı tipi seçimi | yapıldı | Bilgisayardaki, Türkçe harfleri olan yazı tipleri |
+| GR3 | Hareket hızı | yapıldı | Çok yavaştan çok hızlıya beş basamak |
+| GR4 | Panel eni ve boyu | yapıldı | 360-560 en, 480-1200 boy |
+| GR5 | Başlat menüsü bölümleri | yapıldı | Sabitler, uygulama listesi, kısa yollar ve güç düğmeleri sıralanır veya gizlenir |
+| GR6 | Yeni saat yüzleri | yapıldı | Halkalar, Güneşin yolu, Yapraklı |
+| GR7 | Mevsim temaları genişledi | yapıldı | Yedi yeni özel gün ve dini bayramlar (hesapla, bir gün oynayabilir), bütün temayı mevsimden üretme, özel gün selamı |
+| GR8 | Hazır görünüm paketleri | yapıldı | Sade, Oyuncu, Öğrenci, Retro |

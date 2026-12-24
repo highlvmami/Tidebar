@@ -30,7 +30,9 @@ internal sealed partial class YanSekmeler
 
         private FrameworkElement Widgetlar()
     {
-        const double Sutun = 178, Satir = 84;
+        // Panel genişleyince kutular da genişler; 44, panelin kenar boşluklarıdır.
+        const double Satir = 84;
+        var Sutun = Math.Floor((Math.Clamp(baglam.Ayarlar.Simdiki.PanelEni, Core.Ayar.Ayarlar.EnAzPanelEni, Core.Ayar.Ayarlar.EnCokPanelEni) - 44) / 2.0);
         var alan = new WrapPanel { Width = Sutun * 2 + 2 };
         void Yaz()
         {

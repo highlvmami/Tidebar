@@ -3,8 +3,10 @@ using System.Runtime.InteropServices;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Tidebar.App.Ada;
 using Tidebar.App.Ortam;
 using Tidebar.App.Sekmeler;
+using Tidebar.Core;
 using Tidebar.Core.Modul;
 using Tidebar.Native;
 using Windows.Media.Control;
@@ -190,5 +192,21 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
         var f = new SolidColorBrush(Color.FromRgb(Ac(r), Ac(g), Ac(m)));
         f.Freeze();
         return f;
+    }
+}
+
+/// <summary>Özel günlerde adada kısa bir selam. Günde bir kez, Tidebar açılınca veya gün dönünce.</summary>
+internal sealed class OzelGunModulu(Baglam baglam) : IModul
+{
+    private static DateOnly s_son;
+    public void Baslat() { Saat.Dakika += Bak; Bak(); }
+    public void Durdur() => Saat.Dakika -= Bak;
+
+    private void Bak()
+    {
+        var bugun = DateOnly.FromDateTime(DateTime.Now);
+        if (s_son == bugun) return;
+        s_son = bugun;
+        if (Zamanli.OzelGun(bugun) is { } ad) baglam.AdadaGoster(new Ada.AdaIletisi(Dil.B($"Bugün {ad}"), "\uE787"));
     }
 }

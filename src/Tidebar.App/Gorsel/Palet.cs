@@ -101,7 +101,8 @@ internal sealed class TemaHizmeti : IDisposable
         if (_deneme is null)
         {
             if (_baglam.Bayrak("tema-duvar-tam") && DuvarRengi() is { } tam) t = Tema.Renkten(t.Ad, tam, t.AcikMi) with { Kose = t.Kose, Yazi = t.Yazi };
-            if (_baglam.Bayrak("tema-mevsim")) t = t.VurguIle(Zamanli.Mevsim(DateOnly.FromDateTime(DateTime.Now)).Renk);
+            if (_baglam.Bayrak("tema-mevsim-tam")) t = Tema.Renkten(t.Ad, Zamanli.Mevsim(DateOnly.FromDateTime(DateTime.Now)).Renk, t.AcikMi) with { Kose = t.Kose, Yazi = t.Yazi };
+            else if (_baglam.Bayrak("tema-mevsim")) t = t.VurguIle(Zamanli.Mevsim(DateOnly.FromDateTime(DateTime.Now)).Renk);
             if (_baglam.Bayrak("tema-duvar") && DuvarRengi() is { } d) t = t.VurguIle(d);
             if (_baglam.Bayrak("tema-pencere") && _pencereRengi is { } p) t = t.VurguIle(p);
             if (_baglam.MasaustuRengi is { } masaustu) t = t.VurguIle(masaustu);
@@ -109,6 +110,7 @@ internal sealed class TemaHizmeti : IDisposable
             // Odakta parlak vurgular çekilir, tek sakin renk kalır.
             if (_baglam.Bayrak("odak-gorunum") && _baglam.OdakVar) t = t.VurguIle(OdakRengi);
         }
+        if (a.YaziTipi.Length > 0) t = t with { Yazi = a.YaziTipi + ", Segoe UI" };
         Olcu.Uygula(t.Kose, a.YaziBoyu, a.Yogunluk);
         if (t == Palet.Tek.Tema) return;
         var dalga = _hazir && _deneme is null && !_denendi && _baglam.Bayrak("tema-dalga") && !_baglam.Bayrak("dusuk-kaynak") && !Tidebar.Render.AnimasyonMotoru.HareketAzalt && t.Zemin != Palet.Tek.Tema.Zemin;

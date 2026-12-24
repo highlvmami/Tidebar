@@ -13,7 +13,7 @@ internal sealed class BaslatPenceresi : KatmanPenceresi
 {
     protected override string Parca => "menu";
 
-    private const double DarEn = 660, IzgaraEni = 860, EnBoy = 680, UstPay = 60, KoseCapi = 24, IlkBoy = 120;
+    private const double DarEn = 660, IzgaraEni = 860, EnBoy = 680, UstPay = 60, KoseCapi = 24, IlkBoy = 120, ListesizBoy = 400;
 
     private readonly BaslatIcerigi _icerik;
     private readonly Yay _acilma;
@@ -47,7 +47,7 @@ internal sealed class BaslatPenceresi : KatmanPenceresi
     {
         var (en, boy) = (Ekran.CalismaAlani.Genislik / Ekran.Olcek, (Ekran.CalismaAlani.Alt - Ekran.CalismaAlani.Ust) / Ekran.Olcek - Pay);
         _tam = g == BaslatGorunumu.TamEkran;
-        (_en, _boy) = _tam ? (en - 32, boy - 16) : (Math.Min(g == BaslatGorunumu.Izgara ? IzgaraEni : DarEn, en - 32), Math.Min(EnBoy, boy - UstPay));
+        (_en, _boy) = _tam ? (en - 32, boy - 16) : (Math.Min(g == BaslatGorunumu.Izgara ? IzgaraEni : DarEn, en - 32), Math.Min(_baglam.Ayarlar.Simdiki.BaslatGizli.Contains("liste") ? ListesizBoy : EnBoy, boy - UstPay));
     }
 
     /// <summary>Alttaki dock'a bırakılan yer.</summary>

@@ -37,10 +37,12 @@ public static class Yerlesim
         VarsayilanSag = ["sag-widget", "sag-sohbet", "sag-not", "sag-aliskanlik", "sag-kelime", "sag-ses", "sag-ekran"],
         VarsayilanDockBas = ["dock-muzik"],
         VarsayilanDockSon = ["dock-w-akilli", "dock-w-sarki", "dock-w-hava", "dock-w-pil", "dock-w-saat", "dock-indirilen", "dock-cop", "dock-w-durum"],
-        VarsayilanHizli = ["baglanti", "hafif", "ses", "kisayol", "pil"];
+        VarsayilanHizli = ["baglanti", "hafif", "ses", "kisayol", "pil"],
+        VarsayilanBaslat = ["sabit", "liste", "kisayol", "guc"];
 
     public static (List<string> Sol, List<string> Sag) Paneller(Ayarlar a) => Dagit(VarsayilanSol, VarsayilanSag, a.PanelSol, a.PanelSag);
     public static (List<string> Bas, List<string> Son) Dock(Ayarlar a) => Dagit(VarsayilanDockBas, VarsayilanDockSon, a.DockEkBas, a.DockEkSon);
+    public static List<string> Baslat(Ayarlar a) => Siralama.Uygula(VarsayilanBaslat, a.BaslatSirasi, k => k);
     public static List<string> Hizli(Ayarlar a) => Siralama.Uygula(VarsayilanHizli, a.HizliSirasi, k => k);
 
     /// <summary>
@@ -102,6 +104,8 @@ public static class Yerlesim
         ("Sade", "Yalnızca en gerekli sekmeler.", ["ozet", "muzik", "takvim", "sol-uygulama", "sag-widget", "sag-not", "dock-cop"]),
         ("Öğrenci", "Dersler, notlar, sayaç ve kelimeler önde.",
             ["ozet", "sayac", "notlar", "takvim", "muzik", "hesap", "ceviri", "sol-ders", "sol-dosya", "sol-uygulama", "sol-liste", "sag-not", "sag-kelime", "sag-aliskanlik", "sag-widget", "sag-ses", "dock-muzik", "dock-indirilen", "dock-cop"]),
+        ("Oyuncu", "Sistem, oyunlar, müzik ve ses önde.",
+            ["ozet", "sistem", "muzik", "oyunlar", "ses", "pil", "sol-uygulama", "sol-alan", "sol-liste", "sag-widget", "sag-ekran", "sag-ses", "dock-muzik", "dock-indirilen", "dock-cop"]),
         ("Yazılımcı", "Projeler, kod parçacıkları, GitHub ve sistem önde.",
             ["ozet", "sistem", "pano", "muzik", "notlar", "sayac", "sol-proje", "sol-kod", "sol-github", "sol-alan", "sol-dosya", "sag-sohbet", "sag-not", "sag-ekran", "sag-widget", "dock-muzik", "dock-indirilen", "dock-cop"]),
     ];

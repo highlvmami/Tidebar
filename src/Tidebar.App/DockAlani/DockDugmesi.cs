@@ -107,7 +107,7 @@ internal sealed class DockDugmesi : Button
     /// <summary>Uygulama açılırken birkaç kez zıplar.</summary>
     public void Zipla()
     {
-        var a = new System.Windows.Media.Animation.DoubleAnimation(0, -20, TimeSpan.FromMilliseconds(260))
+        var a = new System.Windows.Media.Animation.DoubleAnimation(0, -20, Hareket.Sure(260))
         {
             AutoReverse = true, RepeatBehavior = new(3), EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
         };

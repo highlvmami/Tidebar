@@ -2066,3 +2066,57 @@ Dosyalar masaüstünde türüne göre klasörlere taşınır, hiçbiri silinmez.
 Masaüstü	Desktop
 {0} dosya {1} içindeki alt klasörlere taşınsın mı? Bunu sonradan geri alabilirsin.	Move {0} files into subfolders inside {1}? You can undo this later.
 İki pencereyi yan yana getirip aşağıdaki düğmeye bas.	Put two windows side by side, then press the button below.
+Halkalar	Rings
+Güneşin yolu	Path of the sun
+Yapraklı	Flip clock
+Görünüm paketleri ve yazı tipi	Look packs and font
+Bütün tema mevsimden	Whole theme from the season
+Zemin, kart ve yazılar da mevsimin veya özel günün renginden üretilir.	Background, cards and text are also made from the color of the season or special day.
+Özel gün selamı	Special day greeting
+29 Ekim, Öğretmenler Günü ve bayramlar gibi günlerde ada günü bir kez söyler. Dini bayramlar hesapla bulunur, bir gün oynayabilir.	On days such as October 29, Teachers' Day and holidays, the island names the day once. Religious holidays are calculated and can be a day off.
+Bugün {0}	Today is {0}
+Çok yavaş	Very slow
+Yavaş	Slow
+Normal	Normal
+Hızlı	Fast
+Çok hızlı	Very fast
+Tidebar görünümü	Tidebar look
+Bir paket seçince tema, ölçüler ve yerleşim birlikte değişir. Uygulamaların, notların ve kısayolların yerinde kalır.	Choosing a pack changes the theme, sizes and layout together. Your apps, notes and shortcuts stay as they are.
+Yazı ve hareket	Text and motion
+Temanın yazısı	Theme font
+Yazı tipi	Font
+Hareket hızı	Motion speed
+Hareketi azalt açık olduğu için hız ayarı şu an etkisiz.	Reduce motion is on, so the speed setting has no effect right now.
+Paylaş	Share
+Temanı ve yerleşimini tek dosyaya koyar. İçinde uygulama listen, notların, şehrin veya kısayolların olmaz.	Puts your theme and layout in one file. It does not contain your app list, notes, city or shortcuts.
+Yönetim ekranı	Management screen
+Görünümüm	My look
+Tidebar görünümü|*.json	Tidebar look|*.json
+Bu dosya geçerli bir Tidebar görünümü değil.	This file is not a valid Tidebar look.
+{0} görünüm paketi	{0} look pack
+Görünüm paketleri	Look packs
+Belgeler, İndirilenler ve ayarlar	Documents, Downloads and settings
+Güç düğmeleri	Power buttons
+Başlat menüsünün bölümleri, yukarıdan aşağı	Start menu sections, top to bottom
+Bölümleri sırala, istemediğini kapat. Kapalı liste arama yapınca yine çıkar.	Reorder the sections and turn off the ones you don't want. A hidden list still appears when you search.
+Görünümü	View
+Tam ekran	Full screen
+Panel eni	Panel width
+Panel boyu	Panel height
+Yeni ölçü panel bir sonraki açılışında görünür. Ekrana sığmayan boy kısalır.	The new size shows the next time the panel opens. A height that doesn't fit the screen is shortened.
+Sevgililer Günü	Valentine's Day
+Dünya Kadınlar Günü	International Women's Day
+Nevruz	Nowruz
+1 Mayıs	Labor Day
+Dünya Çevre Günü	World Environment Day
+10 Kasım	November 10, Atatürk Memorial Day
+Öğretmenler Günü	Teachers' Day
+Ramazan Bayramı	Ramadan Holiday
+Kurban Bayramı	Eid al-Adha
+Oyuncu	Gamer
+Retro	Retro
+Sistem, oyunlar, müzik ve ses önde.	System, games, music and sound up front.
+Az renk, küçük dock, yalnızca gerekli sekmeler.	Few colors, a small dock, only the essential tabs.
+Neon renkler, ışıltılı dock, sistem ve oyunlar önde.	Neon colors, a glowing dock, system and games up front.
+Açık zemin, dersler ve notlar önde, geniş panel.	Light background, classes and notes up front, a wide panel.
+Sıcak renkler, köşeli parçalar ve çevrilen yapraklı saat. Yerleşimin değişmez.	Warm colors, squared parts and a flip clock. Your layout does not change.

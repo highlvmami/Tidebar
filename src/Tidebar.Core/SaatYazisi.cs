@@ -1,6 +1,6 @@
 namespace Tidebar.Core;
 
-public enum SaatYuzu { Dijital, Ibreli, Yazili, Ikili, KumSaati }
+public enum SaatYuzu { Dijital, Ibreli, Yazili, Ikili, KumSaati, Halkalar, Gunes, Yaprakli }
 
 /// <summary>Saatin başka biçimlerde söylenişi.</summary>
 public static class SaatYazisi
@@ -33,6 +33,13 @@ public static class SaatYazisi
             < 30 => $"{Belirtme[s]} {Dakikalar[dk / 5]} geçiyor",
             _ => $"{Yonelme[(s + 1) % 12]} {Dakikalar[(60 - dk) / 5]} var",
         };
+    }
+
+    /// <summary>Güneşin veya ayın ufuktan ufka yolunun ne kadarını geçtiği. Gündüz 06:00-20:00, gece kalan saatlerdir.</summary>
+    public static (bool Gunduz, double Oran) GokYolu(TimeOnly t)
+    {
+        double d = t.Hour * 60 + t.Minute;
+        return d is >= 360 and < 1200 ? (true, (d - 360) / 840) : (false, (d >= 1200 ? d - 1200 : d + 240) / 600);
     }
 
     /// <summary>Her basamak ayrı sütundur, sütunda en alttaki kutu 1, üstündekiler 2, 4 ve 8.</summary>

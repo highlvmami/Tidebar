@@ -6,6 +6,14 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Tek tıkla sade, oyuncu, öğrenci veya retro görünüm.
+- Mevsim renklerine yeni özel günler ve bayramlar eklendi; istersen bütün tema mevsimin rengini alır.
+- Üç yeni saat yüzü: halkalar, güneşin yolu ve yapraklı saat.
+- Başlat menüsünün bölümlerini yönetim ekranından sıralayıp gizleyebilirsin.
+- Yan panellerin enini ve boyunu yönetim ekranından değiştirebilirsin.
+- Animasyonların hızı ayarlanabiliyor.
+- Bütün Tidebar'ın yazı tipini seçebilirsin.
+- Temanı ve yerleşimini tek dosyaya koyup paylaşabilir, başkasınınkini geri alınabilir şekilde kurabilirsin.
 - Sağ alttaki masaüstü düğmesini basılı tutunca pencereler çekilir, bırakınca geri gelir.
 - Masaüstündeki dosyaları tek düğmeyle türüne göre klasörlere ayırabilir, istersen geri alabilirsin.
 - Masaüstlerine ad ve renk verirsin, geçince ada söyler ve vurgu rengi değişir.

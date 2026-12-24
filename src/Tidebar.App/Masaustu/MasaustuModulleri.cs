@@ -45,6 +45,8 @@ internal static class MasaustuModulleri
             Bayrak("renk-koru", Dil.C("Renk körü dostu renkler"), Dil.C("Başarı ve hata yeşil kırmızı yerine mavi turuncu olur."), false),
             Bayrak("tema-pencere", Dil.C("Renk öndeki pencereden"), Dil.C("Vurgu rengini öndeki uygulamanın ikonundan alır."), false),
             Bayrak("tema-mevsim", Dil.C("Mevsim ve özel gün renkleri"), Dil.C("Vurgu rengi mevsime ve bayramlara göre değişir."), false),
+            Bayrak("tema-mevsim-tam", Dil.C("Bütün tema mevsimden"), Dil.C("Zemin, kart ve yazılar da mevsimin veya özel günün renginden üretilir."), false),
+            new("ozel-gun", Dil.C("Özel gün selamı"), Dil.C("29 Ekim, Öğretmenler Günü ve bayramlar gibi günlerde ada günü bir kez söyler. Dini bayramlar hesapla bulunur, bir gün oynayabilir."), true, ModulEtiketi.Yok, () => new OzelGunModulu(b)),
             Bayrak("gorsel-leke", Dil.C("İmlecin altında ışık"), Dil.C("Cam yüzeylerde imleci izleyen hafif ışık."), true),
             Bayrak("gorsel-kirilma", Dil.C("Cam kenarında kırılma"), Dil.C("Camın kenarında ışık renklere ayrılır."), true),
             Bayrak("gorsel-dalga", Dil.C("Tıklama dalgası"), Dil.C("Tıkladığın noktadan halka yayılır."), true),

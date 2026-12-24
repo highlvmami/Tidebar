@@ -242,6 +242,9 @@
                                     <ComboBoxItem Content="{g:Dil 'Yazıyla'}" />
                                     <ComboBoxItem Content="{g:Dil 'İkili'}" />
                                     <ComboBoxItem Content="{g:Dil 'Kum saati'}" />
+                                    <ComboBoxItem Content="{g:Dil 'Halkalar'}" />
+                                    <ComboBoxItem Content="{g:Dil 'Güneşin yolu'}" />
+                                    <ComboBoxItem Content="{g:Dil 'Yapraklı'}" />
                                 </ComboBox>
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Text="{g:Dil 'Saat yüzü'}" />

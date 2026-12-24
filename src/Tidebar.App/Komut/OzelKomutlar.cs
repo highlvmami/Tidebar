@@ -31,6 +31,7 @@ internal static class OzelKomutlar
         yield return new("kurallar", Dil.C("Kurallar ve profiller"), "\uE945", () => AracPenceresi.Goster(() => new KuralPenceresi(b)));
         yield return new("indirilenler", Dil.C("İndirilenleri düzenle"), "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
         yield return new("masaustu-duzenle", Dil.C("Masaüstünü düzenle"), "\uE7F4", () => AracPenceresi.Goster(() => new MasaustuDuzenPenceresi(b)));
+        yield return new("gorunum", Dil.C("Görünüm paketleri ve yazı tipi"), "\uE790", () => AracPenceresi.Goster(() => new Pencereler.GorunumPenceresi(b)));
         yield return new("yonetim", Dil.C("Tidebar yönetimi"), "\uE70F", () => AracPenceresi.Goster(() => new Pencereler.YonetimPenceresi(b)));
         yield return new("yerlesim-kurallari", Dil.C("Yerleşim kuralları"), "\uE70F", () => AracPenceresi.Goster(() => new YerlesimKuralPenceresi(b)));
         yield return new("kisayollar", Dil.C("Kısayol tuşlarını değiştir"), "\uE765", () => AracPenceresi.Goster(() => new Pencereler.KisayolPenceresi(b)));
