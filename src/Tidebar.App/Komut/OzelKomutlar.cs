@@ -39,6 +39,7 @@ internal static class OzelKomutlar
         yield return new("baglantilar", Dil.C("İnternete bağlı uygulamalar"), "\uE774", () => AracPenceresi.Goster(() => new AgPenceresi(false)));
         yield return new("sunucular", Dil.C("Çalışan sunucular ve kapılar"), "\uE968", () => AracPenceresi.Goster(() => new SunucuPenceresi()));
         yield return new("kanban", Dil.C("Kanban tahtası"), "\uE9D5", () => AracPenceresi.Goster(() => new KanbanPenceresi(b)));
+        yield return new("etiketler", Dil.C("Etiketler"), "\uE8EC", () => AracPenceresi.Goster(() => new EtiketPenceresi(b)));
         yield return new("defter", Dil.C("Tidebar not defteri"), "\uE70B", () => AracPenceresi.Goster(() => new DefterPenceresi()));
         yield return new("cizim", Dil.C("Çizim tahtası"), "\uE76D", () => AracPenceresi.Goster(() => new CizimPenceresi()));
         yield return new("widget-galerisi", Dil.C("Widget galerisi"), "\uF246", () => AracPenceresi.Goster(() => new Masaustu.WidgetGalerisi(b)));

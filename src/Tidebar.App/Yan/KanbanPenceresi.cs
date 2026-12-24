@@ -62,7 +62,7 @@ internal sealed class KanbanPenceresi : AracPenceresi
             DockPanel.SetDock(baslik, Dock.Top);
             DockPanel.SetDock(alt, Dock.Bottom);
             var kap = new Border { Kose = 16, Padding = new Thickness(12), Margin = new Thickness(sutun == 0 ? 0 : 6, 0, sutun == 2 ? 0 : 6, 0), Background = Palet.OrtuFircasi(16), AllowDrop = true, Child = new DockPanel { Children = { baslik, alt, Kaydir(liste) } } };
-            kap.DragOver += (_, e) => { e.Effects = e.Data.GetDataPresent(Suruklenen) ? DragDropEffects.Move : DragDropEffects.None; kap.Background = Palet.OrtuFircasi(34); e.Handled = true; };
+            kap.DragOver += (_, e) => { e.Effects = e.Data.GetDataPresent(Suruklenen) ? DragDropEffects.Move : Tasima.Metin(e.Data) ? Tasima.Etki(e) : DragDropEffects.None; kap.Background = Palet.OrtuFircasi(34); e.Handled = true; };
             kap.DragLeave += (_, _) => kap.Background = Palet.OrtuFircasi(16);
             kap.Drop += (_, e) => Birak(e, sutun, null);
             Grid.SetColumn(kap, sutun);
@@ -73,6 +73,14 @@ internal sealed class KanbanPenceresi : AracPenceresi
     private void Birak(DragEventArgs e, int sutun, Guid? onune)
     {
         e.Handled = true;
+        if (!e.Data.GetDataPresent(Suruklenen))
+        {
+            e.Effects = Tasima.Metin(e.Data) && Tasima.Al(e.Data) is { } m && Kartlar.Count < Kanban.EnFazla ? Tasima.Etki(e) : DragDropEffects.None;
+            if (e.Effects != DragDropEffects.None) Degistir(l => { if (Kanban.Ekle(l, Tasima.Al(e.Data)!, sutun) is { } y && onune is { } o) Kanban.Tasi(l, y.Kimlik, sutun, o); });
+            return;
+        }
+        // Tahtanın içinde yer değiştirdi; kaynak kartı silmesin.
+        e.Effects = DragDropEffects.None;
         if (e.Data.GetData(Suruklenen) is string s && Guid.TryParse(s, out var k)) Dispatcher.InvokeAsync(() => Degistir(l => Kanban.Tasi(l, k, sutun, onune)));
     }
 
@@ -96,10 +104,12 @@ internal sealed class KanbanPenceresi : AracPenceresi
             if (_basilan is not { } b || e.LeftButton != MouseButtonState.Pressed || (e.GetPosition(this) - b).Length < 6) return;
             _basilan = null;
             kart.Opacity = 0.4;
-            DragDrop.DoDragDrop(kart, new DataObject(Suruklenen, k.Kimlik.ToString()), DragDropEffects.Move);
+            var paket = Tasima.Paket(k.Metin);
+            paket.SetData(Suruklenen, k.Kimlik.ToString());
+            Tasima.Basla(kart, paket, () => Degistir(l => l.Remove(k)));
             kart.Opacity = 1;
         };
-        kart.DragOver += (_, e) => { if (!e.Data.GetDataPresent(Suruklenen)) return; kart.BorderThickness = new Thickness(0, 2, 0, 0); kart.SetResourceReference(Border.BorderBrushProperty, "Vurgu"); };
+        kart.DragOver += (_, e) => { if (!Tasima.Metin(e.Data)) return; kart.BorderThickness = new Thickness(0, 2, 0, 0); kart.SetResourceReference(Border.BorderBrushProperty, "Vurgu"); };
         kart.DragLeave += (_, _) => kart.BorderThickness = default;
         kart.Drop += (_, e) => Birak(e, k.Sutun, k.Kimlik);
         var m = new ContextMenu();

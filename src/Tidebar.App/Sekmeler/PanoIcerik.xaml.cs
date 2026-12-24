@@ -30,6 +30,15 @@ internal sealed partial class PanoIcerik : UserControl
         Durum.Text = _gecmis.Ogeler.Count > 0 ? Dil.C("Yeniden kopyalamak için tıkla") : Dil.C("Kopyaladığın metinler burada görünür");
     }
 
+    private void OgeYuklendi(object s, RoutedEventArgs e)
+    {
+        var d = (Button)s;
+        if (d.Tag is not null) return;
+        d.Tag = true;
+        // Panodan kopya gider, geçmiş yerinde kalır.
+        Gorsel.Tasima.Kaynak(d, () => (d.DataContext as Oge)?.Metin, null);
+    }
+
     private void KopyalaTikla(object s, RoutedEventArgs e) =>
         Durum.Text = Pano.Yaz(((Oge)((Button)s).DataContext).Metin) ? Dil.C("Kopyalandı") : Dil.C("Pano meşgul, yeniden dene");
 

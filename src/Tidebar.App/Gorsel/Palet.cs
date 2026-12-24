@@ -68,6 +68,8 @@ internal sealed class TemaHizmeti : IDisposable
         baglam.Ayarlar.Degisti += Yenile;
         baglam.BayrakDegisti += Yenile;
         baglam.Izleyici.Tiklandi += PencereyeBak;
+        baglam.OdakDegisti += OdakDegisti;
+        baglam.SarkiRengiDegisti += Yenile;
         _tik.Tick += (_, _) => Yenile();
         System.Windows.Application.Current.Dispatcher.InvokeAsync(async () => { await Task.Delay(4000); _hazir = true; });
         _tik.Start();
@@ -83,7 +85,12 @@ internal sealed class TemaHizmeti : IDisposable
         _baglam.Ayarlar.Degisti -= Yenile;
         _baglam.BayrakDegisti -= Yenile;
         _baglam.Izleyici.Tiklandi -= PencereyeBak;
+        _baglam.OdakDegisti -= OdakDegisti;
+        _baglam.SarkiRengiDegisti -= Yenile;
     }
+
+    private void OdakDegisti(bool tamam) => Yenile();
+    private const string OdakRengi = "#8FB8C9";
 
     private void Yenile()
     {
@@ -95,6 +102,9 @@ internal sealed class TemaHizmeti : IDisposable
             if (_baglam.Bayrak("tema-mevsim")) t = t.VurguIle(Zamanli.Mevsim(DateOnly.FromDateTime(DateTime.Now)).Renk);
             if (_baglam.Bayrak("tema-duvar") && DuvarRengi() is { } d) t = t.VurguIle(d);
             if (_baglam.Bayrak("tema-pencere") && _pencereRengi is { } p) t = t.VurguIle(p);
+            if (_baglam.Bayrak("tema-sarki") && _baglam.SarkiRengi is { } sarki) t = Tema.Renkten(t.Ad, sarki, t.AcikMi) with { Kose = t.Kose, Yazi = t.Yazi };
+            // Odakta parlak vurgular çekilir, tek sakin renk kalır.
+            if (_baglam.Bayrak("odak-gorunum") && _baglam.OdakVar) t = t.VurguIle(OdakRengi);
         }
         Olcu.Uygula(t.Kose, a.YaziBoyu, a.Yogunluk);
         if (t == Palet.Tek.Tema) return;
@@ -145,7 +155,7 @@ internal sealed class TemaHizmeti : IDisposable
         Yenile();
     }
 
-    private static string? Renk(BitmapSource k)
+    internal static string? Renk(BitmapSource k)
     {
         var b = new FormatConvertedBitmap(k, PixelFormats.Bgra32, null, 0);
         var v = new byte[b.PixelWidth * b.PixelHeight * 4];

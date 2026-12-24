@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Tidebar.App.Gorsel;
 using Tidebar.App.Ortam;
 using Tidebar.Core;
 using Tidebar.Native;
@@ -15,6 +16,7 @@ internal sealed record YanSekme(string Kimlik, string Simge, string Ad, Func<Fra
 /// <summary>Kenardaki ince kulp. Tıklanınca veya içeri doğru çekilince panel açılır.</summary>
 internal sealed class YanKulp : KatmanPenceresi
 {
+    protected override bool OdaktaSoluk => true;
     protected override string Parca => "panel";
 
     private const double Boy = 96, En = 14, Dar = 5;
@@ -40,6 +42,10 @@ internal sealed class YanKulp : KatmanPenceresi
             ac(ekran, b);
         };
         dugme.PreviewMouseLeftButtonUp += (_, _) => _basma = null;
+        Tasima.Bekleyince(dugme, () => ac(ekran, null), d => Tasima.Metin(d) || d.GetDataPresent(DataFormats.FileDrop));
+        _ritim = () => { if (baglam.Bayrak("ritim") && !AnimasyonMotoru.HareketAzalt) Vur(); };
+        baglam.AdaAcildi += _ritim;
+        Closed += (_, _) => baglam.AdaAcildi -= _ritim;
         Govde.Child = dugme;
         ToolTip = ad;
         MouseEnter += (_, _) => Yerles(En);
@@ -48,6 +54,24 @@ internal sealed class YanKulp : KatmanPenceresi
         _ayarlar = baglam.Ayarlar;
         _dockta = Dockta;
         _ayarlar.Degisti += AyarDegisti;
+    }
+
+    private readonly Action _ritim;
+    private readonly Yay _vurus = new(Dar, 260, 14);
+
+    /// <summary>Ada açılınca kulp da bir kez kabarıp iner.</summary>
+    private void Vur()
+    {
+        if (IsMouseOver) return;
+        _vurus.Durt(90);
+        AnimasyonMotoru.Baslat(VurusKaresi, "panel");
+    }
+
+    private bool VurusKaresi(double sn)
+    {
+        _vurus.Ilerle(sn);
+        if (!IsMouseOver) Yerles(Math.Clamp(_vurus.Deger, 3, En));
+        return !_vurus.Durdu;
     }
 
     private readonly Core.Ayar.AyarDeposu _ayarlar;
@@ -120,6 +144,7 @@ internal sealed class YanPanel : KatmanPenceresi
                 secildi(s.Kimlik);
                 Dispatcher.InvokeAsync(() => Gorsel.Hareket.SiraylaGetir(i), System.Windows.Threading.DispatcherPriority.Loaded);
             };
+            Tasima.Bekleyince(d, () => d.IsChecked = true);
             serit.Children.Add(d);
         }
         var tutamac = new Border { Background = System.Windows.Media.Brushes.Transparent, Child = ad, Padding = new Thickness(4, 4, 0, 4), Cursor = Cursors.SizeWE };

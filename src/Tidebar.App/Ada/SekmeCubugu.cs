@@ -43,6 +43,7 @@ internal sealed class SekmeCubugu : StackPanel
                 d.PreviewMouseMove += Oynadi;
                 d.PreviewMouseLeftButtonUp += Birakildi;
                 d.LostMouseCapture += (_, _) => Bitir();
+                Tasima.Bekleyince(d, () => d.IsChecked = true, Tasima.Ic);
                 _dugmeler.Add((s, d, grup?.Kimlik ?? ""));
                 Children.Add(d);
             }
@@ -57,6 +58,7 @@ internal sealed class SekmeCubugu : StackPanel
         var d = new Button { Content = new TextBlock { Text = g.Simge, Style = (Style)Application.Current.FindResource("Simge"), FontSize = 16 }, Style = (Style)Application.Current.FindResource("SimgeDugmesi"), Width = 30, Height = 32, Margin = new Thickness(1, 0, 1, 0), ToolTip = g.Ad, Opacity = 0.6 };
         AutomationProperties.SetName(d, Dil.B($"{g.Ad} grubu"));
         d.Click += (_, _) => Sirali.First(b => b.Grup == g.Kimlik).Dugme.IsChecked = true;
+        Tasima.Bekleyince(d, () => Sirali.First(b => b.Grup == g.Kimlik).Dugme.IsChecked = true, Tasima.Ic);
         return d;
     }
 

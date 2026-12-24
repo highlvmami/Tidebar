@@ -27,6 +27,11 @@ public sealed class Gorunum : IDisposable
 
     public event Action? Degisti;
 
+    private bool _odak;
+    /// <summary>Odak süresi: dock ve panel kulpları soluklaşır.</summary>
+    public bool Odak { get => _odak; set { if (_odak == value) return; _odak = value; OdakDegisti?.Invoke(); } }
+    public event Action? OdakDegisti;
+
     /// <summary>Baglam'daki aç/kapat seçenekleri. Pencereler Baglam'ı bilmeden bakabilsin diye buradadır.</summary>
     public Func<string, bool> Bayrak { get; set; } = _ => false;
     public event Action? SusDegisti;

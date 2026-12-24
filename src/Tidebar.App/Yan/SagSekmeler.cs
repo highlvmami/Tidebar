@@ -21,7 +21,7 @@ internal sealed partial class YanSekmeler
     [
         new("sag-widget", "\uF246", Dil.C("Pano"), Widgetlar),
         new("sag-sohbet", "\uE8BD", Dil.C("Yapay zekâ sohbeti"), Sohbet),
-        new("sag-not", "\uE70B", Dil.C("Notlar ve çizim"), YapiskanNotlar),
+        new("sag-not", "\uE70B", Dil.C("Notlar ve çizim"), () => Gorsel.Tasima.Hedef(YapiskanNotlar(), m => baglam.YapiskanMetin is { } y && y(m))),
         new("sag-aliskanlik", "\uE9D5", Dil.C("Alışkanlıklar"), Aliskanliklar),
         new("sag-kelime", "\uE8C1", Dil.C("İngilizce kelimeler"), KelimeSekmesi),
         new("sag-ses", "\uE767", Dil.C("Ortam sesleri"), OrtamSesleri),

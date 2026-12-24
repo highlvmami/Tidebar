@@ -26,6 +26,7 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+            <Button x:Name="Hafta" Content="{g:Dil 'Haftayı aç'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,6" />
             <TextBlock x:Name="Yok" Text="{g:Dil 'Sınavları Notlar sekmesinden ekleyebilirsin'}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" TextWrapping="Wrap" />
         </StackPanel>
     </DockPanel>

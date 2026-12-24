@@ -6,6 +6,13 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Dersler, sınavlar ve Google Takvim'in haftalık takvimde birlikte görünür. Tidebar takvimini değiştirmez.
+- Ada açılınca dock ve panel kulpları da birlikte kıpırdar.
+- Aynı #etiketi taşıyan görev, not, kart ve dosyalar Etiketler penceresinde toplanır.
+- Görevleri, kartları ve kopyaladığın metinleri ada, dock ve paneller arasında sürükleyip taşıyabilirsin.
+- Görevi haftalık takvimde bir saate veya ada takviminde bir güne bırakınca saat ayrılır, zamanı gelince ada haber verir.
+- Müzik çalarken bütün Tidebar kapağın rengine bürünür.
+- Pomodoro başlayınca dock ve paneller soluklaşır, renkler sakinleşir, adanın altında geçen süre dolar.
 - "Açık sayfayı telefonda sürdür" komutu tarayıcındaki sayfayı QR kod yapar.
 - Bilgisayardan telefona dosya yollayabilirsin.
 - Notların ve görevlerin telefonda görünür, oradan da eklenir.

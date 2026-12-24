@@ -19,6 +19,7 @@ namespace Tidebar.App.DockAlani;
 internal sealed class DockPenceresi : KatmanPenceresi
 {
     protected override string Parca => "dock";
+    protected override bool OdaktaSoluk => true;
 
     private const double YanPay = 10, AltBosluk = 8, KenarSeridi = 3, InceSerit = 6, InceBoy = 5, InceEn = 190, AyracEni = 12, IkonPayi = 17;
     /// <summary>"En büyük ikon" ayarı bu boydaki dock'a göre yazılır; dock küçülünce büyüme de küçülür.</summary>
@@ -111,14 +112,22 @@ internal sealed class DockPenceresi : KatmanPenceresi
         _onizlemeGecikme.Tick += (_, _) => OnizlemeAc();
         _onizlemeBak.Tick += (_, _) => OnizlemeyeBak();
         AllowDrop = true;
+        _ritim = () =>
+        {
+            if (!_baglam.Bayrak("ritim") || AnimasyonMotoru.HareketAzalt || _kayma.Hedef > 0) return;
+            _kayma.Durt(-105);
+            AnimasyonMotoru.Baslat(_kare, "dock");
+        };
+        _baglam.AdaAcildi += _ritim;
         _birakmaKapan.Tick += (_, _) => BirakmaKapat();
         PreviewDragEnter += (_, _) => { _gizlenme.Stop(); GizliligeGec(false); };
         PreviewDragOver += (_, e) =>
         {
             var dosya = e.Data.GetDataPresent(DataFormats.FileDrop);
             CopeYaklasti(e.GetPosition(_tuval), dosya);
-            if (!dosya) return;
-            BirakmaAc();
+            var metin = !dosya && Tasima.Metin(e.Data);
+            if (!dosya && !metin) return;
+            BirakmaAc(metin);
             _birakmaKapan.Stop();
             _birakmaKapan.Start();
         };
@@ -180,6 +189,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         OnizlemeKapat();
         _gizlenme.Stop();
         _birakmaKapan.Stop();
+        _baglam.AdaAcildi -= _ritim;
         base.OnClosed(e);
     }
 
@@ -492,15 +502,26 @@ internal sealed class DockPenceresi : KatmanPenceresi
 
     private readonly DispatcherTimer _birakmaKapan = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private StackPanel? _birakma;
+    private readonly Action _ritim;
 
     /// <summary>Dosya dock'un üstüne sürüklenince çıkan yerler: raf, telefon ve çöp kutusu.</summary>
-    private void BirakmaAc()
+    private void BirakmaAc(bool metin)
     {
         if (_birakma is not null || Dikey || !_baglam.Bayrak("dock-birakma")) return;
         _birakma = new StackPanel { Orientation = Orientation.Horizontal };
-        if (_baglam.RafaKoy is { } raf) Yer("\uE8B7", Dil.C("Rafa koy"), l => { raf(l); _baglam.AdadaGoster(new AdaIletisi(l.Length == 1 ? Dil.C("Dosya rafa kondu") : Dil.B($"{l.Length} dosya rafa kondu"), "\uE8B7")); });
-        if (_baglam.TelefonaYolla is { } telefon) Yer("\uE8EA", Dil.C("Telefona yolla"), telefon);
-        Yer("\uE74D", Dil.C("Çöp kutusuna at"), l => _ekler.CopeAt(this, l));
+        if (metin)
+        {
+            MetinYeri("\uE73E", Dil.C("Göreve ekle"), m => _baglam.Notlar.IsEkle(m.ReplaceLineEndings(" ")));
+            MetinYeri("\uE70B", Dil.C("Nota ekle"), _baglam.Notlar.NotaEkle);
+            MetinYeri("\uE9D5", Dil.C("Kanban'a ekle"), m => { var oldu = false; _baglam.Yan.Degistir(v => oldu = Kanban.Ekle(v.Kanban, m, 0) is not null); return oldu; });
+            MetinYeri("\uE787", Dil.C("Bugüne koy"), m => Yan.AjandaPenceresi.BosaKoy(_baglam, m, DateOnly.FromDateTime(DateTime.Now)), false);
+        }
+        else
+        {
+            if (_baglam.RafaKoy is { } raf) Yer("\uE8B7", Dil.C("Rafa koy"), l => { raf(l); _baglam.AdadaGoster(new AdaIletisi(l.Length == 1 ? Dil.C("Dosya rafa kondu") : Dil.B($"{l.Length} dosya rafa kondu"), "\uE8B7")); });
+            if (_baglam.TelefonaYolla is { } telefon) Yer("\uE8EA", Dil.C("Telefona yolla"), telefon);
+            Yer("\uE74D", Dil.C("Çöp kutusuna at"), l => _ekler.CopeAt(this, l));
+        }
         _birakma.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         Canvas.SetLeft(_birakma, (Eksen - _birakma.DesiredSize.Width) / 2);
         Canvas.SetTop(_birakma, UstPay - 78);
@@ -515,7 +536,32 @@ internal sealed class DockPenceresi : KatmanPenceresi
             _birakma.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150)));
         }
 
+        void MetinYeri(string simge, string ad, Func<string, bool> yap, bool bildir = true)
+        {
+            var b = Kutu(simge, ad);
+            Tasima.Hedef(b, m =>
+            {
+                var oldu = yap(m);
+                if (bildir) _baglam.AdadaGoster(new AdaIletisi(oldu ? Dil.C("Eklendi") : Dil.C("Eklenemedi, liste dolu olabilir"), simge));
+                Dispatcher.InvokeAsync(BirakmaKapat);
+                // Takvime konan görev listede de kalır.
+                return oldu && bildir;
+            });
+        }
+
         void Yer(string simge, string ad, Action<string[]> yap)
+        {
+            var b = Kutu(simge, ad);
+            b.DragOver += (_, e) => { e.Handled = true; e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy & e.AllowedEffects : DragDropEffects.None; };
+            b.Drop += (_, e) =>
+            {
+                // Kaynak uygulama dosyayı taşımasın; işi burası yapar.
+                (e.Handled, e.Effects) = (true, DragDropEffects.None);
+                if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } l) Dispatcher.InvokeAsync(() => { BirakmaKapat(); yap(l); });
+            };
+        }
+
+        Border Kutu(string simge, string ad)
         {
             var s = new TextBlock { Text = simge, FontSize = 20, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
             s.SetResourceReference(StyleProperty, "Simge");
@@ -529,14 +575,8 @@ internal sealed class DockPenceresi : KatmanPenceresi
             AutomationProperties.SetName(b, ad);
             b.DragEnter += (_, _) => b.SetResourceReference(Border.BorderBrushProperty, "Vurgu");
             b.DragLeave += (_, _) => b.SetResourceReference(Border.BorderBrushProperty, "Ortu38");
-            b.DragOver += (_, e) => { e.Handled = true; e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy & e.AllowedEffects : DragDropEffects.None; };
-            b.Drop += (_, e) =>
-            {
-                // Kaynak uygulama dosyayı taşımasın; işi burası yapar.
-                (e.Handled, e.Effects) = (true, DragDropEffects.None);
-                if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } l) Dispatcher.InvokeAsync(() => { BirakmaKapat(); yap(l); });
-            };
             _birakma!.Children.Add(b);
+            return b;
         }
     }
 

@@ -581,26 +581,33 @@ internal sealed class AdaPenceresi : KatmanPenceresi
             e.Effects = !Dosya(e) && !Metin(e) ? DragDropEffects.None
                 : e.AllowedEffects.HasFlag(DragDropEffects.Copy) ? DragDropEffects.Copy : DragDropEffects.Link & e.AllowedEffects;
         }
+        // Tidebar'ın kendi öğesi sürüklenirken ada açılır ve bırakılan yeri sekmenin kendisi seçer.
+        Tasima.Hedef(Govde, m => { MetniSor(m); return false; });
         Govde.PreviewDragEnter += (_, e) =>
         {
+            if (Tasima.Ic(e.Data)) { Planla(true, 60); return; }
             Bak(e);
             if (e.Effects == DragDropEffects.None) return;
             if (Dosya(e)) cubuk.Sec(raf!);
             Planla(true, 60);
         };
-        Govde.PreviewDragOver += (_, e) => Bak(e);
+        Govde.PreviewDragOver += (_, e) => { if (!Tasima.Ic(e.Data)) Bak(e); };
         Govde.DragLeave += (_, _) => Planla(false, 500);
         Govde.PreviewDrop += (_, e) =>
         {
+            if (Tasima.Ic(e.Data)) return;
             Bak(e);
             if (e.Effects == DragDropEffects.None) return;
             if (Dosya(e)) { if (e.Data.GetData(DataFormats.FileDrop) is string[] yollar) raf!.DosyaAl!(yollar); return; }
             if (e.Data.GetData(DataFormats.UnicodeText) is not string m || m.Trim().Length == 0) return;
+            MetniSor(m.Trim());
+        };
+        void MetniSor(string m)
+        {
             var onceki = _sekmeIcerigi.Content;
-            m = m.Trim();
             _naz.Stop();
             _sekmeIcerigi.Content = new MetinBirakma(_baglam, m.Length > MetinBirakma.EnUzun ? m[..MetinBirakma.EnUzun] : m, () => { if (_sekmeIcerigi.Content is MetinBirakma) _sekmeIcerigi.Content = onceki; });
-        };
+        }
     }
 
     private void Planla(bool buyuk, int ms)

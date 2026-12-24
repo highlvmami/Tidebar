@@ -47,6 +47,10 @@ public abstract class KatmanPenceresi : Window
         _gorunum.Degisti += GorunumUygula;
         _gorunum.SusDegisti += SusUygula;
         _gorunum.ParcaDegisti += ParcaUygula;
+        _gorunum.OdakDegisti += SolmaUygula;
+        MouseEnter += (_, _) => SolmaUygula();
+        MouseLeave += (_, _) => SolmaUygula();
+        Loaded += (_, _) => SolmaUygula();
         Palet.Tek.Degisti += PaletDegisti;
         SusUygula();
         MouseMove += (_, e) => _sus.Imlec(e.GetPosition(_sus));
@@ -150,11 +154,26 @@ public abstract class KatmanPenceresi : Window
         _gorunum.Degisti -= GorunumUygula;
         _gorunum.SusDegisti -= SusUygula;
         _gorunum.ParcaDegisti -= ParcaUygula;
+        _gorunum.OdakDegisti -= SolmaUygula;
         _gorunum.OrtamDegisti -= IsikOlc;
         Palet.Tek.Degisti -= PaletDegisti;
         base.OnClosed(e);
         _cam?.Dispose();
         _cam = null;
+    }
+
+    /// <summary>Odak süresinde geri çekilsin mi. İmleç gelince eski hâline döner.</summary>
+    protected virtual bool OdaktaSoluk => false;
+    private const double SolukOran = 0.42;
+    private double _solma = 1;
+
+    private void SolmaUygula()
+    {
+        var hedef = _gorunum.Odak && OdaktaSoluk && !IsMouseOver ? SolukOran : 1;
+        if (_solma == hedef) return;
+        _solma = hedef;
+        if (_cam is not null) _cam.Renk = CamRengi;
+        ((UIElement)Content).BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(hedef, AnimasyonMotoru.HareketAzalt ? TimeSpan.Zero : TimeSpan.FromMilliseconds(hedef < 1 ? 900 : 160)));
     }
 
     private void SusUygula()
@@ -212,7 +231,7 @@ public abstract class KatmanPenceresi : Window
             var p = _gorunum.Parca(Parca);
             var (r, g, b) = p.Zemin(t);
             var cam = p.Doluluk(t);
-            return Windows.UI.Color.FromArgb((byte)((_isik is { } i ? t.GerekenCam(i, (r, g, b), cam) : cam) * 255), r, g, b);
+            return Windows.UI.Color.FromArgb((byte)((_isik is { } i ? t.GerekenCam(i, (r, g, b), cam) : cam) * 255 * _solma), r, g, b);
         }
     }
 

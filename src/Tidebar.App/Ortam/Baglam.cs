@@ -48,6 +48,9 @@ public sealed class Baglam : IDisposable
     public Notlar Notlar => _notlar ??= new Notlar(Yollar.Varsayilan.Notlar);
     private Notlar? _notlar;
 
+    /// <summary>Bağlanan takvim. Modül kapalıysa null.</summary>
+    internal Moduller.TakvimHizmeti? Takvim { get; set; }
+
     /// <summary>Komut satırı aracını eşleştirip yerel API'yi açar.</summary>
     public Action? KomutuEslestir { get; set; }
 
@@ -116,6 +119,8 @@ public sealed class Baglam : IDisposable
     /// <summary>Masaüstüne kutu ekler. Modül kapalıysa null.</summary>
     public Action<string, WidgetBoyu>? WidgetEkle { get; set; }
     public Action? YapiskanEkle { get; set; }
+    /// <summary>Metni yeni yapışkan not yapar.</summary>
+    public Func<string, bool>? YapiskanMetin { get; set; }
     public Action<YapiskanNot>? YapiskanGoster { get; set; }
 
     /// <summary>Rozet ve sayaçlar için küçük olay adı: pomodoro, aliskanlik, oyun gibi.</summary>
@@ -210,9 +215,12 @@ public sealed class Baglam : IDisposable
     public void HapEniYaz(double en) { if (Math.Abs(HapEni - en) < 0.5) return; HapEni = en; HapEniDegisti?.Invoke(); }
 
     /// <summary>Süren dersin geçen kısmı, adanın altındaki ince çizgi. Ders yoksa null.</summary>
-    public double? Cizgi { get; private set; }
+    public double? Cizgi => _odakCizgisi ?? _dersCizgisi;
+    private double? _odakCizgisi, _dersCizgisi;
+    /// <summary>Odak süresinde aynı çizgi kalan süreyi gösterir, dersin çizgisi bekler.</summary>
+    public double? OdakCizgisi { set { if (_odakCizgisi == value) return; _odakCizgisi = value; CizgiDegisti?.Invoke(); } }
     public event Action? CizgiDegisti;
-    public void CizgiYaz(double? oran) { if (Cizgi == oran) return; Cizgi = oran; CizgiDegisti?.Invoke(); }
+    public void CizgiYaz(double? oran) { if (_dersCizgisi == oran) return; _dersCizgisi = oran; CizgiDegisti?.Invoke(); }
 
     /// <summary>Adayı istenen sekmede açar.</summary>
     /// <summary>Süren indirme sayısı. İndirme takibi kapalıysa sıfırdır.</summary>
@@ -265,6 +273,14 @@ public sealed class Baglam : IDisposable
         OdakVar = var;
         OdakDegisti?.Invoke(tamam);
     }
+
+    /// <summary>Süren odak bölümünün geçen kısmı, 0-1. Sayaç kapalıysa null.</summary>
+    public Func<double>? OdakOrani { get; set; }
+
+    /// <summary>Çalan şarkının kapağından çıkan renk. Müzik durunca veya kapak yoksa null.</summary>
+    public string? SarkiRengi { get; private set; }
+    public event Action? SarkiRengiDegisti;
+    public void SarkiRengiYaz(string? r) { if (SarkiRengi == r) return; SarkiRengi = r; SarkiRengiDegisti?.Invoke(); }
 
     /// <summary>Dock menüsüne pencere seçenekleri ekler. Modül kapalıysa null.</summary>
     public Action<System.Windows.Controls.ItemsControl, IReadOnlyList<Native.AcikPencere>>? PencereMenusu { get; set; }

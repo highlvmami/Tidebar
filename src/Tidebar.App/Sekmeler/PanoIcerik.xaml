@@ -14,7 +14,7 @@
                             <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="30" Height="30" Click="SilTikla" AutomationProperties.Name="{g:Dil 'Listeden çıkar'}">
                                 <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE711;" />
                             </Button>
-                            <Button Style="{StaticResource SatirDugmesi}" Click="KopyalaTikla" AutomationProperties.Name="{Binding Ozet}">
+                            <Button Style="{StaticResource SatirDugmesi}" Click="KopyalaTikla" Loaded="OgeYuklendi" AutomationProperties.Name="{Binding Ozet}">
                                 <TextBlock Text="{Binding Ozet}" FontSize="{DynamicResource YaziNormal}" TextTrimming="CharacterEllipsis" />
                             </Button>
                         </DockPanel>

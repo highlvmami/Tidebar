@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using Tidebar.App.Gorsel;
 using Tidebar.Core;
 
 namespace Tidebar.App.Sekmeler;
@@ -19,6 +20,10 @@ internal sealed partial class NotIcerik : UserControl
         InitializeComponent();
         _notlar = notlar;
         _kaydet.Tick += (_, _) => NotKaydet();
+        Tasima.Hedef(IsAlani, m => _notlar.IsEkle(m.ReplaceLineEndings(" ")));
+        IsAlani.Background = System.Windows.Media.Brushes.Transparent;
+        Tasima.Bekleyince(IsTuru, () => IsTuru.IsChecked = true, Tasima.Ic);
+        Tasima.Bekleyince(NotTuru, () => NotTuru.IsChecked = true, Tasima.Ic);
         IsVisibleChanged += (_, _) =>
         {
             _notlar.Degisti -= Yaz;
@@ -75,6 +80,14 @@ internal sealed partial class NotIcerik : UserControl
     }
 
     private static T Oge<T>(object s) => (T)((FrameworkElement)s).DataContext;
+
+    private void IsYuklendi(object s, RoutedEventArgs e)
+    {
+        var d = (FrameworkElement)s;
+        if (d.Tag is not null) return;
+        d.Tag = true;
+        Tasima.Kaynak(d, () => (d.DataContext as YapilacakIs)?.Metin, () => { if (d.DataContext is YapilacakIs i) _notlar.IsSil(i); });
+    }
 
     private void IsEkleTikla(object s, RoutedEventArgs e) => IsEkle();
     private void IsTusu(object s, KeyEventArgs e) { if (e.Key == Key.Enter) IsEkle(); }

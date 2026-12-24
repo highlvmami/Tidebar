@@ -35,7 +35,7 @@
                                         <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="IsSilTikla" AutomationProperties.Name="{g:Dil 'İşi sil'}">
                                             <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE711;" />
                                         </Button>
-                                        <Button Style="{StaticResource SatirDugmesi}" Click="IsTikla" AutomationProperties.Name="{Binding Metin}">
+                                        <Button Style="{StaticResource SatirDugmesi}" Click="IsTikla" Loaded="IsYuklendi" AutomationProperties.Name="{Binding Metin}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock x:Name="Isaret" Style="{StaticResource Simge}" FontSize="15" Text="&#xEA3A;" Margin="0,0,8,0" />
                                                 <TextBlock x:Name="Yazi" Text="{Binding Metin}" FontSize="{DynamicResource YaziNormal}" MaxWidth="300" TextTrimming="CharacterEllipsis" />

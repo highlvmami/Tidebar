@@ -33,7 +33,7 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
         new("sol-ders", "\uE7BE", Dil.C("Dersler"), Dersler),
         new("sol-kod", "\uE8C8", Dil.C("Kod parçacıkları"), Parcaciklar),
         new("sol-github", "\uE774", "GitHub", Github),
-        new("sol-liste", "\uE8FD", Dil.C("İzleme ve okuma listesi"), IzlemeListesi),
+        new("sol-liste", "\uE8FD", Dil.C("İzleme ve okuma listesi"), () => Gorsel.Tasima.Hedef(IzlemeListesi(), m => ListeOgesi.Oku(m, ListeTuru.Oku) is { } o && D.Degistir(v => v.Listem.Add(o)))),
     ];
 
     public void Dispose() => _uygulamalar?.Dispose();

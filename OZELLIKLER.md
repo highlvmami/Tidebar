@@ -388,3 +388,10 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | SN4 | Telefonda not ve görevler | yapıldı | Notlar sekmesindekiler |
 | SN5 | Bilgisayardan telefona dosya | yapıldı | Yalnızca seçilen dosyalar görünür |
 | SN6 | Web sayfasını telefonda sürdürme | yapıldı | Adres yalnızca komut verilince okunur |
+| BR1 | Odak görünümü | yapıldı | Pomodoro sürerken; imleç gelince parça eski hâline döner |
+| BR2 | Çalan şarkının rengi | yapıldı | Kapağı veren oynatıcılarda, Müzik dalgası açıkken |
+| BR4 | Görevi takvime sürükleyip saat ayırma | yapıldı | Yeni haftalık takvim penceresi; sağ tıkla ve klavyeyle de olur |
+| BR5 | Öğe taşıma | yapıldı | Görev, kart ve metinler; başka uygulamadan gelen metin kopyalanır |
+| BR6 | Etiketler | yapıldı | #etiket yazılır, dosyalar pencereye sürüklenir |
+| BR7 | Birlikte hareket | yapıldı | Hareketi azalt açıkken çalışmaz |
+| SN1 | Google Takvim, salt okunur | yapıldı | Gizli iCal adresiyle; adres DPAPI ile şifreli, adresi kullanıcı ekler |

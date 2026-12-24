@@ -1954,3 +1954,63 @@ placeholder="Yaz"	placeholder="Write"
 Telefon	Phone
 Telefon sekmesi	Phone tab
 Aynı Wi-Fi'daki telefon QR kodu okutup dosya gönderir ve alır. Gelen dosyalar İndirilenler içindeki Tidebar klasörüne gelir. Bağlantı yalnızca sen başlatınca açılır.	A phone on the same Wi-Fi scans the QR code to send and receive files. Incoming files go to the Tidebar folder in Downloads. The connection only opens when you start it.
+Takvim adresi okunamadı, yeniden ekle.	The calendar address could not be read, add it again.
+Bu adres bir takvim dosyası vermiyor.	This address does not return a calendar file.
+Takvime ulaşılamadı. İnternetini ve adresi kontrol et.	Could not reach the calendar. Check your internet and the address.
+Haftalık takvim	Weekly calendar
+Şimdi: {0}	Now: {0}
+Tidebar takvimi	Tidebar calendar
+Önceki hafta	Previous week
+Sonraki hafta	Next week
+Yeni görev	New task
+Yeni görev, Enter	New task, Enter
+Takvim bağla	Connect a calendar
+Görevi tutup sağdaki bir saate bırak.	Drag a task onto an hour on the right.
+O gün boş saat kalmamış	No free hour left that day
+{0} için ayrıldı	Planned for {0}
+Bekleyen görev yok.	No tasks waiting.
+Takvim modülü kapalı.	The calendar module is off.
+Google Takvim'indeki etkinlikler de burada görünebilir.	Events from your Google Calendar can show here too.
+Takvimin bağlı, {0} saatinde yenilendi.	Your calendar is connected, refreshed at {0}.
+Takvim yükleniyor...	Loading calendar...
+{0} dakika	{0} minutes
+Takvimden kaldır	Remove from calendar
+Bugün ilk boş saate koy	Put in today's first free hour
+Yarın ilk boş saate koy	Put in tomorrow's first free hour
+Google Takvim'i bağla	Connect Google Calendar
+Tidebar takvimini yalnızca okur, hiçbir etkinliği değiştirmez. Adres bu bilgisayarda şifreli durur.	Tidebar only reads your calendar and never changes an event. The address stays encrypted on this computer.
+1. Aşağıdaki düğmeyle Google Takvim ayarlarını aç.	1. Open Google Calendar settings with the button below.
+2. Solda takviminin adına tıkla, "Takvimi entegre et" bölümüne in.	2. Click your calendar's name on the left and go down to "Integrate calendar".
+3. "iCal biçiminde gizli adres" satırını kopyalayıp buraya yapıştır.	3. Copy "Secret address in iCal format" and paste it here.
+Google Takvim ayarlarını aç	Open Google Calendar settings
+Takvimin gizli adresi	Secret calendar address
+Bağlı. {0} etkinlik geldi.	Connected. {0} events received.
+Henüz bağlı değil.	Not connected yet.
+Bağla	Connect
+Bu bir takvim adresi değil. Adres https ile başlamalı.	This is not a calendar address. It must start with https.
+Şimdi yenile	Refresh now
+Bağlantıyı kaldır	Disconnect
+iCal adresi veren başka takvimler de olur, örneğin Outlook ve Apple.	Other calendars with an iCal address work too, such as Outlook and Apple.
+Tidebar etiketleri	Tidebar tags
+Yeni etiket	New tag
+Yeni etiket, Enter	New tag, Enter
+Etiket boşluksuz tek sözcük olmalı	A tag must be a single word without spaces
+Bir göreve, nota veya karta #ödev gibi bir etiket yaz, aynı etiketliler burada toplanır.	Write a tag like #homework in a task, note or card, and everything with that tag gathers here.
+Dosyaları buraya sürükleyip bu etikete ekleyebilirsin. Dosyalar yerinden oynamaz.	Drag files here to add them to this tag. The files stay where they are.
+Boş etiketi sil	Delete empty tag
+Dosya artık burada değil	The file is no longer here
+Etiketten çıkar: {0}	Remove from tag: {0}
+Görevler	Tasks
+Etiketler	Tags
+Haftayı aç	Open week
+Dersler, sınavlar, görevlere ayırdığın saatler ve istersen Google Takvim'in tek haftada görünür. Takvim adresini sen eklemedikçe internete çıkmaz.	Classes, exams, hours you set aside for tasks and, if you want, your Google Calendar in one week. It does not go online until you add a calendar address.
+Odak görünümü	Focus view
+Pomodoro başlayınca dock ve paneller soluklaşır, renkler sakinleşir, adanın altında geçen süre dolar. Bitince hepsi geri gelir.	When a pomodoro starts the dock and panels fade, colors calm down and elapsed time fills under the island. Everything returns when it ends.
+Tema: çalan şarkının rengi	Theme: color of the playing song
+Müzik çalarken bütün Tidebar kapağın rengine bürünür, müzik durunca kendi temana döner. Müzik dalgası açıkken çalışır.	While music plays all of Tidebar takes the cover's color and returns to your theme when it stops. Works while the music wave is on.
+Birlikte hareket	Move together
+Ada açılınca dock ve panel kulpları da aynı anda hafifçe kıpırdar.	When the island opens, the dock and panel handles move slightly with it.
+Göreve ekle	Add to tasks
+Kanban'a ekle	Add to Kanban
+Bugüne koy	Plan for today
+Eklendi	Added

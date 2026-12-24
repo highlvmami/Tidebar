@@ -20,12 +20,14 @@ internal sealed class YapiskanModulu(Baglam baglam) : IModul
     public void Baslat()
     {
         baglam.BayrakYaz("sag-not", true);
-        baglam.YapiskanEkle = () =>
+        baglam.YapiskanEkle = () => Ekle("");
+        baglam.YapiskanMetin = m => { Ekle(m); return true; };
+        void Ekle(string metin)
         {
-            var n = new YapiskanNot { X = 160 + _acik.Count * 28, Y = 140 + _acik.Count * 28, Renk = _acik.Count % YapiskanPencere.Renkler.Length };
+            var n = new YapiskanNot { Metin = metin, X = 160 + _acik.Count * 28, Y = 140 + _acik.Count * 28, Renk = _acik.Count % YapiskanPencere.Renkler.Length };
             baglam.Yan.Degistir(v => v.YapiskanNotlar.Add(n));
             Goster(n);
-        };
+        }
         baglam.YapiskanGoster = Goster;
         foreach (var n in baglam.Yan.Veri.YapiskanNotlar) Goster(n, odakla: false);
         baglam.BayrakDegisti += Gizle;
@@ -36,7 +38,7 @@ internal sealed class YapiskanModulu(Baglam baglam) : IModul
     {
         baglam.BayrakDegisti -= Gizle;
         baglam.BayrakYaz("sag-not", false);
-        (baglam.YapiskanEkle, baglam.YapiskanGoster) = (null, null);
+        (baglam.YapiskanEkle, baglam.YapiskanGoster, baglam.YapiskanMetin) = (null, null, null);
         foreach (var p in _acik.Values.ToList()) p.Close();
     }
 

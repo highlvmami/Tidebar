@@ -26,6 +26,7 @@ internal sealed class SayacHizmeti : IDisposable
         Yenile();
         AlarmaBak();
         AdlilaraBak();
+        baglam.OdakOrani = () => Sayac.Sure.TotalSeconds > 0 ? Math.Clamp(1 - Sayac.Deger / Sayac.Sure, 0, 1) : 0;
         baglam.SayacCevir = () => Yap(s => s.BaslatDuraklat());
     }
 
@@ -95,7 +96,7 @@ internal sealed class SayacHizmeti : IDisposable
         _adliTik.Stop();
         _baglam.HapYaz("sayac", null);
         _baglam.HapYaz("sayac-ad", null);
-        _baglam.SayacCevir = null;
+        (_baglam.SayacCevir, _baglam.OdakOrani) = (null, null);
         _baglam.OdakYaz(false);
         _baglam.GeriSayimVar = false;
     }

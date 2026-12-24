@@ -69,6 +69,7 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
     public async void Baslat()
     {
         _tik.Tick += (_, _) => Olc();
+        _renkGecikme.Tick += (_, _) => { _renkGecikme.Stop(); baglam.SarkiRengiYaz(_tik.IsEnabled ? _sarkiRengi : null); };
         try { _yonetici = await Yonetici.RequestAsync(); }
         catch (Exception h) when (h is COMException or UnauthorizedAccessException) { return; }
         if (_durdu) return;
@@ -87,6 +88,8 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
         }
         OturumuBirak();
         Sus();
+        _renkGecikme.Stop();
+        baglam.SarkiRengiYaz(null);
     }
 
     private void Arayuzde(Action i) => _dongu.InvokeAsync(() => { if (!_durdu) i(); });
@@ -119,6 +122,20 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
     private void Bak()
     {
         if (_oturum?.GetPlaybackInfo()?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing) _tik.Start(); else Sus();
+        RengiBildir();
+    }
+
+    private string? _sarkiRengi;
+    private readonly DispatcherTimer _renkGecikme = new(DispatcherPriority.Background);
+
+    // Şarkı değişirken oynatıcı bir an durur; tema o arada geri dönüp gelmesin.
+    private void RengiBildir()
+    {
+        var r = _tik.IsEnabled ? _sarkiRengi : null;
+        _renkGecikme.Stop();
+        if (r == baglam.SarkiRengi) return;
+        _renkGecikme.Interval = TimeSpan.FromSeconds(r is null ? 3 : 0.4);
+        _renkGecikme.Start();
     }
 
     private void Olc()
@@ -145,7 +162,12 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
         {
             if (oturum is null || await oturum.TryGetMediaPropertiesAsync() is not { } b) return;
             var kapak = b.Thumbnail is null ? null : await MuzikIcerik.KapakAl(b.Thumbnail);
-            if (oturum == _oturum) (_renk, baglam.CalanKapak) = (kapak is null ? null : Canli(kapak), kapak);
+            if (oturum == _oturum) 
+            {
+                (_renk, baglam.CalanKapak) = (kapak is null ? null : Canli(kapak), kapak);
+                _sarkiRengi = kapak is null ? null : Gorsel.TemaHizmeti.Renk(kapak);
+                RengiBildir();
+            }
         }
         catch (COMException) { } // Oynatıcı tam o anda kapandı.
     }
