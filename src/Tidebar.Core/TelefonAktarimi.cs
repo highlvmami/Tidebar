@@ -96,10 +96,25 @@ public sealed class TelefonAktarimi : IDisposable
                 if (await Isle(akis) is not { } yanit) return;
                 using var sure = Sure(BaslikSuresi);
                 await akis.WriteAsync(yanit, sure.Token);
+                await Bosalt(istemci.Client, akis);
             }
         }
         catch (Exception h) when (h is IOException or OperationCanceledException or SocketException or ObjectDisposedException or UnauthorizedAccessException) { }
         finally { _sira.Release(); }
+    }
+
+    /// <summary>Okunmamış veri varken kapatılan bağlantıda yanıt telefona ulaşmadan silinebilir. Kalan kısa süre okunup atılır.</summary>
+    private async Task Bosalt(Socket yuva, NetworkStream akis)
+    {
+        yuva.Shutdown(SocketShutdown.Send);
+        using var sure = Sure(TimeSpan.FromSeconds(2));
+        var cop = new byte[8192];
+        for (var kalan = 1 << 20; kalan > 0;)
+        {
+            var n = await akis.ReadAsync(cop, sure.Token);
+            if (n == 0) return;
+            kalan -= n;
+        }
     }
 
     private CancellationTokenSource Sure(TimeSpan t)
