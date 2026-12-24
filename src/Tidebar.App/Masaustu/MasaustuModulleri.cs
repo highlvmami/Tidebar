@@ -27,6 +27,7 @@ internal static class MasaustuModulleri
             new("odak-rapor", Dil.C("Odak raporu"), Dil.C("Pomodoro sürerken hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar. Pencere başlığı kaydedilmez."), true, ModulEtiketi.OyundaKapan, () => new Istatistik.OdakTakibi(b)),
             Bayrak("odak-bekci", Dil.C("Odak bekçisi"), Dil.C("Odak raporu açıkken, seçtiğin uygulamayı odak süresinde açarsan ada hafifçe hatırlatır. Uygulamayı dock'ta sağ tıklayıp seç."), true),
             new("kose", Dil.C("Köşe kısayolları"), Dil.C("İmleci ekranın köşesine götürünce seçtiğin komut çalışır. Komutları Görünüm ayarlarından seç."), false, ModulEtiketi.OyundaKapan, () => new KoseModulu(b)),
+            new("masaustu-dugmesi", Dil.C("Masaüstü düğmesi"), Dil.C("İmleç ekranın sağ alt köşesine yaklaşınca masaüstünü gösteren düğme çıkar. Yeniden basınca pencereler geri gelir."), true, ModulEtiketi.OyundaKapan, () => new MasaustuDugmesiModulu(b)),
             new("odak", Dil.C("Odak modu"), Dil.C("Öndeki pencere dışındaki her yeri karartır."), false, ModulEtiketi.OyundaKapan, () => new OdakModulu(b)),
             new("bekleme", Dil.C("Bekleme ekranı"), Dil.C("Bilgisayar boştayken saatli bir ekran gösterir. Video, görüşme ve tam ekranda açılmaz."), false, ModulEtiketi.OyundaKapan, () => new BeklemeModulu(b)),
             new("masaustu-ikon", Dil.C("Masaüstü ikonlarını gizle"), Dil.C("Dosyalara dokunmaz. Tidebar kapanınca ikonlar geri gelir."), false, ModulEtiketi.Yok, () => new IkonGizleModulu()),

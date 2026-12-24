@@ -1885,3 +1885,7 @@ Kendiliğinden değiştir	Change by itself
 Yerleşim kuralları	Layout rules
 Saate veya açık uygulamaya göre yerleşimi değiştirir. Kuralları yönetim ekranındaki Kendiliğinden değiştir düğmesiyle eklersin.	Changes the layout by time or open app. Add rules with the Change by itself button in the management window.
 Kuralları aç	Turn the rules on
+Masaüstü düğmesi	Desktop button
+İmleç ekranın sağ alt köşesine yaklaşınca masaüstünü gösteren düğme çıkar. Yeniden basınca pencereler geri gelir.	A button that shows the desktop appears when the pointer nears the bottom right corner. Press again to bring the windows back.
+Tidebar masaüstü düğmesi	Tidebar desktop button
+Masaüstünü göster, yeniden basınca pencereler geri gelir	Show the desktop, press again to bring windows back

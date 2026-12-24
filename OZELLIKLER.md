@@ -375,3 +375,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN5 | Her parçaya ayrı renk ve saydamlık | yapıldı | Ada, dock, yan paneller, menüler. Yazı okunmayacaksa renk temaya yaklaşır |
 | YN6 | Kısayol tuşlarını seçme | yapıldı | Dört genel kısayol. Acil çıkış ve sahne kısayolları sabit |
 | YN7 | Saate veya uygulamaya göre yerleşim | yapıldı | Koşul 5 saniyede bir bakılır. Elle yapılan değişiklik korunur |
+| YN19 | Sağ altta masaüstü düğmesi | yapıldı | İmleç yaklaşınca çıkar, uzaklaşınca kapanır |
