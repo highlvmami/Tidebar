@@ -59,6 +59,24 @@ public sealed record ClaudeLimitleri(DateTime Okundu, LimitPenceresi? BesSaat, L
         catch (Exception h) when (h is JsonException or InvalidOperationException or FormatException) { return (null, null); }
     }
 
+    /// <summary>"agy usage --json" çıktısından Gemini modellerinin limitlerini alır. Ücretsiz planda yalnızca haftalık limit vardır.</summary>
+    public static ClaudeLimitleri? AntigravitydenOku(string json, DateTime simdi)
+    {
+        try
+        {
+            var kovalar = (JsonNode.Parse(json)?["command"]?["data"]?["groups"] as JsonArray ?? [])
+                .SelectMany(g => g?["buckets"] as JsonArray ?? []).Where(k => ((string?)k?["id"])?.StartsWith("gemini", StringComparison.OrdinalIgnoreCase) == true).ToList();
+            var l = new ClaudeLimitleri(simdi, Al(kovalar.Find(k => !Haftalik(k) && Regex.IsMatch((string?)k!["window"] ?? "", "5|five|hour", RegexOptions.IgnoreCase))), Al(kovalar.Find(Haftalik)));
+            return l is { BesSaat: null, Hafta: null } ? null : l;
+        }
+        catch (Exception h) when (h is JsonException or InvalidOperationException or FormatException) { return null; }
+
+        static bool Haftalik(JsonNode? k) => (string?)k!["window"] == "weekly";
+        static LimitPenceresi? Al(JsonNode? n) =>
+            n?["remaining_fraction"] is { } y && (string?)n["reset_time"] is { } s
+                ? new(100 - y.GetValue<double>() * 100, DateTimeOffset.Parse(s, CultureInfo.InvariantCulture).LocalDateTime) : null;
+    }
+
     /// <summary>"Dec 23, 2:10pm" veya "2:10pm" yazısını bu bilgisayarın saatine çevirir. Yıl yazmaz, en yakın gelecek alınır.</summary>
     private static DateTime? Zaman(string yazi, string dilim, DateTime simdi)
     {

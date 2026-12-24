@@ -32,6 +32,7 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     public string EsitlemeYedekleri => Path.Combine(yerelKok, "esitleme-yedekleri");
     public string YapayZekaGunlugu => Path.Combine(yerelKok, "yapay-zeka-gunlugu.json");
     public string ClaudeLimitleri => Path.Combine(yerelKok, "claude-limitleri.json");
+    public string GeminiLimitleri => Path.Combine(yerelKok, "gemini-limitleri.json");
     public string SayacDurumu => Path.Combine(yerelKok, "sayac.json");
     public string AdliSayaclar => Path.Combine(yerelKok, "adli-sayaclar.json");
     /// <summary>Kullanıcının koyduğu .lrc şarkı sözleri.</summary>

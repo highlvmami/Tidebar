@@ -2235,7 +2235,6 @@ Bugün oturum yok.	No sessions today.
 {0} oturum	{0} sessions
 Günlük token, en çok {0}	Daily tokens, at most {0}
 {0}: {1} token	{0}: {1} tokens
-Google, API anahtarı için kalan kotayı vermiyor. Bu yüzden limit yerine bugünkü istek ve token sayısı yazılır.	Google does not report the remaining quota for an API key, so today's requests and tokens are shown instead of a limit.
 Oturumlar	Sessions
 Limit	Limit
 7 gün	7 days
@@ -2255,3 +2254,5 @@ Token sayısı ve kalan limit, Codex'in bu bilgisayardaki kayıtlarından okunur
 Bu bilgisayarda Codex kaydı yok. Codex'i kurup bir kez kullanınca satırı kendiliğinden çıkar.	There are no Codex logs on this computer. Install Codex and use it once, and its row appears by itself.
 Boşta, son iş {0:HH:mm}	Idle, last active {0:HH:mm}
 {0} gün {1} sa	{0} d {1} h
+Kalan limit, Antigravity'de açık olan Google hesabından okunur. Buraya girdiğin anahtarla sorulanlar bu limitten düşmez.	The remaining limit is read from the Google account signed in to Antigravity. Questions sent with the key you entered here do not count against it.
+Google, API anahtarı için kalan kotayı vermiyor. Google'ın Antigravity komut satırı aracını kurup hesabınla girersen kalan limit burada görünür.	Google does not report the remaining quota for an API key. Install Google's Antigravity command line tool and sign in to see the remaining limit here.

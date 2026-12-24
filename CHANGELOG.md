@@ -6,6 +6,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Yapay zekâ panelinde Gemini'nin kalan limiti ve sıfırlanma süresi de görünür. Bunun için Google'ın Antigravity komut satırı aracının kurulu olması gerekir.
 - Sağ üstteki yapay zekâ paneli yenilendi: kalan limit ve sıfırlanma süresi, bugünkü, 7 ve 30 günlük token sayısı ve günlük sütunlar. Codex kuruluysa o da görünür.
 - Çöp kutusu, indirilenler ve müzik düğmesi artık ekranın sol alt köşesinde ayrı bir grupta durur. İstersen Tidebar yönetimi ekranından dock'a geri alabilirsin.
 - Windows'la başlayan programların açılışa yükünü görüp ağır olanı kapatabilirsin.

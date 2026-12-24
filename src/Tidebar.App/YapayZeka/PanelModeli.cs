@@ -72,7 +72,7 @@ internal sealed class PanelModeli : Bildiren
                 var l = _codex.Limitler?.Guncel(simdi);
                 yield return new(AracTuru.Codex, "Codex", Calisiyor(_codex), Calisiyor(_codex) ? Dil.C("Codex çalışıyor") : Bosta(_codex), l?.BesSaat, l?.Hafta, Dil.C("Limit henüz okunmadı"));
             }
-            yield return new(AracTuru.Gemini, "Gemini", _gemini.Calisiyor, _gemini.Calisiyor ? Dil.C("Gemini çalışıyor") : AnahtarVar ? Dil.C("Boşta") : Dil.C("Anahtar girilmedi"), null, null, GeminiBugun);
+            yield return new(AracTuru.Gemini, "Gemini", _gemini.Calisiyor, _gemini.Calisiyor ? Dil.C("Gemini çalışıyor") : AnahtarVar ? Dil.C("Boşta") : Dil.C("Anahtar girilmedi"), GeminiLimiti?.BesSaat, GeminiLimiti?.Hafta, GeminiBugun);
 
             string Bosta(OturumKayitlari k) => k.SonYazma.Date == simdi.Date ? Dil.B($"Boşta, son iş {k.SonYazma:HH:mm}") : Dil.C("Boşta");
         }
@@ -139,6 +139,19 @@ internal sealed class PanelModeli : Bildiren
     public IReadOnlyList<GunlukSatiri> Gunluk { get; private set; } = [];
     public bool GunlukBos => _okundu && Gunluk.Count == 0;
 
+    private ClaudeLimitleri? GeminiLimiti { get; set; }
+    public string GeminiNotu => GeminiSorgu.Var
+        ? Dil.C("Kalan limit, Antigravity'de açık olan Google hesabından okunur. Buraya girdiğin anahtarla sorulanlar bu limitten düşmez.")
+        : Dil.C("Google, API anahtarı için kalan kotayı vermiyor. Google'ın Antigravity komut satırı aracını kurup hesabınla girersen kalan limit burada görünür.");
+
+    /// <summary>Panel açıkken çağrılır, arka planda araç çalıştırılmaz.</summary>
+    private async Task GeminiLimitiniYenile()
+    {
+        if (!await GeminiSorgu.Oku()) return;
+        LimitleriOku();
+        Bildir("");
+    }
+
     /// <summary>Yalnızca limitleri tazeler; oturum kayıtlarına bakmaz.</summary>
     public async Task LimitYenile()
     {
@@ -159,6 +172,7 @@ internal sealed class PanelModeli : Bildiren
     public async Task Yenile()
     {
         _ = LimitYenile();
+        _ = GeminiLimitiniYenile();
         if (_okunuyor) return;
         _okunuyor = true;
         try
@@ -232,6 +246,7 @@ internal sealed class PanelModeli : Bildiren
             : Dil.C("Claude Code bitince veya onay bekleyince adada haber verebilir. Ayar dosyasına iki kanca ekler ve Tidebar'ın yerel API'sini açar, önce yedek alır.");
         var kayit = ClaudeLimitleri.Oku(Yollar.Varsayilan.ClaudeLimitleri);
         var l = kayit?.Guncel(DateTime.Now);
+        GeminiLimiti = GeminiSorgu.Var ? GeminiSorgu.Kayit()?.Guncel(DateTime.Now) : null;
         BesSaat = l?.BesSaat;
         Hafta = l?.Hafta;
         var bag = _bag.Durum();

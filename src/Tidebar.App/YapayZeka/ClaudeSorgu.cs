@@ -1,7 +1,4 @@
-using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
-using System.Text;
 using Tidebar.Core;
 using Tidebar.Core.YapayZeka;
 
@@ -23,25 +20,8 @@ internal static class ClaudeSorgu
         (s_suruyor, s_son) = (true, DateTime.Now);
         try
         {
-            var b = new ProcessStartInfo(arac)
-            {
-                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true,
-                StandardOutputEncoding = Encoding.UTF8, WorkingDirectory = Path.GetTempPath(),
-            };
             // Ayar kaynağı boş: kancalar ve eklentiler bu kısa komut için çalışmasın.
-            foreach (var a in (string[])["-p", "/usage", "--no-session-persistence", "--setting-sources", "", "--output-format", "json"]) b.ArgumentList.Add(a);
-            using var p = Process.Start(b)!;
-            p.StandardInput.Close();
-            p.ErrorDataReceived += (_, _) => { };
-            p.BeginErrorReadLine();
-            using var sure = new CancellationTokenSource(EnUzun);
-            string cikti;
-            try
-            {
-                cikti = await p.StandardOutput.ReadToEndAsync(sure.Token);
-                await p.WaitForExitAsync(sure.Token);
-            }
-            catch (OperationCanceledException) { p.Kill(entireProcessTree: true); return false; }
+            if (await AracCiktisi.Al(arac, EnUzun, "-p", "/usage", "--no-session-persistence", "--setting-sources", "", "--output-format", "json") is not { } cikti) return false;
             var (yerel, l) = ClaudeLimitleri.KullanimdanOku(cikti, DateTime.Now);
             // Eski bir sürüm komutu tanımayıp modele sorduysa bir daha çağrılmaz, yoksa token harcardı.
             if (yerel == false) s_olmaz = true;
@@ -49,7 +29,7 @@ internal static class ClaudeSorgu
             await Task.Run(() => l.Yaz(Yollar.Varsayilan.ClaudeLimitleri));
             return true;
         }
-        catch (Exception h) when (h is Win32Exception or IOException or InvalidOperationException or UnauthorizedAccessException) { return false; }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { return false; }
         finally { s_suruyor = false; }
     }
 

@@ -131,7 +131,7 @@
                         </TextBlock>
                                 <TextBlock Text="Gemini" Style="{StaticResource Baslik}" />
                             </DockPanel>
-                            <TextBlock Text="{g:Dil 'Google, API anahtarı için kalan kotayı vermiyor. Bu yüzden limit yerine bugünkü istek ve token sayısı yazılır.'}" Style="{StaticResource Alt}" />
+                            <TextBlock Text="{Binding GeminiNotu, Mode=OneWay}" Style="{StaticResource Alt}" />
                         </StackPanel>
                     </Border>
                 </StackPanel>

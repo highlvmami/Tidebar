@@ -142,6 +142,20 @@ public sealed class YapayZekaTestleri : IDisposable
     }
 
     [Fact]
+    public void Antigravity_ciktisindan_yalnizca_Gemini_limitleri_okunur()
+    {
+        const string Kova = """{"command":{"data":{"groups":[{"buckets":[{"id":"claude-weekly","window":"weekly","remaining_fraction":0.1,"reset_time":"2026-12-31T22:00:00Z"}]},{"buckets":[{"id":"gemini-weekly","window":"weekly","remaining_fraction":0.75,"reset_time":"2026-12-31T22:15:36Z"}EK]}]}}}""";
+        var l = ClaudeLimitleri.AntigravitydenOku(Kova.Replace("EK", ""), Simdi)!;
+        Assert.Null(l.BesSaat);
+        Assert.Equal(75, l.Hafta!.Kalan);
+        Assert.Equal(new DateTime(2026, 12, 31, 22, 15, 36, DateTimeKind.Utc).ToLocalTime(), l.Hafta.Sifirlanma);
+        l = ClaudeLimitleri.AntigravitydenOku(Kova.Replace("EK", """,{"id":"gemini-5h","window":"5h","remaining_fraction":0.4,"reset_time":"2026-12-25T03:00:00Z"}"""), Simdi)!;
+        Assert.Equal(40, l.BesSaat!.Kalan, 6);
+        Assert.Null(ClaudeLimitleri.AntigravitydenOku("""{"status":"ERROR"}""", Simdi));
+        Assert.Null(ClaudeLimitleri.AntigravitydenOku("bozuk", Simdi));
+    }
+
+    [Fact]
     public void Kullanim_komutunun_ciktisi_okunur_modele_giden_yanit_ayirt_edilir()
     {
         var simdi = new DateTime(2026, 12, 31, 12, 0, 0);
