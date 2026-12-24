@@ -48,18 +48,18 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 |  | Gece ışığı | çıkarıldı | Açık bir Windows API'si yok |
 |  | Wi-Fi ve Bluetooth | yapıldı | Hızlı ayarlar panelinde. Açıp kapatma denenmedi |
 |  | Uçak modu | çıkarıldı | Açık bir Windows API'si yok |
-|  | Pil, güç modu, kulaklık/mouse şarjı | yapıldı | Pil sekmesi. Güç modu yalnızca gösterilir; şarjı Windows'a bildiren Bluetooth aygıtları görünür |
+|  | Pil, güç modu, kulaklık/mouse şarjı | yapıldı | Hızlı ayarlar. Güç modu yalnızca gösterilir; şarjı Windows'a bildiren Bluetooth aygıtları görünür |
 |  | CPU, RAM, GPU, internet hızı | yapıldı | Sistem sekmesi, yalnızca açıkken ölçer |
 |  | Sıcaklık | çıkarıldı | Çekirdek sürücüsü istiyor, hile korumalı oyunlarla çakışabilir |
-|  | Takvim ve yaklaşan etkinlikler | yapıldı | Yaklaşanlar Notlar sekmesindeki günlerdir. Windows takvimi imzalı paket kimliği istiyor |
+|  | Takvim ve yaklaşan etkinlikler | yapıldı | Yaklaşanlar takvimdeki sınavlardır. Windows takvimi imzalı paket kimliği istiyor |
 |  | Pomodoro, sayaç, kronometre, alarm | yapıldı | Sayaç sekmesi. Bilgisayar uykudaysa alarm uyanınca haber verir |
-|  | Hızlı not ve yapılacaklar | yapıldı | Notlar sekmesi |
+|  | Hızlı not ve yapılacaklar | yapıldı | Sağ paneldeki Notlar sekmesi |
 |  | Pano geçmişi | yapıldı | Son 25 metin, yalnızca bellekte. Resimler alınmaz |
 |  | Dosya rafı (sürükle bırak) | yapıldı | Yalnızca dosya yolu tutulur, dosya kopyalanır |
 |  | Hava durumu | yapıldı | Open-Meteo, CC BY 4.0. Şehir seçilmeden istek gitmez |
 |  | Kamera aynası | yapıldı | Varsayılan kapalı. Gerçek kamerayla denenmedi |
 |  | Hesap makinesi ve birim çevirici | yapıldı | Türkçe sayı biçimi |
-|  | Ders/sınav geri sayımı | yapıldı | Notlar sekmesinin içinde |
+|  | Ders/sınav geri sayımı | yapıldı | Takvim sekmesinin Sınavlar bölümünde |
 |  | Anlık çeviri | yapıldı | Kullanıcının kendi Gemini anahtarıyla. Geçerli anahtarla denenmedi |
 |  | QR kod oluşturucu | yapıldı | QRCoder (MIT) |
 |  | Telefondan dosya aktarımı (yerel ağ) | yapıldı | Varsayılan kapalı, her açılışta yeni gizli adres. Gerçek telefonla denenmedi |
@@ -174,7 +174,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | D10 | Kod parçacığı deposu | yapıldı |  |
 | D11 | Ders bazlı klasör | yapıldı |  |
 | E09 | Sesli not ve yazıya dökme | yapılamıyor | Windows'un konuşma tanıması Türkçe desteklemiyor, dış servise ses göndermek de kurallara aykırı. Yerine Windows+H ile yazdırma kullanılabilir |
-| E10 | Panodaki metni yapay zekâyla işleme | yapıldı | Sağ paneldeki sohbette |
+| E10 | Panodaki metni yapay zekâyla işleme | yapıldı | Yapay zekâ panelindeki sohbette |
 | E11 | Ekrandan alan seçip yapay zekâya sorma | yapıldı | Varsayılan kapalı. Alandaki yazı bilgisayarda çözülür, yalnızca metin gider |
 | E12 | Ortam sesleri | yapıldı | Yağmur, deniz, rüzgâr, uğultu, beyaz gürültü |
 
@@ -426,3 +426,9 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN27 | Dock: aynı kutuda ikonlar | yapıldı | Kendisi kare olan ikon kutuyu doldurur, ötekiler ortasında durur |
 | YN28 | Dock: sırayla gelen ikonlar | yapıldı | Hareketi azalt açıkken çalışmaz |
 | YN29 | Dock: ayarlar düğmesi | yapıldı | Sol alt grupta; sağ tıkla yönetim ekranı |
+| SD1 | Ses, parlaklık ve pil tek yerde | yapıldı | Hızlı ayarlar; uygulama sesleri, güç modu ve Bluetooth pilleri de orada |
+| SD2 | Notlar ve yapılacaklar tek yerde | yapıldı | Sağ panelin Notlar sekmesi; sekme veya panel kapalıysa adada durur |
+| SD3 | Takvim, sınavlar ve dersler tek sekmede | yapıldı | Adadaki Takvim sekmesi |
+| SD4 | Uygulama listesi yalnızca Başlat'ta | yapıldı | GitHub da Projeler sekmesine girdi |
+| SD5 | Adadan hızlı işlemler ve hakkında çıktı | yapıldı | Ayarlarda zaten var; dünya saatleri Saat sekmesinde |
+| SD6 | Yapay zekâ sohbeti sağ üstteki panelde | yapıldı | Limitler ve sohbet aynı yerde |

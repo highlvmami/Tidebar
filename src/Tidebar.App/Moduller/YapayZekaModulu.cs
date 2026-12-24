@@ -20,6 +20,7 @@ internal sealed class YapayZekaModulu(Baglam baglam) : IModul
         _model = new PanelModeli(baglam.Gemini, () => baglam.KomutuEslestir?.Invoke());
         _kulplar = new EkranPencereleri<KulpPenceresi>(baglam, e => new KulpPenceresi(e, baglam, _model, AcKapat));
         _kulplar.Baslat();
+        baglam.SohbetAc = () => { _panel?.Kapan(); Ac(Ekran.Hepsi().First(e => e.Ana), sohbet: true); };
         _tazele.Tick += (_, _) => Tazele();
         _tazele.Start();
         Tazele();
@@ -35,15 +36,20 @@ internal sealed class YapayZekaModulu(Baglam baglam) : IModul
     public void Durdur()
     {
         _tazele.Stop();
+        baglam.SohbetAc = null;
         _panel?.Kapan();
         _kulplar?.Dispose();
     }
 
     private void AcKapat(Ekran ekran)
     {
-        if (_panel is not null) { _panel.Kapan(); return; }
-        _panel = new PanelPenceresi(ekran, baglam, _model!);
-        _panel.Closed += (_, _) => _panel = null;
+        if (_panel is not null) _panel.Kapan(); else Ac(ekran, sohbet: false);
+    }
+
+    private void Ac(Ekran ekran, bool sohbet)
+    {
+        var p = _panel = new PanelPenceresi(ekran, baglam, _model!, sohbet);
+        p.Closed += (_, _) => { if (_panel == p) _panel = null; };
         _panel.Goster();
         _ = _model!.Yenile();
     }

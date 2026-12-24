@@ -21,9 +21,9 @@ internal sealed class OzetIcerik : UniformGrid
         _b = b;
         (Columns, Margin) = (2, new Thickness(14, 14, 14, 4));
         _hava = Kutucuk("\uE753", Dil.C("Hava"), () => b.SekmeIste("hava"));
-        _ders = Kutucuk("\uE7BE", Dil.C("Ders"), () => { if (b.SolPanel is { } sol) sol("sol-ders"); else b.SekmeIste("takvim"); });
+        _ders = Kutucuk("\uE7BE", Dil.C("Ders"), () => b.SekmeIste("takvim", "ders"));
         _sarki = Kutucuk("\uE8D6", Dil.C("Müzik"), () => b.SekmeIste("muzik"));
-        _is = Kutucuk("\uE73E", Dil.C("Bugün"), () => b.SekmeIste("notlar"));
+        _is = Kutucuk("\uE73E", Dil.C("Bugün"), () => b.SekmeIste("notlar", "is"));
         IsVisibleChanged += (_, _) => { Ada.Saat.Dakika -= Yaz; if (IsVisible) Ada.Saat.Dakika += Yaz; };
     }
 
@@ -53,7 +53,7 @@ internal sealed class OzetIcerik : UniformGrid
         HavaYaz();
         if (DersProgrami.Siradaki(_b.Yan.Veri.Dersler, simdi) is { } d)
             Yaz(_ders, d.Ders.Ad, d.Suruyor ? Dil.B($"{d.Ders.Bit:HH:mm} biter") : $"{(d.Bas.Date == simdi.Date ? Dil.C("Bugün") : d.Bas.Date == simdi.Date.AddDays(1) ? Dil.C("Yarın") : d.Bas.ToString("dddd", Tr))} {d.Bas:HH:mm}{(d.Ders.Yer.Length > 0 ? $", {d.Ders.Yer}" : "")}");
-        else Yaz(_ders, Dil.C("Ders yok"), Dil.C("Sol panelden programını ekle"));
+        else Yaz(_ders, Dil.C("Ders yok"), Dil.C("Programını eklemek için tıkla"));
         var isler = _b.Notlar.Isler.Where(i => !i.Bitti).ToList();
         var gun = _b.Notlar.Gunler.FirstOrDefault(g => g.Tarih >= bugun);
         var yakin = gun is null ? "" : $"{gun.Ad}: {Notlar.Kalan(gun.Tarih, bugun).ToLower(Tr)}";

@@ -31,7 +31,7 @@ public class OlcekTestleri
     [InlineData("pano", "ada")]
     [InlineData("pano-ai", "panel")]
     [InlineData("pano-parola", "ekran")]
-    [InlineData("ses", "ada")]
+    [InlineData("sistem", "ada")]
     [InlineData("sesler", "ses")]
     [InlineData("ses-gece", "ses")]
     [InlineData("dock-cop", "dock")]

@@ -20,10 +20,9 @@ internal sealed partial class YanSekmeler
     private IReadOnlyList<YanSekme> Sag =>
     [
         new("sag-widget", "\uF246", Dil.C("Pano"), Widgetlar),
-        new("sag-sohbet", "\uE8BD", Dil.C("Yapay zekâ sohbeti"), Sohbet),
-        new("sag-not", "\uE70B", Dil.C("Notlar ve çizim"), () => Gorsel.Tasima.Hedef(YapiskanNotlar(), m => baglam.YapiskanMetin is { } y && y(m))),
-        new("sag-aliskanlik", "\uE9D5", Dil.C("Alışkanlıklar"), Aliskanliklar),
-        new("sag-kelime", "\uE8C1", Dil.C("İngilizce kelimeler"), KelimeSekmesi),
+        new("sag-not", "\uE70B", Dil.C("Notlar"), Notlar),
+        new("sag-aliskanlik", "\uE9D5", Dil.C("Her gün"), () => new AltSekmeler(baglam, "sag-aliskanlik",
+            new("aliskanlik", Dil.C("Alışkanlıklar"), Aliskanliklar), new("kelime", Dil.C("İngilizce kelimeler"), KelimeSekmesi))),
         new("sag-ses", "\uE767", Dil.C("Ortam sesleri"), OrtamSesleri),
         new("sag-ekran", "\uE7F4", Dil.C("Ekran araçları"), EkranAraclari),
     ];
@@ -72,63 +71,27 @@ internal sealed partial class YanSekmeler
         return Kaydir(alan);
     }
 
-    private readonly List<(bool Ben, string Metin)> _konusma = [];
+    /// <summary>Yapılacaklar ve hızlı not. Panel kapalıysa adada aynı bölümler durur.</summary>
+    public static AltSekme[] NotBolumleri(Baglam b) =>
+    [
+        new("is", Dil.C("Yapılacaklar"), () => new NotIcerik(b.Notlar, NotBolumu.Is)),
+        new("not", Dil.C("Not"), () => new NotIcerik(b.Notlar, NotBolumu.Not)),
+    ];
 
-    private FrameworkElement Sohbet()
+    private FrameworkElement Notlar()
     {
-        var liste = new StackPanel();
-        var kaydir = Kaydir(liste);
-        var mesgul = false;
-        void Yaz()
-        {
-            liste.Children.Clear();
-            if (_konusma.Count == 0) liste.Children.Add(Uzun(baglam.Gemini.AnahtarVar ? Dil.C("Yazdığın ve seçtiğin metinler Gemini'ye gider. Konuşma diske yazılmaz.") : Dil.C("Önce Claude ve Gemini panelinden Gemini anahtarını ekle."), soluk: true));
-            foreach (var (ben, metin) in _konusma)
-            {
-                var k = new TextBox { Text = metin, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Foreground = Kaynak<Brush>("Metin"), Boy = 13 };
-                var b = Kart(k);
-                (b.HorizontalAlignment, b.MaxWidth) = (ben ? HorizontalAlignment.Right : HorizontalAlignment.Left, 320);
-                if (ben) b.Background = new SolidColorBrush(Color.FromArgb(60, 94, 234, 212));
-                liste.Children.Add(b);
-            }
-            if (mesgul) liste.Children.Add(Yazi(Dil.C("Yazıyor..."), 12, soluk: true));
-            kaydir.ScrollToEnd();
-        }
-        async Task Gonder(GeminiIsi i, string gosterilen, string istek)
-        {
-            if (mesgul || istek.Trim().Length == 0) return;
-            mesgul = true;
-            _konusma.Add((true, gosterilen));
-            Yaz();
-            var (_, yanit) = await baglam.Gemini.Calistir(i, istek, "sohbet");
-            mesgul = false;
-            _konusma.Add((false, yanit));
-            Yaz();
-        }
-        var kutu = Kutu(Dil.C("Gemini'ye yaz"), async k =>
-        {
-            var soru = k.Text.Trim();
-            if (soru.Length == 0 || mesgul) return;
-            k.Clear();
-            await Gonder(GeminiProtokolu.Sor, soru, SohbetMetni.Kur(_konusma, soru));
-        });
-        var panodan = new WrapPanel();
-        if (baglam.Bayrak("pano-ai"))
-        {
-            panodan.Children.Add(Uzun(Dil.C("Panodaki metinle:"), 12, soluk: true));
-            panodan.Margin = new Thickness(0, 4, 0, 0);
-            foreach (var i in GeminiProtokolu.Isler.Skip(1))
-                panodan.Children.Add(Dugme(i.Ad, async () =>
-                {
-                    var m = Clipboard.ContainsText() ? Clipboard.GetText() : "";
-                    if (m.Trim().Length == 0) { baglam.AdadaGoster(Dil.C("Panoda metin yok")); return; }
-                    await Gonder(i, $"{i.Ad}: {(m.Length > 200 ? m[..200] + "..." : m)}", m);
-                }));
-        }
-        Yaz();
-        var alt = Dikey(panodan, Ipuclu(kutu, Dil.C("Bir şey sor, Enter gönderir")), Dugme(Dil.C("Konuşmayı temizle"), () => { _konusma.Clear(); Yaz(); }));
+        Button Ac(string ad, string komut) => Dugme(ad, () => { panel()?.Kapan(); baglam.KomutCalistir(komut); });
+        var alt = Sarmal(Ac(Dil.C("Not defteri"), "defter"), Ac("Kanban", "kanban"), Ac(Dil.C("Çizim tahtası"), "cizim"));
+        alt.Margin = new Thickness(0, 10, 0, 0);
         DockPanel.SetDock(alt, Dock.Bottom);
-        return new DockPanel { Children = { alt, kaydir } };
+        return new DockPanel
+        {
+            Children =
+            {
+                alt,
+                new AltSekmeler(baglam, "sag-not", [.. NotBolumleri(baglam), new("yapiskan", Dil.C("Yapışkan"), () => Gorsel.Tasima.Hedef(YapiskanNotlar(), m => baglam.YapiskanMetin is { } y && y(m)))]),
+            },
+        };
     }
 
     private FrameworkElement YapiskanNotlar()
@@ -138,10 +101,7 @@ internal sealed partial class YanSekmeler
         {
             liste.Children.Clear();
             liste.Children.Add(Sarmal(
-                Dugme(Dil.C("Yeni yapışkan not"), () => { baglam.YapiskanEkle?.Invoke(); Yaz(); }),
-                Dugme(Dil.C("Not defteri"), () => { panel()?.Kapan(); baglam.KomutCalistir("defter"); }),
-                Dugme("Kanban", () => { panel()?.Kapan(); baglam.KomutCalistir("kanban"); }),
-                Dugme(Dil.C("Çizim tahtası"), () => { panel()?.Kapan(); baglam.KomutCalistir("cizim"); })));
+                Dugme(Dil.C("Yeni yapışkan not"), () => { baglam.YapiskanEkle?.Invoke(); Yaz(); })));
             foreach (var n in D.Veri.YapiskanNotlar)
                 liste.Children.Add(Satir(n.Metin.Trim() is { Length: > 0 } m ? m.Split('\n')[0] : Dil.C("Boş not"), null, () => { baglam.YapiskanGoster?.Invoke(n); panel()?.Kapan(); }));
             liste.Children.Add(Uzun(Dil.C("Notlar masaüstünde durur, sürükleyip boyutlandırabilirsin."), soluk: true));
@@ -259,13 +219,11 @@ internal sealed partial class YanSekmeler
             {
                 if (await e.Metin() is not { } m) return;
                 var (_, yanit) = await baglam.Gemini.Calistir(new GeminiIsi(Dil.C("Ekranı açıkla"), Dil.C("Ekrandan alınan metni Türkçe açıkla. İçinde soru varsa yanıtla.")), m, "ekran");
-                _konusma.Add((true, m)); _konusma.Add((false, yanit));
-                _acilacak?.Invoke();
+                baglam.Konusma.Add((true, m)); baglam.Konusma.Add((false, yanit));
+                baglam.SohbetAc?.Invoke();
             });
             if (liste.Children.Count == 0) liste.Children.Add(Uzun(Dil.C("Ekran araçları kapalı gelir. İstediklerini ayarların Modüller bölümünden aç."), soluk: true));
         };
         return Kaydir(liste);
     }
-
-    private readonly Action? _acilacak = () => baglam.PanelSekmesiAc("sag-sohbet");
 }

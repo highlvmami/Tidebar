@@ -7,12 +7,10 @@ public static class SekmeGruplari
 
     public static readonly IReadOnlyList<Grup> Hepsi =
     [
-        new("gunluk", Dil.C("Günlük"), "\uE80F", ["ozet", "saat", "notlar", "takvim", "hava", "kacirdim"]),
-        new("medya", Dil.C("Müzik ve ses"), "\uE8D6", ["muzik", "ses", "kamera"]),
-        new("zaman", Dil.C("Zaman"), "\uE916", ["sayac", "dunya"]),
-        new("arac", Dil.C("Araçlar"), "\uE945", ["pano", "raf", "ceviri", "hesap", "qr", "telefon", "oyunlar"]),
-        new("sistem", Dil.C("Sistem"), "\uE9D9", ["sistem", "pil", "usb", "hizli", "hakkinda"]),
+        new("gunluk", Dil.C("Günlük"), "\uE80F", ["ozet", "muzik", "saat", "takvim", "notlar", "hava", "sayac"]),
+        new("arac", Dil.C("Araçlar"), "\uE945", ["pano", "raf", "ceviri", "hesap", "qr", "telefon", "kamera", "oyunlar"]),
+        new("sistem", Dil.C("Bilgisayar"), "\uE9D9", ["sistem", "usb", "kacirdim"]),
     ];
 
-    public static Grup Bul(string sekme) => Hepsi.FirstOrDefault(g => g.Sekmeler.Contains(sekme)) ?? Hepsi[3];
+    public static Grup Bul(string sekme) => Hepsi.FirstOrDefault(g => g.Sekmeler.Contains(sekme)) ?? Hepsi[1];
 }

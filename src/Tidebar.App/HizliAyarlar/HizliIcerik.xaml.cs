@@ -28,6 +28,12 @@ internal sealed partial class HizliIcerik : UserControl
 
     private void HafifTikla(object s, RoutedEventArgs e) => _model.Hafif.Cevir();
 
+    private void UygulamaSesiTikla(object s, RoutedEventArgs e)
+    {
+        UygulamaSesi.Content ??= new Sekmeler.SesIcerik();
+        UygulamaSesi.Visibility = UygulamaSesi.IsVisible ? Visibility.Collapsed : Visibility.Visible;
+    }
+
     private void SessizTikla(object s, RoutedEventArgs e) => _model.SessizCevir();
 
     private async void RadyoTikla(object s, RoutedEventArgs e)

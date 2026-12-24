@@ -16,9 +16,8 @@ using static Tidebar.App.Yan.Arayuz;
 namespace Tidebar.App.Yan;
 
 /// <summary>Sol ve sağ panelin sekmeleri. İçerik sekme ilk açılınca kurulur.</summary>
-internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) : IDisposable
+internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel)
 {
-    private UygulamaDeposu? _uygulamalar;
     private Depo<YanVeri> D => baglam.Yan;
 
     /// <summary>Bütün sekmeler. Hangisinin hangi panelde duracağını yerleşim belirler.</summary>
@@ -26,17 +25,12 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
 
     private IReadOnlyList<YanSekme> Sol =>
     [
-        new("sol-uygulama", "\uE71D", Dil.C("Uygulamalar"), Uygulamalar),
         new("sol-dosya", "\uE8B7", Dil.C("Dosyalar"), Dosyalar),
         new("sol-alan", "\uE7C4", Dil.C("Çalışma alanları"), Alanlar),
-        new("sol-proje", "\uE943", Dil.C("Projeler"), Projeler),
-        new("sol-ders", "\uE7BE", Dil.C("Dersler"), Dersler),
+        new("sol-proje", "\uE943", Dil.C("Projeler"), () => new AltSekmeler(baglam, "sol-proje", new("proje", Dil.C("Klasörler"), Projeler), new("github", "GitHub", Github))),
         new("sol-kod", "\uE8C8", Dil.C("Kod parçacıkları"), Parcaciklar),
-        new("sol-github", "\uE774", "GitHub", Github),
         new("sol-liste", "\uE8FD", Dil.C("İzleme ve okuma listesi"), () => Gorsel.Tasima.Hedef(IzlemeListesi(), m => ListeOgesi.Oku(m, ListeTuru.Oku) is { } o && D.Degistir(v => v.Listem.Add(o)))),
     ];
-
-    public void Dispose() => _uygulamalar?.Dispose();
 
     private void Tutarak(Action i)
     {
@@ -64,38 +58,6 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
         try { Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { yol } })?.Dispose(); }
         catch (System.ComponentModel.Win32Exception) { }
         panel()?.Kapan();
-    }
-
-    private FrameworkElement Uygulamalar()
-    {
-        _uygulamalar ??= new UygulamaDeposu();
-        var liste = new StackPanel();
-        var kutu = Kutu(Dil.C("Uygulama ara"));
-        var hepsi = false;
-        void Yaz()
-        {
-            liste.Children.Clear();
-            var bulunan = kutu.Text.Trim().Length == 0 ? _uygulamalar.Uygulamalar : UygulamaArama.Ara(_uygulamalar.Uygulamalar, kutu.Text, u => u.Ad);
-            foreach (var u in bulunan.Take(hepsi ? 1000 : 40))
-            {
-                var resim = new Image { Width = 24, Height = 24, Margin = new Thickness(0, 0, 10, 0) };
-                // İkon ancak satır ekrana gelince okunur.
-                resim.Loaded += (_, _) => resim.SetBinding(Image.SourceProperty, new System.Windows.Data.Binding(nameof(Uygulama.Ikon)) { Source = u });
-                var d = new Button { Style = Kaynak<Style>("SatirDugmesi"), Content = Yatay(resim, Yazi(u.Ad)) };
-                System.Windows.Automation.AutomationProperties.SetName(d, u.Ad);
-                d.Click += (_, _) => Calistir(u.Yol);
-                liste.Children.Add(d);
-            }
-            if (!hepsi && bulunan.Count > 40) liste.Children.Add(Dugme(Dil.B($"{bulunan.Count - 40} uygulama daha göster"), () => { hepsi = true; Yaz(); }));
-        }
-        kutu.TextChanged += (_, _) => Yaz();
-        kutu.PreviewKeyDown += (_, e) => { if (e.Key == Key.Enter && UygulamaArama.Ara(_uygulamalar.Uygulamalar, kutu.Text, u => u.Ad) is [var ilk, ..]) Calistir(ilk.Yol); };
-        _uygulamalar.Degisti += Yaz;
-        Yaz();
-        var g = Ipuclu(kutu, Dil.C("Uygulama ara"));
-        DockPanel.SetDock(g, Dock.Top);
-        kutu.Loaded += (_, _) => kutu.Focus();
-        return new DockPanel { Children = { g, Kaydir(liste) } };
     }
 
     private FrameworkElement Dosyalar()
@@ -266,49 +228,6 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
         try { Process.Start(new ProcessStartInfo("wt.exe") { ArgumentList = { "-d", klasor }, UseShellExecute = true })?.Dispose(); }
         catch (System.ComponentModel.Win32Exception) { Process.Start(new ProcessStartInfo("powershell.exe") { WorkingDirectory = klasor, UseShellExecute = true })?.Dispose(); }
         panel()?.Kapan();
-    }
-
-    private FrameworkElement Dersler()
-    {
-        var liste = new StackPanel();
-        var kutu = Kutu(Dil.C("Ders ekle"), k =>
-        {
-            if (DersProgrami.Oku(k.Text) is not { } d) { k.BorderBrush = Kaynak<Brush>("Uyari"); baglam.AdadaGoster(Dil.C("Örnek: Matematik pazartesi 09:00-10:30 B204")); return; }
-            D.Degistir(v => v.Dersler.Add(d));
-            k.Clear();
-            Yaz();
-        });
-        void Yaz()
-        {
-            liste.Children.Clear();
-            var simdi = DateTime.Now;
-            if (DersProgrami.Siradaki(D.Veri.Dersler, simdi) is { } s)
-            {
-                var kalan = s.Bas - simdi;
-                liste.Children.Add(Kart(Dikey(Yazi(s.Ders.Ad, 16, kalin: true), Yazi(s.Suruyor ? Dil.B($"Şu an sürüyor, {s.Ders.Bit:HH:mm} biter") : $"{(kalan.TotalHours < 24 ? Dil.B($"{(int)kalan.TotalHours} sa {kalan.Minutes} dk sonra") : s.Bas.ToString("dddd HH:mm"))} {s.Ders.Yer}", 12.5, soluk: true))));
-            }
-            foreach (var g in baglam.Notlar.Gunler.Where(g => g.Tarih >= DateOnly.FromDateTime(simdi)).Take(4))
-                liste.Children.Add(Satir(g.Ad, g.Tarih.ToString(Dil.GunBicimi), null, null, Yazi(Notlar.Kalan(g.Tarih, DateOnly.FromDateTime(simdi)), 13, kalin: true)));
-            if (baglam.Notlar.Gunler.Count == 0) liste.Children.Add(Uzun(Dil.C("Sınav günlerini adadaki Takvim sekmesinden ekleyince burada geri sayar."), soluk: true));
-            foreach (var gun in D.Veri.Dersler.GroupBy(d => ((int)d.Gun + 6) % 7).OrderBy(g => g.Key))
-            {
-                liste.Children.Add(Baslik(Dil.Kultur.DateTimeFormat.DayNames[(gun.Key + 1) % 7]));
-                foreach (var d in gun.OrderBy(d => d.Bas))
-                    liste.Children.Add(Satir(d.Ad, $"{d.Bas:HH:mm}-{d.Bit:HH:mm} {d.Yer}", () => DersKlasoru(d), null,
-                        Simge("\uE8B7", Dil.B($"{d.Ad} klasörünü seç"), () => { if (KlasorSec(Dil.B($"{d.Ad} klasörü")) is { } k) { D.Degistir(v => { for (var i = 0; i < v.Dersler.Count; i++) if (v.Dersler[i].Ad == d.Ad) v.Dersler[i] = v.Dersler[i] with { Klasor = k }; }); Yaz(); } }, 26),
-                        Simge("\uE711", Dil.B($"Sil: {d.Ad}"), () => { D.Degistir(v => v.Dersler.Remove(d)); Yaz(); }, 26)));
-            }
-        }
-        Yaz();
-        var ust = Ipuclu(kutu, Dil.C("Matematik pazartesi 09:00-10:30 B204"));
-        DockPanel.SetDock(ust, Dock.Top);
-        return new DockPanel { Children = { ust, Kaydir(liste) } };
-    }
-
-    private void DersKlasoru(Ders d)
-    {
-        if (Directory.Exists(d.Klasor)) KlasorAc(d.Klasor);
-        else baglam.AdadaGoster(Dil.C("Yanındaki klasör simgesinden bu dersin klasörünü seç"));
     }
 
     private FrameworkElement Parcaciklar()

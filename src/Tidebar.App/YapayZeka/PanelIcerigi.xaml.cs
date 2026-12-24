@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -12,11 +11,11 @@ internal sealed partial class PanelIcerigi : UserControl
     private const string AnahtarSayfasi = "https://aistudio.google.com/app/apikey";
     private readonly PanelModeli _model;
 
-    public PanelIcerigi(PanelModeli model)
+    public PanelIcerigi(PanelModeli model, Ortam.Baglam b, bool sohbet)
     {
         InitializeComponent();
         DataContext = _model = model;
-        Isler.ItemsSource = GeminiProtokolu.Isler;
+        SohbetAlani.Content = new SohbetIcerigi(b);
         KullanimSayfasi.Content = _kullanim = new KullanimGorunumu(model);
         foreach (var (sekme, ad) in ((KullanimSekmesi, string)[])
             [(KullanimSekmesi.Oturumlar, Dil.C("Oturumlar")), (KullanimSekmesi.Limit, Dil.C("Limit")), (KullanimSekmesi.Bugun, Dil.C("Bugün")), (KullanimSekmesi.Hafta, Dil.C("7 gün")), (KullanimSekmesi.Ay, Dil.C("30 gün"))])
@@ -26,7 +25,7 @@ internal sealed partial class PanelIcerigi : UserControl
             Sekmeler.Children.Add(d);
         }
         foreach (var (sayfa, simge, ad, baslik) in ((UIElement, string, string, string)[])
-            [(KullanimSayfasi, "\uE99A", Dil.C("Kullanım"), Dil.C("Yapay zekâ")), (GeminiSayfasi, "\uE8BD", Dil.C("Gemini'ye sor"), Dil.C("Gemini'ye sor")), (BaglantiSayfasi, "\uE71B", Dil.C("Bağlantılar"), Dil.C("Bağlantılar"))])
+            [(KullanimSayfasi, "\uE99A", Dil.C("Kullanım"), Dil.C("Yapay zekâ")), (GeminiSayfasi, "\uE8BD", Dil.C("Sohbet"), Dil.C("Gemini ile sohbet")), (BaglantiSayfasi, "\uE71B", Dil.C("Bağlantılar"), Dil.C("Bağlantılar"))])
         {
             var d = new RadioButton { Content = simge, GroupName = "yz-sayfa", Style = (Style)FindResource("SekmeDugmesi"), ToolTip = ad };
             Gorsel.Etiket.SetMetin(d, ad);
@@ -38,7 +37,7 @@ internal sealed partial class PanelIcerigi : UserControl
                 SayfaAdi.Text = baslik;
             };
             Sayfalar.Children.Add(d);
-            d.IsChecked = sayfa == KullanimSayfasi;
+            d.IsChecked = sayfa == (sohbet ? (UIElement)GeminiSayfasi : KullanimSayfasi);
         }
         SaatYaz();
         // Panel açıkken yirmi saniyede bir tazelenir; saat da o sırada yenilenir.
@@ -64,32 +63,4 @@ internal sealed partial class PanelIcerigi : UserControl
         Process.Start(new ProcessStartInfo(AnahtarSayfasi) { UseShellExecute = true })?.Dispose();
 
     private void AnahtarSil(object s, RoutedEventArgs e) => _model.AnahtarSil();
-
-    private async void IsVer(object s, RoutedEventArgs e)
-    {
-        var i = (GeminiIsi)((FrameworkElement)s).DataContext;
-        Isler.IsEnabled = false;
-        SonucAlani.Visibility = Visibility.Visible;
-        KopyalaDugmesi.Visibility = Visibility.Collapsed;
-        Sonuc.Text = Dil.C("Gemini çalışıyor...");
-        try
-        {
-            var (tamam, metin) = await _model.Calistir(i, Metin.Text);
-            Sonuc.Text = metin;
-            KopyalaDugmesi.Content = Dil.C("Kopyala");
-            KopyalaDugmesi.Visibility = tamam ? Visibility.Visible : Visibility.Collapsed;
-        }
-        finally { Isler.IsEnabled = true; }
-    }
-
-    private void Kopyala(object s, RoutedEventArgs e)
-    {
-        try
-        {
-            Clipboard.SetText(Sonuc.Text);
-            KopyalaDugmesi.Content = Dil.C("Kopyalandı");
-        }
-        // Panoyu o an başka bir uygulama tutuyor olabilir.
-        catch (COMException) { KopyalaDugmesi.Content = Dil.C("Kopyalanamadı, yeniden dene"); }
-    }
 }

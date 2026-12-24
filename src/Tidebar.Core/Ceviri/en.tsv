@@ -2267,3 +2267,29 @@ Sabitlenenler, yalnızca açık olanlar ve saatin olduğu bölüm ince bir çizg
 Dock: sırayla gelen ikonlar	Dock: icons arrive in turn
 Dock ortaya çıkarken ikonlar birbiri ardına hafifçe yaylanarak gelir.	When the dock appears, icons spring in one after another.
 Hiçbir zaman, pencereler önünde bitsin	Never, windows stop before it
+Adanın sekmeleri günlük, araçlar ve bilgisayar diye üç grupta toplanır. Kapalıyken hepsi yan yana durur.	Island tabs are gathered into three groups: daily, tools and computer. When off, they all sit side by side.
+Dersten 10 dakika önce haber verir, ders sürerken adanın altında ince bir çizgi dolar. Program adadaki Takvim sekmesinden girilir.	Lets you know 10 minutes before a class, and a thin line fills under the island while it lasts. Enter your timetable in the island's Calendar tab.
+Adada ay görünümü, sınavlar ve haftalık ders programı.	Month view, exams and weekly timetable in the island.
+Ay	Month
+Sol kenardaki ince kulptan açılır: dosyalar, çalışma alanları, projeler ve kod parçacıkları.	Opens from the thin handle on the left edge: files, workspaces, projects and code snippets.
+Proje klasörlerin, Git durumu ve yazdığın GitHub kullanıcısının herkese açık katkıları. Ad yazmadıkça internete çıkmaz.	Your project folders, Git status and the public contributions of the GitHub user you type. Stays offline until you enter a name.
+Sağ kenardaki ince kulptan açılır: boyutlandırılan pano, notlar, alışkanlıklar ve ekran araçları.	Opens from the thin handle on the right edge: resizable board, notes, habits and screen tools.
+Sohbetteki özetle, düzelt ve çevir düğmeleri kutu boşken panodaki metinle çalışır. Basmadan hiçbir şey gönderilmez.	The summarize, fix and translate buttons in the chat use the clipboard text when the box is empty. Nothing is sent until you press one.
+Sağ panel: notlar	Right panel: notes
+Yapılacaklar, hızlı not ve masaüstünde duran yapışkan notlar. Kapalıyken yapılacaklar adada durur.	To-dos, a quick note and sticky notes on the desktop. When off, to-dos stay in the island.
+Sağ panel: her gün	Right panel: every day
+Alışkanlıklar, kaç gündür sürdükleri ve günün beş İngilizce kelimesi.	Habits with their streaks, and the five English words of the day.
+Uygulamaların sesi	App volumes
+pilde	on battery
+Gemini ile sohbet	Chat with Gemini
+Notlar ve yapılacaklar	Notes and to-dos
+Programını eklemek için tıkla	Click to add your timetable
+Şu an ses çalan uygulama yok	No app is playing sound right now
+Sınavlarını yukarıdaki Sınavlar bölümünden ekle	Add your exams in the Exams section above
+Yapışkan	Sticky
+Sohbet	Chat
+Yalnızca yazdığın ve düğmeyle yolladığın metin Google'a gider. Ücretsiz katmanda Google onu ürünlerini geliştirmek için kullanabilir, kişisel bilgi yazma. Konuşma diske yazılmaz.	Only the text you type or send with a button goes to Google. On the free tier Google may use it to improve its products, so don't enter personal information. The chat is never written to disk.
+Kutuda ve panoda metin yok	There is no text in the box or on the clipboard
+Önce kutuya metin yaz	Type some text in the box first
+Bilgisayar	Computer
+Dersini gün ve saatiyle yaz, Enter ekler. Ders yaklaşınca ada haber verir.	Type your class with its day and time, Enter adds it. The island lets you know when it is near.

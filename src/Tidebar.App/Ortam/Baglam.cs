@@ -121,7 +121,31 @@ public sealed class Baglam : IDisposable
     public Action<string?>? SolPanel { get; set; }
     public Action<string?>? SagPanel { get; set; }
     /// <summary>Yan panel sekmesini, hangi paneldeyse orada açar.</summary>
-    public void PanelSekmesiAc(string sekme) => (Yerlesim.Paneller(Ayarlar.Simdiki).Sol.Contains(sekme) ? SolPanel : SagPanel)?.Invoke(sekme);
+    /// <param name="bolum">Sekmenin içinde açılacak bölüm.</param>
+    public void PanelSekmesiAc(string sekme, string? bolum = null)
+    {
+        _bolum = (sekme, bolum);
+        Paneli(sekme)?.Invoke(sekme);
+    }
+    private Action<string?>? Paneli(string sekme) => Yerlesim.Paneller(Ayarlar.Simdiki).Sol.Contains(sekme) ? SolPanel : SagPanel;
+
+    /// <summary>Notlar yan panelde mi. Panel veya sekmesi kapalıysa notlar adada durur.</summary>
+    public bool NotlarPanelde => Bayrak("sag-not") && Paneli("sag-not") is not null;
+
+    private (string Sekme, string? Bolum) _bolum;
+    /// <summary>Verilen sekme için istenen bölümü bir kez verir.</summary>
+    public string? BolumAl(string sekme)
+    {
+        if (_bolum.Sekme != sekme) return null;
+        var b = _bolum.Bolum;
+        _bolum = default;
+        return b;
+    }
+
+    /// <summary>Gemini ile süren konuşma. Diske yazılmaz.</summary>
+    public List<(bool Ben, string Metin)> Konusma { get; } = [];
+    /// <summary>Yapay zekâ panelini sohbet sayfasında açar. Modül kapalıysa null.</summary>
+    public Action? SohbetAc { get; set; }
 
     /// <summary>Ayar penceresini verilen bölümde açar.</summary>
     public Action<string> AyarBolumuAc { get; set; } = _ => { };
@@ -244,7 +268,16 @@ public sealed class Baglam : IDisposable
     public Action<IEnumerable<string>>? RafaKoy { get; set; }
 
     public event Action<string>? SekmeIstendi;
-    public void SekmeIste(string kimlik) => SekmeIstendi?.Invoke(kimlik);
+    /// <param name="bolum">Sekmenin içinde açılacak bölüm.</param>
+    public void SekmeIste(string kimlik, string? bolum = null)
+    {
+        // Köşelerde, kurallarda ve dock'ta birleşen sekmelerin eski adları kalmış olabilir.
+        if (kimlik == "notlar" && NotlarPanelde) { PanelSekmesiAc("sag-not", bolum); return; }
+        if (kimlik is "ses" or "pil") { HizliAyarlar?.Invoke(Ekran.Hepsi().First(e => e.Ana)); return; }
+        if (kimlik == "dunya") (kimlik, bolum) = ("saat", "dunya");
+        _bolum = (kimlik, bolum);
+        SekmeIstendi?.Invoke(kimlik);
+    }
 
     private const int EnCokIleti = 30;
     private readonly List<GecenIleti> _iletiler = [];

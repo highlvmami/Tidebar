@@ -20,6 +20,7 @@ internal static class TemelKomutlar
         if (b.SagPanel is { } sag) yield return new("sag-panel", Dil.C("Sağ paneli aç"), "\uE8A0", () => sag(null));
         if (b.BaslatMenusu is { } baslat) yield return new("baslat", Dil.C("Başlat menüsü"), "\uE8FC", () => baslat(Ana()));
         if (b.HizliAyarlar is { } hizli) yield return new("hizli-ayarlar", Dil.C("Hızlı ayarlar"), "\uE9E9", () => hizli(Ana()));
+        if (b.SohbetAc is { } sohbet) yield return new("sohbet", Dil.C("Gemini ile sohbet"), "\uE8BD", sohbet);
         if (b.YapiskanEkle is { } not) yield return new("not", Dil.C("Yapışkan not ekle"), "\uE70B", not);
         yield return new("masaustu", Dil.C("Masaüstünü göster"), "\uE7C4", () => Kabuk.WindowsTusu('D'));
         yield return new("gorevler", Dil.C("Açık pencereleri göster"), "\uE7C4", () => Kabuk.WindowsTusu('\t'));

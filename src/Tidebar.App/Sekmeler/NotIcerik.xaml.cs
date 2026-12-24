@@ -8,6 +8,9 @@ using Tidebar.Core;
 
 namespace Tidebar.App.Sekmeler;
 
+internal enum NotBolumu { Is, Not, Gun }
+
+/// <summary>Yapılacaklar, tek parça hızlı not veya sınav günleri. Üçü de aynı dosyada durur.</summary>
 internal sealed partial class NotIcerik : UserControl
 {
     private sealed record GunSatiri(OnemliGun Gun, string Ad, string Tarih, string Kalan);
@@ -15,15 +18,14 @@ internal sealed partial class NotIcerik : UserControl
     private readonly Notlar _notlar;
     private readonly DispatcherTimer _kaydet = new() { Interval = TimeSpan.FromMilliseconds(800) };
 
-    public NotIcerik(Notlar notlar)
+    public NotIcerik(Notlar notlar, NotBolumu bolum)
     {
         InitializeComponent();
         _notlar = notlar;
+        ((UIElement)(bolum switch { NotBolumu.Is => IsAlani, NotBolumu.Not => Not, _ => GunAlani })).Visibility = Visibility.Visible;
         _kaydet.Tick += (_, _) => NotKaydet();
         Tasima.Hedef(IsAlani, m => _notlar.IsEkle(m.ReplaceLineEndings(" ")));
         IsAlani.Background = System.Windows.Media.Brushes.Transparent;
-        Tasima.Bekleyince(IsTuru, () => IsTuru.IsChecked = true, Tasima.Ic);
-        Tasima.Bekleyince(NotTuru, () => NotTuru.IsChecked = true, Tasima.Ic);
         IsVisibleChanged += (_, _) =>
         {
             _notlar.Degisti -= Yaz;
@@ -55,14 +57,6 @@ internal sealed partial class NotIcerik : UserControl
         if (Not.Text == _notlar.Not) return;
         _kaydet.Stop();
         _kaydet.Start();
-    }
-
-    private void TurSecildi(object s, RoutedEventArgs e)
-    {
-        if (GunAlani is null) return; // İlk seçim, geri kalanı yüklenmeden olur.
-        Not.Visibility = NotTuru.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        IsAlani.Visibility = IsTuru.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        GunAlani.Visibility = GunTuru.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void IsEkle()

@@ -104,13 +104,13 @@ internal sealed class PanelPenceresi : KatmanPenceresi
     private double _icerikBoyu;
     private bool _kapandi;
 
-    public PanelPenceresi(Ekran ekran, Baglam baglam, PanelModeli model) : base(ekran, baglam.Gorunum)
+    public PanelPenceresi(Ekran ekran, Baglam baglam, PanelModeli model, bool sohbet) : base(ekran, baglam.Gorunum)
     {
         Title = Dil.C("Tidebar yapay zekâ paneli");
         AutomationProperties.SetName(this, Dil.C("Yapay zekâ paneli"));
         _boy = Math.Min(EnBoy, (ekran.CalismaAlani.Alt - ekran.CalismaAlani.Ust) / ekran.Olcek - KulpPenceresi.Ust - AltPay);
         // Panel içeriği kadar uzar, sığmazsa kaydırılır.
-        var icerik = new PanelIcerigi(model) { Width = Genislik - 2, MaxHeight = _boy - 2 };
+        var icerik = new PanelIcerigi(model, baglam, sohbet) { Width = Genislik - 2, MaxHeight = _boy - 2 };
         icerik.SizeChanged += (_, e) => { _icerikBoyu = e.NewSize.Height + 2; Yerles(); };
         Govde.Child = new Canvas { Children = { icerik } };
         Govde.ClipToBounds = true;

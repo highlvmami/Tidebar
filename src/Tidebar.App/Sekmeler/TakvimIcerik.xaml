@@ -1,20 +1,20 @@
 <UserControl x:Class="Tidebar.App.Sekmeler.TakvimIcerik" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:g="clr-namespace:Tidebar.App.Gorsel">
-    <DockPanel Margin="18,8,18,2">
+    <DockPanel Margin="18,2,18,0">
         <StackPanel DockPanel.Dock="Left" Width="232">
-            <DockPanel Height="28">
-                <Button DockPanel.Dock="Left" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="OncekiTikla" AutomationProperties.Name="{g:Dil 'Önceki ay'}">
+            <DockPanel Height="24">
+                <Button DockPanel.Dock="Left" Style="{StaticResource SimgeDugmesi}" Width="26" Height="24" Click="OncekiTikla" AutomationProperties.Name="{g:Dil 'Önceki ay'}">
                     <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE76B;" />
                 </Button>
-                <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="28" Height="28" Click="SonrakiTikla" AutomationProperties.Name="{g:Dil 'Sonraki ay'}">
+                <Button DockPanel.Dock="Right" Style="{StaticResource SimgeDugmesi}" Width="26" Height="24" Click="SonrakiTikla" AutomationProperties.Name="{g:Dil 'Sonraki ay'}">
                     <TextBlock Style="{StaticResource Simge}" FontSize="12" Text="&#xE76C;" />
                 </Button>
                 <TextBlock x:Name="Ay" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </DockPanel>
-            <UniformGrid x:Name="Izgara" Columns="7" Height="146" />
+            <UniformGrid x:Name="Izgara" Columns="7" Height="124" />
         </StackPanel>
-        <StackPanel Margin="18,6,0,0">
+        <StackPanel Margin="18,2,0,0">
             <TextBlock Text="{g:Dil 'Yaklaşanlar'}" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" />
             <ItemsControl x:Name="Yaklasan" Focusable="False" Margin="0,6,0,0">
                 <ItemsControl.ItemTemplate>
@@ -27,7 +27,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             <Button x:Name="Hafta" Content="{g:Dil 'Haftayı aç'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,6" />
-            <TextBlock x:Name="Yok" Text="{g:Dil 'Sınavları Notlar sekmesinden ekleyebilirsin'}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" TextWrapping="Wrap" />
+            <TextBlock x:Name="Yok" Text="{g:Dil 'Sınavlarını yukarıdaki Sınavlar bölümünden ekle'}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.8" TextWrapping="Wrap" />
         </StackPanel>
     </DockPanel>
 </UserControl>

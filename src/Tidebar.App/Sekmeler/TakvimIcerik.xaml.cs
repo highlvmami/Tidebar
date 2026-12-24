@@ -7,7 +7,7 @@ using Tidebar.App.Gorsel;
 
 namespace Tidebar.App.Sekmeler;
 
-/// <summary>Ay görünümü. Yaklaşanlar, Notlar sekmesine eklenen günlerdir.</summary>
+/// <summary>Ay görünümü. Yaklaşanlar, sınavlar ve takvime eklenenlerdir.</summary>
 internal sealed partial class TakvimIcerik : UserControl
 {
     private sealed record Yakin(string Ad, string Zaman);
@@ -54,7 +54,7 @@ internal sealed partial class TakvimIcerik : UserControl
             var kutu = new Border
             {
                 Child = yazi,
-                Width = 22, Height = 20, Kose = 7,
+                Width = 22, Height = 17, Kose = 7,
                 Opacity = g.Month == _ay.Month ? 1 : 0.4,
                 Background = g == bugun ? (Brush)FindResource("Vurgu") : Brushes.Transparent,
                 BorderThickness = new Thickness(not.Count > 0 ? 1 : 0),

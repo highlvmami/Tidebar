@@ -14,7 +14,7 @@ internal sealed class HizliPencere : KatmanPenceresi
 {
     protected override string Parca => "menu";
 
-    private const double Genislik = 380, EnBoy = 500, KenarPayi = 12, KoseCapi = 22, IlkBoy = 80;
+    private const double Genislik = 380, EnBoy = 680, KenarPayi = 12, KoseCapi = 22, IlkBoy = 80;
 
     private readonly double _dockPayi;
     private readonly HizliIcerik _icerik;

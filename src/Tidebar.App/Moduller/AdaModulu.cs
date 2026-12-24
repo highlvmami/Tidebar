@@ -13,7 +13,7 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
 
     private bool _bekleyen;
     private bool _durdu;
-    private bool _gruplu;
+    private bool _gruplu, _notlarPanelde;
 
     public void Baslat()
     {
@@ -21,7 +21,7 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
         _balonlar.Baslat();
         _adalar.Baslat();
         baglam.SekmelerDegisti += SekmelerDegisti;
-        _gruplu = baglam.Bayrak("ada-grup");
+        (_gruplu, _notlarPanelde) = (baglam.Bayrak("ada-grup"), baglam.NotlarPanelde);
         baglam.BayrakDegisti += BayrakDegisti;
         baglam.AdaIletisi += Goster;
     }
@@ -38,8 +38,9 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
 
     private void BayrakDegisti()
     {
-        if (_gruplu == baglam.Bayrak("ada-grup")) return;
-        _gruplu = !_gruplu;
+        var yeni = (baglam.Bayrak("ada-grup"), baglam.NotlarPanelde);
+        if (yeni == (_gruplu, _notlarPanelde)) return;
+        (_gruplu, _notlarPanelde) = yeni;
         SekmelerDegisti();
     }
 

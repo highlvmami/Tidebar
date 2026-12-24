@@ -56,6 +56,8 @@ internal static class OzelKomutlar
         yield return new("muzik-sonraki", Dil.C("Sonraki şarkı"), "\uE893", () => Kabuk.MedyaTusu(0xB0), Aramada: true);
         yield return new("muzik-onceki", Dil.C("Önceki şarkı"), "\uE892", () => Kabuk.MedyaTusu(0xB1), Aramada: true);
         foreach (var s in b.Sekmeler) yield return new("sekme:" + s.Kimlik, Dil.B($"Adada aç: {s.Ad}"), s.Simge, () => b.SekmeIste(s.Kimlik));
+        if (b.NotlarPanelde) yield return new("sekme:notlar", Dil.C("Notlar ve yapılacaklar"), "\uE70B", () => b.SekmeIste("notlar"));
+        yield return new("sekme:dunya", Dil.C("Dünya saatleri"), "\uE774", () => b.SekmeIste("dunya"), Aramada: true);
         foreach (var p in DockDuzeni.HazirProfiller) yield return new("dockprofil:" + p, Dil.B($"Dock profili: {Dil.C(p)}"), "\uE7F4", () => b.Ayarlar.Degistir(a => DockDuzeni.ProfilSec(a, p)));
         foreach (var p in b.Yan.Veri.Profiller) yield return new("profil:" + p.Ad, Dil.B($"Profil: {p.Ad}"), "\uE77B", () => { foreach (var k in p.Komutlar) if (!k.StartsWith("profil:")) b.KomutCalistir(k); b.AdadaGoster(Dil.B($"{p.Ad} profili açıldı")); });
     }
@@ -69,6 +71,8 @@ internal static class OzelKomutlar
         {
             case "ses" when int.TryParse(p[1], out var n): Ses.DuzeyYaz(Math.Clamp(n, 0, 100) / 100.0); if (n > 0) Ses.SessizYaz(false); return true;
             case "parlaklik" when int.TryParse(p[1], out var n): return Parlaklik.Yaz(Math.Clamp(n, 0, 100));
+            // Başka yere taşınan sekmeler listede yoktur ama köşede veya kuralda seçilmiş olabilir.
+            case "sekme": b.SekmeIste(p[1]); return true;
             case "ac" or "kapat" when b.Moduller is { } m && m.Tanimlar.FirstOrDefault(t => t.Kimlik == p[1]) is { } t:
                 if (m.AcikMi(t) != (p[0] == "ac")) m.AcKapat(t, p[0] == "ac");
                 return true;

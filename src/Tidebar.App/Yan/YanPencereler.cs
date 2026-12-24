@@ -258,14 +258,15 @@ internal sealed class YanPanelModulu(Baglam baglam, bool sol) : Tidebar.Core.Mod
         _kulplar = new EkranPencereleri<YanKulp>(baglam, e => new YanKulp(e, baglam, sol, AcKapat));
         _kulplar.Baslat();
         if (sol) baglam.SolPanel = Ac; else baglam.SagPanel = Ac;
+        baglam.SekmeleriYenile(); // Notlar adadan panele geçer.
     }
 
     public void Durdur()
     {
         if (sol) baglam.SolPanel = null; else baglam.SagPanel = null;
+        if (!baglam.Kapaniyor) baglam.SekmeleriYenile();
         _panel?.Close();
         _kulplar?.Dispose();
-        _sekmeler?.Dispose();
     }
 
     /// <summary>Paneli verilen sekmede açar.</summary>

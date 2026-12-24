@@ -99,11 +99,12 @@ internal sealed class EtiketPenceresi : AracPenceresi
         }
         Action ac = o.Asil switch
         {
-            YapilacakIs or OnemliGun => () => _b.SekmeIste("notlar"),
+            OnemliGun => () => _b.SekmeIste("takvim", "sinav"),
+            YapilacakIs => () => _b.SekmeIste("notlar", "is"),
             KanbanKarti => () => _b.KomutCalistir("kanban"),
             YapiskanNot n => () => _b.YapiskanGoster?.Invoke(n),
             ListeOgesi => () => _b.PanelSekmesiAc("sol-liste"),
-            _ => () => _b.SekmeIste("notlar"),
+            _ => () => _b.SekmeIste("notlar", "not"),
         };
         var alt = o.Asil switch { YapilacakIs { Bitti: true } => Dil.C("Bitti"), KanbanKarti k => Kanban.Sutunlar[k.Sutun], OnemliGun g => g.Tarih.ToString("d MMMM", Dil.Kultur), _ => null };
         return Satir(o.Metin.Trim().Split('\n')[0], alt, ac);

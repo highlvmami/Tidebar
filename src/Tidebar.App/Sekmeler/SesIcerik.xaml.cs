@@ -7,16 +7,15 @@ using Tidebar.Native;
 
 namespace Tidebar.App.Sekmeler;
 
-/// <summary>Kaydırıcılı bir satır: genel ses, parlaklık veya bir uygulama.</summary>
-internal sealed class SesSatiri(string ad, Action<double> yaz, Action<bool>? sustur) : Bildiren
+/// <summary>Kaydırıcılı bir satır: ses çalan bir uygulama.</summary>
+internal sealed class SesSatiri(string ad, Action<double> yaz, Action<bool> sustur) : Bildiren
 {
     private double _duzey;
     private bool _sessiz;
 
     public string Ad => ad;
-    public bool Susar => sustur is not null;
-    public string Simge => !Susar ? "\uE706" : _sessiz ? "\uE74F" : "\uE767";
-    public string Ipucu => !Susar ? ad : _sessiz ? Dil.B($"{ad}: sesi aç") : Dil.B($"{ad}: sesi kapat");
+    public string Simge => _sessiz ? "\uE74F" : "\uE767";
+    public string Ipucu => _sessiz ? Dil.B($"{ad}: sesi aç") : Dil.B($"{ad}: sesi kapat");
     public string Yazi => Dil.B($"%{_duzey:0}");
 
     public double Duzey
@@ -41,12 +40,12 @@ internal sealed class SesSatiri(string ad, Action<double> yaz, Action<bool>? sus
     public void Cevir()
     {
         _sessiz = !_sessiz;
-        sustur?.Invoke(_sessiz);
+        sustur(_sessiz);
         Bildir("");
     }
 }
 
-/// <summary>Genel ses, ekran parlaklığı ve ses çalan uygulamalar.</summary>
+/// <summary>Ses çalan uygulamaların ayrı ayrı düzeyleri.</summary>
 internal sealed partial class SesIcerik : UserControl
 {
     private static readonly Dictionary<string, string> Adlar = new(StringComparer.OrdinalIgnoreCase)
@@ -56,8 +55,6 @@ internal sealed partial class SesIcerik : UserControl
 
     private readonly ObservableCollection<SesSatiri> _satirlar = [];
     private readonly Dictionary<string, SesSatiri> _uygulamalar = [];
-    private readonly SesSatiri _genel = new(Dil.C("Genel ses"), Ses.DuzeyYaz, Ses.SessizYaz);
-    private readonly SesSatiri _parlaklik = new(Dil.C("Parlaklık"), d => Parlaklik.Yaz((int)Math.Round(d * 100)), null);
     private readonly DispatcherTimer _tik = new() { Interval = TimeSpan.FromSeconds(2) };
 
     public SesIcerik()
@@ -77,8 +74,6 @@ internal sealed partial class SesIcerik : UserControl
     {
         if (Satirlar.IsMouseCaptureWithin) return; // Kullanıcı kaydırırken düzey ezilmesin.
         var yeni = new List<SesSatiri>();
-        if (Ses.Oku() is { } g) { _genel.Oku(g.Duzey, g.Sessiz); yeni.Add(_genel); }
-        if (Parlaklik.Oku() is { } p) { _parlaklik.Oku(p / 100.0, false); yeni.Add(_parlaklik); }
         foreach (var o in Ses.Uygulamalar().OrderBy(o => o.Surec.Length == 0).ThenBy(o => o.Surec, StringComparer.OrdinalIgnoreCase))
         {
             if (!_uygulamalar.TryGetValue(o.Surec, out var s))

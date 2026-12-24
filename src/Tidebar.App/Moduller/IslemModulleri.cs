@@ -82,7 +82,7 @@ internal sealed class KulaklikModulu(Baglam baglam) : IModul
             var a = await DeviceInformation.CreateFromIdAsync(id, [Bicim, Kap]);
             var bicim = a.Properties.GetValueOrDefault(Bicim) is { } x ? Convert.ToInt32(x) : 0;
             var kap = a.Properties.GetValueOrDefault(Kap);
-            var bt = (await PilIcerik.BluetoothOku()).FirstOrDefault(k => k.Kap is not null && k.Kap.Equals(kap));
+            var bt = (await HizliAyarlar.PilBilgisi.BluetoothOku()).FirstOrDefault(k => k.Kap is not null && k.Kap.Equals(kap));
             // Hoparlör ve ekran sesine geçince haber verilmez.
             if (bicim is not (3 or 5) && bt.Ad is null) return null;
             return (bt.Ad ?? a.Name, bt.Pil);

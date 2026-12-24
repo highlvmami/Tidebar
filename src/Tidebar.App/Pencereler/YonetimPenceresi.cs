@@ -48,7 +48,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
         (_b, _m) = (b, b.Moduller!);
         (MinWidth, MinHeight) = (900, 600);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height - 20);
-        using (var y = new YanSekmeler(b, () => null)) _panelSekmeleri = y.Hepsi;
+        _panelSekmeleri = new YanSekmeler(b, () => null).Hepsi;
 
         _geriDugmesi = Dugme(Dil.C("Geri al"), GeriAl);
         var kaydet = Kutu(Dil.C("Yerleşimi adıyla kaydet"), t => { if (t.Text.Trim() is { Length: > 0 } ad) { Kaydet(ad); t.Clear(); } });
@@ -174,7 +174,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
 
     private List<Oge> AdaOgeleri()
     {
-        // Modülü olan sekme modülüyle açılır; saat, hakkında ve eklenti sekmeleri yalnızca gizlenir.
+        // Modülü olan sekme modülüyle açılır; saat, notlar ve eklenti sekmeleri yalnızca gizlenir.
         var bilinen = SekmeGruplari.Hepsi.SelectMany(g => g.Sekmeler).ToHashSet();
         var l = _m.Tanimlar.Where(t => bilinen.Contains(t.Kimlik)).Select(t => ModulOgesi(t.Kimlik)).ToList();
         Oge Temel(string kimlik, string ad, string simge) => GizliOge(kimlik, ad, simge, a => a.AdaGizli, (a, g) => a.AdaGizli = g);
@@ -182,8 +182,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
         l.Insert(l.FindIndex(o => o.Kimlik == "ozet") + 1, Temel("saat", Dil.C("Saat"), "\uE823"));
         var ozet = l.FindIndex(o => o.Kimlik == "ozet");
         if (ozet > 0) { var o = l[ozet]; var s = l[ozet + 1]; l.RemoveRange(ozet, 2); l.InsertRange(0, [o, s]); }
-        l.Add(Temel("hizli", Dil.C("Hızlı işlemler"), "\uE945"));
-        l.Add(Temel("hakkinda", Dil.C("Hakkında"), "\uE946"));
+        if (!_b.NotlarPanelde) l.Add(Temel("notlar", Dil.C("Notlar"), "\uE70B"));
         return Siralama.Uygula(l, A.AdaSekmeSirasi, o => o.Kimlik);
     }
 

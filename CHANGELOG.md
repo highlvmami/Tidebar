@@ -6,6 +6,12 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Gemini sohbeti limitlerin yanına, sağ üstteki yapay zekâ paneline taşındı.
+- Ada sadeleşti: sekmeler üç grupta, dünya saatleri Saat sekmesinin içinde.
+- Sol paneldeki uygulama listesi kalktı, Başlat menüsü zaten aynı işi yapıyor.
+- Sınavlar ve ders programı takvimin yanına, tek sekmeye geldi.
+- Yapılacaklar, hızlı not ve yapışkan notlar sağ paneldeki tek Notlar sekmesinde toplandı. Yazdıkların yerinde duruyor.
+- Adadaki ses ve pil sekmeleri hızlı ayarlarda birleşti; uygulamaların ayrı sesleri, güç modu ve Bluetooth aygıtlarının pili de orada.
 - Sol alttaki gruba Tidebar ayarlarını açan bir düğme geldi.
 - Dock ortaya çıkarken ikonlar birbiri ardına hafifçe yaylanarak geliyor.
 - Bütün uygulama ikonları aynı yuvarlak kutunun içinde duruyor.

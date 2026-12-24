@@ -4,7 +4,6 @@ using Tidebar.App.Pencereler;
 using Tidebar.Native;
 using Windows.Devices.Radios;
 using Windows.Networking.Connectivity;
-using Windows.System.Power;
 
 namespace Tidebar.App.HizliAyarlar;
 
@@ -119,6 +118,7 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
             Hafif.Yenile();
             Bildir("");
             await RadyolariOku();
+            await PilAyrintisiniOku();
         }
         finally { _yenileniyor = false; }
     }
@@ -136,13 +136,24 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
         (_ses, Sessiz) = s is { } v ? (Math.Round(v.Duzey * 100), v.Sessiz) : (0, false);
     }
 
+    private string _pilAyrintisi = "";
+    private long _pilOkundu = -PilArasi;
+    private const int PilArasi = 20000;
+
     private void PilOku()
     {
-        PilVar = PowerManager.BatteryStatus != BatteryStatus.NotPresent;
-        if (!PilVar) return;
-        var durum = PowerManager.BatteryStatus == BatteryStatus.Charging ? Dil.C(", şarj oluyor")
-            : PowerManager.PowerSupplyStatus != PowerSupplyStatus.NotPresent ? Dil.C(", fişte") : "";
-        PilYazisi = Dil.B($"Pil %{PowerManager.RemainingChargePercent}{durum}");
+        PilYazisi = string.Join("\n", new[] { PilBilgisi.Bilgisayar(), _pilAyrintisi }.Where(y => !string.IsNullOrEmpty(y)));
+        PilVar = PilYazisi.Length > 0;
+    }
+
+    /// <summary>Aygıtları sormak yavaştır; düzeyler gibi iki saniyede bir okunmaz.</summary>
+    private async Task PilAyrintisiniOku()
+    {
+        if (Environment.TickCount64 - _pilOkundu < PilArasi) return;
+        _pilOkundu = Environment.TickCount64;
+        _pilAyrintisi = await PilBilgisi.Ayrinti();
+        PilOku();
+        Bildir("");
     }
 
     private async Task RadyolariOku()

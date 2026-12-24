@@ -119,7 +119,7 @@ public class AdaIkinciTurTestleri
     [Fact]
     public void Sekme_gruplari()
     {
-        Assert.Equal("medya", SekmeGruplari.Bul("ses").Kimlik);
+        Assert.Equal("gunluk", SekmeGruplari.Bul("muzik").Kimlik);
         Assert.Equal("arac", SekmeGruplari.Bul("eklenti:x").Kimlik);
         Assert.Equal(SekmeGruplari.Hepsi.SelectMany(g => g.Sekmeler).Count(), SekmeGruplari.Hepsi.SelectMany(g => g.Sekmeler).Distinct().Count());
     }

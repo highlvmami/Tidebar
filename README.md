@@ -21,10 +21,10 @@
 
 ## Neler var
 
-- **Dinamik ada:** müzik, ses, pil, takvim, sayaçlar, pano geçmişi, dosya rafı, notlar ve iki mini oyun
+- **Dinamik ada:** müzik, takvim, sınavlar ve ders programı, dünya saatleri, sayaçlar, pano geçmişi, dosya rafı ve iki mini oyun
 - **Dock:** altta, solda veya sağda; dalga gibi büyüyen ikonlar, klasörler, küçük göstergeler, ders ve oyun için ayrı düzenler
-- **Başlat menüsü ve hızlı ayarlar:** liste, ızgara veya tam ekran, gruplanan kutular, Wi-Fi, Bluetooth, güç
-- **Yan paneller:** uygulamalar, dosyalar, projeler, ders programı, boyutlandırılan pano, sohbet, yapışkan notlar, GitHub katkı haritası, ortam sesleri
+- **Başlat menüsü ve hızlı ayarlar:** liste, ızgara veya tam ekran, gruplanan kutular, Wi-Fi, Bluetooth, uygulama sesleri, pil ve güç
+- **Yan paneller:** dosyalar, projeler ve GitHub katkı haritası, kod parçacıkları, boyutlandırılan pano, notlar ve yapılacaklar, ortam sesleri
 - **Masaüstü ve notlar:** serbest duran kutular, kanban, not defteri, çizim tahtası
 - **Arama ve komut kutusu:** uygulama ve dosya bulur, "parlaklığı 40 yap" veya "ders modunu aç" gibi komutları anlar
 - **Kurallar ve profiller:** saate, Wi-Fi'ye, kulaklığa, uygulamaya veya pile göre komut çalıştırır
@@ -127,7 +127,7 @@ Eklentiler `%APPDATA%\Tidebar\eklentiler` içindeki klasörlerdir. Her klasörde
 
 ## Gizlilik
 
-Tidebar veri toplamaz. İnternete güncelleme denetimi, senin başlattığın Gemini işleri (çeviri sekmesi ve sohbet dahil), hava durumu, GitHub Actions takibi, sol paneldeki GitHub sekmesi ve döviz kurları için bağlanır. Döviz kurları [Frankfurter](https://frankfurter.dev/) hizmetinden gelir; döviz kutusu ekli değilse ve aramaya kur hesabı yazmadıysan istek gitmez. GitHub sekmesi yazdığın kullanıcının yalnızca herkese açık bilgilerini ister, ad yazmadan istek göndermez. "yt lofi" gibi web aramaları yalnızca Enter'a basınca tarayıcında açılır. Actions takibi, ayarlara depo adı yazmadan istek göndermez. Hava durumu şehir seçmeden istek göndermez; seçtiğin şehrin yaklaşık konumu [Open-Meteo](https://open-meteo.com/)'ya gider, IP adresini de görür. Gemini'ye yalnızca kutuya yazdığın veya komutla verdiğin metin gider; ücretsiz katmanda Google bu metni ürünlerini geliştirmek için kullanabilir. API anahtarı Windows'un DPAPI şifrelemesiyle saklanır. Güncelleme için GitHub'dan bu reponun sürüm listesini ve paketlerini ister. GitHub bu isteklerde her site gibi IP adresini görür. Otomatik güncellemeyi ayarlardan kapatabilirsin.
+Tidebar veri toplamaz. İnternete güncelleme denetimi, senin başlattığın Gemini işleri (çeviri sekmesi ve sohbet dahil), hava durumu, GitHub Actions takibi, sol paneldeki GitHub bölümü ve döviz kurları için bağlanır. Döviz kurları [Frankfurter](https://frankfurter.dev/) hizmetinden gelir; döviz kutusu ekli değilse ve aramaya kur hesabı yazmadıysan istek gitmez. GitHub sekmesi yazdığın kullanıcının yalnızca herkese açık bilgilerini ister, ad yazmadan istek göndermez. "yt lofi" gibi web aramaları yalnızca Enter'a basınca tarayıcında açılır. Actions takibi, ayarlara depo adı yazmadan istek göndermez. Hava durumu şehir seçmeden istek göndermez; seçtiğin şehrin yaklaşık konumu [Open-Meteo](https://open-meteo.com/)'ya gider, IP adresini de görür. Gemini'ye yalnızca kutuya yazdığın veya komutla verdiğin metin gider; ücretsiz katmanda Google bu metni ürünlerini geliştirmek için kullanabilir. API anahtarı Windows'un DPAPI şifrelemesiyle saklanır. Güncelleme için GitHub'dan bu reponun sürüm listesini ve paketlerini ister. GitHub bu isteklerde her site gibi IP adresini görür. Otomatik güncellemeyi ayarlardan kapatabilirsin.
 
 Odak raporu yalnızca pomodoro sürerken, hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar ve ayarlardan kapatılabilir. Ekran süresi ve farenin gittiği yol kapalı gelir, kayıtları yalnızca bu bilgisayarda durur ve tek düğmeyle silinir. Pencere başlıkları, basılan tuşlar ve imlecin gittiği yerler kaydedilmez.
 

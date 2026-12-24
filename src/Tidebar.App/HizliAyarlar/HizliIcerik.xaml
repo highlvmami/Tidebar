@@ -70,6 +70,8 @@
                     <TextBlock DockPanel.Dock="Right" Text="{Binding ParlaklikYazisi}" Width="42" TextAlignment="Right" FontSize="{DynamicResource YaziKucuk}" VerticalAlignment="Center" />
                     <Slider x:Name="ParlaklikKaydirici" Value="{Binding ParlaklikDuzeyi}" Margin="6,0,0,0" AutomationProperties.Name="{g:Dil 'Parlaklık'}" />
                 </DockPanel>
+                <Button x:Name="UygulamaSesiDugmesi" Content="{g:Dil 'Uygulamaların sesi'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="6,8,0,2" Click="UygulamaSesiTikla" />
+                <ContentControl x:Name="UygulamaSesi" Focusable="False" MaxHeight="160" Margin="0,4,0,0" Visibility="Collapsed" />
             </StackPanel>
         </Border>
 
@@ -85,8 +87,9 @@
             <Button Content="{g:Dil 'Bluetooth aygıtları'}" Tag="ms-settings:bluetooth" Click="BaglantiTikla" />
             <Button Content="{g:Dil 'Ses aygıtları'}" Tag="ms-settings:sound" Click="BaglantiTikla" />
             <Button Content="{g:Dil 'Gece ışığı'}" Tag="ms-settings:nightlight" Click="BaglantiTikla" />
+            <Button Content="{g:Dil 'Güç ayarları'}" Tag="ms-settings:powersleep" Click="BaglantiTikla" />
             <Button Content="{g:Dil 'Windows\'un paneli'}" Click="WindowsTikla" />
         </WrapPanel>
-        <TextBlock Tag="pil" Margin="0,0,0,8" Text="{Binding PilYazisi}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" Visibility="{Binding PilVar, Converter={StaticResource Gorunur}}" />
+        <TextBlock Tag="pil" Margin="0,0,0,8" LineHeight="18" TextWrapping="Wrap" Text="{Binding PilYazisi}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" Visibility="{Binding PilVar, Converter={StaticResource Gorunur}}" />
     </StackPanel>
 </UserControl>
