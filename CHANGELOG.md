@@ -6,6 +6,10 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Windows'la başlayan programların açılışa yükünü görüp ağır olanı kapatabilirsin.
+- Not defterindeki bir notu tek düğmeyle Notion'a yeni sayfa olarak yollayabilirsin.
+- Kanban kartlarını bir GitHub deposunun issue'larıyla eşleyebilirsin; onaylamadan GitHub'da bir şey değişmez.
+- Ayar, not ve görevlerini OneDrive veya Drive klasörü üzerinden iki bilgisayarda aynı tutabilirsin.
 - Tek tıkla sade, oyuncu, öğrenci veya retro görünüm.
 - Mevsim renklerine yeni özel günler ve bayramlar eklendi; istersen bütün tema mevsimin rengini alır.
 - Üç yeni saat yüzü: halkalar, güneşin yolu ve yapraklı saat.

@@ -22,8 +22,15 @@ internal sealed class KanbanPenceresi : AracPenceresi
     {
         _b = b;
         for (var i = 0; i < 3; i++) _alan.ColumnDefinitions.Add(new ColumnDefinition());
-        Content = _alan;
+        var github = Dugme(Dil.C("GitHub ile eşle"), () => Goster(() => new GithubTahtaPenceresi(b)));
+        (github.HorizontalAlignment, github.Margin) = (HorizontalAlignment.Right, new Thickness(0, 10, 18, 0));
+        DockPanel.SetDock(github, Dock.Top);
+        Content = new DockPanel { Children = { github, _alan } };
         Yaz();
+        // Yazılan kart veya kutu yarıda kesilmesin.
+        void Yenile() { if (Keyboard.FocusedElement is not TextBox { Text.Length: > 0 } t || !IsAncestorOf(t)) Yaz(); }
+        b.VerilerYenilendi += Yenile;
+        Closed += (_, _) => b.VerilerYenilendi -= Yenile;
     }
 
     private List<KanbanKarti> Kartlar => _b.Yan.Veri.Kanban;

@@ -131,6 +131,12 @@ public sealed class Ayarlar
 
     /// <summary>GitHub Actions çalışması izlenen depo, "sahip/depo". Boşsa izlenmez.</summary>
     public string GithubDeposu { get; set; } = "";
+    /// <summary>İki bilgisayarın ortak bulut klasörü. Boşsa eşitleme kapalıdır.</summary>
+    public string EsitlemeKlasoru { get; set; } = "";
+    /// <summary>Kanban'ın eşlendiği depo, "sahip/depo".</summary>
+    public string KanbanDeposu { get; set; } = "";
+    /// <summary>Notların altına ekleneceği Notion sayfasının kimliği.</summary>
+    public string NotionSayfasi { get; set; } = "";
 
     /// <summary>Adanın ortasının ekran enine oranı, 0-1. null: üst ortada.</summary>
     public double? AdaYatay { get; set; }

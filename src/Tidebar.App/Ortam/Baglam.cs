@@ -67,6 +67,16 @@ public sealed class Baglam : IDisposable
     public Depo<YanVeri> Yan => _yan ??= new Depo<YanVeri>(Yollar.Varsayilan.YanVeri);
     private Depo<YanVeri>? _yan;
 
+    public Depo<DefterVerisi> Defter => _defter ??= new Depo<DefterVerisi>(Yollar.Varsayilan.NotDefteri);
+    private Depo<DefterVerisi>? _defter;
+
+    /// <summary>Notlar ve görevler dışarıdan değişti: eşitleme veya GitHub. Açık pencereler yenilensin.</summary>
+    public event Action? VerilerYenilendi;
+    public void VerilerYenilendiBildir() => VerilerYenilendi?.Invoke();
+
+    /// <summary>İki bilgisayar arası eşitleme. Modül kapalıysa null.</summary>
+    internal Tidebar.App.Moduller.EsitlemeModulu? Esitleme { get; set; }
+
     /// <summary>Ekran süresi kayıtları. Yalnızca bu bilgisayarda durur.</summary>
     public Depo<SureVerisi> Sure => _sure ??= new Depo<SureVerisi>(Yollar.Varsayilan.EkranSuresi);
     private Depo<SureVerisi>? _sure;

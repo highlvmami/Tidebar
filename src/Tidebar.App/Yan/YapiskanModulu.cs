@@ -31,15 +31,26 @@ internal sealed class YapiskanModulu(Baglam baglam) : IModul
         baglam.YapiskanGoster = Goster;
         foreach (var n in baglam.Yan.Veri.YapiskanNotlar) Goster(n, odakla: false);
         baglam.BayrakDegisti += Gizle;
+        baglam.VerilerYenilendi += Yenile;
         Gizle();
     }
 
     public void Durdur()
     {
         baglam.BayrakDegisti -= Gizle;
+        baglam.VerilerYenilendi -= Yenile;
         baglam.BayrakYaz("sag-not", false);
         (baglam.YapiskanEkle, baglam.YapiskanGoster, baglam.YapiskanMetin) = (null, null, null);
         foreach (var p in _acik.Values.ToList()) p.Close();
+    }
+
+    /// <summary>Öteki bilgisayarda silinen not kapanır, değişen yenilenir, eklenen açılır.</summary>
+    private void Yenile()
+    {
+        var notlar = baglam.Yan.Veri.YapiskanNotlar;
+        foreach (var (k, p) in _acik.ToList()) if (!notlar.Exists(n => n.Kimlik == k)) p.Close(); else p.Yenile();
+        foreach (var n in notlar.ToList()) Goster(n, odakla: false);
+        Gizle();
     }
 
     /// <summary>Ekran paylaşılırken notlar görünmesin.</summary>
@@ -63,6 +74,9 @@ internal sealed class YapiskanPencere : Window
 {
     public static readonly Color[] Renkler = [Color.FromRgb(251, 226, 143), Color.FromRgb(180, 236, 214), Color.FromRgb(250, 190, 178), Color.FromRgb(186, 214, 250)];
 
+    /// <summary>Not dışarıdan değişti; yazılmaktaysa dokunmaz.</summary>
+    public Action Yenile { get; }
+
     public YapiskanPencere(YapiskanNot n, Action kaydet, Action sil)
     {
         (WindowStyle, ResizeMode, AllowsTransparency, Background, ShowInTaskbar, ShowActivated) = (WindowStyle.None, ResizeMode.CanResizeWithGrip, true, Brushes.Transparent, false, false);
@@ -83,6 +97,12 @@ internal sealed class YapiskanPencere : Window
         SizeChanged += (_, _) => { if (IsLoaded) Planla(); };
         var govde = new Border { Kose = 10, Background = new SolidColorBrush(Renkler[n.Renk % Renkler.Length]) };
         var silinecek = false;
+        Yenile = () =>
+        {
+            if (gecikme.IsEnabled) return;
+            if (kutu.Text != n.Metin) { kutu.Text = n.Metin; gecikme.Stop(); }
+            govde.Background = new SolidColorBrush(Renkler[Math.Abs(n.Renk % Renkler.Length)]);
+        };
         var kapat = Arayuz.Simge("\uE74D", Dil.C("Notu sil"), () =>
         {
             if (kutu.Text.Trim().Length > 0 && MessageBox.Show(this, Dil.C("Bu not silinsin mi? Metni panoya kopyalanır."), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;

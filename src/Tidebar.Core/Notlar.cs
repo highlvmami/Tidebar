@@ -80,6 +80,9 @@ public sealed class Notlar
 
     public void GunSil(OnemliGun g) { if (_k.Gunler.Remove(g)) Kaydet(); }
 
+    /// <summary>Listelere dışarıdan işlenen değişiklikleri yazar.</summary>
+    public bool Yenile() => Kaydet();
+
     /// <summary>"15.6", "15.06.2027" veya "15 haziran" yazılabilir. Yılı yazılmayan ve geçmiş kalan gün gelecek yıla sayılır.</summary>
     public static DateOnly? TarihOku(string metin, DateOnly bugun)
     {

@@ -412,3 +412,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | GR6 | Yeni saat yüzleri | yapıldı | Halkalar, Güneşin yolu, Yapraklı |
 | GR7 | Mevsim temaları genişledi | yapıldı | Yedi yeni özel gün ve dini bayramlar (hesapla, bir gün oynayabilir), bütün temayı mevsimden üretme, özel gün selamı |
 | GR8 | Hazır görünüm paketleri | yapıldı | Sade, Oyuncu, Öğrenci, Retro |
+| SN2 | İki bilgisayar arası eşitleme | yapıldı | Kullanıcının seçtiği bulut klasörü; öğe öğe birleşir, her bilgisayar kendi dosyasını yazar, çakışan metnin eskisi kopya not olur. Yol, kısayol, anahtar ve gizlilik modülleri eşitlenmez |
+| SN7 | Kanban ve GitHub issue'ları | yapıldı | Farklar önce listelenir, yalnızca seçilen ve onaylananlar uygulanır; anahtarı kullanıcı girer, DPAPI ile şifreli |
+| SN8 | Notları Notion'a yollama | yapıldı | Not defterinden, seçilen sayfanın altına yeni sayfa; anahtarı kullanıcı girer, DPAPI ile şifreli |
+| VR6 | Açılışı yavaşlatan programlar | yapıldı | Windows'un kendi ölçümü yönetici izni istediği için Tidebar ölçer; açılıştan iki dakika sonra bir kez. Kapatma geri alınabilir |

@@ -24,6 +24,12 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     public string GeminiAnahtari => Path.Combine(yerelKok, "gemini-anahtari.bin");
     /// <summary>Bağlanan takvimin gizli adresi, DPAPI ile şifreli.</summary>
     public string TakvimAdresi => Path.Combine(yerelKok, "takvim-adresi.bin");
+    /// <summary>Kanban ve Notion eşitlemesinin anahtarları, DPAPI ile şifreli.</summary>
+    public string GithubAnahtari => Path.Combine(yerelKok, "github-anahtari.bin");
+    public string NotionAnahtari => Path.Combine(yerelKok, "notion-anahtari.bin");
+    /// <summary>İki bilgisayar arası eşitlemenin bu bilgisayardaki durumu ve ilk katılıştan önceki yedekler.</summary>
+    public string EsitlemeDurumu => Path.Combine(yerelKok, "esitleme.json");
+    public string EsitlemeYedekleri => Path.Combine(yerelKok, "esitleme-yedekleri");
     public string YapayZekaGunlugu => Path.Combine(yerelKok, "yapay-zeka-gunlugu.json");
     public string ClaudeLimitleri => Path.Combine(yerelKok, "claude-limitleri.json");
     public string SayacDurumu => Path.Combine(yerelKok, "sayac.json");
@@ -41,6 +47,7 @@ public sealed class Yollar(string ayarKoku, string yerelKok)
     public string Eglence => Path.Combine(ayarKoku, "eglence.json");
     public string Eklentiler => Path.Combine(ayarKoku, "eklentiler");
     public string OdakKaydi => Path.Combine(yerelKok, "odak.json");
+    public string AcilisOlcumu => Path.Combine(yerelKok, "acilis-olcumu.json");
     public string EkranSuresi => Path.Combine(yerelKok, "ekran-suresi.json");
     /// <summary>Son İndirilenler taşıması, geri almak için.</summary>
     public string IndirilenKaydi => Path.Combine(yerelKok, "indirilen-tasima.json");

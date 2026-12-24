@@ -49,6 +49,8 @@ internal static class ModulListesi
         new("takvim", Dil.C("Takvim sekmesi"),
             Dil.C("Adada ay görünümü ve Notlar sekmesine eklediğin yaklaşan günler."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("takvim", Dil.C("Takvim"), "\uE787", () => new TakvimIcerik(baglam)))),
+        new("esitleme", Dil.C("İki bilgisayarı eşitle"), Dil.C("Ayar, not ve görevler seçtiğin OneDrive veya Drive klasörü üzerinden iki bilgisayarda aynı kalır. Klasör seçmezsen hiçbir şey yapmaz."), true, ModulEtiketi.Yok, () => new EsitlemeModulu(baglam)),
+        new("acilis", Dil.C("Açılışı yavaşlatan programlar"), Dil.C("Bilgisayar açıldıktan iki dakika sonra bir kez, Windows'la başlayan programların harcadığı işlemci ve diski ölçer. Ağır olanı tek tıkla kapatabilirsin."), true, ModulEtiketi.Yok, () => new AcilisModulu(baglam)),
         new("ajanda", Dil.C("Haftalık takvim"),
             Dil.C("Dersler, sınavlar, görevlere ayırdığın saatler ve istersen Google Takvim'in tek haftada görünür. Takvim adresini sen eklemedikçe internete çıkmaz."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new AjandaModulu(baglam)),

@@ -298,8 +298,7 @@ internal sealed class TakvimBaglamaPenceresi : AracPenceresi
             Uzun(Dil.C("3. \"iCal biçiminde gizli adres\" satırını kopyalayıp buraya yapıştır.")),
             Dugme(Dil.C("Google Takvim ayarlarını aç"), () => { try { Process.Start(new ProcessStartInfo("https://calendar.google.com/calendar/r/settings") { UseShellExecute = true })?.Dispose(); } catch (System.ComponentModel.Win32Exception) { } }))));
         var durum = Uzun("", 12.5, soluk: true);
-        var kutu = new PasswordBox { Margin = new Thickness(0, 12, 0, 8), MinHeight = 34, Padding = new Thickness(8, 6, 8, 6) };
-        AutomationProperties.SetName(kutu, Dil.C("Takvimin gizli adresi"));
+        var kutu = GizliKutu(Dil.C("Takvimin gizli adresi"));
         void Yaz() => durum.Text = t.Hata ?? (t.SonAlma is not null ? Dil.B($"Bağlı. {t.Olaylar.Count} etkinlik geldi.") : t.Bagli ? Dil.C("Takvim yükleniyor...") : Dil.C("Henüz bağlı değil."));
         Liste.Children.Add(kutu);
         Liste.Children.Add(Sarmal(

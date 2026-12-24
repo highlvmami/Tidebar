@@ -12,6 +12,11 @@ public sealed class KanbanKarti
     /// <summary>0 yapılacak, 1 yapılıyor, 2 bitti.</summary>
     public int Sutun { get; set; }
     public int Renk { get; set; }
+    /// <summary>Bağlı GitHub issue'su ve son eşlemede görülen hâli. 0: bağlı değil.</summary>
+    public int GithubNo { get; set; }
+    public string GithubDepo { get; set; } = "";
+    public bool GithubKapali { get; set; }
+    public string GithubBaslik { get; set; } = "";
 }
 
 /// <summary>Üç sütunlu iş tahtası. Kartların listedeki sırası sütundaki sıralarıdır.</summary>
@@ -153,6 +158,8 @@ public sealed class DefterNotu
     public string Metin { get; set; } = "";
     public DateTime Degisti { get; set; }
     public bool Sabit { get; set; }
+    /// <summary>Notion'a en son yollandığı an.</summary>
+    public DateTime? Notion { get; set; }
 
     [System.Text.Json.Serialization.JsonIgnore]
     public string Baslik => Metin.Split('\n').Select(s => s.Trim().TrimStart('#', '-', '*', ' ')).FirstOrDefault(s => s.Length > 0) is { } b ? b.Length > 80 ? b[..80] : b : Dil.C("Boş not");

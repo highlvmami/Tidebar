@@ -42,7 +42,9 @@ internal static class OzelKomutlar
         yield return new("sunucular", Dil.C("Çalışan sunucular ve kapılar"), "\uE968", () => AracPenceresi.Goster(() => new SunucuPenceresi()));
         yield return new("kanban", Dil.C("Kanban tahtası"), "\uE9D5", () => AracPenceresi.Goster(() => new KanbanPenceresi(b)));
         yield return new("etiketler", Dil.C("Etiketler"), "\uE8EC", () => AracPenceresi.Goster(() => new EtiketPenceresi(b)));
-        yield return new("defter", Dil.C("Tidebar not defteri"), "\uE70B", () => AracPenceresi.Goster(() => new DefterPenceresi()));
+        yield return new("kanban-github", Dil.C("Kanban'ı GitHub ile eşle"), "\uE943", () => AracPenceresi.Goster(() => new GithubTahtaPenceresi(b)));
+        yield return new("notion", Dil.C("Notion bağlantısı"), "\uE8A7", () => AracPenceresi.Goster(() => new NotionPenceresi(b)));
+        yield return new("defter", Dil.C("Tidebar not defteri"), "\uE70B", () => AracPenceresi.Goster(() => new DefterPenceresi(b)));
         yield return new("cizim", Dil.C("Çizim tahtası"), "\uE76D", () => AracPenceresi.Goster(() => new CizimPenceresi()));
         yield return new("widget-galerisi", Dil.C("Widget galerisi"), "\uF246", () => AracPenceresi.Goster(() => new Masaustu.WidgetGalerisi(b)));
         yield return new("rozetler", Dil.C("Rozetler ve seri"), "\uE734", () => AracPenceresi.Goster(() => new Eglence.RozetPenceresi(b)));

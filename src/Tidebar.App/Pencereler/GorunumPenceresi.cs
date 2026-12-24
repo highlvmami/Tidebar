@@ -43,7 +43,7 @@ internal sealed class GorunumPenceresi : AracPenceresi
     {
         var once = YerlesimIsleri.Durum(_b);
         if (geriEkle) _geri.Push(Simdiki());
-        _b.Ayarlar.Degistir(a => g.Uygula(a, YerlesimIsleri.Izlenen(_b).ToHashSet()));
+        _b.Ayarlar.Degistir(a => g.Uygula(a, YerlesimIsleri.Izlenen(_b).Where(k => _b.Moduller!.Tanimlar.First(t => t.Kimlik == k).VarsayilanAcik).ToHashSet()));
         YerlesimIsleri.AdayiYenile(_b, once, YerlesimIsleri.Durum(_b));
         _b.OlayBildir("tema");
         Yaz();

@@ -76,6 +76,18 @@ internal static class Arayuz
     }
 
     /// <summary>Boşken içinde ipucu yazan kutu.</summary>
+    /// <summary>Anahtar gibi gizli metinler için noktalı kutu.</summary>
+    public static PasswordBox GizliKutu(string ad)
+    {
+        var k = new PasswordBox { MinHeight = 34, Padding = new Thickness(8, 6, 8, 6), Margin = new Thickness(0, 6, 0, 8), BorderThickness = new Thickness(1), VerticalContentAlignment = VerticalAlignment.Center };
+        k.SetResourceReference(Control.BackgroundProperty, "Ortu26");
+        k.SetResourceReference(Control.BorderBrushProperty, "Ortu26");
+        k.SetResourceReference(Control.ForegroundProperty, "Metin");
+        k.SetResourceReference(PasswordBox.CaretBrushProperty, "Metin");
+        AutomationProperties.SetName(k, ad);
+        return k;
+    }
+
     public static Grid Ipuclu(TextBox k, string ipucu)
     {
         var y = Yazi(ipucu, 13, soluk: true);

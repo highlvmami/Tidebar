@@ -2120,3 +2120,102 @@ Az renk, küçük dock, yalnızca gerekli sekmeler.	Few colors, a small dock, on
 Neon renkler, ışıltılı dock, sistem ve oyunlar önde.	Neon colors, a glowing dock, system and games up front.
 Açık zemin, dersler ve notlar önde, geniş panel.	Light background, classes and notes up front, a wide panel.
 Sıcak renkler, köşeli parçalar ve çevrilen yapraklı saat. Yerleşimin değişmez.	Warm colors, squared parts and a flip clock. Your layout does not change.
+İki bilgisayarı eşitle	Sync two computers
+Ayar, not ve görevler seçtiğin OneDrive veya Drive klasörü üzerinden iki bilgisayarda aynı kalır. Klasör seçmezsen hiçbir şey yapmaz.	Settings, notes and tasks stay the same on two computers through a OneDrive or Drive folder you choose. It does nothing until you choose a folder.
+Kanban'ı GitHub ile eşle	Match Kanban with GitHub
+Notion bağlantısı	Notion connection
+Klasör bulunamadı. Bulut programı açık mı?	Folder not found. Is the cloud app running?
+Klasöre yazılamadı veya okunamadı, birazdan yeniden denenecek.	The folder could not be read or written, it will be tried again shortly.
+Aynı not iki bilgisayarda değişmiş, eskisi not defterinde kopya oldu	The same note changed on both computers, the older one is kept as a copy in the notebook
+Ayarların, notların, görevlerin, kanban kartların ve alışkanlıkların OneDrive veya Google Drive gibi bir klasör üzerinden iki bilgisayarda aynı kalır. Öteki bilgisayarda da aynı klasörü seç.	Your settings, notes, tasks, kanban cards and habits stay the same on two computers through a folder such as OneDrive or Google Drive. Choose the same folder on the other computer too.
+Klasörde başka bir bilgisayar varsa onun ayarları buraya gelir, notların ve görevlerin birleşir. Buradakilerin önce yedeği alınır.	If another computer is already in the folder, its settings come here and your notes and tasks are merged. What is here is backed up first.
+Notların klasörde şifresiz durur; klasörü başkasıyla paylaşma. Erişim anahtarları, dosya yolları, kısayollar ve kamera gibi izinler klasöre yazılmaz.	Your notes are not encrypted in the folder; do not share it with others. Access tokens, file paths, shortcuts and permissions such as the camera are not written to it.
+Eşitleniyor...	Syncing...
+Klasörde henüz başka bilgisayar yok. Öteki bilgisayarda da bu klasörü seç.	There is no other computer in the folder yet. Choose this folder on the other computer too.
+Şimdi eşitle	Sync now
+Başka klasör	Another folder
+Eşitlemeyi durdur	Stop syncing
+Durdurunca buradaki ve klasördeki veriler silinmez.	Stopping does not delete the data here or in the folder.
+Eşitleme klasörü	Sync folder
+Son eşitleme {0:HH:mm}	Last sync {0:HH:mm}
+{0}, son değişikliği {1:d MMMM HH:mm}	{0}, last change {1:d MMMM HH:mm}
+# Eşitleme kopyası {0:d MMMM HH:mm}	# Sync copy {0:d MMMM HH:mm}
+Notion'a yolla	Send to Notion
+Not Notion'a eklendi	Note added to Notion
+"{0}" notu Notion'da yeni sayfa olarak açılsın mı?	Create a new Notion page for the note "{0}"?
+"{0}" notu {1:d MMMM HH:mm} tarihinde yollanmıştı. Notion'da ikinci bir sayfa açılsın mı?	The note "{0}" was sent on {1:d MMMM HH:mm}. Create a second page in Notion?
+Kanban ve GitHub	Kanban and GitHub
+Kanban'ı GitHub issue'larıyla eşle	Match Kanban with GitHub issues
+Açık issue'lar kart olur, Bitti sütunundaki kartın issue'su kapanır. Sen seçip onaylamadan GitHub'da hiçbir şey değişmez.	Open issues become cards, and the issue of a card in the Done column is closed. Nothing changes on GitHub until you select and confirm it.
+Depo, sahip/ad	Repository, owner/name
+GitHub erişim anahtarı	GitHub access token
+Depo	Repository
+Erişim anahtarı kayıtlı, bu bilgisayarda şifreli duruyor.	The access token is saved, encrypted on this computer.
+Erişim anahtarını GitHub'da kendin oluştur: yalnızca bu depoyu seç ve yalnızca Issues için okuma ve yazma izni ver. Anahtar bu bilgisayarda şifreli durur.	Create the access token yourself on GitHub: choose only this repository and give read and write permission only for Issues. The token stays encrypted on this computer.
+Farkları getir	Get differences
+Depoyu sahip/ad biçiminde yaz.	Write the repository as owner/name.
+Bu metin erişim anahtarına benzemiyor. Baştan sona kopyalayıp yapıştır.	This text does not look like an access token. Copy and paste all of it.
+Anahtar bu bilgisayardan silindi. GitHub'dan da iptal edebilirsin.	The token was deleted from this computer. You can also revoke it on GitHub.
+GitHub anahtar sayfasını aç	Open the GitHub token page
+Anahtar okunamadı, silip yeniden ekle.	The token could not be read, delete it and add it again.
+GitHub'a ulaşılamadı. Bağlantını denetle.	Could not reach GitHub. Check your connection.
+GitHub anahtarı kabul etmedi. Süresi dolmuş olabilir.	GitHub rejected the token. It may have expired.
+Anahtarın bu iş için izni yok veya istek sınırı doldu.	The token has no permission for this, or the request limit was reached.
+Depo bulunamadı, anahtarın bu depoya izni yok veya depoda issue kapalı.	Repository not found, the token has no access to it, or issues are turned off.
+GitHub'a bakılıyor...	Checking GitHub...
+Tahta ve GitHub aynı, yapılacak bir şey yok.	The board and GitHub match, there is nothing to do.
+Uygulanacakları seç. GitHub'da hiç olmayan kartların seçili gelmez, çünkü depo herkese açık olabilir.	Choose what to apply. Cards that are not on GitHub are not selected, because the repository may be public.
+Tahtanda değişecekler	Changes on your board
+Seçilenleri uygula	Apply selected
+GitHub beklenmedik bir yanıt verdi ({0}).	GitHub gave an unexpected response ({0}).
+Kart ekle: {0}	Add card: {0}
+Kartı Bitti'ye taşı: {0}	Move card to Done: {0}
+Kartı Yapılacak'a taşı: {0}	Move card to To do: {0}
+Kartın adını değiştir: {0}	Rename card: {0}
+GitHub'da issue aç: {0}	Open issue on GitHub: {0}
+GitHub'da kapat: #{0} {1}	Close on GitHub: #{0} {1}
+GitHub'da yeniden aç: #{0} {1}	Reopen on GitHub: #{0} {1}
+GitHub'daki başlığı değiştir: #{0} {1}	Change the title on GitHub: #{0} {1}
+GitHub'da değişecekler ({0})	Changes on GitHub ({0})
+{0} deposunda {1} değişiklik yapılsın mı? Depo herkese açıksa bunları herkes görür.	Make {1} changes in the repository {0}? If it is public, everyone can see them.
+Gönderiliyor: {0} / {1}	Sending: {0} / {1}
+{0} değişiklik uygulandı.	{0} changes applied.
+{0} değişiklik uygulandı, sonra durdu. {1}	{0} changes applied, then it stopped. {1}
+GitHub ile eşle	Match with GitHub
+Notion'a ulaşılamadı. Bağlantını denetle.	Could not reach Notion. Check your connection.
+Notion anahtarı kabul etmedi.	Notion rejected the token.
+Notion bağlantısının sayfa ekleme izni yok.	The Notion connection has no permission to add pages.
+Sayfa bulunamadı. Notion'da o sayfayı bağlantınla paylaştığından emin ol.	Page not found. Make sure you shared that page with your connection in Notion.
+Notion çok sık istek aldı, biraz sonra yeniden dene.	Notion received too many requests, try again a little later.
+Notlarını Notion'a yolla	Send your notes to Notion
+Not defterindeki "Notion'a yolla" düğmesi notu seçtiğin sayfanın altına yeni sayfa olarak ekler. Notion'daki hiçbir sayfayı değiştirmez veya silmez.	The "Send to Notion" button in the notebook adds the note as a new page under the page you choose. It never changes or deletes existing Notion pages.
+1. Notion'da kendine yeni bir iç bağlantı oluştur ve anahtarını kopyala.	1. Create a new internal connection for yourself in Notion and copy its token.
+2. Notların gideceği sayfanın menüsünden Bağlantılar bölümüne girip bu bağlantıyı ekle.	2. In the menu of the page the notes will go to, open Connections and add this connection.
+3. Aynı sayfanın bağlantısını kopyala ve ikisini buraya yapıştır.	3. Copy the link of the same page and paste both here.
+Notion bağlantı sayfasını aç	Open the Notion connections page
+Sayfa bağlantısı	Page link
+Notion anahtarı	Notion token
+Sayfa	Page
+Anahtar	Token
+Anahtar kayıtlı, bu bilgisayarda şifreli duruyor.	The token is saved, encrypted on this computer.
+Bu bir Notion sayfa bağlantısı değil.	This is not a Notion page link.
+Hazır. Not defterinde "Notion'a yolla" düğmesine basabilirsin.	Ready. You can press "Send to Notion" in the notebook.
+Anahtar bu bilgisayardan silindi.	The token was deleted from this computer.
+Notion beklenmedik bir yanıt verdi ({0}).	Notion gave an unexpected response ({0}).
+Sayfa açıldı ama notun devamı eklenemedi. {0}	The page was created but the rest of the note could not be added. {0}
+Açılışı yavaşlatan programlar	Programs slowing down startup
+Bilgisayar açıldıktan iki dakika sonra bir kez, Windows'la başlayan programların harcadığı işlemci ve diski ölçer. Ağır olanı tek tıkla kapatabilirsin.	Two minutes after the computer starts, measures once the processor and disk used by programs that start with Windows. You can turn off a heavy one with a single click.
+Henüz ölçüm yok. Tidebar Windows'la birlikte başlıyorsa bilgisayarı bir sonraki açışından iki dakika sonra bir kez ölçer.	No measurement yet. If Tidebar starts with Windows, it measures once, two minutes after the next time you start the computer.
+Son ölçüm {0:d MMMM HH:mm}, oturum açıldıktan {1} saniye sonra. Yük, programın o ana kadar harcadığı işlemci süresi ve disk trafiğidir.	Last measured {0:d MMMM HH:mm}, {1} seconds after sign-in. The load is the processor time and disk traffic the program had used by then.
+Windows'la başlayanlar	Starting with Windows
+Kapalı olanlar	Turned off
+Kapatmak programı silmez, yalnızca kendiliğinden başlamasını durdurur; buradan geri açabilirsin. Bütün kullanıcılar için kurulanlar yönetici izni ister, onları Görev Yöneticisi'nden kapatabilirsin.	Turning a program off does not remove it, it only stops it from starting by itself; you can turn it back on here. Programs installed for all users need administrator permission, you can turn them off in Task Manager.
+Microsoft Store uygulamaları bu listede yoktur.	Microsoft Store apps are not in this list.
+Windows başlangıç ayarlarını aç	Open Windows startup settings
+Yüksek	High
+Düşük	Low
+Ölçülmedi	Not measured
+{0:0.#} sn işlemci, {1:0.#} MB disk	{0:0.#} s processor, {1:0.#} MB disk
+Bütün kullanıcılar için kurulu	Installed for all users
+{0} Windows'la başlasın	Start {0} with Windows
+Windows bu kaydı değiştirmeye izin vermedi.	Windows did not allow changing this entry.

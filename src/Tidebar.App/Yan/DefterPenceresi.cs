@@ -14,17 +14,22 @@ namespace Tidebar.App.Yan;
 internal sealed class DefterPenceresi : AracPenceresi
 {
     private static readonly FontFamily KodYazisi = new("Cascadia Mono, Consolas");
-    private readonly Depo<DefterVerisi> _depo = new(Yollar.Varsayilan.NotDefteri);
+    private readonly Ortam.Baglam _b;
+    private readonly Depo<DefterVerisi> _depo;
     private readonly TextBox _ara = Kutu(Dil.C("Notlarda ara")), _metin = new();
     private readonly StackPanel _liste = new(), _okuma = new() { Margin = new Thickness(6, 2, 14, 20) };
     private readonly ScrollViewer _okumaKap;
     private readonly DispatcherTimer _gecikme = new() { Interval = TimeSpan.FromMilliseconds(600) };
     private readonly Button _bicim;
     private DefterNotu? _secili;
-    private bool _yukleniyor, _okunuyor;
+    private bool _yukleniyor, _okunuyor, _yollaniyor;
+    private string _yuklenen = "";
 
-    public DefterPenceresi() : base(Dil.C("Tidebar not defteri"), 960, 660)
+    public DefterPenceresi(Ortam.Baglam b) : base(Dil.C("Tidebar not defteri"), 960, 660)
     {
+        (_b, _depo) = (b, b.Defter);
+        b.VerilerYenilendi += DisaridanDegisti;
+        Closed += (_, _) => b.VerilerYenilendi -= DisaridanDegisti;
         (_metin.Style, _metin.AcceptsReturn, _metin.AcceptsTab, _metin.TextWrapping, _metin.VerticalContentAlignment, _metin.VerticalScrollBarVisibility, _metin.Padding) =
             (Kaynak<Style>("Kutu"), true, true, TextWrapping.Wrap, VerticalAlignment.Top, ScrollBarVisibility.Auto, new Thickness(12, 10, 10, 10));
         _metin.Boy = 14;
@@ -47,7 +52,7 @@ internal sealed class DefterPenceresi : AracPenceresi
 
         var arac = Sarmal(_bicim,
             Dugme(Dil.C("Başlık"), () => SatirBasi("# ")), Dugme(Dil.C("Madde"), () => SatirBasi("- ")), Dugme(Dil.C("İş"), () => SatirBasi("- [ ] ")), Dugme(Dil.C("Kalın"), () => Sar("**")), Dugme(Dil.C("Kod"), KodYap),
-            Dugme(Dil.C("Başa sabitle"), () => { if (_secili is { } n) { _depo.Degistir(_ => n.Sabit = !n.Sabit); ListeYaz(); } }), Dugme(Dil.C("Sil"), Sil));
+            Dugme(Dil.C("Başa sabitle"), () => { if (_secili is { } n) { _depo.Degistir(_ => n.Sabit = !n.Sabit); ListeYaz(); } }), Dugme(Dil.C("Notion'a yolla"), () => _ = NotionaYolla()), Dugme(Dil.C("Sil"), Sil));
         arac.Margin = new Thickness(0, 0, 0, 8);
         DockPanel.SetDock(arac, Dock.Top);
         Content = new DockPanel { Margin = new Thickness(18, 14, 18, 18), Children = { sol, new DockPanel { Children = { arac, new Grid { Children = { _metin, _okumaKap } } } } } };
@@ -81,7 +86,7 @@ internal sealed class DefterPenceresi : AracPenceresi
         Kaydet();
         _secili = n;
         _yukleniyor = true;
-        _metin.Text = n?.Metin ?? "";
+        _metin.Text = _yuklenen = n?.Metin ?? "";
         _yukleniyor = false;
         _metin.IsUndoEnabled = false;
         _metin.IsUndoEnabled = true;
@@ -93,8 +98,52 @@ internal sealed class DefterPenceresi : AracPenceresi
     {
         _gecikme.Stop();
         if (_secili is not { } n || n.Metin == _metin.Text) return;
+        _yuklenen = _metin.Text;
         if (!_depo.Degistir(_ => (n.Metin, n.Degisti) = (_metin.Text, DateTime.Now))) MessageBox.Show(this, Dil.C("Not diske yazılamadı. Metni kopyalayıp başka yere kaydet."), "Tidebar");
         ListeYaz();
+    }
+
+    /// <summary>Eşitleme notları değiştirdi. Yazılmakta olan metin ezilmez; bu sırada gelen hâl kopya not olur.</summary>
+    private void DisaridanDegisti()
+    {
+        if (_secili is { } n && _depo.Veri.Notlar.Contains(n))
+        {
+            if (_gecikme.IsEnabled && n.Metin != _yuklenen) _depo.Veri.Notlar.Add(new DefterNotu { Metin = Dil.B($"# Eşitleme kopyası {DateTime.Now:d MMMM HH:mm}") + "\n" + n.Metin, Degisti = DateTime.Now });
+            else if (!_gecikme.IsEnabled && n.Metin != _metin.Text)
+            {
+                var yer = _metin.CaretIndex;
+                _yukleniyor = true;
+                _metin.Text = _yuklenen = n.Metin;
+                _yukleniyor = false;
+                _metin.CaretIndex = Math.Min(yer, _metin.Text.Length);
+                if (_okunuyor) OkumaYaz();
+            }
+        }
+        else if (_secili is not null)
+        {
+            // Not öteki bilgisayarda silindi ama burada yazılıyor: metin yeni not olarak kalır.
+            if (_gecikme.IsEnabled) _depo.Veri.Notlar.Add(_secili);
+            else { _secili = null; Sec(NotBicimi.Ara(_depo.Veri.Notlar, "").FirstOrDefault()); }
+        }
+        ListeYaz();
+    }
+
+    private async Task NotionaYolla()
+    {
+        Kaydet();
+        if (_yollaniyor || _secili is not { } n || n.Metin.Trim().Length == 0) return;
+        if (!NotionHizmeti.Hazir(_b)) { Goster(() => new NotionPenceresi(_b)); return; }
+        var soru = n.Notion is { } z ? Dil.B($"\"{n.Baslik}\" notu {z:d MMMM HH:mm} tarihinde yollanmıştı. Notion'da ikinci bir sayfa açılsın mı?") : Dil.B($"\"{n.Baslik}\" notu Notion'da yeni sayfa olarak açılsın mı?");
+        if (MessageBox.Show(this, soru, "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        _yollaniyor = true;
+        try
+        {
+            var (tamam, sonuc) = await NotionHizmeti.Yolla(_b.Ayarlar.Simdiki.NotionSayfasi, n.Metin, n.Baslik);
+            if (!tamam) { MessageBox.Show(this, sonuc, "Tidebar"); return; }
+            _depo.Degistir(_ => n.Notion = DateTime.Now);
+            _b.AdadaGoster(new Ada.AdaIletisi(Dil.C("Not Notion'a eklendi"), "\uE73E", Eylem: sonuc.Length > 0 ? () => NotionPenceresi.Ac(sonuc) : null, Basarili: true));
+        }
+        finally { _yollaniyor = false; }
     }
 
     private void ListeYaz()
