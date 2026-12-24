@@ -70,6 +70,7 @@ internal sealed class TemaHizmeti : IDisposable
         baglam.Izleyici.Tiklandi += PencereyeBak;
         baglam.OdakDegisti += OdakDegisti;
         baglam.SarkiRengiDegisti += Yenile;
+        baglam.MasaustuRengiDegisti += Yenile;
         _tik.Tick += (_, _) => Yenile();
         System.Windows.Application.Current.Dispatcher.InvokeAsync(async () => { await Task.Delay(4000); _hazir = true; });
         _tik.Start();
@@ -87,6 +88,7 @@ internal sealed class TemaHizmeti : IDisposable
         _baglam.Izleyici.Tiklandi -= PencereyeBak;
         _baglam.OdakDegisti -= OdakDegisti;
         _baglam.SarkiRengiDegisti -= Yenile;
+        _baglam.MasaustuRengiDegisti -= Yenile;
     }
 
     private void OdakDegisti(bool tamam) => Yenile();
@@ -102,6 +104,7 @@ internal sealed class TemaHizmeti : IDisposable
             if (_baglam.Bayrak("tema-mevsim")) t = t.VurguIle(Zamanli.Mevsim(DateOnly.FromDateTime(DateTime.Now)).Renk);
             if (_baglam.Bayrak("tema-duvar") && DuvarRengi() is { } d) t = t.VurguIle(d);
             if (_baglam.Bayrak("tema-pencere") && _pencereRengi is { } p) t = t.VurguIle(p);
+            if (_baglam.MasaustuRengi is { } masaustu) t = t.VurguIle(masaustu);
             if (_baglam.Bayrak("tema-sarki") && _baglam.SarkiRengi is { } sarki) t = Tema.Renkten(t.Ad, sarki, t.AcikMi) with { Kose = t.Kose, Yazi = t.Yazi };
             // Odakta parlak vurgular çekilir, tek sakin renk kalır.
             if (_baglam.Bayrak("odak-gorunum") && _baglam.OdakVar) t = t.VurguIle(OdakRengi);

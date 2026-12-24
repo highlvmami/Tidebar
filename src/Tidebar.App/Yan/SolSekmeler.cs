@@ -148,6 +148,14 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel) 
                 liste.Children.Add(Baslik(a.Ad));
                 liste.Children.Add(Kart(ic));
             }
+            if (baglam.CiftAc is not { } ac) return;
+            liste.Children.Add(Baslik(Dil.C("Pencere çiftleri")));
+            var cift = new StackPanel();
+            foreach (var c in D.Veri.Ciftler)
+                cift.Children.Add(Satir(c.Ad, null, () => { panel()?.Kapan(); ac(c); }, IkonDeposu.Al(c.SolYol), Simge("\uE711", Dil.B($"Çifti sil: {c.Ad}"), () => { D.Degistir(v => v.Ciftler.Remove(c)); Yaz(); }, 26)));
+            if (D.Veri.Ciftler.Count == 0) cift.Children.Add(Uzun(Dil.C("İki pencereyi yan yana getirip aşağıdaki düğmeye bas."), soluk: true));
+            cift.Children.Add(Dugme(Dil.C("Öndeki iki pencereyi çift yap"), () => { panel()?.Kapan(); baglam.KomutCalistir("cift-kaydet"); }));
+            liste.Children.Add(Kart(cift));
         }
         Yaz();
         return Kaydir(liste);

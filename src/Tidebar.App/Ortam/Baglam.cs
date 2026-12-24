@@ -152,7 +152,7 @@ public sealed class Baglam : IDisposable
 
     private readonly List<AdaSekmesi> _sekmeler = [];
     // Birden çok iş sürüyorsa bu sıradaki ilk iş adanın kendisinde görünür.
-    private static readonly string[] HapOnceligi = ["sayac", "sayac-ad", "baglanti", "indirme", "github"];
+    private static readonly string[] HapOnceligi = ["sayac", "sayac-ad", "baglanti", "kopya", "indirme", "github"];
     private readonly List<HapIsi> _hap = [];
     private bool _adaSade = true;
 
@@ -171,7 +171,9 @@ public sealed class Baglam : IDisposable
     public HapIsi? SurenIs => _hap.FirstOrDefault(i => i.Kimlik != "mikrofon");
 
     /// <summary>Tıklanabilen iş hep ikinci hapta durur, çünkü adanın kendisi üstüne gelince büyür.</summary>
-    public HapIsi? IkinciHap => _hap.FirstOrDefault(i => i.Eylem is not null) ?? _hap.FirstOrDefault(i => i != BirinciHap);
+    public HapIsi? IkinciHap => _hap.FirstOrDefault(i => i.Eylem is not null) ?? _hap.FirstOrDefault(i => i != BirinciHap && i != YandakiHap);
+    /// <summary>Adanın kendisinde, ilk işin yanında duran ikinci iş.</summary>
+    public HapIsi? YandakiHap => !Bayrak("ada-ikili") || BirinciHap is not { } b ? null : _hap.FirstOrDefault(i => i.Eylem is null && i != b);
     private HapIsi? BirinciHap => _hap.FirstOrDefault(i => i.Eylem is null);
 
     /// <summary>Ada boştaki boyunda mı. Büyükken veya ileti gösterirken ikinci hapın yeri yoktur.</summary>
@@ -276,6 +278,14 @@ public sealed class Baglam : IDisposable
 
     /// <summary>Süren odak bölümünün geçen kısmı, 0-1. Sayaç kapalıysa null.</summary>
     public Func<double>? OdakOrani { get; set; }
+
+    /// <summary>Kaydedilmiş pencere çiftini açar. Modül kapalıysa null.</summary>
+    public Action<PencereCifti>? CiftAc { get; set; }
+
+    /// <summary>Açık sanal masaüstüne verilen renk.</summary>
+    public string? MasaustuRengi { get; private set; }
+    public event Action? MasaustuRengiDegisti;
+    public void MasaustuRengiYaz(string? r) { if (MasaustuRengi == r) return; MasaustuRengi = r; MasaustuRengiDegisti?.Invoke(); }
 
     /// <summary>Çalan şarkının kapağından çıkan renk. Müzik durunca veya kapak yoksa null.</summary>
     public string? SarkiRengi { get; private set; }

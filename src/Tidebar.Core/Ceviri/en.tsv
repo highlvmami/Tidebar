@@ -2014,3 +2014,55 @@ Göreve ekle	Add to tasks
 Kanban'a ekle	Add to Kanban
 Bugüne koy	Plan for today
 Eklendi	Added
+Kopyalama ve arşiv takibi	Copy and archive progress
+Windows dosya kopyalarken veya 7-Zip ve WinRAR arşiv açarken yüzdesi adada görünür.	While Windows copies files or 7-Zip and WinRAR extract archives, the percentage shows in the island.
+Kulaklık haberi	Headphone notice
+Ses kulaklığa geçince ada adını söyler. Windows biliyorsa pilini de yazar.	When sound switches to headphones, the island shows their name, and their battery if Windows knows it.
+Hızlı not satırı	Quick note line
+Kısayoluyla (ilk hâli Windows+Alt+N) ada açılır, aklına geleni tek satırda yazarsın. Enter nota, Ctrl+Enter göreve ekler.	Its shortcut (Windows+Alt+N at first) opens the island so you can jot down a line. Enter adds a note, Ctrl+Enter adds a task.
+Adada iki iş yan yana	Two jobs side by side
+Sayaç ve indirme gibi iki iş birlikte sürerken ikisi de adanın içinde görünür.	When two jobs such as a timer and a download run together, both show inside the island.
+Masaüstünü düzenle	Tidy the desktop
+Canlı pencere seçici	Live window picker
+Kısayoluyla (ilk hâli Windows+Alt+W) açık pencerelerin canlı görüntülerini gösterir. Alt+Tab'a dokunmaz.	Its shortcut (Windows+Alt+W at first) shows live views of your open windows. It leaves Alt+Tab alone.
+Pencere çiftleri	Window pairs
+Yan yana duran iki pencereyi çift olarak kaydeder, sonra ikisini birlikte açıp yerine koyar. Arama kutusundan ve sol paneldeki çalışma alanlarından çalışır.	Saves two side by side windows as a pair, then opens and places them together. Works from the search box and the workspaces in the left panel.
+Sanal masaüstü adları	Virtual desktop names
+Masaüstlerine Tidebar içinde ad ve renk verirsin. Geçiş yapınca ada adını söyler, vurgu rengi değişir.	Give your desktops a name and color inside Tidebar. When you switch, the island shows the name and the accent color changes.
+İmleç ekranın sağ alt köşesine yaklaşınca masaüstünü gösteren düğme çıkar. Yeniden basınca pencereler geri gelir. Basılı tutarsan bıraktığın an pencereler döner.	A button that shows the desktop appears when the pointer nears the bottom right corner. Press again to bring windows back. Hold it and the windows return when you let go.
+Tidebar pencere seçici	Tidebar window picker
+Pencere ara	Search windows
+Oklarla gez, Enter ile aç, Delete ile kapat	Arrows to move, Enter to open, Delete to close
+Bu adla açık pencere yok	No open window with that name
+Öndeki iki pencereyi çift yap	Pair the two front windows
+Çift için iki açık pencere gerekiyor	A pair needs two open windows
+Çiftin adı	Pair name
+Masaüstlerine ad ve renk ver	Name and color your desktops
+Tidebar masaüstleri	Tidebar desktops
+Masaüstlerin	Your desktops
+Masaüstü değiştirince ada adını söyler ve Tidebar o rengi alır. Adlar yalnızca Tidebar'da görünür, Windows'un görev görünümü değişmez.	When you switch desktops the island shows the name and Tidebar takes that color. Names appear only in Tidebar; Windows Task View does not change.
+Henüz ikinci bir masaüstün yok. Aşağıdaki düğmeyle açınca burada görünür.	You don't have a second desktop yet. Open one with the button below and it will appear here.
+ (şu an açık)	 (open now)
+Ad ver	Give a name
+Bu masaüstüne geç	Switch to this desktop
+Yeni masaüstü aç	Open a new desktop
+Çifti aç: {0}	Open pair: {0}
+Çifti sil: {0}	Delete pair: {0}
+{0}: uygulamalardan biri açılmadı	{0}: one of the apps did not open
+Masaüstüne geç: {0}	Switch to desktop: {0}
+Masaüstü {0}	Desktop {0}
+{0}. masaüstünün adı	Name of desktop {0}
+Renk {0}	Color {0}
+Hızlı not yaz	Write a quick note
+Enter nota ekler, Ctrl+Enter görev yapar	Enter adds a note, Ctrl+Enter makes a task
+Göreve eklendi	Added to tasks
+Aklına geleni yaz	Write what's on your mind
+Arşiv %{0}	Archive {0}%
+Kopya %{0}	Copy {0}%
+{0} bağlandı, pili %{1}	{0} connected, battery {1}%
+{0} bağlandı	{0} connected
+Tidebar masaüstünü düzenle	Tidebar tidy desktop
+Dosyalar masaüstünde türüne göre klasörlere taşınır, hiçbiri silinmez. Kısayollar ve klasörler yerinde kalır.	Files move into folders by type on the desktop; none are deleted. Shortcuts and folders stay in place.
+Masaüstü	Desktop
+{0} dosya {1} içindeki alt klasörlere taşınsın mı? Bunu sonradan geri alabilirsin.	Move {0} files into subfolders inside {1}? You can undo this later.
+İki pencereyi yan yana getirip aşağıdaki düğmeye bas.	Put two windows side by side, then press the button below.

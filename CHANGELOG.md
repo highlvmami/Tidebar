@@ -6,6 +6,15 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Sağ alttaki masaüstü düğmesini basılı tutunca pencereler çekilir, bırakınca geri gelir.
+- Masaüstündeki dosyaları tek düğmeyle türüne göre klasörlere ayırabilir, istersen geri alabilirsin.
+- Masaüstlerine ad ve renk verirsin, geçince ada söyler ve vurgu rengi değişir.
+- Yan yana iki pencereyi çift olarak kaydedip birlikte açabilirsin.
+- Windows+Alt+W açık pencerelerin canlı görüntülerini gösterir; yazarak ararsın, oklarla gezersin.
+- Sayaç ve kopyalama gibi iki iş birlikte sürerken ikisi de adada görünür.
+- Windows+Alt+N ile ada açılır, tek satırda not veya görev yazarsın.
+- Kulaklık bağlanınca ada adını ve Windows biliyorsa pilini söyler.
+- Dosya kopyalarken veya 7-Zip ve WinRAR ile arşiv açarken yüzdesi adada görünür.
 - Dersler, sınavlar ve Google Takvim'in haftalık takvimde birlikte görünür. Tidebar takvimini değiştirmez.
 - Ada açılınca dock ve panel kulpları da birlikte kıpırdar.
 - Aynı #etiketi taşıyan görev, not, kart ve dosyalar Etiketler penceresinde toplanır.

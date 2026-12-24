@@ -11,6 +11,7 @@ public readonly record struct Kisayol(uint Degistirici, uint Tus)
     public static readonly IReadOnlyDictionary<string, Kisayol> Varsayilanlar = new Dictionary<string, Kisayol>
     {
         ["baslat"] = new(Win | Alt, Bosluk), ["arama"] = new(Win | Alt, 'A'), ["harfler"] = new(Win | Alt, 'F'), ["panik"] = new(Win | Alt, 'X'),
+        ["pencereler"] = new(Win | Alt, 'W'), ["hizli-not"] = new(Win | Alt, 'N'),
     };
 
     /// <summary>Ayardaki kısayol; yazılmamışsa veya bozuksa varsayılanı.</summary>

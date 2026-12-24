@@ -52,7 +52,11 @@ internal sealed partial class PilIcerik : UserControl
         return Dil.B($"Bilgisayar %{PowerManager.RemainingChargePercent}, {ek}");
     }
 
-    private static async Task<List<Aygit>> AygitlariOku()
+    private static async Task<List<Aygit>> AygitlariOku() =>
+        [.. (await BluetoothOku()).Where(a => a.Pil is not null).Select(a => new Aygit(a.Ad, Dil.B($"%{a.Pil}"))).OrderBy(a => a.Ad)];
+
+    /// <summary>Bağlı Bluetooth aygıtları. Windows bilmiyorsa pil null'dır.</summary>
+    internal static async Task<List<(string Ad, int? Pil, object? Kap)>> BluetoothOku()
     {
         try
         {
@@ -60,10 +64,9 @@ internal sealed partial class PilIcerik : UserControl
             // Kulaklıkta pil bir düğümde, bağlantı durumu başka düğümde durur; ikisini aygıtın kimliği birleştirir.
             return [.. hepsi.GroupBy(a => a.Properties.GetValueOrDefault(Kap))
                 .Where(g => g.Any(a => a.Properties.GetValueOrDefault(Bagli) is true))
-                .Select(g => g.FirstOrDefault(a => a.Properties.GetValueOrDefault(Duzey) is byte))
-                .OfType<DeviceInformation>()
-                .Select(a => new Aygit(a.Name.Replace(" Hands-Free AG", ""), Dil.B($"%{a.Properties[Duzey]}")))
-                .OrderBy(a => a.Ad)];
+                .Select(g => g.FirstOrDefault(a => a.Properties.GetValueOrDefault(Duzey) is byte) is { } p
+                    ? (p.Name.Replace(" Hands-Free AG", ""), (int?)(byte)p.Properties[Duzey], g.Key)
+                    : (g.First(a => a.Properties.GetValueOrDefault(Bagli) is true).Name, null, g.Key))];
         }
         catch (Exception h) when (h is COMException or ArgumentException or UnauthorizedAccessException) { return []; }
     }

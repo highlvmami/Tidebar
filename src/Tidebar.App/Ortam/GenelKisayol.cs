@@ -29,7 +29,7 @@ internal sealed class GenelKisayol : IDisposable
 
     public static string Ad(string kimlik) => kimlik switch
     {
-        "baslat" => Dil.C("Başlat menüsü"), "arama" => Dil.C("Arama ve komutlar"), "harfler" => Dil.C("Düğmelere harf koy"), _ => Dil.C("Panik tuşu"),
+        "baslat" => Dil.C("Başlat menüsü"), "arama" => Dil.C("Arama ve komutlar"), "harfler" => Dil.C("Düğmelere harf koy"), "pencereler" => Dil.C("Canlı pencere seçici"), "hizli-not" => Dil.C("Hızlı not yaz"), _ => Dil.C("Panik tuşu"),
     };
 
     /// <summary>Yeni tuşlar seçilirken eski kısayollar çalışmasın.</summary>

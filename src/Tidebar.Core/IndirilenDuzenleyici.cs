@@ -5,7 +5,7 @@ namespace Tidebar.Core;
 public sealed record TasimaPlani(string Kaynak, string Hedef);
 
 /// <summary>İndirilenler klasöründeki dosyaları türüne göre alt klasörlere taşır. Hiçbir dosyanın üstüne yazmaz, silmez; son taşıma geri alınabilir.</summary>
-public sealed class IndirilenDuzenleyici(string klasor, string kayit)
+public sealed class IndirilenDuzenleyici(string klasor, string kayit, Func<string, bool>? atla = null)
 {
     /// <summary>Alt klasörlere, gizli ve inmekte olan dosyalara dokunmaz.</summary>
     public IReadOnlyList<TasimaPlani> Planla()
@@ -13,7 +13,7 @@ public sealed class IndirilenDuzenleyici(string klasor, string kayit)
         if (!Directory.Exists(klasor)) return [];
         var alinan = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         return [.. new DirectoryInfo(klasor).EnumerateFiles("*", new EnumerationOptions { AttributesToSkip = FileAttributes.Hidden | FileAttributes.System, IgnoreInaccessible = true })
-            .Where(d => !Indirme.Gecici(d.FullName)).OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase)
+            .Where(d => !Indirme.Gecici(d.FullName) && atla?.Invoke(d.FullName) != true).OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase)
             .Select(d => new TasimaPlani(d.FullName, Bos(Path.Combine(klasor, DosyaTuru.Ad(DosyaTuru.Bul(d.Name) is var t && t == Tur.Uygulama ? Tur.Kurulum : t)), d.Name, alinan)))];
     }
 

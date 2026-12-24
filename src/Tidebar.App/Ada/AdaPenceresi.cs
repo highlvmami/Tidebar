@@ -141,11 +141,12 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _sekmeIste = k =>
         {
             cubuk.Sec(k);
+            if (_sekmeIcerigi.Content is Moduller.IYaziIsteyen y && Ekran == Ekran.Hepsi().First(e => e.Ana)) Dispatcher.InvokeAsync(() => { KlavyeyiAl(); y.YaziKutusu.Focus(); }, DispatcherPriority.Input);
             if (_buyuk || Ekran != Ekran.Hepsi().First(e => e.Ana)) return;
             _gecikme.Tag = true;
             GecikmeBitti();
             // Fare üstüne gelmezse birazdan kendiliğinden kapanır.
-            if (!Govde.IsMouseOver) Planla(false, 5000);
+            if (!Govde.IsMouseOver) Planla(false, _sekmeIcerigi.Content is Moduller.IYaziIsteyen ? 30000 : 5000);
         };
         baglam.SekmeIstendi += _sekmeIste;
 
@@ -387,12 +388,14 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     {
         _saat.Metin = _baglam.HapYazisi ?? DateTime.Now.ToString("HH:mm");
         // Süren işin yazısı uzundur; ek bilgi o sırada çekilir.
-        var ek = _baglam.HapYazisi is null ? HapEkleri.Al(_baglam, SaatiYaz) : null;
+        var ek = _baglam.HapYazisi is null ? HapEkleri.Al(_baglam, SaatiYaz) : _baglam.YandakiHap is { } y ? (HapSimgesi(y.Kimlik), y.Yazi) : null;
         (_ekSimge.Text, _ek.Text) = ek ?? ("", "");
         _ekSimge.Visibility = _ek.Visibility = ek is null ? Visibility.Collapsed : Visibility.Visible;
         HapEniniOlc();
         NoktayaBak();
     }
+
+    private static string HapSimgesi(string kimlik) => kimlik switch { "indirme" => "\uE896", "kopya" => "\uE8C8", "baglanti" => "\uEB5E", "github" => "\uE774", _ => "\uE916" };
 
     private void OlcuDegisti()
     {

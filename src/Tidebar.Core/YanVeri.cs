@@ -60,6 +60,9 @@ public sealed class YanVeri
     public List<Aliskanlik> Aliskanliklar { get; set; } = [];
     public List<YapiskanNot> YapiskanNotlar { get; set; } = [];
     public List<KanbanKarti> Kanban { get; set; } = [];
+    public List<PencereCifti> Ciftler { get; set; } = [];
+    /// <summary>Sanal masaüstünün kimliği → adı ve rengi.</summary>
+    public Dictionary<string, MasaustuKaydi> MasaustuAdlari { get; set; } = [];
     public List<PlanBlogu> Planlar { get; set; } = [];
     /// <summary>Etiket → eklenen dosyaların yolu. Dosyaların kendisi yerinde kalır.</summary>
     public Dictionary<string, List<string>> EtiketDosyalari { get; set; } = [];

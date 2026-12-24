@@ -61,7 +61,9 @@ internal sealed class MasaustuDugmesi : KatmanPenceresi
     private const double Boyut = 54, Tasma = 24, Pay = 10;
     private readonly Yay _acik = new(0, sertlik: 320, sonum: 28, esik: 0.004);
     private readonly Func<double, bool> _kare;
-    private bool _kapandi;
+    private readonly DispatcherTimer _bak = new();
+    private bool _kapandi, _bakiyor;
+    private long _birakildi;
 
     public MasaustuDugmesi(Ekran ekran, Baglam baglam) : base(ekran, baglam.Gorunum)
     {
@@ -73,7 +75,29 @@ internal sealed class MasaustuDugmesi : KatmanPenceresi
         // Gövde ekranın dışına taşar; simge görünen parçanın ortasında durur.
         var dugme = new Button { Content = simge, Style = (Style)FindResource("SimgeDugmesi"), Cursor = Cursors.Hand, Focusable = false, Width = double.NaN, Height = double.NaN, ToolTip = ad };
         AutomationProperties.SetName(dugme, ad);
-        dugme.Click += (_, _) => baglam.KomutCalistir("masaustu");
+        // Kısa basış masaüstünü açar. Basılı tutunca parmak kalkana kadar bakılır, sonra pencereler döner.
+        _bak.Tick += (_, _) =>
+        {
+            var basili = Native.Masaustu.TusBasili(1);
+            if (!_bakiyor)
+            {
+                _bak.Stop();
+                if (!basili) return;
+                _bakiyor = true;
+                baglam.KomutCalistir("masaustu");
+                _bak.Interval = TimeSpan.FromMilliseconds(40);
+                _bak.Start();
+            }
+            else if (!basili) { _bak.Stop(); _bakiyor = false; _birakildi = Environment.TickCount64; baglam.KomutCalistir("masaustu"); }
+        };
+        dugme.PreviewMouseLeftButtonDown += (_, _) => { if (_bakiyor) return; _bak.Interval = TimeSpan.FromMilliseconds(350); _bak.Start(); };
+        dugme.Click += (_, _) =>
+        {
+            // Basılı tutmanın sonundaki tıklama ikinci kez çalışmasın.
+            if (_bakiyor || Environment.TickCount64 - _birakildi < 300) return;
+            _bak.Stop();
+            baglam.KomutCalistir("masaustu");
+        };
         Govde.Child = dugme;
         Yerles();
     }

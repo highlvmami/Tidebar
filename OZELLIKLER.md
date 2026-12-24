@@ -395,3 +395,12 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | BR6 | Etiketler | yapıldı | #etiket yazılır, dosyalar pencereye sürüklenir |
 | BR7 | Birlikte hareket | yapıldı | Hareketi azalt açıkken çalışmaz |
 | SN1 | Google Takvim, salt okunur | yapıldı | Gizli iCal adresiyle; adres DPAPI ile şifreli, adresi kullanıcı ekler |
+| AA2 | Kopyalama ve arşiv ilerlemesi | yapıldı | Windows'un ve arşiv programının ilerleme penceresindeki yüzde okunur; penceresi yüzde yazmayan program görünmez |
+| AA3 | Kulaklık haberi | yapıldı | Pil yalnızca Windows biliyorsa yazılır |
+| AA4 | Hızlı not satırı | yapıldı | Windows+Alt+N, değiştirilebilir |
+| AA5 | İki iş yan yana | yapıldı | Tıklanınca iş yapan ikinci iş yanda ayrı hapta kalır |
+| PC1 | Canlı pencere seçici | yapıldı | Windows+Alt+W, Alt+Tab'a dokunmaz |
+| PC2 | Pencere çiftleri | yapıldı | Arama kutusu ve sol paneldeki çalışma alanları |
+| PC3 | Sanal masaüstü adları ve renkleri | yapıldı | Yalnızca Tidebar'da görünür; Windows kendi adlarını değiştirmek için açık bir yol vermiyor |
+| PC4 | Masaüstünü düzenleme | yapıldı | Önizleme, onay ve geri alma var; kısayollar yerinde kalır |
+| PC5 | Pencerelerin arkasına bakma | yapıldı | Masaüstü düğmesine basılı tutunca |

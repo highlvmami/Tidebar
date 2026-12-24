@@ -72,6 +72,20 @@ public static partial class Kabuk
         keybd_event(Win, 0, Birak, 0);
     }
 
+    /// <summary>Windows+Ctrl ile birlikte verilen tuş; sanal masaüstleri arasında geçmek için.</summary>
+    public static void WindowsCtrlTusu(byte tus)
+    {
+        const byte Win = 0x5B, Ctrl = 0x11;
+        const uint Birak = 2, Uzatilmis = 1;
+        var ok = tus is 0x25 or 0x27 ? Uzatilmis : 0;
+        keybd_event(Win, 0, 0, 0);
+        keybd_event(Ctrl, 0, 0, 0);
+        keybd_event(tus, 0, ok, 0);
+        keybd_event(tus, 0, ok | Birak, 0);
+        keybd_event(Ctrl, 0, Birak, 0);
+        keybd_event(Win, 0, Birak, 0);
+    }
+
     /// <summary>Klavyedeki çal, sonraki gibi medya tuşlarını veya kumandadan gelen ok tuşlarını gönderir.</summary>
     public static void MedyaTusu(byte tus) { keybd_event(tus, 0, 0, 0); keybd_event(tus, 0, 2, 0); }
 
