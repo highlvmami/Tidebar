@@ -17,7 +17,7 @@ internal static class MasaustuModulleri
         ModulTanimi Bayrak(string k, string ad, string ne, bool acik) => new(k, ad, ne, acik, ModulEtiketi.Yok, () => new BayrakModulu(b, k));
         return
         [
-            new("arama", Dil.C("Arama ve komut kutusu"), Dil.C("Kısayoluyla açılır, ilk hâli Windows+Alt+A. Uygulama, dosya adı, komut ve hesap arar. Dosyaların içine bakmaz."), true, ModulEtiketi.OyundaKapan, () => new Komut.AramaModulu(b)),
+            new("arama", Dil.C("Arama ve komut kutusu"), Dil.C("Başlat menüsünün arama kutusunda çalışır, kısayolu da var (ilk hâli Windows+Alt+A). Uygulama, dosya adı, komut, hesap ve döviz arar. Dosyaların içine bakmaz."), true, ModulEtiketi.OyundaKapan, () => new Komut.AramaModulu(b)),
             new("pencere-izgara", Dil.C("Pencere ızgarası"), Dil.C("Pencereyi sürüklerken Shift'e basınca alanlar görünür, bıraktığın alana yerleşir."), true, ModulEtiketi.OyundaKapan, () => new IzgaraModulu(b)),
             new("pencere-salla", Dil.C("Sallayınca diğerlerini küçült"), Dil.C("Başlığından tutup salladığın pencere kalır, diğerleri küçülür. Yeniden sallayınca geri gelir."), false, ModulEtiketi.OyundaKapan, () => new BayrakModulu(b, "pencere-salla")),
             new("pencere-kutu", Dil.C("Canlı pencere kutusu ve istif"), Dil.C("Öndeki pencereyi köşede canlı küçük kutuya çevirir veya pencereleri kenara dizer. Arama kutusundan çalıştırılır."), true, ModulEtiketi.OyundaKapan, () => new CanliPencereler(b)),

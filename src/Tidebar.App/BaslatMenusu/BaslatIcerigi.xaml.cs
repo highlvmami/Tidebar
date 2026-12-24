@@ -42,6 +42,8 @@ internal sealed partial class BaslatIcerigi : UserControl
     private readonly UygulamaDeposu _depo;
     private readonly Action _kapat;
     private Action? _onaylanacak;
+    /// <summary>Arama modülü kapalıysa null; o zaman yalnızca uygulamalar aranır.</summary>
+    private readonly Komut.SonucListesi? _sonuclar;
 
     /// <param name="en">İçerik için kullanılabilir genişlik; ızgaranın sütun sayısını belirler.</param>
     public BaslatIcerigi(Baglam baglam, UygulamaDeposu depo, Action kapat, double en, Action<BaslatGorunumu> duzenDegisti)
@@ -52,6 +54,14 @@ internal sealed partial class BaslatIcerigi : UserControl
         _kapat = kapat;
         InitializeComponent();
         BolumleriDiz();
+        if (baglam.Arama is { } motor)
+        {
+            _sonuclar = new Komut.SonucListesi(baglam, motor, kapat, onizlemeEni: 270, dar: true) { SagTik = UygulamaMenusu };
+            SonucAlani.Content = _sonuclar;
+            AramaIpucu.Text = Dil.C("Uygulama, dosya, komut veya işlem yaz");
+            System.Windows.Automation.AutomationProperties.SetName(Arama, AramaIpucu.Text);
+        }
+        else Mikrofon.Visibility = Visibility.Collapsed;
         _depo.Degisti += Doldur;
         Unloaded += (_, _) => _depo.Degisti -= Doldur;
         Doldur();
@@ -99,13 +109,17 @@ internal sealed partial class BaslatIcerigi : UserControl
     private void Doldur()
     {
         var araniyor = !string.IsNullOrWhiteSpace(Arama.Text);
-        foreach (var d in (Button[])[DuzenListe, DuzenIzgara, DuzenTam]) d.Opacity = (string)d.Tag == Duzen.ToString() ? 1 : 0.5;
+        foreach (var d in (Button[])[DuzenListe, DuzenIzgara, DuzenTam]) (d.Opacity, d.Visibility) = ((string)d.Tag == Duzen.ToString() ? 1 : 0.5, araniyor ? Visibility.Collapsed : Visibility.Visible);
         var sutun = Math.Max(3, (int)((_en - 60) / KaroEni));
         List<object> sabitler = araniyor ? [] : SabitleriBul();
         Sabitler.ItemsSource = sabitler;
         SabitAlani.Visibility = sabitler.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         ListeAlani.Visibility = araniyor || !Gizli("liste") ? Visibility.Visible : Visibility.Collapsed;
         ListeBasligi.Text = araniyor ? Dil.C("Sonuçlar") : Dil.C("Bütün uygulamalar");
+
+        SonucAlani.Visibility = araniyor && _sonuclar is not null ? Visibility.Visible : Visibility.Collapsed;
+        Liste.Visibility = araniyor && _sonuclar is not null ? Visibility.Collapsed : Visibility.Visible;
+        if (araniyor && _sonuclar is not null) { Bulunamadi.Visibility = Visibility.Collapsed; _sonuclar.Ara(Arama.Text); return; }
 
         var liste = new List<object>();
         if (araniyor) liste.AddRange(UygulamaArama.Ara(_depo.Uygulamalar, Arama.Text, u => u.Ad));
@@ -137,6 +151,7 @@ internal sealed partial class BaslatIcerigi : UserControl
 
     private void AramaTusu(object s, KeyEventArgs e)
     {
+        if (SonucAlani.Visibility == Visibility.Visible) { e.Handled = _sonuclar!.Tus(e.Key); return; }
         switch (e.Key)
         {
             case Key.Down: Kaydir(1); break;
@@ -234,6 +249,13 @@ internal sealed partial class BaslatIcerigi : UserControl
         }
         if (((FrameworkElement)s).DataContext is not Uygulama u) return;
         e.Handled = true;
+        UygulamaMenusu(u, (UIElement)s);
+    }
+
+    private void SesleYaz(object s, RoutedEventArgs e) { Arama.Focus(); Kabuk.WindowsTusu('H'); }
+
+    private void UygulamaMenusu(Uygulama u, UIElement hedef)
+    {
         var sabit = _baglam.Ayarlar.Simdiki.BaslatSabitleri.Any(x => Ayni(x.Yol, u.Yol));
         var m = new MenuItem { Header = sabit ? Dil.C("Sabitlenenlerden kaldır") : Dil.C("Sabitle") };
         m.Click += (_, _) =>
@@ -245,7 +267,7 @@ internal sealed partial class BaslatIcerigi : UserControl
             });
             Doldur();
         };
-        var menu = new ContextMenu { PlacementTarget = (UIElement)s };
+        var menu = new ContextMenu { PlacementTarget = hedef };
         menu.Items.Add(m);
         menu.IsOpen = true;
     }

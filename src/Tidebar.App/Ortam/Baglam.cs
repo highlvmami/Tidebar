@@ -178,6 +178,9 @@ public sealed class Baglam : IDisposable
         AdaCanliDegisti?.Invoke();
     }
 
+    /// <summary>Uygulama, dosya ve komut araması. Modül kapalıysa null.</summary>
+    internal Komut.AramaMotoru? Arama { get; set; }
+
     /// <summary>Tidebar'ın başlat menüsünü açar veya kapatır. Modül kapalıysa null.</summary>
     public Action<Ekran>? BaslatMenusu { get; set; }
 

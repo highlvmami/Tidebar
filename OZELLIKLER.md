@@ -433,3 +433,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | SD5 | Adadan hızlı işlemler ve hakkında çıktı | yapıldı | Ayarlarda zaten var; dünya saatleri Saat sekmesinde |
 | SD6 | Yapay zekâ sohbeti sağ üstteki panelde | yapıldı | Limitler ve sohbet aynı yerde |
 | SD7 | Bütün ayarlar tek pencerede | yapıldı | Yerleşim, kısayollar ve sağlık soldaki menüde, hazır görünümler Görünüm bölümünde |
+| YE1 | Başlat araması ile komut kutusu birleşti | yapıldı | Windows+Alt+A Başlat menüsünü açar; Başlat kapalıysa eski arama kutusu çıkar |

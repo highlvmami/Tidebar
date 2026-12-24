@@ -6,6 +6,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Başlat menüsünün arama kutusu artık uygulamaların yanında dosya, komut, hesap, döviz ve Windows ayarı da buluyor. Windows+Alt+A aynı yeri açar.
 - Yerleşim, görünüm paketleri, kısayollar ve sağlık artık ayrı pencere değil, ayarların solundaki menüde. Sesler ve eğlence de tek bölüm oldu.
 - Gemini sohbeti limitlerin yanına, sağ üstteki yapay zekâ paneline taşındı.
 - Ada sadeleşti: sekmeler üç grupta, dünya saatleri Saat sekmesinin içinde.

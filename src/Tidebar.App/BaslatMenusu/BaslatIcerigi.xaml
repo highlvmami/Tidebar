@@ -76,13 +76,14 @@
         <Border DockPanel.Dock="Top" Background="{StaticResource Ortu26}" CornerRadius="{DynamicResource KoseOrta}" Padding="14,0" Height="44">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,-8,0">
+                    <Button x:Name="Mikrofon" Style="{StaticResource Simgeli}" Content="&#xE720;" ToolTip="{g:Dil 'Sesle yaz (Windows+H)'}" Click="SesleYaz" />
                     <Button x:Name="DuzenListe" Style="{StaticResource Simgeli}" Content="&#xE8FD;" ToolTip="{g:Dil 'Liste görünümü'}" Tag="Liste" Click="DuzenSec" />
                     <Button x:Name="DuzenIzgara" Style="{StaticResource Simgeli}" Content="&#xE80A;" ToolTip="{g:Dil 'Izgara görünümü'}" Tag="Izgara" Click="DuzenSec" />
                     <Button x:Name="DuzenTam" Style="{StaticResource Simgeli}" Content="&#xE740;" ToolTip="{g:Dil 'Tam ekran görünüm'}" Tag="TamEkran" Click="DuzenSec" />
                 </StackPanel>
                 <TextBlock Text="&#xE721;" FontFamily="{StaticResource Simgeler}" FontSize="16" VerticalAlignment="Center" Opacity="0.8" />
                 <Grid Margin="12,0,0,0">
-                    <TextBlock Text="{g:Dil 'Uygulama ara'}" FontSize="{DynamicResource YaziOrta}" VerticalAlignment="Center" Opacity="0.7" IsHitTestVisible="False">
+                    <TextBlock x:Name="AramaIpucu" Text="{g:Dil 'Uygulama ara'}" FontSize="{DynamicResource YaziOrta}" VerticalAlignment="Center" Opacity="0.7" IsHitTestVisible="False">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -196,6 +197,7 @@
                     </Style>
                 </ListBox.ItemContainerStyle>
             </ListBox>
+            <ContentControl x:Name="SonucAlani" Focusable="False" Visibility="Collapsed" />
             <StackPanel x:Name="Bulunamadi" VerticalAlignment="Center" Visibility="Collapsed">
                 <TextBlock x:Name="BulunamadiYazisi" HorizontalAlignment="Center" FontSize="{DynamicResource YaziNormal}" Opacity="0.8" TextTrimming="CharacterEllipsis" />
                 <Button Style="{StaticResource Duz}" Content="{g:Dil 'Dosyalarda ara'}" HorizontalAlignment="Center" Margin="0,8,0,0" Click="DosyalardaAra" />
