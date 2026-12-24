@@ -9,6 +9,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Adanın enini, boyunu ve köşe yuvarlaklığını seçebilirsin: Tidebar yönetiminde adaya tıkla, **Boyut ve renk** düğmesine bas.
 - Aynı yerden adaya, dock'a, yan panellere ve menülere ayrı renk ve saydamlık verebilirsin.
 - Başlat, arama, harfler ve panik kısayollarının tuşlarını kendin seçebilirsin: Ayarlar'da veya yönetimde **Kısayol tuşları**.
+- Yerleşim kendiliğinden değişebilir: örneğin hafta içi 09:00-17:00 arası **Öğrenci**, kod editörün açıkken **Yazılımcı**. Koşul bitince eski yerleşimine döner.
 - Sağ üstteki Claude ve Gemini menüsü artık 5 saatlik ve haftalık limitten ne kadar kaldığını büyük sayılarla gösterir. Menüyü açmadan da görebilirsin: kenardaki kulp kalan kadar doludur, imleci üstüne getirince yüzdeler çıkar.
 - Dock küçüldü ve sıkılaştı. Boyunu ayarlardaki **Dock boyu** kaydırıcısıyla seçebilirsin; büyüme etkisi ve üstünde açılan paneller boya uyar.
 - Müzik artık bir pikapta çalar: şarkının kapağı plağın üstünde döner, iğne çalınca iner, şarkı ilerledikçe içeri kayar, durunca kalkar. Kapalı adada da küçük bir pikap döner.

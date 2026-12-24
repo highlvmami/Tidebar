@@ -5,7 +5,7 @@ public static class ModulGruplari
 {
     private static readonly Dictionary<string, string[]> s_gruplar = new()
     {
-        ["genel"] = ["gorev-cubugu", "kurulum", "telefon", "telefon-kumanda", "dusuk-kaynak", "bellek-diyeti", "hizli-ayarlar"],
+        ["genel"] = ["gorev-cubugu", "kurulum", "telefon", "telefon-kumanda", "dusuk-kaynak", "bellek-diyeti", "hizli-ayarlar", "yerlesim-kural"],
         ["gorunum"] = ["cam-okunur", "isik-donus", "renk-koru", "bekleme", "masaustu-", "imlec-", "gorsel-", "tema-"],
         ["ada"] = ["ada", "ada-", "baglanti", "bellek", "canli", "ceviri", "dalga", "hava", "hesap", "ozet", "ders-zili", "kacirdim", "dunya", "indirme", "kamera", "klavye", "kullanim", "mikrofon", "muzik", "notlar", "oneri", "pano", "pil", "pil-", "qr", "raf", "ses", "sistem", "sayac", "takvim", "usb", "mola"],
         ["dock"] = ["dock", "dock-"],

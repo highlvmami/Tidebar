@@ -162,4 +162,8 @@ public sealed class Ayarlar
 
     /// <summary>Kısayol kimliği → "Win+Alt+A". Listede olmayan varsayılanını kullanır.</summary>
     public Dictionary<string, string> Kisayollar { get; set; } = [];
+
+    /// <summary>Saate veya açık uygulamaya göre kurulacak yerleşimler ve şu an kurulu olan.</summary>
+    public List<YerlesimKurali> YerlesimKurallari { get; set; } = [];
+    public AktifYerlesim? AktifYerlesim { get; set; }
 }

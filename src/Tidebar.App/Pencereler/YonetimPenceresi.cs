@@ -24,8 +24,6 @@ internal sealed class YonetimPenceresi : AracPenceresi
 {
     private const string Suruklenen = "tidebar-yerlesim";
     private const double En = 460, Boy = 259;
-    private static readonly string[] Bolgeler = ["ada", "dock", "sol-panel", "sag-panel", "hizli-ayarlar", "kose", "ada-grup"];
-    private static readonly string[] DockAdlari = [.. Yerlesim.VarsayilanDockBas, .. Yerlesim.VarsayilanDockSon];
 
     private sealed record Oge(string Kimlik, string Ad, string Simge, bool Acik, Action<bool> Yaz);
 
@@ -55,7 +53,9 @@ internal sealed class YonetimPenceresi : AracPenceresi
         _geriDugmesi = Dugme(Dil.C("Geri al"), GeriAl);
         var kaydet = Kutu(Dil.C("Yerleşimi adıyla kaydet"), t => { if (t.Text.Trim() is { Length: > 0 } ad) { Kaydet(ad); t.Clear(); } });
         (kaydet.Width, kaydet.MaxLength) = (210, 40);
-        var ust = Sarmal(YerlesimDugmesi(), _geriDugmesi, Dugme(Dil.C("Varsayılana dön"), () => Uygula(Varsayilan())), Ipuclu(kaydet, Dil.C("Adını yaz, Enter ile kaydet")));
+        var ust = Sarmal(YerlesimDugmesi(), _geriDugmesi, Dugme(Dil.C("Varsayılana dön"), () => Uygula(Varsayilan())), Ipuclu(kaydet, Dil.C("Adını yaz, Enter ile kaydet")),
+            Dugme(Dil.C("Kendiliğinden değiştir"), () => b.KomutCalistir("yerlesim-kurallari")));
+        ((FrameworkElement)ust.Children[3]).Margin = new Thickness(0, 0, 6, 6);
         ust.Margin = new Thickness(0, 0, 0, 10);
         DockPanel.SetDock(ust, Dock.Top);
 
@@ -96,8 +96,8 @@ internal sealed class YonetimPenceresi : AracPenceresi
     private ModulTanimi? Tanim(string kimlik) => _m.Tanimlar.FirstOrDefault(t => t.Kimlik == kimlik);
     private bool Acik(string kimlik) => Tanim(kimlik) is { } t && _m.AcikMi(t);
 
-    private IEnumerable<string> Izlenen => Bolgeler.Concat(SekmeGruplari.Hepsi.SelectMany(g => g.Sekmeler)).Concat(Yerlesim.VarsayilanSol).Concat(Yerlesim.VarsayilanSag).Concat(DockAdlari).Where(k => Tanim(k) is not null);
-    private YerlesimDurumu Durum() => Yerlesim.Al(A, Izlenen, Acik);
+    private IEnumerable<string> Izlenen => YerlesimIsleri.Izlenen(_b);
+    private YerlesimDurumu Durum() => YerlesimIsleri.Durum(_b);
 
     /// <summary>Yerleşimi değiştiren her iş buradan geçer ki geri alınabilsin.</summary>
     private void Yap(Action is_)
@@ -124,10 +124,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
         Planla();
     }
 
-    private void AdayiYenile(YerlesimDurumu once, YerlesimDurumu sonra)
-    {
-        if (!once.Ada.SequenceEqual(sonra.Ada) || !once.AdaGizli.SequenceEqual(sonra.AdaGizli)) _b.SekmeleriYenile();
-    }
+    private void AdayiYenile(YerlesimDurumu once, YerlesimDurumu sonra) => YerlesimIsleri.AdayiYenile(_b, once, sonra);
 
     private YerlesimDurumu Varsayilan() => new()
     {
@@ -149,7 +146,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
         {
             var m = new ContextMenu { PlacementTarget = d, Placement = PlacementMode.Bottom };
             foreach (var (ad, aciklama, acik) in Yerlesim.Hazirlar)
-                DockEkleri.Ekle(m, Dil.C(ad), () => { var s = Durum(); Uygula(Yerlesim.HazirKur(acik, Bolgeler, s)); }).ToolTip = Dil.C(aciklama);
+                DockEkleri.Ekle(m, Dil.C(ad), () => { var s = Durum(); Uygula(Yerlesim.HazirKur(acik, YerlesimIsleri.Bolgeler, s)); }).ToolTip = Dil.C(aciklama);
             if (A.Yerlesimler.Count > 0) m.Items.Add(new Separator());
             foreach (var y in A.Yerlesimler)
             {

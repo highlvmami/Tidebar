@@ -1857,3 +1857,31 @@ Bu tuşlar zaten şunun için ayarlı: {0}	These keys are already set for: {0}
 Bu tuşları Windows veya başka bir uygulama kullanıyor.	Windows or another app uses these keys.
 Kısayol tuşlarını değiştir	Change shortcut keys
 Kısayol tuşları	Shortcut keys
+Önceki yerleşime dönüldü	Back to the previous layout
+{0} yerleşimi kuruldu	{0} layout applied
+Her gün	Every day
+Hafta içi	Weekdays
+Hafta sonu	Weekend
+Tidebar yerleşim kuralları	Tidebar layout rules
+Kendiliğinden değişen yerleşim	Layout that changes by itself
+Koşul başlayınca seçtiğin yerleşim kurulur, bitince eskisine dönülür. Arada yerleşimi elle değiştirirsen senin hâlin kalır. Uygulama kuralı saat kuralından önce gelir.	When the condition starts, the chosen layout is applied; when it ends, the previous one returns. If you change the layout yourself in between, yours stays. App rules come before time rules.
+Yerleşim kuralları kapalı, aşağıdakiler çalışmaz.	Layout rules are off, the ones below will not run.
+Silinmiş yerleşim	Deleted layout
+{0} açıkken	While {0} is open
+Yerleşim	Layout
+Saat aralığında	Between two times
+Uygulama açıkken	While an app is open
+Ne zaman	When
+Başlangıç saati	Start time
+Bitiş saati	End time
+Günler	Days
+Program adı	Program name
+Açık olanlardan seç	Choose from open apps
+Açık uygulamalar	Open apps
+Bir uygulama seç veya program adını yaz.	Choose an app or type its program name.
+Saatleri 09:00 biçiminde yaz.	Write the times like 09:00.
+Başlangıç ve bitiş aynı olamaz.	Start and end cannot be the same.
+Kendiliğinden değiştir	Change by itself
+Yerleşim kuralları	Layout rules
+Saate veya açık uygulamaya göre yerleşimi değiştirir. Kuralları yönetim ekranındaki Kendiliğinden değiştir düğmesiyle eklersin.	Changes the layout by time or open app. Add rules with the Change by itself button in the management window.
+Kuralları aç	Turn the rules on
