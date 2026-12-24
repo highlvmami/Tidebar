@@ -12,9 +12,8 @@ public static class ModulGruplari
         ["panel"] = ["sag-", "sol-", "yapay-zeka", "pano-ai"],
         ["baslat"] = ["arama", "arama-", "baslat", "harfler"],
         ["pencere"] = ["pencere-", "kose", "masaustu-dugmesi", "odak", "odak-"],
-        ["ses"] = ["sesler", "ses-"],
         ["ekran"] = ["ekran-", "gorunmez", "panik", "baglantilar", "sunucular", "pano-parola", "oyun-modu", "istatistik"],
-        ["eglence"] = ["yercekimi", "konami", "kusme", "ruh", "rozetler", "oyunlar", "fare-yolu"],
+        ["eglence"] = ["sesler", "ses-", "yercekimi", "konami", "kusme", "ruh", "rozetler", "oyunlar", "fare-yolu"],
     };
 
     /// <summary>Tam ad ön ekten, uzun ön ek kısadan önce gelir. Bilinmeyen modül "gelismis" bölümündedir.</summary>

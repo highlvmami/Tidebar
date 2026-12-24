@@ -14,17 +14,18 @@ using static Tidebar.App.Yan.Arayuz;
 namespace Tidebar.App.Pencereler;
 
 /// <summary>Hazır görünüm paketleri, yazı tipi, hareket hızı ve görünümü dosyayla paylaşma. Her değişiklik geri alınabilir.</summary>
-internal sealed class GorunumPenceresi : AracPenceresi
+internal sealed class GorunumSayfasi : AyarSayfasi
 {
     private static readonly (string Ad, int Hiz)[] Hizlar = [(Dil.C("Çok yavaş"), 50), (Dil.C("Yavaş"), 75), (Dil.C("Normal"), 100), (Dil.C("Hızlı"), 135), (Dil.C("Çok hızlı"), 180)];
     private readonly Baglam _b;
     private readonly Stack<GorunumDosyasi> _geri = new();
     private readonly List<string> _yazilar;
 
-    public GorunumPenceresi(Baglam b) : base(Dil.C("Tidebar görünümü"), 720, 720)
+    public GorunumSayfasi(Baglam b)
     {
         _b = b;
-        Height = Math.Min(Height, SystemParameters.WorkArea.Height - 20);
+        Liste.Margin = new Thickness(0, 0, 0, 8);
+        Content = Liste;
         // Simge yazı tipleri harf çizmez; listeye girmez.
         _yazilar = [.. Fonts.SystemFontFamilies.Where(HarfVar).Select(f => f.Source).Where(s => s.Length <= 80).Distinct().Order(StringComparer.CurrentCultureIgnoreCase)];
         Yaz();
@@ -54,7 +55,7 @@ internal sealed class GorunumPenceresi : AracPenceresi
     private void Yaz()
     {
         Liste.Children.Clear();
-        Liste.Children.Add(Yazi(Dil.C("Görünüm"), 20, kalin: true));
+        Liste.Children.Add(Baslik(Dil.C("Hazır görünümler")));
         Liste.Children.Add(Uzun(Dil.C("Bir paket seçince tema, ölçüler ve yerleşim birlikte değişir. Uygulamaların, notların ve kısayolların yerinde kalır."), soluk: true));
 
         var paketler = new System.Windows.Controls.Primitives.UniformGrid { Columns = 2, Margin = new Thickness(-4, 0, -4, 4) };
@@ -70,10 +71,10 @@ internal sealed class GorunumPenceresi : AracPenceresi
         var secili = A.YaziTipi.Length == 0 ? 0 : adlar.FindIndex(1, x => x == A.YaziTipi);
         // Başka bilgisayardan gelen yazı tipi burada kurulu olmayabilir.
         if (secili < 0) { adlar.Insert(1, A.YaziTipi); secili = 1; }
-        var yazi = Secim(adlar, Dil.C("Yazı tipi"), 260);
+        var yazi = AracPenceresi.Secim(adlar, Dil.C("Yazı tipi"), 260);
         yazi.SelectedIndex = secili;
         yazi.SelectionChanged += (_, _) => { if (yazi.SelectedIndex >= 0) Degistir(a => a.YaziTipi = yazi.SelectedIndex == 0 ? "" : adlar[yazi.SelectedIndex]); };
-        var hiz = Secim(Hizlar.Select(h => h.Ad), Dil.C("Hareket hızı"), 260);
+        var hiz = AracPenceresi.Secim(Hizlar.Select(h => h.Ad), Dil.C("Hareket hızı"), 260);
         hiz.SelectedIndex = Enumerable.Range(0, Hizlar.Length).MinBy(i => Math.Abs(Hizlar[i].Hiz - A.HareketHizi));
         hiz.SelectionChanged += (_, _) => { if (hiz.SelectedIndex >= 0) Degistir(a => a.HareketHizi = Hizlar[hiz.SelectedIndex].Hiz); };
         Liste.Children.Add(Kart(Dikey(Sira(Dil.C("Yazı tipi"), yazi), Sira(Dil.C("Hareket hızı"), hiz))));
@@ -83,7 +84,6 @@ internal sealed class GorunumPenceresi : AracPenceresi
         Liste.Children.Add(Kart(Dikey(
             Uzun(Dil.C("Temanı ve yerleşimini tek dosyaya koyar. İçinde uygulama listen, notların, şehrin veya kısayolların olmaz."), soluk: true),
             Sarmal(Dugme(Dil.C("Dosyaya ver"), Ver), Dugme(Dil.C("Dosyadan al"), Al)))));
-        Liste.Children.Add(Sarmal(Dugme(Dil.C("Tema stüdyosu"), () => TemaStudyosu.Goster(_b)), Dugme(Dil.C("Yönetim ekranı"), () => _b.KomutCalistir("yonetim"))));
     }
 
     private static DockPanel Sira(string ad, ComboBox c)
@@ -146,19 +146,19 @@ internal sealed class GorunumPenceresi : AracPenceresi
     private void Ver()
     {
         var d = new SaveFileDialog { FileName = Dil.C("Görünümüm") + GorunumDosyasi.Uzanti, Filter = Dil.C("Tidebar görünümü|*.json") };
-        if (d.ShowDialog(this) != true) return;
+        if (d.ShowDialog(Pencere) != true) return;
         try { File.WriteAllText(d.FileName, Simdiki().Yaz()); }
-        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { MessageBox.Show(this, Dil.C("Dosya yazılamadı."), "Tidebar"); }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException) { MessageBox.Show(Pencere, Dil.C("Dosya yazılamadı."), "Tidebar"); }
     }
 
     private void Al()
     {
         var d = new OpenFileDialog { Filter = Dil.C("Tidebar görünümü|*.json") };
-        if (d.ShowDialog(this) != true) return;
+        if (d.ShowDialog(Pencere) != true) return;
         GorunumDosyasi? g = null;
         try { if (new FileInfo(d.FileName).Length <= GorunumDosyasi.EnBuyuk) g = GorunumDosyasi.Oku(File.ReadAllText(d.FileName)); }
         catch (Exception h) when (h is IOException or UnauthorizedAccessException) { }
-        if (g is null) MessageBox.Show(this, Dil.C("Bu dosya geçerli bir Tidebar görünümü değil."), "Tidebar");
+        if (g is null) MessageBox.Show(Pencere, Dil.C("Bu dosya geçerli bir Tidebar görünümü değil."), "Tidebar");
         else Uygula(g);
     }
 }

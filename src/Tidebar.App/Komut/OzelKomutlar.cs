@@ -16,7 +16,7 @@ internal static class OzelKomutlar
     public static IEnumerable<ModulTanimi> Moduller(Baglam b) =>
     [
         new("kurallar", Dil.C("Kurallar"), Dil.C("Saat, Wi-Fi, kulaklık, uygulama ve şarja göre komut çalıştırır. Kuralları arama kutusundaki Kurallar ve profiller komutuyla eklersin."), true, ModulEtiketi.OyundaKapan, () => new KuralModulu(b)),
-        new("yerlesim-kural", Dil.C("Yerleşim kuralları"), Dil.C("Saate veya açık uygulamaya göre yerleşimi değiştirir. Kuralları yönetim ekranındaki Kendiliğinden değiştir düğmesiyle eklersin."), true, ModulEtiketi.OyundaKapan, () => new YerlesimKuralModulu(b)),
+        new("yerlesim-kural", Dil.C("Yerleşim kuralları"), Dil.C("Saate veya açık uygulamaya göre yerleşimi değiştirir. Kuralları ayarların Yerleşim sayfasındaki Kendiliğinden değiştir düğmesiyle eklersin."), true, ModulEtiketi.OyundaKapan, () => new YerlesimKuralModulu(b)),
         new("ekran-suresi", Dil.C("Ekran süresi"), Dil.C("Hangi uygulamada ne kadar kaldığını bu bilgisayarda sayar. Pencere başlığı ve içerik kaydedilmez."), false, ModulEtiketi.OyundaKapan, () => new SureModulu(b)),
         new("fare-yolu", Dil.C("Farenin gittiği yol"), Dil.C("İmlecin kaç metre gittiğini sayar, nereye gittiğini kaydetmez."), false, ModulEtiketi.OyundaKapan, () => new FareYoluModulu(b)),
         new("harfler", Dil.C("Harflerle faresiz kullanım"), Dil.C("Kısayoluyla (ilk hâli Windows+Alt+F) öndeki pencerenin düğmelerinde harfler çıkar, harfi yazınca basılır."), true, ModulEtiketi.OyundaKapan, () => new HarfModulu(b)),
@@ -31,11 +31,11 @@ internal static class OzelKomutlar
         yield return new("kurallar", Dil.C("Kurallar ve profiller"), "\uE945", () => AracPenceresi.Goster(() => new KuralPenceresi(b)));
         yield return new("indirilenler", Dil.C("İndirilenleri düzenle"), "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
         yield return new("masaustu-duzenle", Dil.C("Masaüstünü düzenle"), "\uE7F4", () => AracPenceresi.Goster(() => new MasaustuDuzenPenceresi(b)));
-        yield return new("gorunum", Dil.C("Görünüm paketleri ve yazı tipi"), "\uE790", () => AracPenceresi.Goster(() => new Pencereler.GorunumPenceresi(b)));
-        yield return new("yonetim", Dil.C("Tidebar yönetimi"), "\uE70F", () => AracPenceresi.Goster(() => new Pencereler.YonetimPenceresi(b)));
+        yield return new("gorunum", Dil.C("Görünüm paketleri ve yazı tipi"), "\uE790", () => b.AyarBolumuAc("gorunum"));
+        yield return new("yonetim", Dil.C("Yerleşimi yönet"), "\uE70F", () => b.AyarBolumuAc("yerlesim"));
         yield return new("yerlesim-kurallari", Dil.C("Yerleşim kuralları"), "\uE70F", () => AracPenceresi.Goster(() => new YerlesimKuralPenceresi(b)));
-        yield return new("kisayollar", Dil.C("Kısayol tuşlarını değiştir"), "\uE765", () => AracPenceresi.Goster(() => new Pencereler.KisayolPenceresi(b)));
-        yield return new("saglik", Dil.C("Tidebar sağlık sayfası"), "\uE95E", () => AracPenceresi.Goster(() => new Pencereler.SaglikPenceresi(b)));
+        yield return new("kisayollar", Dil.C("Kısayol tuşlarını değiştir"), "\uE765", () => b.AyarBolumuAc("kisayol"));
+        yield return new("saglik", Dil.C("Tidebar'ın sağlığı"), "\uE95E", () => b.AyarBolumuAc("saglik"));
         yield return new("hafif-mod", Core.HafifMod.Acik(b.Ayarlar.Simdiki) ? Dil.C("Hafif moddan çık") : Dil.C("Hafif moda geç"), "\uE945", b.HafifModCevir);
         yield return new("istatistik", Dil.C("Ekran süresi ve karne"), "\uE9D2", () => AracPenceresi.Goster(() => new IstatistikPenceresi(b)));
         yield return new("baglantilar", Dil.C("İnternete bağlı uygulamalar"), "\uE774", () => AracPenceresi.Goster(() => new AgPenceresi(false)));

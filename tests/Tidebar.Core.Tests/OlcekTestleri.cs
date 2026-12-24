@@ -32,8 +32,8 @@ public class OlcekTestleri
     [InlineData("pano-ai", "panel")]
     [InlineData("pano-parola", "ekran")]
     [InlineData("sistem", "ada")]
-    [InlineData("sesler", "ses")]
-    [InlineData("ses-gece", "ses")]
+    [InlineData("sesler", "eglence")]
+    [InlineData("ses-gece", "eglence")]
     [InlineData("dock-cop", "dock")]
     [InlineData("bilinmeyen", "gelismis")]
     public void Modul_dogru_bolumde(string kimlik, string bolum) => Assert.Equal(bolum, ModulGruplari.Bul(kimlik));

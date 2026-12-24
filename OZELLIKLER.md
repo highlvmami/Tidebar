@@ -432,3 +432,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | SD4 | Uygulama listesi yalnızca Başlat'ta | yapıldı | GitHub da Projeler sekmesine girdi |
 | SD5 | Adadan hızlı işlemler ve hakkında çıktı | yapıldı | Ayarlarda zaten var; dünya saatleri Saat sekmesinde |
 | SD6 | Yapay zekâ sohbeti sağ üstteki panelde | yapıldı | Limitler ve sohbet aynı yerde |
+| SD7 | Bütün ayarlar tek pencerede | yapıldı | Yerleşim, kısayollar ve sağlık soldaki menüde, hazır görünümler Görünüm bölümünde |

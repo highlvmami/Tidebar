@@ -28,7 +28,7 @@
 - **Masaüstü ve notlar:** serbest duran kutular, kanban, not defteri, çizim tahtası
 - **Arama ve komut kutusu:** uygulama ve dosya bulur, "parlaklığı 40 yap" veya "ders modunu aç" gibi komutları anlar
 - **Kurallar ve profiller:** saate, Wi-Fi'ye, kulaklığa, uygulamaya veya pile göre komut çalıştırır
-- **Görünüm:** on bir tema, tema galerisi ve stüdyosu, kendi simgeleri, kendi çizdiğin pencere ızgarası, tek tuşla sahneler, odak modu ve raporu, bekleme ekranı, hafif mod, sağlık sayfası ve neyin nerede duracağını seçtiğin yönetim ekranı
+- **Görünüm:** on bir tema, tema galerisi ve stüdyosu, kendi simgeleri, kendi çizdiğin pencere ızgarası, tek tuşla sahneler, odak modu ve raporu, bekleme ekranı, hafif mod, sağlık sayfası ve neyin nerede duracağını seçtiğin yerleşim sayfası
 - **Türkçe ve İngilizce arayüz:** Windows'un diline uyar, ayarlardan değişir
 - **Eklentiler:** bir klasör ve küçük bir JSON dosyasıyla kendi komutların
 - **Modüler yapı:** her özellik ayarlardan tek tek açılıp kapatılır, kapalı olan çalışmaz

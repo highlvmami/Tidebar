@@ -377,7 +377,7 @@ internal sealed class DockEkleri : IDisposable
         else if (kimlik == Ayar)
         {
             Ekle(m, Dil.C("Tidebar ayarları"), _baglam.AyarlariAc);
-            Ekle(m, Dil.C("Tidebar yönetimi"), () => _baglam.KomutCalistir("yonetim"));
+            Ekle(m, Dil.C("Yerleşimi yönet"), () => _baglam.KomutCalistir("yonetim"));
         }
         else return null;
         return m;

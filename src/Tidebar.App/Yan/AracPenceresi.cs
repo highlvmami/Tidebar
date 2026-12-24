@@ -38,7 +38,7 @@ internal abstract class AracPenceresi : Window
     }
 
     /// <summary>Pencerelerde açıklama ile altındaki kart arasında boşluk bırakır.</summary>
-    protected static TextBlock Uzun(string metin, double boyut = 12.5, bool soluk = false)
+    protected internal static TextBlock Uzun(string metin, double boyut = 12.5, bool soluk = false)
     {
         var y = Arayuz.Uzun(metin, boyut, soluk);
         y.Margin = new Thickness(0, 3, 0, 9);

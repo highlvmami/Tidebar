@@ -20,7 +20,7 @@ namespace Tidebar.App.Pencereler;
 /// Neyin nerede görüneceğinin tek ekranı. Üstteki küçük ekrandan bir yer seçilir; altta o yerdeki öğeler sürüklenip sıralanır,
 /// iki yer arasında taşınır, açılır veya kapatılır. Her değişiklik geri alınabilir.
 /// </summary>
-internal sealed class YonetimPenceresi : AracPenceresi
+internal sealed class YerlesimSayfasi : AyarSayfasi
 {
     private const string Suruklenen = "tidebar-yerlesim";
     private const double En = 460, Boy = 259;
@@ -43,11 +43,9 @@ internal sealed class YonetimPenceresi : AracPenceresi
     private Point? _basilan;
     private bool _bekliyor, _kapandi, _surgude, _bicimde;
 
-    public YonetimPenceresi(Baglam b) : base(Dil.C("Tidebar yönetimi"), 960, 780)
+    public YerlesimSayfasi(Baglam b)
     {
         (_b, _m) = (b, b.Moduller!);
-        (MinWidth, MinHeight) = (900, 600);
-        Height = Math.Min(Height, SystemParameters.WorkArea.Height - 20);
         _panelSekmeleri = new YanSekmeler(b, () => null).Hepsi;
 
         _geriDugmesi = Dugme(Dil.C("Geri al"), GeriAl);
@@ -59,10 +57,8 @@ internal sealed class YonetimPenceresi : AracPenceresi
         ust.Margin = new Thickness(0, 0, 0, 10);
         DockPanel.SetDock(ust, Dock.Top);
 
-        var alt = Sarmal(
-            Dugme(Dil.C("Görünüm paketleri"), () => b.KomutCalistir("gorunum")), Dugme(Dil.C("Tema stüdyosu"), () => TemaStudyosu.Goster(b)), Dugme(Dil.C("Widget galerisi"), () => b.KomutCalistir("widget-galerisi")),
-            Dugme(Dil.C("Kurallar ve profiller"), () => b.KomutCalistir("kurallar")), Dugme(Dil.C("Kısayol tuşları"), () => b.KomutCalistir("kisayollar")), Dugme(Dil.C("Sağlık sayfası"), () => b.KomutCalistir("saglik")), Dugme(Dil.C("Bütün ayarlar"), b.AyarlariAc));
-        alt.Margin = new Thickness(0, 10, 0, 0);
+        var alt = Sarmal(Dugme(Dil.C("Widget galerisi"), () => b.KomutCalistir("widget-galerisi")), Dugme(Dil.C("Kurallar ve profiller"), () => b.KomutCalistir("kurallar")));
+        alt.Margin = new Thickness(0, 10, 0, 10);
         DockPanel.SetDock(alt, Dock.Bottom);
 
         var cerceve = new Border { Child = _ekran, Kose = 14, ClipToBounds = true, BorderThickness = new Thickness(1), Background = Palet.OrtuFircasi(14), VerticalAlignment = VerticalAlignment.Top };
@@ -72,12 +68,32 @@ internal sealed class YonetimPenceresi : AracPenceresi
         var orta = new DockPanel { Margin = new Thickness(0, 0, 0, 12), Children = { cerceve, _secenekler } };
         DockPanel.SetDock(orta, Dock.Top);
 
-        Content = new DockPanel { Margin = new Thickness(18, 14, 14, 14), Children = { ust, orta, alt, Kaydir(_sutunlar) } };
-        PreviewKeyDown += (_, e) => { if (e.Key == Key.Z && Keyboard.Modifiers == ModifierKeys.Control && Keyboard.FocusedElement is not TextBox) { e.Handled = true; GeriAl(); } };
+        // Pencere daralınca küçük ekran ve seçenekler sıkışmaz, sayfa yana kayar.
+        var ic = new DockPanel { Children = { ust, orta, alt, Kaydir(_sutunlar) } };
+        var kaydir = new ScrollViewer
+        {
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false,
+            Content = ic,
+        };
+        kaydir.SizeChanged += (_, e) => ic.Width = Math.Max(820, e.NewSize.Width - 8);
+        Content = kaydir;
         b.Ayarlar.Degisti += Planla;
         _m.DurumDegisti += Planla;
-        Closed += (_, _) => { _kapandi = true; b.Ayarlar.Degisti -= Planla; _m.DurumDegisti -= Planla; };
         Yaz();
+    }
+
+    public override void Tus(KeyEventArgs e)
+    {
+        if (e.Key != Key.Z || Keyboard.Modifiers != ModifierKeys.Control || Keyboard.FocusedElement is TextBox) return;
+        e.Handled = true;
+        GeriAl();
+    }
+
+    public override void Birak()
+    {
+        _kapandi = true;
+        _b.Ayarlar.Degisti -= Planla;
+        _m.DurumDegisti -= Planla;
     }
 
     private Ayarlar A => _b.Ayarlar.Simdiki;
@@ -154,7 +170,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
                 DockEkleri.Ekle(u, Dil.C("Uygula"), () => Uygula(y.Durum));
                 DockEkleri.Ekle(u, Dil.C("Sil"), () =>
                 {
-                    if (MessageBox.Show(this, Dil.B($"{y.Ad} yerleşimi silinsin mi?"), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                    if (MessageBox.Show(Pencere, Dil.B($"{y.Ad} yerleşimi silinsin mi?"), "Tidebar", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                         _b.Ayarlar.Degistir(a => a.Yerlesimler = [.. a.Yerlesimler.Where(x => x.Ad != y.Ad)]);
                 });
                 m.Items.Add(u);
@@ -550,7 +566,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
 
     private DockPanel SecimSatiri(string ad, IEnumerable<string> secenekler, int secili, Action<Ayarlar, int> yaz)
     {
-        var c = Secim(secenekler, ad, 190);
+        var c = AracPenceresi.Secim(secenekler, ad, 190);
         (c.SelectedIndex, c.Margin) = (Math.Max(0, secili), new Thickness(0));
         c.SelectionChanged += (_, _) => { if (c.SelectedIndex >= 0) Degistir(a => yaz(a, c.SelectedIndex)); };
         DockPanel.SetDock(c, Dock.Right);

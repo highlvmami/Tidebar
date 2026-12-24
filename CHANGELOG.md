@@ -6,6 +6,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Yerleşim, görünüm paketleri, kısayollar ve sağlık artık ayrı pencere değil, ayarların solundaki menüde. Sesler ve eğlence de tek bölüm oldu.
 - Gemini sohbeti limitlerin yanına, sağ üstteki yapay zekâ paneline taşındı.
 - Ada sadeleşti: sekmeler üç grupta, dünya saatleri Saat sekmesinin içinde.
 - Sol paneldeki uygulama listesi kalktı, Başlat menüsü zaten aynı işi yapıyor.
@@ -21,7 +22,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Dock'un zemini koyulaştı, arkasındaki yazılar artık ikonlara karışmıyor. İstersen "Dock: dolu zemin" ayarından kapatabilirsin.
 - Yapay zekâ panelinde Gemini'nin kalan limiti ve sıfırlanma süresi de görünür. Bunun için Google'ın Antigravity komut satırı aracının kurulu olması gerekir.
 - Sağ üstteki yapay zekâ paneli yenilendi: kalan limit ve sıfırlanma süresi, bugünkü, 7 ve 30 günlük token sayısı ve günlük sütunlar. Codex kuruluysa o da görünür.
-- Çöp kutusu, indirilenler ve müzik düğmesi artık ekranın sol alt köşesinde ayrı bir grupta durur. İstersen Tidebar yönetimi ekranından dock'a geri alabilirsin.
+- Çöp kutusu, indirilenler ve müzik düğmesi artık ekranın sol alt köşesinde ayrı bir grupta durur. İstersen ayarların Yerleşim sayfasından dock'a geri alabilirsin.
 - Windows'la başlayan programların açılışa yükünü görüp ağır olanı kapatabilirsin.
 - Not defterindeki bir notu tek düğmeyle Notion'a yeni sayfa olarak yollayabilirsin.
 - Kanban kartlarını bir GitHub deposunun issue'larıyla eşleyebilirsin; onaylamadan GitHub'da bir şey değişmez.
@@ -29,8 +30,8 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Tek tıkla sade, oyuncu, öğrenci veya retro görünüm.
 - Mevsim renklerine yeni özel günler ve bayramlar eklendi; istersen bütün tema mevsimin rengini alır.
 - Üç yeni saat yüzü: halkalar, güneşin yolu ve yapraklı saat.
-- Başlat menüsünün bölümlerini yönetim ekranından sıralayıp gizleyebilirsin.
-- Yan panellerin enini ve boyunu yönetim ekranından değiştirebilirsin.
+- Başlat menüsünün bölümlerini ayarların Yerleşim sayfasından sıralayıp gizleyebilirsin.
+- Yan panellerin enini ve boyunu ayarların Yerleşim sayfasından değiştirebilirsin.
 - Animasyonların hızı ayarlanabiliyor.
 - Bütün Tidebar'ın yazı tipini seçebilirsin.
 - Temanı ve yerleşimini tek dosyaya koyup paylaşabilir, başkasınınkini geri alınabilir şekilde kurabilirsin.

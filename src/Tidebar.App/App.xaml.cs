@@ -180,6 +180,9 @@ public partial class App : Application
             _ayarPenceresi.Show();
         }
         if (_ayarPenceresi.WindowState == WindowState.Minimized) _ayarPenceresi.WindowState = WindowState.Normal;
+        // Köşe veya kuraldan açılınca Windows öne geçirmeye izin vermez; pencere en azından diğerlerinin üstüne çıksın.
+        _ayarPenceresi.Topmost = true;
+        _ayarPenceresi.Topmost = false;
         _ayarPenceresi.Activate();
     }
 }

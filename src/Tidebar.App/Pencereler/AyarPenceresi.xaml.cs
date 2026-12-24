@@ -18,19 +18,31 @@ public partial class AyarPenceresi : Window
         Bolumler.ItemsSource = _bolumler;
         foreach (var b in Govde.Children.OfType<StackPanel>()) if (Moduller(b) is { } l) l.ItemsSource = model.Grup((string)b.Tag);
         Bolumler.SelectedIndex = 0;
+        (Width, Height) = (Math.Min(Width, SystemParameters.WorkArea.Width - 40), Math.Min(Height, SystemParameters.WorkArea.Height - 20));
+        Kaydirma.SizeChanged += (_, e) => Govde.Width = Math.Min(AyarSayfasi.EnGenis, Math.Max(0, e.NewSize.Width - 22));
+        Closed += (_, _) => SayfayiBirak();
+        Deactivated += (_, _) => (Sayfa.Content as AyarSayfasi)?.OdakGitti();
         PreviewKeyDown += (_, e) =>
         {
+            (Sayfa.Content as AyarSayfasi)?.Tus(e);
+            if (e.Handled) return;
             if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control) { Arama.Focus(); Arama.SelectAll(); e.Handled = true; }
             else if (e.Key == Key.Escape && Arama.Text.Length > 0) { Arama.Clear(); e.Handled = true; }
         };
     }
 
-    public sealed record Bolum(string Kimlik, string Simge, string Ad);
+    public sealed record Bolum(string Kimlik, string Simge, string Ad)
+    {
+        /// <summary>Kendi düzeni olan sayfa. Yoksa bölüm bu pencerenin kartlarından oluşur.</summary>
+        internal Func<Ortam.Baglam, AyarSayfasi>? Kur { get; init; }
+    }
     private static readonly Bolum[] _bolumler =
     [
-        new("genel", "\uE713", Dil.C("Genel")), new("gorunum", "\uE790", Dil.C("Görünüm")), new("ada", "\uEB42", Dil.C("Dinamik ada")), new("dock", "\uE7F4", "Dock"),
-        new("panel", "\uE8A0", Dil.C("Yan paneller")), new("baslat", "\uE721", Dil.C("Başlat ve arama")), new("pencere", "\uE78A", Dil.C("Pencereler")), new("ses", "\uE767", Dil.C("Sesler")),
-        new("ekran", "\uE72E", Dil.C("Ekran ve gizlilik")), new("eglence", "\uE7FC", Dil.C("Eğlence")), new("guncelleme", "\uE896", Dil.C("Güncelleme")), new("gelismis", "\uE943", Dil.C("Gelişmiş")),
+        new("genel", "\uE713", Dil.C("Genel")), new("yerlesim", "\uE70F", Dil.C("Yerleşim")) { Kur = b => new YerlesimSayfasi(b) }, new("gorunum", "\uE790", Dil.C("Görünüm")),
+        new("ada", "\uEB42", Dil.C("Dinamik ada")), new("dock", "\uE7F4", "Dock"), new("panel", "\uE8A0", Dil.C("Yan paneller")), new("baslat", "\uE721", Dil.C("Başlat ve arama")),
+        new("pencere", "\uE78A", Dil.C("Pencereler")), new("ekran", "\uE72E", Dil.C("Ekran ve gizlilik")), new("eglence", "\uE7FC", Dil.C("Sesler ve eğlence")),
+        new("kisayol", "\uE765", Dil.C("Kısayol tuşları")) { Kur = b => new KisayolSayfasi(b) }, new("saglik", "\uE95E", Dil.C("Sağlık")) { Kur = b => new SaglikSayfasi(b) },
+        new("guncelleme", "\uE896", Dil.C("Güncelleme")), new("gelismis", "\uE943", Dil.C("Gelişmiş")),
     ];
 
     private static ItemsControl? Moduller(StackPanel bolum) => bolum.Children.OfType<ItemsControl>().FirstOrDefault(i => i.Tag is "moduller");
@@ -44,8 +56,20 @@ public partial class AyarPenceresi : Window
         BolumuGoster(b);
     }
 
+    private void SayfayiBirak()
+    {
+        (Sayfa.Content as AyarSayfasi)?.Birak();
+        Sayfa.Content = null;
+    }
+
     private void BolumuGoster(Bolum b)
     {
+        SayfayiBirak();
+        BulunanSayfalar.Children.Clear();
+        (Sayfa.Visibility, Kaydirma.Visibility) = b.Kur is null ? (Visibility.Collapsed, Visibility.Visible) : (Visibility.Visible, Visibility.Collapsed);
+        if (b.Kur is { } kur) { Sayfa.Content = kur(Model.Baglam); return; }
+        // Yazı tipi listesi yavaş okunur; yalnızca bu bölüm açılınca kurulur.
+        if (b.Kimlik == "gorunum") HazirGorunumler.Content ??= new GorunumSayfasi(Model.Baglam);
         foreach (var p in Govde.Children.OfType<StackPanel>().Where(p => p != Bulunamadi))
         {
             p.Visibility = (string)p.Tag == b.Kimlik ? Visibility.Visible : Visibility.Collapsed;
@@ -61,7 +85,13 @@ public partial class AyarPenceresi : Window
     {
         AramaIpucu.Visibility = Arama.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         var a = Arama.Text.Trim();
-        var sonuc = 0;
+        SayfayiBirak();
+        (Sayfa.Visibility, Kaydirma.Visibility) = (Visibility.Collapsed, Visibility.Visible);
+        BulunanSayfalar.Children.Clear();
+        if (a.Length > 0)
+            foreach (var b in _bolumler.Where(b => AyarArama.Uyar(a, b.Ad)))
+                BulunanSayfalar.Children.Add(Yan.Arayuz.Dugme(b.Ad, () => { Bolumler.SelectedItem = null; Bolumler.SelectedItem = b; }));
+        var sonuc = BulunanSayfalar.Children.Count;
         foreach (var p in Govde.Children.OfType<StackPanel>().Where(p => p != Bulunamadi))
         {
             var bulunan = 0;
@@ -133,9 +163,6 @@ public partial class AyarPenceresi : Window
         DockAlani.DockEkleri.Ac(k);
     }
 
-    private void Yonetim_Click(object s, RoutedEventArgs e) => Model.Baglam.KomutCalistir("yonetim");
-    private void Kisayollar_Click(object s, RoutedEventArgs e) => Model.Baglam.KomutCalistir("kisayollar");
-    private void Saglik_Click(object s, RoutedEventArgs e) => Model.Baglam.KomutCalistir("saglik");
     private void IzgaraCiz_Click(object s, RoutedEventArgs e) => Yan.AracPenceresi.Goster(() => new Masaustu.IzgaraCizPenceresi(Model.Baglam));
     private void Studyo_Click(object s, RoutedEventArgs e) => Gorsel.TemaStudyosu.Goster(Model.Baglam);
 

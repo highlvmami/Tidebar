@@ -254,7 +254,7 @@ internal static class ModulListesi
             Dil.C("Öndeki uygulamanın arkasındaki ışıklı zemin, uygulama değişince yenisine kayar."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new BayrakModulu(baglam, "dock-vurgu")),
         new("dock-ayarlar", Dil.C("Dock: ayarlar düğmesi"),
-            Dil.C("Sol alttaki grupta Tidebar ayarlarını açar. Sağ tıkla yönetim ekranı da açılır."),
+            Dil.C("Sol alttaki grupta Tidebar ayarlarını açar. Sağ tıkla Yerleşim sayfası da açılır."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new BayrakModulu(baglam, "dock-ayarlar")),
         new("dock-koyu", Dil.C("Dock: dolu zemin"),
             Dil.C("Dock'un arkasındaki yazılar görünmez, ikonlar net kalır. Dock'un doluluğunu kendin ayarladıysan o geçerlidir."),

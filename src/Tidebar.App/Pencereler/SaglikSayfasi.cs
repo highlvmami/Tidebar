@@ -12,7 +12,7 @@ using static Tidebar.App.Yan.Arayuz;
 namespace Tidebar.App.Pencereler;
 
 /// <summary>Tidebar'ın kendi durumu: yük, sorunlu modüller, son kayıtlar ve onarım.</summary>
-internal sealed class SaglikPenceresi : AracPenceresi
+internal sealed class SaglikSayfasi : AyarSayfasi
 {
     private const int KayitSayisi = 12;
     private readonly Baglam _b;
@@ -21,15 +21,17 @@ internal sealed class SaglikPenceresi : AracPenceresi
     private TimeSpan _cpu;
     private long _an;
 
-    public SaglikPenceresi(Baglam b) : base(Dil.C("Tidebar sağlık"), 580, 700)
+    public SaglikSayfasi(Baglam b)
     {
         _b = b;
         Olc();
         _tik.Tick += (_, _) => Olc();
         _tik.Start();
-        Closed += (_, _) => _tik.Stop();
+        Content = Kaydir(Liste);
         Yaz();
     }
+
+    public override void Birak() => _tik.Stop();
 
     private void Olc()
     {

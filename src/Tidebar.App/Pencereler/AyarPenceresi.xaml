@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Tidebar.App.Pencereler"
         xmlns:g="clr-namespace:Tidebar.App.Gorsel"
-        Title="{g:Dil 'Tidebar ayarları'}" Width="860" Height="660" MinWidth="640" MinHeight="440"
+        Title="{g:Dil 'Tidebar ayarları'}" Width="1150" Height="780" MinWidth="640" MinHeight="440"
         WindowStartupLocation="CenterScreen" Background="{StaticResource Zemin}" Foreground="{StaticResource Metin}"
         FontFamily="{Binding Yazi, Source={x:Static g:Palet.Tek}}" FontSize="{DynamicResource YaziNormal}" UseLayoutRounding="True">
     <Window.Resources>
@@ -83,9 +83,6 @@
             </Grid>
             <StackPanel DockPanel.Dock="Bottom">
                 <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" Margin="4,0,0,8" MouseLeftButtonDown="Surum_Tiklandi" />
-                <Button Content="{g:Dil 'Yerleşimi yönet'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,8" Click="Yonetim_Click" />
-                <Button Content="{g:Dil 'Kısayol tuşları'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,8" Click="Kisayollar_Click" />
-                <Button Content="{g:Dil 'Sağlık sayfası'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,8" Click="Saglik_Click" />
                 <Button Content="{g:Dil 'Tidebar\'ı kapat'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Click="Kapat_Click" />
             </StackPanel>
             <ListBox x:Name="Bolumler" Background="Transparent" BorderThickness="0" Foreground="{StaticResource Metin}" ItemContainerStyle="{StaticResource BolumDugmesi}" SelectionChanged="BolumSecildi"
@@ -96,8 +93,11 @@
                         Visibility="{Binding GuvenliMod, Mode=OneWay, Converter={StaticResource Gorunurluk}}">
                     <TextBlock TextWrapping="Wrap" Text="{g:Dil 'Tidebar üst üste çöktüğü için güvenli modda açıldı. Son açtığın modülü kapatıp Tidebar\'ı yeniden başlat.'}" />
                 </Border>
+            <Grid>
+            <ContentControl x:Name="Sayfa" Focusable="False" Visibility="Collapsed" />
             <ScrollViewer x:Name="Kaydirma" VerticalScrollBarVisibility="Auto" Focusable="False">
-                <StackPanel x:Name="Govde" Margin="0,0,14,20">
+                <StackPanel x:Name="Govde" Margin="0,0,14,20" HorizontalAlignment="Left">
+                    <WrapPanel x:Name="BulunanSayfalar" />
                     <StackPanel Tag="genel">
                         <TextBlock Text="{g:Dil 'Genel'}" Style="{StaticResource BolumBasligi}" />
                         <Border Style="{StaticResource KartStili}">
@@ -221,6 +221,7 @@
                                 </StackPanel>
                             </DockPanel>
                         </Border>
+                        <ContentControl x:Name="HazirGorunumler" Focusable="False" />
                         <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
                     </StackPanel>
                     <StackPanel Tag="ada">
@@ -361,19 +362,6 @@
                         </Border>
                         <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
                     </StackPanel>
-                    <StackPanel Tag="ses">
-                        <TextBlock Text="{g:Dil 'Sesler'}" Style="{StaticResource BolumBasligi}" />
-                        <Border Style="{StaticResource KartStili}">
-                            <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding SesPaketleri, Mode=OneWay}" SelectedIndex="{Binding SesPaketi}" Width="130" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Ses paketi'}" />
-                                <StackPanel Margin="0,0,16,0">
-                                    <TextBlock Text="{g:Dil 'Ses paketi'}" />
-                                    <TextBlock Text="{g:Dil 'Etkileşim sesleri açıkken kullanılan tını. Seçince bir örnek çalar.'}" Style="{StaticResource Alt}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
-                    </StackPanel>
                     <StackPanel Tag="ekran">
                         <TextBlock Text="{g:Dil 'Ekran ve gizlilik'}" Style="{StaticResource BolumBasligi}" />
                         <Border Style="{StaticResource KartStili}">
@@ -386,7 +374,16 @@
                         <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
                     </StackPanel>
                     <StackPanel Tag="eglence">
-                        <TextBlock Text="{g:Dil 'Eğlence'}" Style="{StaticResource BolumBasligi}" />
+                        <TextBlock Text="{g:Dil 'Sesler ve eğlence'}" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding SesPaketleri, Mode=OneWay}" SelectedIndex="{Binding SesPaketi}" Width="130" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Ses paketi'}" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="{g:Dil 'Ses paketi'}" />
+                                    <TextBlock Text="{g:Dil 'Etkileşim sesleri açıkken kullanılan tını. Seçince bir örnek çalar.'}" Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
                         <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
                     </StackPanel>
                     <StackPanel Tag="guncelleme">
@@ -480,6 +477,7 @@
                     <g:Bos x:Name="Bulunamadi" Simge="&#xE721;" Dugme="{g:Dil 'Aramayı temizle'}" Tikla="AramayiTemizle" Margin="0,60,0,0" Visibility="Collapsed" />
                 </StackPanel>
             </ScrollViewer>
+            </Grid>
         </DockPanel>
     </Grid>
 </Window>

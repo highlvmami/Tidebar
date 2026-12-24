@@ -9,20 +9,21 @@ using static Tidebar.App.Yan.Arayuz;
 
 namespace Tidebar.App.Pencereler;
 
-/// <summary>Genel kısayolların tuşlarını değiştirir. Tuşlar yalnızca bu pencere seçim beklerken ve pencerenin kendisinden okunur.</summary>
-internal sealed class KisayolPenceresi : AracPenceresi
+/// <summary>Genel kısayolların tuşlarını değiştirir. Tuşlar yalnızca bu sayfa seçim beklerken ve ayar penceresinden okunur.</summary>
+internal sealed class KisayolSayfasi : AyarSayfasi
 {
     private readonly Baglam _b;
     private string? _secilen, _hata, _hatali, _odak;
 
-    public KisayolPenceresi(Baglam b) : base(Dil.C("Tidebar kısayolları"), 560, 560)
+    public KisayolSayfasi(Baglam b)
     {
         _b = b;
-        PreviewKeyDown += Basildi;
-        Deactivated += (_, _) => Bitir();
-        Closed += (_, _) => GenelKisayol.Duraklat(false);
+        Content = Kaydir(Liste);
         Yaz();
     }
+
+    public override void OdakGitti() => Bitir();
+    public override void Birak() => GenelKisayol.Duraklat(false);
 
     private void Yaz()
     {
@@ -71,7 +72,7 @@ internal sealed class KisayolPenceresi : AracPenceresi
         Yaz();
     }
 
-    private void Basildi(object s, KeyEventArgs e)
+    public override void Tus(KeyEventArgs e)
     {
         if (_secilen is not { } kimlik) return;
         e.Handled = true;
