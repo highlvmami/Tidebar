@@ -21,12 +21,13 @@ internal sealed class DockPenceresi : KatmanPenceresi
     protected override string Parca => "dock";
     protected override bool OdaktaSoluk => true;
 
-    private const double YanPay = 10, AltBosluk = 8, KenarSeridi = 3, InceSerit = 6, InceBoy = 5, InceEn = 190, AyracEni = 12, IkonPayi = 17;
+    private const double YanPay = 10, KenarSeridi = 3, InceSerit = 6, InceBoy = 5, InceEn = 190, AyracEni = 12;
+    internal const double AltBosluk = 8, IkonPayi = 17;
     /// <summary>"En büyük ikon" ayarı bu boydaki dock'a göre yazılır; dock küçülünce büyüme de küçülür.</summary>
     private const double OlcuBoyu = 46;
     private double TamBoy => _bicim.Boy;
     private double GovdeBoyu => TamBoy + IkonPayi;
-    private static double Boyu(Ayarlar a) => Math.Clamp(a.DockBoyu, 28, 56);
+    internal static double Boyu(Ayarlar a) => Math.Clamp(a.DockBoyu, 28, 56);
     /// <summary>Dock'un üstünde açılan panellerin ekran kenarından uzaklığı.</summary>
     public static double Pay(Ayarlar a) => Boyu(a) + IkonPayi + AltBosluk + 14;
     /// <summary>Üstüne bırakılınca klasör olan orta kısmın yarı eni.</summary>
@@ -193,10 +194,12 @@ internal sealed class DockPenceresi : KatmanPenceresi
         base.OnClosed(e);
     }
 
+    internal static int EnBuyuk(Ayarlar a) => (int)(Math.Clamp(a.DockEnBuyuk, 46, 100) * Boyu(a) / OlcuBoyu);
+
     private (int, int, int, int) Egri()
     {
         var a = _baglam.Ayarlar.Simdiki;
-        return ((int)(Math.Clamp(a.DockEnBuyuk, 46, 100) * Boyu(a) / OlcuBoyu), Math.Clamp(a.DockYaricap, 60, 400), Math.Clamp(a.DockSertlik, 80, 900), Math.Clamp(a.DockSonum, 8, 80));
+        return (EnBuyuk(a), Math.Clamp(a.DockYaricap, 60, 400), Math.Clamp(a.DockSertlik, 80, 900), Math.Clamp(a.DockSonum, 8, 80));
     }
 
     private Bicim BicimAl()
@@ -278,7 +281,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         // Yandaki dock dar olduğu için geniş parçalar yalnızca alttaki dock'ta durur.
         if (Dikey) son.RemoveAll(DockEkleri.Genis);
         Ekler(son);
-        if (!son.Contains(DockEkleri.Durum)) _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, Dil.C("Hızlı ayarlar"), "\uE9E9", HizliAc)));
+        if (Dikey || !_baglam.Bayrak("dock-w-durum")) _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, Dil.C("Hızlı ayarlar"), "\uE9E9", HizliAc)));
         OndekiniSec(yeniOnde);
         foreach (var kalan in eski.Values) _tuval.Children.Remove(kalan);
 
@@ -362,7 +365,8 @@ internal sealed class DockPenceresi : KatmanPenceresi
     /// <summary>Dock ekrana sığmıyorsa ikonları sığacak kadar küçültür.</summary>
     private void Sigdir()
     {
-        var (yer, sabit) = (Eksen - 2 * YanPay - 16, (Dikey ? 0 : _dugmeler.Sum(d => d.Ek.Hedef)) + _dugmeler.Count(d => d.Ayrac) * AyracEni + Aralik * (_dugmeler.Count - 1));
+        // Dock ortada durduğu için köşedeki grubun yeri iki yandan da düşülür.
+        var (yer, sabit) = (Eksen - 2 * YanPay - 16 - 2 * KoseGrubu.Eni(_baglam), (Dikey ? 0 : _dugmeler.Sum(d => d.Ek.Hedef)) + _dugmeler.Count(d => d.Ayrac) * AyracEni + Aralik * (_dugmeler.Count - 1));
         var ikonlar = _dugmeler.Sum(d => AnaBoy(d, TamBoy)) + Aralik * (_dugmeler.Count - 1) - sabit;
         _normal = ikonlar <= 0 ? TamBoy : Math.Clamp(Math.Floor(TamBoy * (yer - sabit) / ikonlar), 22, TamBoy);
     }
@@ -452,11 +456,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private void DosyalariAc(DockDugmesi d, IReadOnlyList<string> dosyalar, string klasor)
     {
         var enFazla = _baglam.Ayarlar.Simdiki.DockAcilim == DockAcilim.Yelpaze ? DockAcilimi.YelpazeSiniri : 15;
-        Ac(d, d.Ad,
-        [
-            .. dosyalar.Take(enFazla).Select(f => new AcilimOgesi(System.IO.Path.GetFileName(f), IkonDeposu.Kucuk(f, 64), () => DockEkleri.Ac(f))),
-            new(Dil.C("Klasörü aç"), IkonDeposu.Kucuk(klasor, 64), () => DockEkleri.Ac("explorer.exe", $"\"{klasor}\"")),
-        ]);
+        Ac(d, d.Ad, DockEkleri.DosyaOgeleri([.. dosyalar.Take(enFazla)], klasor));
     }
 
     /// <summary>Klasörü seçilen biçimde açar: liste, ızgara veya yelpaze.</summary>
@@ -465,9 +465,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var bicim = _baglam.Ayarlar.Simdiki.DockAcilim;
         if (bicim == DockAcilim.Liste)
         {
-            var m = new ContextMenu();
-            foreach (var o in ogeler) DockEkleri.Ekle(m, o.Ad.Length > 60 ? o.Ad[..57] + "..." : o.Ad, o.Yap).Icon = o.Ikon is null ? null : new Image { Source = o.Ikon, Width = 16, Height = 16 };
-            MenuGoster(m, d);
+            MenuGoster(DockAcilimi.Menu(ogeler), d);
             return;
         }
         OnizlemeKapat();
@@ -944,5 +942,5 @@ internal sealed class DockPenceresi : KatmanPenceresi
         Canvas.SetTop(_serit, Dikey ? sol : PencereBoyu - kalin);
     }
 
-    private const double KoseCapi = 20;
+    internal const double KoseCapi = 20;
 }

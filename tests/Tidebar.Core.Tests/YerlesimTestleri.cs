@@ -42,6 +42,23 @@ public class YerlesimTestleri
         Assert.Equal(["c", "gizli", "a", "b", "yeni"], Yerlesim.SirayiKoru(["a", "gizli", "b", "c"], ["c", "a", "b", "yeni"]));
 
     [Fact]
+    public void Eski_kayitta_araclar_sol_alt_koseye_gecer_sonra_secilen_yer_korunur()
+    {
+        var a = new Ayarlar { DockEkBas = ["dock-muzik"], DockEkSon = ["dock-w-hava", "dock-indirilen", "dock-cop"] };
+        var (bas, son, kose) = Yerlesim.Dock(a);
+        Assert.Empty(bas);
+        Assert.Equal(Yerlesim.VarsayilanDockKose, kose);
+        Assert.Equal("dock-w-hava", son[0]);
+        Assert.Equal(Yerlesim.VarsayilanDockSon.Order(), son.Order());
+
+        a = new Ayarlar { DockEkBas = ["dock-cop"], DockEkSon = ["dock-muzik"], DockEkKose = ["dock-w-saat", "yok", "dock-w-saat"] };
+        (bas, son, kose) = Yerlesim.Dock(a);
+        Assert.Equal(["dock-cop"], bas);
+        Assert.Equal("dock-muzik", son[0]);
+        Assert.Equal(["dock-w-saat", "dock-indirilen"], kose);
+    }
+
+    [Fact]
     public void Al_ve_uygula_ayni_yerlesimi_verir()
     {
         var a = new Ayarlar { PanelSol = ["sag-not"], DockEkBas = ["dock-cop"], HizliGizli = ["pil"], AdaSekmeSirasi = ["hava"], DockKenar = DockKenar.Sol };

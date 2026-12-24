@@ -2219,3 +2219,39 @@ Düşük	Low
 Bütün kullanıcılar için kurulu	Installed for all users
 {0} Windows'la başlasın	Start {0} with Windows
 Windows bu kaydı değiştirmeye izin vermedi.	Windows did not allow changing this entry.
+Tidebar araç grubu	Tidebar tool group
+5 sa	5 h
+Hafta	Week
+Yüzdeler kalan miktarı, süreler sıfırlanmaya kalan zamanı gösterir.	Percentages show what is left, times show how long until the reset.
+Kayıtlar okunuyor...	Reading logs...
+Kullanım yok	No usage
+Halka, bugünkü tokenların araçlara dağılımıdır.	The ring shows how today's tokens are split between the tools.
+Sütunlar günlük toplam token sayısıdır. Yalnızca bu bilgisayardaki kayıtlar sayılır.	Bars are total tokens per day. Only logs on this computer are counted.
+Bugün oturum yok.	No sessions today.
+{0}: %{1:0} kaldı, {2} sonra sıfırlanır	{0}: {1:0}% left, resets in {2}
+{0} token	{0} tokens
+önbellekten {0}	{0} from cache
+{0} istek	{0} requests
+{0} oturum	{0} sessions
+Günlük token, en çok {0}	Daily tokens, at most {0}
+{0}: {1} token	{0}: {1} tokens
+Google, API anahtarı için kalan kotayı vermiyor. Bu yüzden limit yerine bugünkü istek ve token sayısı yazılır.	Google does not report the remaining quota for an API key, so today's requests and tokens are shown instead of a limit.
+Oturumlar	Sessions
+Limit	Limit
+7 gün	7 days
+30 gün	30 days
+Kullanım	Usage
+Yapay zekâ	AI
+Gemini'ye sor	Ask Gemini
+Bağlantılar	Connections
+Claude çalışıyor	Claude is working
+Limit henüz okunmadı	Limit not read yet
+Claude Code kurulu değil	Claude Code is not installed
+Codex çalışıyor	Codex is working
+Gemini çalışıyor	Gemini is working
+Boşta	Idle
+Anahtar girilmedi	No key entered
+Token sayısı ve kalan limit, Codex'in bu bilgisayardaki kayıtlarından okunur.	Tokens and the remaining limit are read from Codex logs on this computer.
+Bu bilgisayarda Codex kaydı yok. Codex'i kurup bir kez kullanınca satırı kendiliğinden çıkar.	There are no Codex logs on this computer. Install Codex and use it once, and its row appears by itself.
+Boşta, son iş {0:HH:mm}	Idle, last active {0:HH:mm}
+{0} gün {1} sa	{0} d {1} h

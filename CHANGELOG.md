@@ -6,6 +6,8 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Sağ üstteki yapay zekâ paneli yenilendi: kalan limit ve sıfırlanma süresi, bugünkü, 7 ve 30 günlük token sayısı ve günlük sütunlar. Codex kuruluysa o da görünür.
+- Çöp kutusu, indirilenler ve müzik düğmesi artık ekranın sol alt köşesinde ayrı bir grupta durur. İstersen Tidebar yönetimi ekranından dock'a geri alabilirsin.
 - Windows'la başlayan programların açılışa yükünü görüp ağır olanı kapatabilirsin.
 - Not defterindeki bir notu tek düğmeyle Notion'a yeni sayfa olarak yollayabilirsin.
 - Kanban kartlarını bir GitHub deposunun issue'larıyla eşleyebilirsin; onaylamadan GitHub'da bir şey değişmez.

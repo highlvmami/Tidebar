@@ -416,3 +416,5 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | SN7 | Kanban ve GitHub issue'ları | yapıldı | Farklar önce listelenir, yalnızca seçilen ve onaylananlar uygulanır; anahtarı kullanıcı girer, DPAPI ile şifreli |
 | SN8 | Notları Notion'a yollama | yapıldı | Not defterinden, seçilen sayfanın altına yeni sayfa; anahtarı kullanıcı girer, DPAPI ile şifreli |
 | VR6 | Açılışı yavaşlatan programlar | yapıldı | Windows'un kendi ölçümü yönetici izni istediği için Tidebar ölçer; açılıştan iki dakika sonra bir kez. Kapatma geri alınabilir |
+| YN20 | Araçlar sol alt köşede | yapıldı | Çöp kutusu, indirilenler ve müzik düğmesi ayrı bir grupta; yerleri Yönetim ekranından değişir, dock yandaysa dock'a geçer |
+| YN21 | Yapay zekâ paneli yenilendi | yapıldı | Oturumlar, Limit, Bugün, 7 gün ve 30 gün sekmeleri; Codex yalnızca kaydı varsa görünür, Gemini API'si kalan kotayı vermediği için istek sayısı yazılır |

@@ -161,6 +161,8 @@ public sealed class Ayarlar
     /// <summary>Dock'un müzik, saat ve çöp kutusu gibi eklerinin uygulamalardan önce ve sonra gelenleri.</summary>
     public List<string> DockEkBas { get; set; } = [];
     public List<string> DockEkSon { get; set; } = [];
+    /// <summary>Sol alt köşedeki grup. Hiç kaydedilmediyse null; o zaman varsayılan grup kurulur.</summary>
+    public List<string>? DockEkKose { get; set; }
 
     /// <summary>Hızlı ayarlardaki bölümlerin sırası ve gizlenenleri.</summary>
     public List<string> HizliSirasi { get; set; } = [];

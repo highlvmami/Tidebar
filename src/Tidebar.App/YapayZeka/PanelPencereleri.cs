@@ -97,7 +97,7 @@ internal sealed class PanelPenceresi : KatmanPenceresi
 {
     protected override string Parca => "panel";
 
-    private const double Genislik = 380, EnBoy = 760, KenarPayi = 12, AltPay = 90, KoseCapi = 22;
+    private const double Genislik = 470, EnBoy = 760, KenarPayi = 12, AltPay = 90, KoseCapi = 22;
     private readonly Yay _kayma = new(Genislik + KenarPayi, sertlik: 340, sonum: 36) { Hedef = 0 };
     private readonly DispatcherTimer _yenileme = new() { Interval = TimeSpan.FromSeconds(20) };
     private readonly double _boy;

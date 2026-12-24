@@ -14,6 +14,10 @@ public sealed class GeminiHizmeti(string anahtarDosyasi, IsGunlugu gunluk) : IDi
 
     public IsGunlugu Gunluk => gunluk;
 
+    private int _suren;
+    /// <summary>Yanıt beklenen istek var mı.</summary>
+    public bool Calisiyor => _suren > 0;
+
     public bool AnahtarVar => File.Exists(anahtarDosyasi);
 
     /// <returns>Yapıştırılan metin anahtara benzemiyorsa veya yazılamadıysa false.</returns>
@@ -43,6 +47,7 @@ public sealed class GeminiHizmeti(string anahtarDosyasi, IsGunlugu gunluk) : IDi
 
         GeminiSonucu? sonuc = null;
         var hata = "";
+        _suren++;
         try
         {
             using var istek = new HttpRequestMessage(HttpMethod.Post, GeminiProtokolu.Adres)
@@ -57,6 +62,7 @@ public sealed class GeminiHizmeti(string anahtarDosyasi, IsGunlugu gunluk) : IDi
         }
         catch (Exception h) when (h is HttpRequestException or IOException) { hata = Dil.C("Gemini'ye bağlanılamadı. İnternet bağlantını kontrol et."); }
         catch (TaskCanceledException) { hata = Dil.C("Gemini zamanında yanıt vermedi."); }
+        finally { _suren--; }
 
         gunluk.Ekle(new IsKaydi(DateTime.Now, i.Ad, nereden, sonuc?.Girdi ?? 0, sonuc?.Cikti ?? 0, hata));
         return sonuc is null ? (false, hata) : (true, sonuc.Metin);

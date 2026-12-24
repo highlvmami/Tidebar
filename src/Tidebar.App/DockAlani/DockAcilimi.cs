@@ -39,6 +39,13 @@ internal static class DockAcilimi
         void Kapat() => p.IsOpen = false;
     }
 
+    public static ContextMenu Menu(IReadOnlyList<AcilimOgesi> ogeler)
+    {
+        var m = new ContextMenu();
+        foreach (var o in ogeler) DockEkleri.Ekle(m, o.Ad.Length > 60 ? o.Ad[..57] + "..." : o.Ad, o.Yap).Icon = o.Ikon is null ? null : new Image { Source = o.Ikon, Width = 16, Height = 16 };
+        return m;
+    }
+
     private static Border Izgara(string baslik, IReadOnlyList<AcilimOgesi> ogeler, Action kapat, Action<string>? adlandir)
     {
         var alan = new WrapPanel { Width = Math.Clamp(ogeler.Count, 2, 4) * 96 };

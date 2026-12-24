@@ -24,32 +24,26 @@
             <Setter Property="Margin" Value="0,8,8,0" />
             <Setter Property="FontSize" Value="{DynamicResource YaziKucuk}" />
         </Style>
-        <Style x:Key="LimitKutusu" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource Ortu1A}" />
-            <Setter Property="CornerRadius" Value="{DynamicResource KoseBuyuk}" />
-            <Setter Property="Padding" Value="12,10" />
-        </Style>
-        <!-- Az kalınca renk değişir; sayı da yazdığı için bilgi yalnızca renkte kalmaz. -->
-        <Style x:Key="BesSaatSayi" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource Vurgu}" />
-            <Style.Triggers><DataTrigger Binding="{Binding BesSaatAz, Mode=OneWay}" Value="True"><Setter Property="Foreground" Value="{StaticResource Uyari}" /></DataTrigger></Style.Triggers>
-        </Style>
-        <!-- Az kalınca renk değişir; sayı da yazdığı için bilgi yalnızca renkte kalmaz. -->
-        <Style x:Key="HaftaSayi" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource Vurgu}" />
-            <Style.Triggers><DataTrigger Binding="{Binding HaftaAz, Mode=OneWay}" Value="True"><Setter Property="Foreground" Value="{StaticResource Uyari}" /></DataTrigger></Style.Triggers>
-        </Style>
-        <Style TargetType="ProgressBar">
-            <Setter Property="Foreground" Value="{StaticResource Vurgu}" />
-            <Setter Property="Height" Value="6" />
-            <Setter Property="Margin" Value="0,5,0,0" />
+        <!-- Üstteki yazılı sekmeler. Seçili olan yalnızca renkle değil, altındaki çizgiyle de belli olur. -->
+        <Style x:Key="YaziSekme" TargetType="RadioButton">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource OdakCizgisi}" />
+            <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
+            <Setter Property="FontSize" Value="{DynamicResource YaziNormal}" />
+            <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ProgressBar">
-                        <Grid>
-                            <Border x:Name="PART_Track" Background="{StaticResource Ortu33}" CornerRadius="{DynamicResource KoseHapKucuk}" />
-                            <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="{DynamicResource KoseHapKucuk}" HorizontalAlignment="Left" />
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent" Height="32">
+                            <ContentPresenter x:Name="Yazi" Margin="8,0" VerticalAlignment="Center" HorizontalAlignment="Center" Opacity="0.72" />
+                            <Border x:Name="Cizgi" Height="2" CornerRadius="1" Margin="8,0" VerticalAlignment="Bottom" Background="{StaticResource Vurgu}" Visibility="Hidden" />
                         </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Yazi" Property="Opacity" Value="1" /></Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Yazi" Property="Opacity" Value="1" />
+                                <Setter TargetName="Cizgi" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -63,57 +57,18 @@
         </Style>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="16,16,4,16" Focusable="False">
-        <StackPanel Margin="0,0,12,0">
-            <Border Style="{StaticResource KartStili}">
-                <StackPanel>
-                    <DockPanel>
-                        <Border DockPanel.Dock="Left" Width="4" Height="16" CornerRadius="2" Background="{StaticResource Vurgu}" Margin="0,0,8,0" />
-                        <TextBlock Text="Claude" Style="{StaticResource Baslik}" />
-                    </DockPanel>
-                    <Grid Margin="0,10,0,0" Visibility="{Binding LimitVar, Mode=OneWay, Converter={StaticResource Gorunur}}">
-                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
-                        <Border Style="{StaticResource LimitKutusu}" Grid.Column="0" Margin="0,0,4,0" Visibility="{Binding BesSaatVar, Converter={StaticResource Gorunur}}">
-                            <StackPanel>
-                                <TextBlock Text="{g:Dil '5 saatlik limit'}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" />
-                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                    <TextBlock x:Name="BesSaatRenk" Text="{Binding BesSaatYuzde, Mode=OneWay}" FontSize="26" FontWeight="SemiBold" Style="{StaticResource BesSaatSayi}" />
-                                    <TextBlock Text="{g:Dil 'kaldı'}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" VerticalAlignment="Bottom" Margin="5,0,0,5" />
-                                </StackPanel>
-                                <ProgressBar Value="{Binding BesSaatKalan, Mode=OneWay}" Foreground="{Binding Foreground, ElementName=BesSaatRenk}" AutomationProperties.Name="{g:Dil '5 saatlik limitten kalan'}" />
-                                <TextBlock Text="{Binding BesSaatYazisi, Mode=OneWay}" Style="{StaticResource Alt}" />
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource LimitKutusu}" Grid.Column="1" Margin="4,0,0,0" Visibility="{Binding HaftaVar, Converter={StaticResource Gorunur}}">
-                            <StackPanel>
-                                <TextBlock Text="{g:Dil 'Haftalık limit'}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" />
-                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                    <TextBlock x:Name="HaftaRenk" Text="{Binding HaftaYuzde, Mode=OneWay}" FontSize="26" FontWeight="SemiBold" Style="{StaticResource HaftaSayi}" />
-                                    <TextBlock Text="{g:Dil 'kaldı'}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.85" VerticalAlignment="Bottom" Margin="5,0,0,5" />
-                                </StackPanel>
-                                <ProgressBar Value="{Binding HaftaKalan, Mode=OneWay}" Foreground="{Binding Foreground, ElementName=HaftaRenk}" AutomationProperties.Name="{g:Dil 'Haftalık limitten kalan'}" />
-                                <TextBlock Text="{Binding HaftaYazisi, Mode=OneWay}" Style="{StaticResource Alt}" />
-                            </StackPanel>
-                        </Border>
-                    </Grid>
-                    <TextBlock Text="{Binding ClaudeBugun}" Style="{StaticResource Alt}" Margin="0,10,0,0" />
-                    <TextBlock Text="{Binding LimitNotu}" Style="{StaticResource Alt}" />
-                    <Button Content="{g:Dil 'Claude Code\'a bağla'}" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeBagla"
-                            Visibility="{Binding Baglanabilir, Converter={StaticResource Gorunur}}" />
-                    <TextBlock Text="{Binding HaberNotu}" Style="{StaticResource Alt}" />
-                    <Button Content="{Binding HaberDugmesi}" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeHaber"
-                            Visibility="{Binding HaberKurulabilir, Converter={StaticResource Gorunur}}" />
-                </StackPanel>
-            </Border>
+    <DockPanel Margin="18,10,18,10">
+        <DockPanel DockPanel.Dock="Top" Height="34">
+            <TextBlock x:Name="Saat" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="{DynamicResource YaziNormal}" FontWeight="SemiBold" />
+            <TextBlock x:Name="SayfaAdi" DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="{DynamicResource YaziOrta}" FontWeight="SemiBold" Margin="0,0,10,0" />
+            <StackPanel x:Name="Sekmeler" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </DockPanel>
+        <StackPanel x:Name="Sayfalar" DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,6,-14,0" Focusable="False">
+            <Grid Margin="0,0,14,0">
+                <ContentControl x:Name="KullanimSayfasi" Focusable="False" />
 
-            <Border Style="{StaticResource KartStili}">
-                <StackPanel>
-                    <DockPanel>
-                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="{DynamicResource YaziKucuk}" Visibility="{Binding AnahtarVar, Converter={StaticResource Gorunur}}">
-                            <Hyperlink Click="AnahtarSil" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"><Run Text="{g:Dil 'Anahtarı sil'}" /></Hyperlink>
-                        </TextBlock>
-                        <TextBlock Text="Gemini" Style="{StaticResource Baslik}" />
-                    </DockPanel>
+                <StackPanel x:Name="GeminiSayfasi" Visibility="Collapsed">
                     <TextBlock Text="{Binding GeminiBugun, Mode=OneWay}" Style="{StaticResource Alt}" />
 
                     <StackPanel Visibility="{Binding AnahtarYok, Mode=OneWay, Converter={StaticResource Gorunur}}">
@@ -149,28 +104,38 @@
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
-            </Border>
 
-            <Border Style="{StaticResource KartStili}" Margin="0">
-                <StackPanel>
-                    <TextBlock Text="{g:Dil 'Günlük'}" Style="{StaticResource Baslik}" />
-                    <TextBlock Text="{g:Dil 'Henüz kayıt yok.'}" Style="{StaticResource Alt}" Visibility="{Binding GunlukBos, Mode=OneWay, Converter={StaticResource Gorunur}}" />
-                    <ItemsControl ItemsSource="{Binding Gunluk}" Focusable="False" Margin="0,4,0,0">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <DockPanel Margin="0,6,0,0">
-                                    <TextBlock Text="{Binding Saat}" Width="48" FontSize="{DynamicResource YaziKucuk}" Opacity="0.7" />
-                                    <TextBlock Text="{Binding Kim}" Width="52" FontSize="{DynamicResource YaziKucuk}" FontWeight="SemiBold" />
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Is}" FontSize="{DynamicResource YaziKucuk}" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding Ayrinti}" FontSize="{DynamicResource YaziKucuk}" Opacity="0.75" TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </DockPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                <StackPanel x:Name="BaglantiSayfasi" Visibility="Collapsed">
+                    <Border Style="{StaticResource KartStili}">
+                        <StackPanel>
+                            <TextBlock Text="Claude Code" Style="{StaticResource Baslik}" />
+                            <TextBlock Text="{Binding LimitNotu}" Style="{StaticResource Alt}" />
+                            <Button Content="{g:Dil 'Claude Code\'a bağla'}" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeBagla"
+                                    Visibility="{Binding Baglanabilir, Converter={StaticResource Gorunur}}" />
+                            <TextBlock Text="{Binding HaberNotu}" Style="{StaticResource Alt}" />
+                            <Button Content="{Binding HaberDugmesi}" Style="{StaticResource Kucuk}" HorizontalAlignment="Left" Click="ClaudeHaber"
+                                    Visibility="{Binding HaberKurulabilir, Converter={StaticResource Gorunur}}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource KartStili}">
+                        <StackPanel>
+                            <TextBlock Text="Codex" Style="{StaticResource Baslik}" />
+                            <TextBlock Text="{Binding CodexNotu}" Style="{StaticResource Alt}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource KartStili}" Margin="0">
+                        <StackPanel>
+                            <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="{DynamicResource YaziKucuk}" Visibility="{Binding AnahtarVar, Converter={StaticResource Gorunur}}">
+                            <Hyperlink Click="AnahtarSil" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"><Run Text="{g:Dil 'Anahtarı sil'}" /></Hyperlink>
+                        </TextBlock>
+                                <TextBlock Text="Gemini" Style="{StaticResource Baslik}" />
+                            </DockPanel>
+                            <TextBlock Text="{g:Dil 'Google, API anahtarı için kalan kotayı vermiyor. Bu yüzden limit yerine bugünkü istek ve token sayısı yazılır.'}" Style="{StaticResource Alt}" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
-            </Border>
-        </StackPanel>
-    </ScrollViewer>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
 </UserControl>

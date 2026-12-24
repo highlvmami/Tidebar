@@ -6,20 +6,34 @@ using Tidebar.Core.YapayZeka;
 
 namespace Tidebar.App.YapayZeka;
 
-internal sealed record GunlukSatiri(string Saat, string Kim, string Is, string Ayrinti);
+internal enum AracTuru { Claude, Codex, Gemini }
+
+internal sealed record GunlukSatiri(string Saat, string Kim, string Is, string Ayrinti, AracTuru Tur);
+
+/// <param name="LimitYok">Limit bilinmiyorsa onun yerine yazılan kısa bilgi.</param>
+internal sealed record Hizmet(AracTuru Tur, string Ad, bool Calisiyor, string Durum, LimitPenceresi? BesSaat, LimitPenceresi? Hafta, string LimitYok);
+
+/// <param name="Adet">Oturum, Gemini'de istek sayısı.</param>
+internal sealed record KullanimToplami(long Token, long Onbellek, int Adet);
 
 /// <summary>Panelin gösterdiği her şey. Claude kayıtları arka planda okunur.</summary>
 internal sealed class PanelModeli : Bildiren
 {
     private const int EnFazlaSatir = 40;
-    private const double AzSinir = 20;
+    public const double AzSinir = 20;
+    /// <summary>Kayıt dosyasına bu kadar yakın zamanda yazıldıysa araç çalışıyor sayılır.</summary>
+    private static readonly TimeSpan CalismaPayi = TimeSpan.FromSeconds(90);
     private static readonly CultureInfo Tr = Dil.Kultur;
     private static readonly string ClaudeKlasoru = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude");
 
     private readonly GeminiHizmeti _gemini;
     private readonly ClaudeKullanimi _claude = new(Path.Combine(ClaudeKlasoru, "projects"));
+    private readonly CodexKullanimi _codex = new(CodexKullanimi.VarsayilanKlasor);
     private readonly ClaudeBagi _bag = BagOlustur();
-    private IReadOnlyList<ClaudeOturumu> _oturumlar = [];
+    private IReadOnlyList<AracOturumu> _oturumlar = [], _codexOturumlari = [];
+    private IReadOnlyList<GunKullanimi>? _claudeGunleri, _codexGunleri;
+    private readonly Dictionary<(AracTuru, int), int> _oturumSayilari = [];
+    private bool _gunlerOkunuyor;
     private bool _okunuyor;
     private bool _okundu;
 
@@ -38,8 +52,6 @@ internal sealed class PanelModeli : Bildiren
     public string HaftaYuzde => $"%{HaftaKalan:0}";
     public bool BesSaatAz => BesSaat is not null && BesSaatKalan <= AzSinir;
     public bool HaftaAz => Hafta is not null && HaftaKalan <= AzSinir;
-    public string BesSaatYazisi => Yaz(BesSaat);
-    public string HaftaYazisi => Yaz(Hafta);
     /// <summary>Kulpta ve ipucunda görünen tek satır.</summary>
     public string Ozet => string.Join("\n", new[] { BesSaatVar ? Dil.B($"5 saatlik limit: %{BesSaatKalan:0} kaldı") : "", HaftaVar ? Dil.B($"Haftalık limit: %{HaftaKalan:0} kaldı") : "" }.Where(x => x.Length > 0));
     public double BesSaatKalan => Kalan(BesSaat);
@@ -47,7 +59,71 @@ internal sealed class PanelModeli : Bildiren
     public string LimitNotu { get; private set; } = "";
     public bool Baglanabilir { get; private set; }
 
-    public string ClaudeBugun { get; private set; } = "Okunuyor...";
+    /// <summary>Panelde satırı olan araçlar. Codex yalnızca bu bilgisayarda kaydı varsa görünür.</summary>
+    public IEnumerable<Hizmet> Hizmetler
+    {
+        get
+        {
+            var simdi = DateTime.Now;
+            bool Calisiyor(OturumKayitlari k) => simdi - k.SonYazma < CalismaPayi;
+            yield return new(AracTuru.Claude, "Claude", Calisiyor(_claude), Calisiyor(_claude) ? Dil.C("Claude çalışıyor") : Bosta(_claude), BesSaat, Hafta, _claude.Var ? Dil.C("Limit henüz okunmadı") : Dil.C("Claude Code kurulu değil"));
+            if (_codex.Var)
+            {
+                var l = _codex.Limitler?.Guncel(simdi);
+                yield return new(AracTuru.Codex, "Codex", Calisiyor(_codex), Calisiyor(_codex) ? Dil.C("Codex çalışıyor") : Bosta(_codex), l?.BesSaat, l?.Hafta, Dil.C("Limit henüz okunmadı"));
+            }
+            yield return new(AracTuru.Gemini, "Gemini", _gemini.Calisiyor, _gemini.Calisiyor ? Dil.C("Gemini çalışıyor") : AnahtarVar ? Dil.C("Boşta") : Dil.C("Anahtar girilmedi"), null, null, GeminiBugun);
+
+            string Bosta(OturumKayitlari k) => k.SonYazma.Date == simdi.Date ? Dil.B($"Boşta, son iş {k.SonYazma:HH:mm}") : Dil.C("Boşta");
+        }
+    }
+
+    /// <summary>Son günlerin toplamı. Kayıtlar daha okunmadıysa null.</summary>
+    public KullanimToplami? Toplam(AracTuru tur, int gun)
+    {
+        if (tur == AracTuru.Gemini)
+        {
+            var g = Enumerable.Range(0, gun).Select(i => _gemini.Gunluk.Gun(DateTime.Today.AddDays(-i))).ToList();
+            return new(g.Sum(x => x.Token), 0, g.Sum(x => x.Istek));
+        }
+        if (gun == 1)
+        {
+            var o = tur == AracTuru.Claude ? _oturumlar : _codexOturumlari;
+            return _okundu ? new(o.Sum(x => x.Token), o.Sum(x => x.Onbellek), o.Count) : null;
+        }
+        var l = (tur == AracTuru.Claude ? _claudeGunleri : _codexGunleri)?.TakeLast(gun).ToList();
+        return l is null ? null : new(l.Sum(x => x.Token), l.Sum(x => x.Onbellek), _oturumSayilari.GetValueOrDefault((tur, gun)));
+    }
+
+    /// <summary>Bütün araçların gün gün toplam tokenı, eskiden yeniye.</summary>
+    public IReadOnlyList<(DateOnly Gun, long Token)> GunlukToplam(int gun) =>
+        _claudeGunleri is not { } c || _codexGunleri is not { } x ? []
+        : [.. c.Zip(x).TakeLast(gun).Select(g => (g.First.Gun, g.First.Token + g.Second.Token + _gemini.Gunluk.Gun(g.First.Gun.ToDateTime(default)).Token))];
+
+    /// <summary>Son otuz günü okur. İlk okuma uzun sürebilir, sonra yalnızca yeni satırlar okunur.</summary>
+    public async Task GunleriYukle()
+    {
+        if (_gunlerOkunuyor) return;
+        _gunlerOkunuyor = true;
+        try
+        {
+            var simdi = DateTime.Now;
+            var (claude, codex, sayilar) = await Task.Run(() =>
+            {
+                var s = new List<(AracTuru Tur, int Gun, int Sayi)>();
+                foreach (var gun in (int[])[7, OturumKayitlari.EnCokGun])
+                {
+                    s.Add((AracTuru.Claude, gun, _claude.OturumSayisi(simdi, gun)));
+                    s.Add((AracTuru.Codex, gun, _codex.OturumSayisi(simdi, gun)));
+                }
+                return (_claude.Gunler(simdi, OturumKayitlari.EnCokGun), _codex.Gunler(simdi, OturumKayitlari.EnCokGun), s);
+            });
+            (_claudeGunleri, _codexGunleri) = (claude, codex);
+            foreach (var x in sayilar) _oturumSayilari[(x.Tur, x.Gun)] = x.Sayi;
+            Bildir("");
+        }
+        finally { _gunlerOkunuyor = false; }
+    }
 
     public bool AnahtarVar => _gemini.AnahtarVar;
     public bool AnahtarYok => !AnahtarVar;
@@ -90,16 +166,16 @@ internal sealed class PanelModeli : Bildiren
             LimitleriOku();
             Bildir("");
             var simdi = DateTime.Now;
-            _oturumlar = await Task.Run(() => _claude.Bugun(simdi));
+            (_oturumlar, _codexOturumlari) = await Task.Run(() => (_claude.Bugun(simdi), _codex.Bugun(simdi)));
+            if (_claudeGunleri is not null) await GunleriYukle();
             _okundu = true;
-            ClaudeBugun = !_claude.Var ? Dil.C("Bu bilgisayarda Claude Code kaydı yok")
-                : _oturumlar.Count == 0 ? Dil.C("Bugün kullanım yok")
-                : Dil.B($"Bugün {Kisa(_oturumlar.Sum(o => o.Token))} token, önbellekten {Kisa(_oturumlar.Sum(o => o.Onbellek))}");
             GunluguKur();
             Bildir("");
         }
         finally { _okunuyor = false; }
     }
+
+    public string CodexNotu => _codex.Var ? Dil.C("Token sayısı ve kalan limit, Codex'in bu bilgisayardaki kayıtlarından okunur.") : Dil.C("Bu bilgisayarda Codex kaydı yok. Codex'i kurup bir kez kullanınca satırı kendiliğinden çıkar.");
 
     public string AnahtarNotu { get; private set; } = Dil.C("Google AI Studio'dan aldığın ücretsiz API anahtarını yapıştır. Anahtar bu bilgisayarda şifreli saklanır.");
 
@@ -171,20 +247,19 @@ internal sealed class PanelModeli : Bildiren
 
     private void GunluguKur()
     {
-        var claude = _oturumlar.Select(o => (o.Son, new GunlukSatiri(Saat(o.Son), "Claude", o.Ad, $"{Kisa(o.Token)} token")));
+        static IEnumerable<(DateTime, GunlukSatiri)> Satirlar(IEnumerable<AracOturumu> l, AracTuru tur, string kim) =>
+            l.Select(o => (o.Son, new GunlukSatiri(Saat(o.Son), kim, o.Ad, Dil.B($"{Kisa(o.Token)} token"), tur)));
+        var claude = Satirlar(_oturumlar, AracTuru.Claude, "Claude").Concat(Satirlar(_codexOturumlari, AracTuru.Codex, "Codex"));
         var gemini = _gemini.Gunluk.Kayitlar.Select(k => (k.Zaman, new GunlukSatiri(Saat(k.Zaman), "Gemini",
-            k.Nereden == "komut" ? Dil.B($"{k.Is} (komut satırı)") : k.Is, k.Hata.Length > 0 ? k.Hata : $"{Kisa(k.Girdi + k.Cikti)} token")));
+            k.Nereden == "komut" ? Dil.B($"{k.Is} (komut satırı)") : k.Is, k.Hata.Length > 0 ? k.Hata : Dil.B($"{Kisa(k.Girdi + k.Cikti)} token"), AracTuru.Gemini)));
         Gunluk = [.. claude.Concat(gemini).OrderByDescending(x => x.Item1).Take(EnFazlaSatir).Select(x => x.Item2)];
     }
 
     private static string Saat(DateTime z) => z.ToString(z.Date == DateTime.Today ? "HH:mm" : "d MMM", Tr);
 
-    private static string Yaz(LimitPenceresi? l) =>
-        l is null ? "" : Dil.B($"{(l.Sifirlanma.Date == DateTime.Today ? l.Sifirlanma.ToString("HH:mm", Tr) : l.Sifirlanma.ToString("d MMM HH:mm", Tr))} sıfırlanır");
+    private static double Kalan(LimitPenceresi? l) => l?.Kalan ?? 0;
 
-    private static double Kalan(LimitPenceresi? l) => l is null ? 0 : Math.Clamp(100 - l.Yuzde, 0, 100);
-
-    private static string Kisa(long s) => s switch
+    public static string Kisa(long s) => s switch
     {
         >= 1_000_000 => Dil.B($"{s / 1e6:0.#} milyon"),
         >= 1_000 => Dil.B($"{s / 1e3:0.#} bin"),

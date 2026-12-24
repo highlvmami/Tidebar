@@ -128,7 +128,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
 
     private YerlesimDurumu Varsayilan() => new()
     {
-        PanelSol = [.. Yerlesim.VarsayilanSol], PanelSag = [.. Yerlesim.VarsayilanSag], DockBas = [.. Yerlesim.VarsayilanDockBas], DockSon = [.. Yerlesim.VarsayilanDockSon],
+        PanelSol = [.. Yerlesim.VarsayilanSol], PanelSag = [.. Yerlesim.VarsayilanSag], DockBas = [.. Yerlesim.VarsayilanDockBas], DockSon = [.. Yerlesim.VarsayilanDockSon], DockKose = [.. Yerlesim.VarsayilanDockKose],
         Hizli = [.. Yerlesim.VarsayilanHizli], Koseler = [.. A.Koseler], Moduller = Izlenen.ToDictionary(k => k, k => Tanim(k)!.VarsayilanAcik),
     };
 
@@ -217,11 +217,18 @@ internal sealed class YonetimPenceresi : AracPenceresi
                     new(Dil.C("Sağ panel"), PanelOgeleri(sag), (k, o) => Degistir(a => (a.PanelSol, a.PanelSag) = ([.. sol.Where(x => x != k)], Yerlesim.Koy(sag, k, o)))),
                 ];
             case "dock":
-                var (bas, son) = Yerlesim.Dock(A);
+                var (bas, son, kose) = Yerlesim.Dock(A);
+                Action<string, string?> Tasi(int yer) => (k, o) =>
+                {
+                    List<string>[] l = [kose, bas, son];
+                    var y = l.Select((x, i) => i == yer ? Yerlesim.Koy(x, k, o) : [.. x.Where(z => z != k)]).ToArray();
+                    Degistir(a => (a.DockEkKose, a.DockEkBas, a.DockEkSon) = (y[0], y[1], y[2]));
+                };
                 return
                 [
-                    new(Dil.C("Uygulamalardan önce"), DockOgeleri(bas), (k, o) => Degistir(a => (a.DockEkBas, a.DockEkSon) = (Yerlesim.Koy(bas, k, o), [.. son.Where(x => x != k)]))),
-                    new(Dil.C("Uygulamalardan sonra"), DockOgeleri(son), (k, o) => Degistir(a => (a.DockEkBas, a.DockEkSon) = ([.. bas.Where(x => x != k)], Yerlesim.Koy(son, k, o)))),
+                    new(Dil.C("Sol alt köşe"), DockOgeleri(kose), Tasi(0)),
+                    new(Dil.C("Uygulamalardan önce"), DockOgeleri(bas), Tasi(1)),
+                    new(Dil.C("Uygulamalardan sonra"), DockOgeleri(son), Tasi(2)),
                 ];
             case "hizli":
                 var hizli = Yerlesim.Hizli(A);
@@ -292,7 +299,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
     private Border Satir(IReadOnlyList<Sutun> hepsi, int sira, Oge o)
     {
         var s = hepsi[sira];
-        var oteki = hepsi.Count == 2 ? hepsi[1 - sira] : null;
+        var otekiler = Enumerable.Range(0, hepsi.Count).Where(i => i != sira).ToList();
         var ic = new DockPanel();
         var anahtar = new CheckBox { Style = Kaynak<Style>("Anahtar"), IsChecked = o.Acik, Focusable = true, VerticalAlignment = VerticalAlignment.Center };
         AutomationProperties.SetName(anahtar, Dil.B($"{o.Ad} görünsün"));
@@ -301,10 +308,11 @@ internal sealed class YonetimPenceresi : AracPenceresi
         anahtar.Unchecked += (_, _) => { _odak = o.Kimlik; o.Yaz(false); };
         DockPanel.SetDock(anahtar, Dock.Right);
         ic.Children.Add(anahtar);
-        void Oteki() { _odak = o.Kimlik; oteki!.Koy(o.Kimlik, null); }
-        if (oteki is not null)
+        void Oteki(int yeni) { _odak = o.Kimlik; hepsi[yeni].Koy(o.Kimlik, null); }
+        // Üç sütunda nereye gideceği belirsiz kalır; orada menü ve sürükleme kullanılır.
+        if (otekiler.Count == 1)
         {
-            var t = Simge("\uE8AB", Dil.B($"Taşı: {oteki.Ad}"), Oteki, 28);
+            var t = Simge("\uE8AB", Dil.B($"Taşı: {hepsi[otekiler[0]].Ad}"), () => Oteki(otekiler[0]), 28);
             t.Margin = new Thickness(0, 0, 8, 0);
             DockPanel.SetDock(t, Dock.Right);
             ic.Children.Add(t);
@@ -353,13 +361,13 @@ internal sealed class YonetimPenceresi : AracPenceresi
             if (e.Key == Key.Space) { e.Handled = true; _odak = o.Kimlik; o.Yaz(!o.Acik); return; }
             if (Keyboard.Modifiers != ModifierKeys.Control) return;
             if (e.Key is Key.Up or Key.Down) { e.Handled = true; Kaydir(e.Key == Key.Up ? -1 : 1); }
-            else if (e.Key is Key.Left or Key.Right && oteki is not null && (e.Key == Key.Right) == (sira == 0)) { e.Handled = true; Oteki(); }
+            else if (e.Key is Key.Left or Key.Right && otekiler.Contains(sira + (e.Key == Key.Right ? 1 : -1))) { e.Handled = true; Oteki(sira + (e.Key == Key.Right ? 1 : -1)); }
         };
         var m = new ContextMenu();
         if (yer > 0) DockEkleri.Ekle(m, Dil.C("Öne al"), () => Kaydir(-1));
         if (yer < sirada.Count - 1) DockEkleri.Ekle(m, Dil.C("Geriye al"), () => Kaydir(1));
         if (yer > 0) DockEkleri.Ekle(m, Dil.C("En başa al"), () => { _odak = o.Kimlik; s.Koy(o.Kimlik, sirada[0]); });
-        if (oteki is not null) DockEkleri.Ekle(m, Dil.B($"Taşı: {oteki.Ad}"), Oteki);
+        foreach (var i in otekiler) DockEkleri.Ekle(m, Dil.B($"Taşı: {hepsi[i].Ad}"), () => Oteki(i));
         satir.ContextMenu = m;
         return satir;
     }
@@ -588,7 +596,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
     {
         _ekran.Children.Clear();
         var (sol, sag) = Yerlesim.Paneller(A);
-        var (bas, son) = Yerlesim.Dock(A);
+        var (bas, son, kose) = Yerlesim.Dock(A);
         IEnumerable<string> Simgeler(IEnumerable<Oge> l) => l.Where(o => o.Acik).Select(o => o.Simge);
 
         var ada = Simgeler(AdaOgeleri()).ToList();
@@ -605,6 +613,7 @@ internal sealed class YonetimPenceresi : AracPenceresi
         // Ortadaki noktalar uygulamaları anlatır.
         var yatay = A.DockKenar == DockKenar.Alt;
         var dock = Dizi([.. Simgeler(DockOgeleri(bas)), "\uECCC", "\uECCC", "\uECCC", .. Simgeler(DockOgeleri(son))], 12, yatay, yatay ? double.NaN : 24);
+        if (yatay && kose.Any(Acik)) Bolge("dock", Dil.C("Sol alt köşe"), Acik("dock"), 32, Boy - 38, 74, 30, Dizi(Simgeler(DockOgeleri(kose)), 12, true, double.NaN));
         if (yatay) Bolge("dock", "Dock", Acik("dock"), En / 2 - 125, Boy - 38, 250, 30, dock);
         else Bolge("dock", "Dock", Acik("dock"), A.DockKenar == DockKenar.Sol ? 6 : En - 38, 32, 32, 196, dock);
 

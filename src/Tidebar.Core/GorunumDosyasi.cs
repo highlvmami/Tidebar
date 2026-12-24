@@ -75,7 +75,7 @@ public sealed class GorunumDosyasi
         var (koseler, hap) = (a.Koseler, a.HapEki);
         Core.Yerlesim.Uygula(a, new YerlesimDurumu
         {
-            Ada = y.Ada, AdaGizli = y.AdaGizli, PanelSol = y.PanelSol, PanelSag = y.PanelSag, DockBas = y.DockBas, DockSon = y.DockSon, Hizli = y.Hizli, HizliGizli = y.HizliGizli,
+            Ada = y.Ada, AdaGizli = y.AdaGizli, PanelSol = y.PanelSol, PanelSag = y.PanelSag, DockBas = y.DockBas, DockSon = y.DockSon, DockKose = y.DockKose, Hizli = y.Hizli, HizliGizli = y.HizliGizli,
             DockKenar = Tanimli(y.DockKenar, default), HapEki = y.HapEki.Length <= 20 ? y.HapEki : hap, Koseler = koseler, Moduller = y.Moduller.Where(m => bilinen.Contains(m.Key)).ToDictionary(),
         });
     }

@@ -19,6 +19,8 @@ public sealed class YerlesimDurumu
     public List<string> PanelSag { get; set; } = [];
     public List<string> DockBas { get; set; } = [];
     public List<string> DockSon { get; set; } = [];
+    /// <summary>Eski kayıtlarda yoktur.</summary>
+    public List<string>? DockKose { get; set; }
     public List<string> Hizli { get; set; } = [];
     public List<string> HizliGizli { get; set; } = [];
     public List<string> Koseler { get; set; } = [];
@@ -35,13 +37,23 @@ public static class Yerlesim
     public static readonly IReadOnlyList<string>
         VarsayilanSol = ["sol-uygulama", "sol-dosya", "sol-alan", "sol-proje", "sol-ders", "sol-kod", "sol-github", "sol-liste"],
         VarsayilanSag = ["sag-widget", "sag-sohbet", "sag-not", "sag-aliskanlik", "sag-kelime", "sag-ses", "sag-ekran"],
-        VarsayilanDockBas = ["dock-muzik"],
-        VarsayilanDockSon = ["dock-w-akilli", "dock-w-sarki", "dock-w-hava", "dock-w-pil", "dock-w-saat", "dock-indirilen", "dock-cop", "dock-w-durum"],
+        VarsayilanDockBas = [],
+        VarsayilanDockSon = ["dock-w-akilli", "dock-w-sarki", "dock-w-hava", "dock-w-pil", "dock-w-saat", "dock-w-durum"],
+        VarsayilanDockKose = ["dock-cop", "dock-indirilen", "dock-muzik"],
         VarsayilanHizli = ["baglanti", "hafif", "ses", "kisayol", "pil"],
         VarsayilanBaslat = ["sabit", "liste", "kisayol", "guc"];
 
     public static (List<string> Sol, List<string> Sag) Paneller(Ayarlar a) => Dagit(VarsayilanSol, VarsayilanSag, a.PanelSol, a.PanelSag);
-    public static (List<string> Bas, List<string> Son) Dock(Ayarlar a) => Dagit(VarsayilanDockBas, VarsayilanDockSon, a.DockEkBas, a.DockEkSon);
+    /// <summary>Dock'un ekleri: uygulamalardan önce, sonra ve sol alt köşede. Köşe hiç kaydedilmediyse varsayılan grup öteki listelerden alınır.</summary>
+    public static (List<string> Bas, List<string> Son, List<string> Kose) Dock(Ayarlar a)
+    {
+        var kose = (a.DockEkKose ?? VarsayilanDockKose).Distinct().Where(k => VarsayilanDockBas.Concat(VarsayilanDockSon).Concat(VarsayilanDockKose).Contains(k)).ToList();
+        var kayitli = a.DockEkBas.Concat(a.DockEkSon).ToHashSet();
+        // Kayıtların hiçbirinde olmayan öğe kendi yerinin sonuna gelir.
+        kose.AddRange(VarsayilanDockKose.Where(k => !kose.Contains(k) && !kayitli.Contains(k)));
+        var (bas, son) = Dagit([.. VarsayilanDockBas.Except(kose)], [.. VarsayilanDockSon.Concat(VarsayilanDockKose).Except(kose)], a.DockEkBas, a.DockEkSon);
+        return (bas, son, kose);
+    }
     public static List<string> Baslat(Ayarlar a) => Siralama.Uygula(VarsayilanBaslat, a.BaslatSirasi, k => k);
     public static List<string> Hizli(Ayarlar a) => Siralama.Uygula(VarsayilanHizli, a.HizliSirasi, k => k);
 
@@ -82,10 +94,10 @@ public static class Yerlesim
     public static YerlesimDurumu Al(Ayarlar a, IEnumerable<string> moduller, Func<string, bool> acikMi)
     {
         var (sol, sag) = Paneller(a);
-        var (bas, son) = Dock(a);
+        var (bas, son, kose) = Dock(a);
         return new()
         {
-            Ada = [.. a.AdaSekmeSirasi], AdaGizli = [.. a.AdaGizli], PanelSol = sol, PanelSag = sag, DockBas = bas, DockSon = son, Hizli = Hizli(a), HizliGizli = [.. a.HizliGizli],
+            Ada = [.. a.AdaSekmeSirasi], AdaGizli = [.. a.AdaGizli], PanelSol = sol, PanelSag = sag, DockBas = bas, DockSon = son, DockKose = kose, Hizli = Hizli(a), HizliGizli = [.. a.HizliGizli],
             Koseler = [.. a.Koseler], DockKenar = a.DockKenar, HapEki = a.HapEki, Moduller = moduller.ToDictionary(m => m, acikMi),
         };
     }
@@ -93,7 +105,7 @@ public static class Yerlesim
     public static void Uygula(Ayarlar a, YerlesimDurumu d)
     {
         (a.AdaSekmeSirasi, a.AdaGizli, a.PanelSol, a.PanelSag) = ([.. d.Ada], [.. d.AdaGizli], [.. d.PanelSol], [.. d.PanelSag]);
-        (a.DockEkBas, a.DockEkSon, a.HizliSirasi, a.HizliGizli) = ([.. d.DockBas], [.. d.DockSon], [.. d.Hizli], [.. d.HizliGizli]);
+        (a.DockEkBas, a.DockEkSon, a.DockEkKose, a.HizliSirasi, a.HizliGizli) = ([.. d.DockBas], [.. d.DockSon], d.DockKose is null ? null : [.. d.DockKose], [.. d.Hizli], [.. d.HizliGizli]);
         (a.Koseler, a.DockKenar, a.HapEki) = ([.. d.Koseler], d.DockKenar, d.HapEki);
         foreach (var (k, acik) in d.Moduller) a.Moduller[k] = acik;
     }
@@ -118,7 +130,7 @@ public static class Yerlesim
         return new()
         {
             Ada = [.. acik.Where(k => !k.Contains('-')).Take(1), "saat", .. acik.Where(k => !k.Contains('-')).Skip(1)], PanelSol = Diz(VarsayilanSol), PanelSag = Diz(VarsayilanSag),
-            DockBas = [.. VarsayilanDockBas], DockSon = [.. VarsayilanDockSon], Hizli = [.. VarsayilanHizli], Koseler = [.. simdiki.Koseler], DockKenar = simdiki.DockKenar, HapEki = simdiki.HapEki,
+            DockBas = [.. VarsayilanDockBas], DockSon = [.. VarsayilanDockSon], DockKose = [.. VarsayilanDockKose], Hizli = [.. VarsayilanHizli], Koseler = [.. simdiki.Koseler], DockKenar = simdiki.DockKenar, HapEki = simdiki.HapEki,
             Moduller = simdiki.Moduller.ToDictionary(m => m.Key, m => dokunma.Contains(m.Key) ? m.Value : acik.Contains(m.Key)),
         };
     }

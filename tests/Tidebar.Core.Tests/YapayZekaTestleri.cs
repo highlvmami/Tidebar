@@ -57,7 +57,7 @@ public sealed class YapayZekaTestleri : IDisposable
             + "{\"type\":\"ai-title\",\"aiTitle\":\"Başlık\"}\n" + Yanit("a", Simdi, 1, 10) + Yanit("a", Simdi, 1, 50, 7));
         File.SetLastWriteTime(dosya, Simdi);
         var k = new ClaudeKullanimi(_kok);
-        Assert.Equal(new ClaudeOturumu("Başlık", Simdi, 151, 7), Assert.Single(k.Bugun(Simdi)));
+        Assert.Equal(new AracOturumu("Başlık", Simdi, 151, 7), Assert.Single(k.Bugun(Simdi)));
 
         var yeni = Yanit("b", Simdi.AddMinutes(1), 2, 8);
         File.AppendAllText(dosya, yeni[..40]);
@@ -81,6 +81,51 @@ public sealed class YapayZekaTestleri : IDisposable
         File.SetLastWriteTime(dosya, yarin);
         Assert.Equal(102, k.Bugun(yarin)[0].Token);
     }
+
+    [Fact]
+    public void Son_gunler_gun_gun_toplanir_bos_gun_sifirdir()
+    {
+        var dosya = Yol("g.jsonl");
+        File.WriteAllText(dosya, Yanit("a", Simdi.AddDays(-2), 1, 10) + Yanit("b", Simdi, 1, 20) + Yanit("b", Simdi, 1, 30, 4));
+        File.SetLastWriteTime(dosya, Simdi);
+        var k = new ClaudeKullanimi(_kok);
+        var g = k.Gunler(Simdi, 7);
+        Assert.Equal(1, k.OturumSayisi(Simdi, 7));
+        Assert.Equal(7, g.Count);
+        Assert.Equal(new GunKullanimi(DateOnly.FromDateTime(Simdi), 131, 4, 1), g[6]);
+        Assert.Equal(0, g[5].Token);
+        Assert.Equal(111, g[4].Token);
+    }
+
+    [Fact]
+    public void Codex_artan_token_ve_genel_limit_okunur()
+    {
+        static string Say(DateTime z, int girdi, int onbellek, int cikti, string limit) =>
+            $$$"""{"timestamp":"{{{z.ToUniversalTime():yyyy-MM-ddTHH:mm:ss.fffZ}}}","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":{{{girdi}}},"cached_input_tokens":{{{onbellek}}},"output_tokens":{{{cikti}}} } },"rate_limits":{{{limit}}} } }""" + "\n";
+        static string Limit(string kimlik, int bes, int hafta, DateTime z)
+        {
+            var s = new DateTimeOffset(z).ToUnixTimeSeconds();
+            return $$$"""{"limit_id":"{{{kimlik}}}","primary":{"used_percent":{{{bes}}}.0,"window_minutes":300,"resets_at":{{{s}}}},"secondary":{"used_percent":{{{hafta}}}.0,"window_minutes":10080,"resets_at":{{{s}}}} }""";
+        }
+        Directory.CreateDirectory(Yol("2026"));
+        var dosya = Yol("2026/rollout.jsonl");
+        File.WriteAllText(dosya, """{"timestamp":"2026-01-01T00:00:00Z","type":"session_meta","payload":{"cwd":"C:\\Is\\Proje"}}""" + "\n"
+            + Say(Simdi, 100, 60, 10, Limit("codex", 15, 50, Simdi.AddHours(2))) + Say(Simdi, 100, 60, 10, "null")
+            + Say(Simdi.AddMinutes(1), 300, 200, 30, Limit("baska-model", 99, 99, Simdi.AddHours(2))) + "bozuk token_count\n");
+        File.SetLastWriteTime(dosya, Simdi);
+        var k = new CodexKullanimi(_kok);
+        // İlk yanıt 40 yeni girdi + 10 çıktı, ikincisi 60 + 20; yinelenen satır sayılmaz.
+        Assert.Equal(new AracOturumu("Proje", Simdi.AddMinutes(1), 130, 200), Assert.Single(k.Bugun(Simdi)));
+        Assert.Equal((85d, 50d), (k.Limitler!.BesSaat!.Kalan, k.Limitler.Hafta!.Kalan));
+        Assert.Equal("2 sa 0 dk", k.Limitler.BesSaat.KalanSure(Simdi));
+    }
+
+    [Theory]
+    [InlineData(0.2, "1 dk")]
+    [InlineData(15, "15 dk")]
+    [InlineData(204, "3 sa 24 dk")]
+    [InlineData(3780, "2 gün 15 sa")]
+    public void Kalan_sure_kisa_yazilir(double dakika, string beklenen) => Assert.Equal(beklenen, new LimitPenceresi(0, Simdi.AddMinutes(dakika)).KalanSure(Simdi));
 
     [Fact]
     public void Claude_limitleri_okunur_suresi_gecen_gosterilmez()

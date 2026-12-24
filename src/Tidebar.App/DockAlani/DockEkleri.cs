@@ -29,20 +29,55 @@ internal sealed class DockEkleri : IDisposable
     private Medya? _medya;
     private long _copOge;
 
-    public DockEkleri(Baglam baglam, Action degisti)
+    /// <param name="kose">Sol alt köşedeki grup için mi. Her yer yalnızca kendi düğmelerinin işini yapar.</param>
+    public DockEkleri(Baglam baglam, Action degisti, bool kose = false)
     {
-        (_baglam, _degisti) = (baglam, degisti);
+        (_baglam, _degisti, _kose) = (baglam, degisti, kose);
+        _bizim = Bizim();
         _copTik.Tick += (_, _) => CopaBak();
         _kutuTik.Tick += (_, _) => KutulariYaz();
         _agTik.Tick += (_, _) => { _agTik.Stop(); AgaBak(); };
         baglam.BayrakDegisti += Bayraklar;
+        baglam.Ayarlar.Degisti += AyarDegisti;
         baglam.HapDegisti += AkilliDegisti;
         Bayraklar();
     }
 
+    private readonly bool _kose;
+    private List<string> _bizim;
+
     /// <summary>Uygulamalardan önce ve sonra gelen düğmeler. Yerlerini ve sıralarını kullanıcı belirler.</summary>
     public IEnumerable<string> Bas => Gorunen(Yerlesim.Dock(_baglam.Ayarlar.Simdiki).Bas);
-    public IEnumerable<string> Son => Gorunen(Yerlesim.Dock(_baglam.Ayarlar.Simdiki).Son);
+    public IEnumerable<string> Son => Gorunen(Yanda ? [.. Yerlesim.Dock(_baglam.Ayarlar.Simdiki).Kose, .. Yerlesim.Dock(_baglam.Ayarlar.Simdiki).Son] : Yerlesim.Dock(_baglam.Ayarlar.Simdiki).Son);
+    /// <summary>Sol alt köşedekiler. Dock yandayken köşe grubu olmaz, düğmeleri dock'a geçer.</summary>
+    public IEnumerable<string> Kose => Yanda ? [] : Gorunen(Yerlesim.Dock(_baglam.Ayarlar.Simdiki).Kose);
+
+    private bool Yanda => _baglam.Ayarlar.Simdiki.DockKenar != DockKenar.Alt;
+
+    private List<string> Bizim()
+    {
+        var (bas, son, kose) = Yerlesim.Dock(_baglam.Ayarlar.Simdiki);
+        return _kose ? Yanda ? [] : kose : [.. bas, .. son, .. Yanda ? kose : []];
+    }
+
+    private bool Var(string ek) => _bizim.Contains(ek) && _baglam.Bayrak(ek);
+
+    private void AyarDegisti()
+    {
+        var yeni = Bizim();
+        if (yeni.SequenceEqual(_bizim)) return;
+        _bizim = yeni;
+        Bayraklar();
+    }
+
+    /// <summary>Düğmenin eninin boyuna oranı.</summary>
+    public static double Orani(string ek) => ek switch { "dock-w-sarki" => 2.7, "dock-w-saat" => 1.35, "dock-w-akilli" => 4, "dock-w-durum" => 4, _ => 1 };
+
+    public static IReadOnlyList<AcilimOgesi> DosyaOgeleri(IReadOnlyList<string> dosyalar, string klasor) =>
+    [
+        .. dosyalar.Select(f => new AcilimOgesi(Path.GetFileName(f), IkonDeposu.Kucuk(f, 64), () => Ac(f))),
+        new(Dil.C("Klasörü aç"), IkonDeposu.Kucuk(klasor, 64), () => Ac("explorer.exe", $"\"{klasor}\"")),
+    ];
 
     private IEnumerable<string> Gorunen(IEnumerable<string> ekler) => ekler.Where(_baglam.Bayrak).Where(e => e switch
     {
@@ -132,7 +167,7 @@ internal sealed class DockEkleri : IDisposable
 
     private void KutulariYaz()
     {
-        if (_baglam.Bayrak("dock-w-akilli") && AkilliBak() is not null != _akilliVar) { _degisti(); return; }
+        if (Var("dock-w-akilli") && AkilliBak() is not null != _akilliVar) { _degisti(); return; }
         foreach (var d in _kutular) Guncelle(d);
     }
 
@@ -236,7 +271,7 @@ internal sealed class DockEkleri : IDisposable
     private void AkilliDegisti()
     {
         if (_indirilen is not null && _sonIndirme != _baglam.IndirmeSayisi) { _sonIndirme = _baglam.IndirmeSayisi; Guncelle(_indirilen); }
-        if (!_baglam.Bayrak("dock-w-akilli")) return;
+        if (!Var("dock-w-akilli")) return;
         if (AkilliBak() is not null != _akilliVar) { _degisti(); return; }
         if (_kutular.Find(k => k.Kimlik == Akilli) is { } d) Guncelle(d);
     }
@@ -288,6 +323,7 @@ internal sealed class DockEkleri : IDisposable
     public void Dispose()
     {
         _baglam.BayrakDegisti -= Bayraklar;
+        _baglam.Ayarlar.Degisti -= AyarDegisti;
         _baglam.HapDegisti -= AkilliDegisti;
         DurumuIzle(false);
         _copTik.Stop();
@@ -297,9 +333,9 @@ internal sealed class DockEkleri : IDisposable
 
     private void Bayraklar()
     {
-        var medya = _baglam.Bayrak("dock-muzik") || _baglam.Bayrak("dock-w-sarki") || _baglam.Bayrak("dock-w-akilli");
-        _kutuTik.IsEnabled = _baglam.Bayrak("dock-w-saat") || _baglam.Bayrak("dock-w-hava") || _baglam.Bayrak("dock-w-pil") || _baglam.Bayrak("dock-w-akilli") || _baglam.Bayrak("dock-w-durum");
-        DurumuIzle(_baglam.Bayrak("dock-w-durum"));
+        var medya = Var("dock-muzik") || Var("dock-w-sarki") || Var("dock-w-akilli");
+        _kutuTik.IsEnabled = Var("dock-w-saat") || Var("dock-w-hava") || Var("dock-w-pil") || Var("dock-w-akilli") || Var("dock-w-durum");
+        DurumuIzle(Var("dock-w-durum"));
         if (medya && _medya is null)
         {
             _medya = new Medya();
@@ -307,7 +343,7 @@ internal sealed class DockEkleri : IDisposable
             _medya.Baslat();
         }
         else if (!medya) { _medya?.Dispose(); _medya = null; }
-        _copTik.IsEnabled = _baglam.Bayrak("dock-cop");
+        _copTik.IsEnabled = Var("dock-cop");
         if (_copTik.IsEnabled) CopaBak();
         _degisti();
     }

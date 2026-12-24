@@ -7,7 +7,17 @@ using System.Text.RegularExpressions;
 namespace Tidebar.Core.YapayZeka;
 
 /// <param name="Yuzde">Limitin dolan kısmı, 0-100.</param>
-public sealed record LimitPenceresi(double Yuzde, DateTime Sifirlanma);
+public sealed record LimitPenceresi(double Yuzde, DateTime Sifirlanma)
+{
+    public double Kalan => Math.Clamp(100 - Yuzde, 0, 100);
+
+    /// <summary>Sıfırlanmaya kalan süre: "3 sa 24 dk", "2 gün 15 sa", "1 dk".</summary>
+    public string KalanSure(DateTime simdi)
+    {
+        var dk = Math.Max(1, (int)Math.Ceiling((Sifirlanma - simdi).TotalMinutes));
+        return dk >= 24 * 60 ? Dil.B($"{dk / (24 * 60)} gün {dk % (24 * 60) / 60} sa") : dk >= 60 ? Dil.B($"{dk / 60} sa {dk % 60} dk") : Dil.B($"{dk} dk");
+    }
+}
 
 /// <summary>Claude Code'un durum satırına verdiği üyelik limitleri. Bir pencere bilinmiyorsa null.</summary>
 public sealed record ClaudeLimitleri(DateTime Okundu, LimitPenceresi? BesSaat, LimitPenceresi? Hafta)
