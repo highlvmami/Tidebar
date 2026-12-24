@@ -65,13 +65,16 @@ public sealed record Tema(string Ad, string Zemin, string Kart, string Kenar, st
 
     /// <summary>Camın arkasındaki parlaklığa göre gereken en az doluluk: ikinci yazı rengi bile 4,5 karşıtlıkta kalır.</summary>
     /// <param name="arka">Arkadaki yüzeyin gri değeri, 0 siyah, 1 beyaz.</param>
-    public double GerekenCam(double arka)
+    /// <param name="zemin">Camın rengi, verilmezse temanınki.</param>
+    /// <param name="enAz">İstenen doluluk, verilmezse temanınki.</param>
+    public double GerekenCam(double arka, (byte R, byte G, byte B)? zemin = null, double? enAz = null)
     {
-        var (r, g, b) = CamRengi;
+        var (r, g, b) = zemin ?? CamRengi;
+        var cam = enAz ?? Cam;
         var a = Math.Clamp(arka, 0, 1) * 255;
-        for (var d = Cam; d < 0.97; d += 0.01)
+        for (var d = cam; d < 0.97; d += 0.01)
             if (Karsitlik(Hex(K(r, d), K(g, d), K(b, d)), Soluk) >= 4.5) return d;
-        return Math.Max(Cam, 0.97);
+        return Math.Max(cam, 0.97);
         int K(byte renk, double d) => (int)Math.Round(renk * d + a * (1 - d));
     }
 

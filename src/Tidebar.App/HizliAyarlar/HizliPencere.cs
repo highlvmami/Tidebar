@@ -12,6 +12,8 @@ namespace Tidebar.App.HizliAyarlar;
 /// <summary>Sağ altta açılan hızlı ayarlar. Her açılışta oluşturulur, odağı kaybedince kapanır.</summary>
 internal sealed class HizliPencere : KatmanPenceresi
 {
+    protected override string Parca => "menu";
+
     private const double Genislik = 380, EnBoy = 500, KenarPayi = 12, KoseCapi = 22, IlkBoy = 80;
 
     private readonly double _dockPayi;

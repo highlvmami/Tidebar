@@ -11,6 +11,8 @@ namespace Tidebar.App.BaslatMenusu;
 /// <summary>Dock'un üstünde açılan başlat menüsü. Her açılışta oluşturulur, odağı kaybedince kapanır.</summary>
 internal sealed class BaslatPenceresi : KatmanPenceresi
 {
+    protected override string Parca => "menu";
+
     private const double DarEn = 660, IzgaraEni = 860, EnBoy = 680, UstPay = 60, KoseCapi = 24, IlkBoy = 120;
 
     private readonly BaslatIcerigi _icerik;

@@ -135,4 +135,30 @@ public class TemaTestleri
         Assert.True(Zamanli.Golge(8).Kaydir < 0 && Zamanli.Golge(18).Kaydir > 0 && Zamanli.Golge(13).Uza < Zamanli.Golge(18).Uza);
         Assert.Equal((0, 1), Zamanli.Golge(23));
     }
+
+    [Fact]
+    public void Parcanin_kendi_rengi_her_temada_okunur()
+    {
+        string[] renkler = ["#1E5FD0", "#FFFFFF", "#000000", "#FFD400", "#FF0000", "#808080", "#5A6570"];
+        foreach (var t in Tema.Hazir)
+            foreach (var r in renkler)
+            {
+                var (x, y, z) = new ParcaBicimi { Renk = r }.Zemin(t);
+                var hex = Tema.Hex(x, y, z);
+                Assert.True(Tema.Karsitlik(hex, t.Metin) >= 4.5 && Tema.Karsitlik(hex, t.Soluk) >= 4.5, $"{t.Ad} {r} {hex}");
+            }
+        var deniz = Tema.Hazir[0];
+        Assert.NotEqual(deniz.CamRengi, new ParcaBicimi { Renk = "#1E5FD0" }.Zemin(deniz));
+        Assert.Equal(deniz.CamRengi, new ParcaBicimi { Renk = "bozuk" }.Zemin(deniz));
+    }
+
+    [Fact]
+    public void Parcanin_dolulugu_sinirlidir()
+    {
+        var t = Tema.Hazir[0];
+        Assert.Equal(t.Cam, new ParcaBicimi().Doluluk(t));
+        Assert.Equal(ParcaBicimi.EnAzCam, new ParcaBicimi { Cam = 0 }.Doluluk(t));
+        Assert.Equal(1, new ParcaBicimi { Cam = 7 }.Doluluk(t));
+        Assert.True(t.GerekenCam(1, enAz: ParcaBicimi.EnAzCam) > t.GerekenCam(0, enAz: ParcaBicimi.EnAzCam));
+    }
 }

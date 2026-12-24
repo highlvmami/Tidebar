@@ -13,6 +13,8 @@ namespace Tidebar.App.Ada;
 /// <summary>Aynı anda iki iş varsa adanın yanında kopup duran ikinci küçük hap. Ada büyüyünce geri çekilir.</summary>
 internal sealed class AdaBalonu : KatmanPenceresi
 {
+    protected override string Parca => "ada";
+
     private const double UstBosluk = 8, IlkBoy = 34, EnGenis = 190, Ara = 8, Pay = 6;
     private readonly Baglam _baglam;
     /// <summary>Adanın kapalı boyuyla aynıdır.</summary>

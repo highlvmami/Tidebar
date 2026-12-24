@@ -1836,4 +1836,12 @@ Kapalı ada eni	Closed island width
 Kapalı ada boyu	Closed island height
 Açık ada eni	Open island width
 Köşe yuvarlaklığı	Corner roundness
-Bu yerin görünümünü sıfırla	Reset the look of this area
+Bu yerin görünümünü sıfırla	Reset the look of this area
+Bu renk başlat menüsünde ve aramada da kullanılır.	The start menu and search use this colour too.
+Zeminin doluluğu	Background opacity
+Yazılar okunsun diye çok açık veya çok koyu renkler temaya yaklaştırılır, parlak zeminde doluluk kendiliğinden artar.	To keep text readable, colours that are too light or too dark move towards the theme, and opacity rises by itself over bright backgrounds.
+Turkuaz	Teal
+Amber	Amber
+Pembe	Pink
+Gri	Grey
+Kendi rengin	Your own colour

@@ -15,6 +15,8 @@ internal sealed record YanSekme(string Kimlik, string Simge, string Ad, Func<Fra
 /// <summary>Kenardaki ince kulp. Tıklanınca veya içeri doğru çekilince panel açılır.</summary>
 internal sealed class YanKulp : KatmanPenceresi
 {
+    protected override string Parca => "panel";
+
     private const double Boy = 96, En = 14, Dar = 5;
     private readonly bool _sol;
     private double? _basma;
@@ -83,6 +85,8 @@ internal sealed class YanKulp : KatmanPenceresi
 /// <summary>Kenardan açılan sekmeli panel. Başlığından tutup çekilince lastik gibi direnir, kenara itilince kapanır.</summary>
 internal sealed class YanPanel : KatmanPenceresi
 {
+    protected override string Parca => "panel";
+
     private const double Genislik = 400, KenarPayi = 12, Esneme = 70, AltPay = 90, Ust = 40, KoseCapi = 22;
     /// <summary>Bir satıra sığan sekme.</summary>
     private const int EnCokSekme = 8;

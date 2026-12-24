@@ -16,6 +16,8 @@ namespace Tidebar.App.Ada;
 /// <summary>Üstteki dinamik ada. Boştayken saati gösteren bir hap, üstüne gelince sekmeli karttır.</summary>
 internal sealed class AdaPenceresi : KatmanPenceresi
 {
+    protected override string Parca => "ada";
+
     private const double CubukEni = 110, Pay = 24, UstBosluk = 8;
     private static readonly Size IlkHap = new(132, 34), Panel = new(640, 420), Nokta = new(16, 16);
     private static readonly System.Windows.Media.Brush Yesil = System.Windows.Media.Brushes.LightGreen, Kirmizi = System.Windows.Media.Brushes.Salmon,

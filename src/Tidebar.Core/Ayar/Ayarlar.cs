@@ -156,4 +156,7 @@ public sealed class Ayarlar
     public int AdaHapBoyu { get; set; } = 34;
     public int AdaKartEni { get; set; } = 440;
     public int AdaKose { get; set; } = 100;
+
+    /// <summary>Parça kimliği → temadan ayrılan renk ve doluluk.</summary>
+    public Dictionary<string, ParcaBicimi> ParcaBicimleri { get; set; } = [];
 }

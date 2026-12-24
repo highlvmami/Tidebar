@@ -73,6 +73,8 @@ internal sealed class AramaModulu(Baglam baglam) : IModul
 
 internal sealed class AramaPenceresi : KatmanPenceresi
 {
+    protected override string Parca => "menu";
+
     private const double En = 640, OnizlemeEni = 300, KutuBoy = 64, SatirBoy = 46, EnBoy = KutuBoy + 9 * SatirBoy + 14;
     /// <param name="Anahtar">Sık seçileni öne almak için; null ise sayılmaz.</param>
     /// <param name="Yol">Önizlenecek dosya.</param>

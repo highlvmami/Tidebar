@@ -372,3 +372,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN17 | Kalan Claude limiti | yapıldı | Claude Code'un kendi komutundan okunur, token harcamaz. Gemini üyeliğinin kotası okunamıyor |
 | YN18 | Küçük dock ve dock boyu ayarı | yapıldı | Varsayılan 36, aralık 28-56 |
 | YN3 | Adanın boyu ve köşeleri | yapıldı | Yönetim ekranında dört sürgü: kapalı en ve boy, açık en, köşe |
+| YN5 | Her parçaya ayrı renk ve saydamlık | yapıldı | Ada, dock, yan paneller, menüler. Yazı okunmayacaksa renk temaya yaklaşır |

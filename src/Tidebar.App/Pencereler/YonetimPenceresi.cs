@@ -424,6 +424,12 @@ internal sealed class YonetimPenceresi : AracPenceresi
             l.Add(SurguSatiri(Dil.C("Köşe yuvarlaklığı"), 0, 100, A.AdaKose, (a, d) => a.AdaKose = d, "%"));
         }
         if (_bolge == "dock") l.Add(SurguSatiri(Dil.C("Dock boyu"), 28, 56, A.DockBoyu, (a, d) => a.DockBoyu = d));
+        if (_bolge == "hizli") l.Add(Uzun(Dil.C("Bu renk başlat menüsünde ve aramada da kullanılır."), 12, soluk: true));
+        var parca = Parca;
+        l.Add(RenkSatiri(parca));
+        var dolu = (int)Math.Round((A.ParcaBicimleri.GetValueOrDefault(parca) ?? new()).Doluluk(Palet.Tek.Tema) * 100);
+        l.Add(SurguSatiri(Dil.C("Zeminin doluluğu"), (int)(ParcaBicimi.EnAzCam * 100), 100, dolu, (a, d) => Bicim(a, parca, b => b.Cam = d / 100.0), "%"));
+        l.Add(Uzun(Dil.C("Yazılar okunsun diye çok açık veya çok koyu renkler temaya yaklaştırılır, parlak zeminde doluluk kendiliğinden artar."), 12, soluk: true));
         var sifirla = Dugme(Dil.C("Bu yerin görünümünü sıfırla"), () =>
         {
             var ilk = new Ayarlar();
@@ -431,10 +437,49 @@ internal sealed class YonetimPenceresi : AracPenceresi
             {
                 if (_bolge == "ada") (a.AdaHapEni, a.AdaHapBoyu, a.AdaKartEni, a.AdaKose) = (ilk.AdaHapEni, ilk.AdaHapBoyu, ilk.AdaKartEni, ilk.AdaKose);
                 if (_bolge == "dock") a.DockBoyu = ilk.DockBoyu;
+                a.ParcaBicimleri.Remove(parca);
             });
         });
         (sifirla.HorizontalAlignment, sifirla.Margin) = (HorizontalAlignment.Left, new Thickness(0, 8, 0, 0));
         l.Add(sifirla);
+    }
+
+    private string Parca => _bolge == "hizli" ? "menu" : _bolge;
+
+    private static void Bicim(Ayarlar a, string parca, Action<ParcaBicimi> yaz)
+    {
+        if (!a.ParcaBicimleri.TryGetValue(parca, out var b)) a.ParcaBicimleri[parca] = b = new();
+        yaz(b);
+        if (b.Bos) a.ParcaBicimleri.Remove(parca);
+    }
+
+    private static readonly (string Renk, string Ad)[] Renkler =
+    [
+        ("", Dil.C("Temanın rengi")), ("#1E5FD0", Dil.C("Mavi")), ("#0E8F8A", Dil.C("Turkuaz")), ("#2E8B45", Dil.C("Yeşil")), ("#B07A10", Dil.C("Amber")),
+        ("#C0392B", Dil.C("Kırmızı")), ("#C2388A", Dil.C("Pembe")), ("#6C3FC5", Dil.C("Mor")), ("#5A6570", Dil.C("Gri")),
+    ];
+
+    /// <summary>Hazır renkler ekranda görünecekleri tonla, yanında kendi rengin için kutu.</summary>
+    private FrameworkElement RenkSatiri(string parca)
+    {
+        var simdiki = A.ParcaBicimleri.GetValueOrDefault(parca)?.Renk ?? "";
+        void Sec(string renk) { _b.Ayarlar.Degistir(a => Bicim(a, parca, b => b.Renk = renk)); }
+        var p = new WrapPanel { Margin = new Thickness(0, 4, 0, 4) };
+        foreach (var (renk, ad) in Renkler)
+        {
+            var (r, g, b) = new ParcaBicimi { Renk = renk }.Zemin(Palet.Tek.Tema);
+            var daire = new Border { Width = 22, Height = 22, CornerRadius = new CornerRadius(11), Background = new SolidColorBrush(Color.FromRgb(r, g, b)), BorderThickness = new Thickness(renk == simdiki ? 2.5 : 1) };
+            daire.SetResourceReference(Border.BorderBrushProperty, renk == simdiki ? "Vurgu" : "Kenar");
+            if (renk.Length == 0) daire.Child = new TextBlock { Text = "\uE777", Style = Kaynak<Style>("Simge"), FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            var d = Simge("", renk == simdiki ? Dil.B($"{ad}, seçili") : ad, () => Sec(renk), 32);
+            d.Content = daire;
+            p.Children.Add(d);
+        }
+        var kutu = Kutu(Dil.C("Kendi rengin"), t => { if (Tema.Renk(t.Text.Trim()) is not null) Sec(t.Text.Trim().ToUpperInvariant()); });
+        (kutu.Width, kutu.MaxLength) = (110, 7);
+        if (Renkler.All(x => x.Renk != simdiki)) kutu.Text = simdiki;
+        p.Children.Add(Ipuclu(kutu, "#1E5FD0"));
+        return p;
     }
 
     /// <summary>Sürgü durunca kaydeder; her adımda dosyaya yazmaz.</summary>

@@ -46,6 +46,7 @@ public abstract class KatmanPenceresi : Window
         Content = new Grid { Children = { _bag, Govde, _sus } };
         _gorunum.Degisti += GorunumUygula;
         _gorunum.SusDegisti += SusUygula;
+        _gorunum.ParcaDegisti += ParcaUygula;
         Palet.Tek.Degisti += PaletDegisti;
         SusUygula();
         MouseMove += (_, e) => _sus.Imlec(e.GetPosition(_sus));
@@ -66,6 +67,9 @@ public abstract class KatmanPenceresi : Window
     /// <summary>Gölgenin yayılması, kayması ve koyuluğu. Üç basamak vardır: ada ve dock, paneller, küçük kutular.</summary>
     private protected virtual (double Bulanik, double Kayma, double Koyuluk) Derinlik => (18, 4, 0.34);
     private protected static readonly (double, double, double) PanelDerinligi = (30, 8, 0.42), KucukDerinlik = (10, 2, 0.28);
+
+    /// <summary>Kendi rengi olabilen parçanın kimliği: ada, dock, panel veya menu.</summary>
+    protected abstract string Parca { get; }
 
     /// <summary>Klavye odağı alan pencerelerde true.</summary>
     protected virtual bool Odaklanir => false;
@@ -145,6 +149,7 @@ public abstract class KatmanPenceresi : Window
     {
         _gorunum.Degisti -= GorunumUygula;
         _gorunum.SusDegisti -= SusUygula;
+        _gorunum.ParcaDegisti -= ParcaUygula;
         _gorunum.OrtamDegisti -= IsikOlc;
         Palet.Tek.Degisti -= PaletDegisti;
         base.OnClosed(e);
@@ -186,6 +191,12 @@ public abstract class KatmanPenceresi : Window
     }
     private double? _isik;
 
+    private void ParcaUygula()
+    {
+        if (_cam is not null) _cam.Renk = CamRengi;
+        GorunumUygula();
+    }
+
     private void PaletDegisti()
     {
         if (_cam is not null) { _cam.Renk = CamRengi; KenarUygula(); }
@@ -198,8 +209,10 @@ public abstract class KatmanPenceresi : Window
         get
         {
             var t = Palet.Tek.Tema;
-            var (r, g, b) = t.CamRengi;
-            return Windows.UI.Color.FromArgb((byte)((_isik is { } i ? t.GerekenCam(i) : t.Cam) * 255), r, g, b);
+            var p = _gorunum.Parca(Parca);
+            var (r, g, b) = p.Zemin(t);
+            var cam = p.Doluluk(t);
+            return Windows.UI.Color.FromArgb((byte)((_isik is { } i ? t.GerekenCam(i, (r, g, b), cam) : cam) * 255), r, g, b);
         }
     }
 
@@ -228,9 +241,21 @@ public abstract class KatmanPenceresi : Window
             _cam = null;
         }
 
-        Govde.Background = _gorunum.YuksekKontrast ? SystemColors.WindowBrush : _cam is null ? new SolidColorBrush(Color.FromArgb(242, Palet.Tek.Zemin.R, Palet.Tek.Zemin.G, Palet.Tek.Zemin.B)) : CamUstu;
+        Govde.Background = _gorunum.YuksekKontrast ? SystemColors.WindowBrush : _cam is null ? new SolidColorBrush(DuzRenk) : CamUstu;
         Govde.BorderBrush = _gorunum.YuksekKontrast ? SystemColors.WindowTextBrush : CamKenari;
         Foreground = _gorunum.YuksekKontrast ? SystemColors.WindowTextBrush : (Brush)FindResource("Metin");
+    }
+
+    /// <summary>Cam yokken (pilde, saydamlık kapalıyken) zemin.</summary>
+    private Color DuzRenk
+    {
+        get
+        {
+            var p = _gorunum.Parca(Parca);
+            if (p.Renk.Length == 0) return Color.FromArgb(242, Palet.Tek.Zemin.R, Palet.Tek.Zemin.G, Palet.Tek.Zemin.B);
+            var (r, g, b) = p.Zemin(Palet.Tek.Tema);
+            return Color.FromArgb(242, r, g, b);
+        }
     }
 
     private void CamSekli()

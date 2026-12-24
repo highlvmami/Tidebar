@@ -13,6 +13,8 @@ namespace Tidebar.App.YapayZeka;
 /// <summary>Sağ kenarın üstünde duran ince kulp. Claude limitinden kalanı gösterir: ince hâlde doluluk, imleç gelince yüzde. Tıklanınca panel açılır.</summary>
 internal sealed class KulpPenceresi : KatmanPenceresi
 {
+    protected override string Parca => "panel";
+
     /// <summary>Büyütülmüş pencerelerin kapat düğmesinin altında kalacak kadar aşağıda.</summary>
     public const double Ust = 56;
     private const double Boy = 84, En = 76, Dar = 6;
@@ -93,6 +95,8 @@ internal sealed class KulpPenceresi : KatmanPenceresi
 /// <summary>Sağdan kayarak açılan panel. Her açılışta oluşturulur, odağı kaybedince kapanır.</summary>
 internal sealed class PanelPenceresi : KatmanPenceresi
 {
+    protected override string Parca => "panel";
+
     private const double Genislik = 380, EnBoy = 760, KenarPayi = 12, AltPay = 90, KoseCapi = 22;
     private readonly Yay _kayma = new(Genislik + KenarPayi, sertlik: 340, sonum: 36) { Hedef = 0 };
     private readonly DispatcherTimer _yenileme = new() { Interval = TimeSpan.FromSeconds(20) };

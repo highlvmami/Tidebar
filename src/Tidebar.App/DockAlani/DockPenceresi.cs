@@ -17,6 +17,8 @@ namespace Tidebar.App.DockAlani;
 /// <summary>Alttaki dock. İmleç yaklaşınca ikonlar dalga gibi büyür, üstüne pencere gelince aşağı çekilir.</summary>
 internal sealed class DockPenceresi : KatmanPenceresi
 {
+    protected override string Parca => "dock";
+
     private const double YanPay = 10, AltBosluk = 8, KenarSeridi = 3, AyracEni = 12, IkonPayi = 17;
     /// <summary>"En büyük ikon" ayarı bu boydaki dock'a göre yazılır; dock küçülünce büyüme de küçülür.</summary>
     private const double OlcuBoyu = 46;

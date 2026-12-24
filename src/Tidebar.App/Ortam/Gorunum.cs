@@ -10,6 +10,7 @@ public sealed class Gorunum : IDisposable
 {
     private const int PildeKare = 30;
     private readonly AyarDeposu _ayarlar;
+    private string _parcalar = "";
 
     public Gorunum(AyarDeposu ayarlar)
     {
@@ -29,6 +30,10 @@ public sealed class Gorunum : IDisposable
     /// <summary>Baglam'daki aç/kapat seçenekleri. Pencereler Baglam'ı bilmeden bakabilsin diye buradadır.</summary>
     public Func<string, bool> Bayrak { get; set; } = _ => false;
     public event Action? SusDegisti;
+    /// <summary>Bir parçanın rengi veya doluluğu değişti.</summary>
+    public event Action? ParcaDegisti;
+    private static readonly Tidebar.Core.ParcaBicimi Temadaki = new();
+    public Tidebar.Core.ParcaBicimi Parca(string kimlik) => _ayarlar.Simdiki.ParcaBicimleri.GetValueOrDefault(kimlik) ?? Temadaki;
     /// <summary>Pencereler oynamış olabilir; cam arkasına yeniden bakar. İki saniyede bir gelir.</summary>
     public event Action? OrtamDegisti;
     public void OrtamBildir() => OrtamDegisti?.Invoke();
@@ -62,6 +67,10 @@ public sealed class Gorunum : IDisposable
         AnimasyonMotoru.EnFazlaKare = Pilde || Bayrak("dusuk-kaynak") ? PildeKare : 0;
         AnimasyonMotoru.HareketAzalt = _ayarlar.Simdiki.HareketAzalt || !SystemParameters.ClientAreaAnimation;
         if (once != (CamAcik, YuksekKontrast, Pilde)) Degisti?.Invoke();
+        var parcalar = System.Text.Json.JsonSerializer.Serialize(_ayarlar.Simdiki.ParcaBicimleri);
+        if (parcalar == _parcalar) return;
+        _parcalar = parcalar;
+        ParcaDegisti?.Invoke();
     }
 
     private static bool SaydamlikAcik() =>
