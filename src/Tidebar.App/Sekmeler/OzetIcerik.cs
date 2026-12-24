@@ -53,7 +53,7 @@ internal sealed class OzetIcerik : UniformGrid
         HavaYaz();
         if (DersProgrami.Siradaki(_b.Yan.Veri.Dersler, simdi) is { } d)
             Yaz(_ders, d.Ders.Ad, d.Suruyor ? Dil.B($"{d.Ders.Bit:HH:mm} biter") : $"{(d.Bas.Date == simdi.Date ? Dil.C("Bugün") : d.Bas.Date == simdi.Date.AddDays(1) ? Dil.C("Yarın") : d.Bas.ToString("dddd", Tr))} {d.Bas:HH:mm}{(d.Ders.Yer.Length > 0 ? $", {d.Ders.Yer}" : "")}");
-        else Yaz(_ders, Dil.C("Ders yok"), Dil.C("Programını eklemek için tıkla"));
+        else Yaz(_ders, Dil.C("Ders yok"), Dil.C("Eklemek için tıkla"));
         var isler = _b.Notlar.Isler.Where(i => !i.Bitti).ToList();
         var gun = _b.Notlar.Gunler.FirstOrDefault(g => g.Tarih >= bugun);
         var yakin = gun is null ? "" : $"{gun.Ad}: {Notlar.Kalan(gun.Tarih, bugun).ToLower(Tr)}";
