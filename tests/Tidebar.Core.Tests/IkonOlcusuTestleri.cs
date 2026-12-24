@@ -21,4 +21,23 @@ public class IkonOlcusuTestleri
     [InlineData(0, 0, false, false)]
     public void Kucuk_ikon_cerceveden_taninir(int ilk, int son, bool cerceve, bool beklenen) =>
         Assert.Equal(beklenen, IkonOlcusu.CerceveliMi(Resim(ilk, son, cerceve), 128, 128));
+
+    [Fact]
+    public void Kucuk_cizim_karenin_ortasinda_kirpilir()
+    {
+        var p = new byte[20 * 20 * 4];
+        for (var y = 4; y < 8; y++) for (var x = 10; x < 20; x++) p[(y * 20 + x) * 4 + 3] = 255;
+        var (yeni, kenar) = IkonOlcusu.Esitle(p, 20, 20)!.Value;
+        Assert.Equal(11, kenar);
+        Assert.Equal(40, Enumerable.Range(0, kenar * kenar).Count(i => yeni[i * 4 + 3] == 255));
+        Assert.Equal(255, yeni[(3 * kenar + 0) * 4 + 3]);
+    }
+
+    [Fact]
+    public void Dolu_kare_ikon_daha_cok_pay_alir_ve_bos_ikon_atlanir()
+    {
+        var dolu = Enumerable.Repeat((byte)255, 100 * 100 * 4).ToArray();
+        Assert.InRange(IkonOlcusu.Esitle(dolu, 100, 100)!.Value.Kenar, 112, 113);
+        Assert.Null(IkonOlcusu.Esitle(new byte[400], 10, 10));
+    }
 }

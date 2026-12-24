@@ -29,6 +29,26 @@ internal static class IkonDeposu
         set { if (s_renk == value) return; s_renk = value; Bellek.Clear(); }
     }
 
+    private static bool s_esit;
+
+    /// <summary>Açıksa ikonların kenar boşluğu atılır, hepsi aynı boyda durur.</summary>
+    public static bool Esit
+    {
+        get => s_esit;
+        set { if (s_esit == value) return; s_esit = value; Bellek.Clear(); }
+    }
+
+    private static BitmapSource Esitle(BitmapSource ikon)
+    {
+        var k = new FormatConvertedBitmap(ikon, PixelFormats.Bgra32, null, 0);
+        var p = new byte[k.PixelWidth * 4 * k.PixelHeight];
+        k.CopyPixels(p, k.PixelWidth * 4, 0);
+        if (Tidebar.Core.IkonOlcusu.Esitle(p, k.PixelWidth, k.PixelHeight) is not var (yeni, kenar)) return ikon;
+        var s = BitmapSource.Create(kenar, kenar, 96, 96, PixelFormats.Bgra32, null, yeni, kenar * 4);
+        s.Freeze();
+        return s;
+    }
+
     /// <summary>Parlaklığı korur, rengi atar: koyu yerler rengin koyusu, açık yerler beyaza yakın olur.</summary>
     private static BitmapSource Boya(BitmapSource ikon, Color renk)
     {
@@ -75,6 +95,7 @@ internal static class IkonDeposu
     {
         if (Bellek.TryGetValue(yol, out var ikon)) return ikon;
         var i = Paketten(yol) ?? Buyuk(yol);
+        if (i is not null && s_esit) i = Esitle(i);
         return Bellek[yol] = i is not null && s_renk is { } r ? Boya(i, r) : i;
     }
 

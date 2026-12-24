@@ -6,6 +6,10 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Dock ikonları aynı boyda durur, öndeki uygulamanın arkasındaki vurgu uygulama değişince kayar.
+- Dock'taki akıllı bölme süren sayacı, çalan şarkıyı veya yaklaşan dersi gösterir. Gerek yoksa kaybolur.
+- Saat, internet, ses ve pil dock'un sağında tek parçada. Tıklayınca hızlı ayarlar açılır, tekerlek sesi ayarlar.
+- Dock'ta kullandığın uygulamanın ikonu genişler ve adı yanında yazar.
 - İmleci ekranın sağ alt köşesine yaklaştırınca masaüstü düğmesi çıkar. Basınca masaüstü görünür, yeniden basınca pencereler geri gelir.
 - Adanın enini, boyunu ve köşe yuvarlaklığını seçebilirsin: Tidebar yönetiminde adaya tıkla, **Boyut ve renk** düğmesine bas.
 - Aynı yerden adaya, dock'a, yan panellere ve menülere ayrı renk ve saydamlık verebilirsin.

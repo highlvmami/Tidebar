@@ -162,6 +162,9 @@ public sealed class Baglam : IDisposable
     /// <summary>Kapalı adada saatin yerine geçen yazı, örneğin kalan süre. Yoksa null.</summary>
     public string? HapYazisi => BirinciHap?.Yazi;
 
+    /// <summary>Süren işlerin en önemlisi, adada nerede durduğundan bağımsız.</summary>
+    public HapIsi? SurenIs => _hap.FirstOrDefault(i => i.Kimlik != "mikrofon");
+
     /// <summary>Tıklanabilen iş hep ikinci hapta durur, çünkü adanın kendisi üstüne gelince büyür.</summary>
     public HapIsi? IkinciHap => _hap.FirstOrDefault(i => i.Eylem is not null) ?? _hap.FirstOrDefault(i => i != BirinciHap);
     private HapIsi? BirinciHap => _hap.FirstOrDefault(i => i.Eylem is null);

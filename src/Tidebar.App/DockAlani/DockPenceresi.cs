@@ -49,7 +49,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private readonly SuDolumu _su = new() { Visibility = Visibility.Collapsed };
     private readonly Yay _sallanti = new(0, sertlik: 60, sonum: 15);
     private double _faz;
-    private readonly record struct Bicim(string Paket, Color? Renk, DockKenar Kenar, DockZemini Zemin, DockGosterge Gosterge, double Boy);
+    private readonly record struct Bicim(string Paket, Color? Renk, DockKenar Kenar, DockZemini Zemin, DockGosterge Gosterge, double Boy, bool Esit);
     private (int EnBuyuk, int Yaricap, int Sertlik, int Sonum) _egri;
     private Bicim _bicim;
     /// <summary>İkonun imleç uzaktayken boyu. Dock ekrana sığmazsa küçülür.</summary>
@@ -59,6 +59,10 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private bool _surukleniyor;
     private long _sonTekerlek;
     private double? _imlec;
+    private readonly Border _vurgu = new() { IsHitTestVisible = false, Visibility = Visibility.Collapsed, BorderThickness = new Thickness(1), Kose = 11 };
+    private readonly Yay _vurguYer = new(0, sertlik: 300, sonum: 30), _vurguEn = new(0, sertlik: 300, sonum: 30);
+    private (double Yer, double En)? _vurguEski;
+    private DockDugmesi? _onde;
     private DockDugmesi? _ustundeki;
     private bool _menuAcik;
 
@@ -83,6 +87,9 @@ internal sealed class DockPenceresi : KatmanPenceresi
         ((Grid)Content).Children.Add(_tuval);
         _tuval.Children.Add(_su);
         _tuval.Children.Add(_serit);
+        _vurgu.SetResourceReference(Border.BackgroundProperty, "Ortu2E");
+        _vurgu.SetResourceReference(Border.BorderBrushProperty, "Ortu26");
+        _tuval.Children.Add(_vurgu);
         _tuval.Children.Add(_etiket);
         Panel.SetZIndex(_etiket, 1);
 
@@ -109,7 +116,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         Palet.Tek.Degisti += AyarDegisti;
         _egri = Egri();
         _bicim = BicimAl();
-        _ekler = new DockEkleri(baglam, () => { if (_ekler is not null) ListeDegisti(); }) { DosyalariAc = DosyalariAc };
+        _ekler = new DockEkleri(baglam, () => { if (_ekler is not null) ListeDegisti(); }) { DosyalariAc = DosyalariAc, HizliAc = HizliAc };
         ListeDegisti();
         _kayma.Atla(_kayma.Hedef);
         Yerles();
@@ -127,7 +134,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private double Ana(Point p) => Dikey ? p.Y : p.X;
     private double Aralik => _bicim.Zemin == DockZemini.Baloncuk ? 14 : Dikey ? 1 : 6;
     private bool Govdesiz => _bicim.Zemin is DockZemini.Baloncuk or DockZemini.Yok;
-    private double AnaBoy(DockDugmesi d, double boyut) => d.Ayrac ? AyracEni : Dikey ? boyut + DockDugmesi.AltPay : boyut * d.Oran;
+    private double AnaBoy(DockDugmesi d, double boyut) => d.Ayrac ? AyracEni : Dikey ? boyut + DockDugmesi.AltPay : boyut * d.Oran + d.Ek.Hedef;
     private double[] NormalYerler() => DockYerlesimi.SolKenarlar([.. _dugmeler.Select(d => AnaBoy(d, _normal))], Aralik, Eksen / 2);
 
     protected override Dikdortgen Yer
@@ -169,7 +176,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private Bicim BicimAl()
     {
         var a = _baglam.Ayarlar.Simdiki;
-        return new(a.IkonPaketi, _baglam.Bayrak("dock-tekrenk") ? Palet.Tek.Vurgu : null, a.DockKenar, a.DockZemini, a.DockGosterge, Boyu(a));
+        return new(a.IkonPaketi, _baglam.Bayrak("dock-tekrenk") ? Palet.Tek.Vurgu : null, a.DockKenar, a.DockZemini, a.DockGosterge, Boyu(a), _baglam.Bayrak("dock-esit"));
     }
 
     private void AyarDegisti()
@@ -184,6 +191,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
             // İkonlar ve işaretler baştan çizilir.
             foreach (var d in _dugmeler) _tuval.Children.Remove(d);
             _dugmeler.Clear();
+            _onde = null;
             OnizlemeKapat();
             if (yerDegisti) Tasi();
         }
@@ -217,6 +225,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         // İkon paketinin yolu ayardan gelir; klasör adından başka bir şey kabul edilmez.
         var paket = _bicim.Paket;
         IkonDeposu.TekRenk = _bicim.Renk;
+        IkonDeposu.Esit = _bicim.Esit;
         IkonDeposu.Paket = paket.Length > 0 && paket == System.IO.Path.GetFileName(paket) ? System.IO.Path.Combine(Yollar.Varsayilan.IkonPaketleri, paket) : null;
         var onde = AcikPencereler.Ondeki();
         var eski = _dugmeler.ToDictionary(d => d.Kimlik, StringComparer.OrdinalIgnoreCase);
@@ -228,16 +237,23 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var sabitSayisi = ogeler.Count(o => o.Sabit);
         if (sabitSayisi == 0) Klasorler();
         var sayac = 0;
+        DockDugmesi? yeniOnde = null;
         foreach (var o in ogeler)
         {
             var ayrac = DockDuzeni.Ayrac(o.Yol);
             var d = Bul(o.Yol, () => ayrac ? AyracDugmesi(o) : UygulamaDugmesi(o));
-            if (!ayrac) d.Guncelle(o, o.Pencereler.Any(p => p.Tutamac == onde), _bicim.Gosterge);
+            var ondeMi = !ayrac && o.Pencereler.Any(p => p.Tutamac == onde);
+            if (!ayrac) d.Guncelle(o, ondeMi, _bicim.Gosterge);
+            if (ondeMi) yeniOnde = d;
             _dugmeler.Add(d);
             if (++sayac == sabitSayisi) Klasorler();
         }
-        Ekler(_ekler.Son);
-        _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, Dil.C("Hızlı ayarlar"), "\uE9E9", HizliAc)));
+        var son = _ekler.Son.ToList();
+        // Yandaki dock dar olduğu için geniş parçalar yalnızca alttaki dock'ta durur.
+        if (Dikey) son.RemoveAll(DockEkleri.Genis);
+        Ekler(son);
+        if (!son.Contains(DockEkleri.Durum)) _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, Dil.C("Hızlı ayarlar"), "\uE9E9", HizliAc)));
+        OndekiniSec(yeniOnde);
         foreach (var kalan in eski.Values) _tuval.Children.Remove(kalan);
 
         foreach (var d in _dugmeler) (d.Boyut.Sertlik, d.Boyut.Sonum) = (_egri.Sertlik, _egri.Sonum);
@@ -279,12 +295,48 @@ internal sealed class DockPenceresi : KatmanPenceresi
         }
     }
 
+    /// <summary>Öndeki uygulamanın düğmesini açar, vurguyu eski yerinden ona kaydırır.</summary>
+    private void OndekiniSec(DockDugmesi? yeni)
+    {
+        var etiketli = _baglam.Bayrak("dock-etiket") && !Dikey;
+        foreach (var d in _dugmeler) if (d.Oge is not null && !d.Ayrac) d.Etiketle(etiketli && d == yeni);
+        if (AnimasyonMotoru.HareketAzalt) foreach (var d in _dugmeler) d.Ek.Atla(d.Ek.Hedef);
+        var gorunur = yeni is not null && _baglam.Bayrak("dock-vurgu") && _bicim.Zemin != DockZemini.Baloncuk;
+        if (yeni != _onde)
+        {
+            // Yer farkı yayla sıfıra iner; vurgu bu sırada büyüyen ikonları da izler.
+            var kaysin = gorunur && _vurgu.Visibility == Visibility.Visible && !AnimasyonMotoru.HareketAzalt;
+            _vurguEski = kaysin ? (Dikey ? Canvas.GetTop(_vurgu) : Canvas.GetLeft(_vurgu), Dikey ? _vurgu.Height : _vurgu.Width) : null;
+            _onde = yeni;
+        }
+        _vurgu.Visibility = gorunur ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void VurguYerles(double sol, double ust, DockDugmesi d)
+    {
+        if (_vurgu.Visibility != Visibility.Visible) return;
+        const double tasma = 3;
+        var (x, y, en, boy) = (sol - tasma, ust - 1, d.Width + tasma * 2, d.Height - DockDugmesi.AltPay + 3);
+        if (_vurguEski is var (eskiYer, eskiEn))
+        {
+            _vurguEski = null;
+            _vurguYer.Atla(eskiYer - (Dikey ? y : x));
+            _vurguEn.Atla(eskiEn - (Dikey ? boy : en));
+            _vurguYer.Hedef = _vurguEn.Hedef = 0;
+        }
+        if (Dikey) { y += _vurguYer.Deger; boy += _vurguEn.Deger; }
+        else { x += _vurguYer.Deger; en += _vurguEn.Deger; }
+        (_vurgu.Width, _vurgu.Height) = (Math.Max(8, en), Math.Max(8, boy));
+        Canvas.SetLeft(_vurgu, x);
+        Canvas.SetTop(_vurgu, y);
+    }
+
     private static string KlasorKimligi(DockKlasoru k) => $"*klasor:{k.Ad}:{string.Join('|', k.Uygulamalar.Select(u => u.Yol))}";
 
     /// <summary>Dock ekrana sığmıyorsa ikonları sığacak kadar küçültür.</summary>
     private void Sigdir()
     {
-        var (yer, sabit) = (Eksen - 2 * YanPay - 16, _dugmeler.Count(d => d.Ayrac) * AyracEni + Aralik * (_dugmeler.Count - 1));
+        var (yer, sabit) = (Eksen - 2 * YanPay - 16, (Dikey ? 0 : _dugmeler.Sum(d => d.Ek.Hedef)) + _dugmeler.Count(d => d.Ayrac) * AyracEni + Aralik * (_dugmeler.Count - 1));
         var ikonlar = _dugmeler.Sum(d => AnaBoy(d, TamBoy)) + Aralik * (_dugmeler.Count - 1) - sabit;
         _normal = ikonlar <= 0 ? TamBoy : Math.Clamp(Math.Floor(TamBoy * (yer - sabit) / ikonlar), 22, TamBoy);
     }
@@ -658,8 +710,12 @@ internal sealed class DockPenceresi : KatmanPenceresi
         {
             d.Boyut.Ilerle(saniye);
             d.Kay.Ilerle(saniye);
-            suruyor |= !d.Boyut.Durdu || !d.Kay.Durdu;
+            d.Ek.Ilerle(saniye);
+            suruyor |= !d.Boyut.Durdu || !d.Kay.Durdu || !d.Ek.Durdu;
         }
+        _vurguYer.Ilerle(saniye);
+        _vurguEn.Ilerle(saniye);
+        suruyor |= !_vurguYer.Durdu || !_vurguEn.Durdu;
         // Su yalnızca imleç dock'tayken dalgalanır; boşta kare çizilmez.
         var suda = _su.IsVisible && IsMouseOver && !_surukleniyor;
         _sallanti.Hedef = suda ? 1 : 0;
@@ -674,7 +730,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private void Yerles()
     {
         if (_dugmeler.Count == 0) return;
-        var boyutlar = _dugmeler.Select(d => AnaBoy(d, d.Boyut.Deger)).ToArray();
+        var boyutlar = _dugmeler.Select(d => AnaBoy(d, d.Boyut.Deger) + (Dikey ? 0 : d.Ek.Deger - d.Ek.Hedef)).ToArray();
         var sollar = DockYerlesimi.SolKenarlar(boyutlar, Aralik, Eksen / 2);
         var k = _kayma.Deger;
         // İkonların kenara bakan yüzü.
@@ -683,7 +739,9 @@ internal sealed class DockPenceresi : KatmanPenceresi
         {
             var d = _dugmeler[i];
             var b = d.Boyut.Deger;
-            (d.Width, d.Height) = d.Ayrac ? Dikey ? (_normal, AyracEni) : (AyracEni, _normal + DockDugmesi.AltPay) : (Dikey ? b : b * d.Oran, b + DockDugmesi.AltPay);
+            if (d.Ayrac) (d.Width, d.Height) = Dikey ? (_normal, AyracEni) : (AyracEni, _normal + DockDugmesi.AltPay);
+            else if (Dikey) (d.Width, d.Height) = (b, b + DockDugmesi.AltPay);
+            else d.Boyla(b);
             var ana = d == _tutulan && _surukleniyor ? Ana(_tutmaYeri) - boyutlar[i] / 2 : sollar[i] + d.Kay.Deger;
             var yuz = _sallanti.Deger < 0.01 || d.Ayrac ? 0 : (Math.Sin(_faz * 2.4 + i * 0.8) + 1) * 2.2 * _sallanti.Deger;
             var (sol2, ust) = _bicim.Kenar switch
@@ -694,6 +752,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
             };
             Canvas.SetLeft(d, sol2);
             Canvas.SetTop(d, ust);
+            if (d == _onde) VurguYerles(sol2, ust, d);
             if (d != _ustundeki) continue;
             var e = _etiket.DesiredSize;
             Canvas.SetLeft(_etiket, _bicim.Kenar switch { DockKenar.Sol => sol2 + d.Width + 14, DockKenar.Sag => sol2 - e.Width - 14, _ => sol2 + d.Width / 2 - e.Width / 2 });

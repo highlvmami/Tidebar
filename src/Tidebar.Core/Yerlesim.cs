@@ -36,7 +36,7 @@ public static class Yerlesim
         VarsayilanSol = ["sol-uygulama", "sol-dosya", "sol-alan", "sol-proje", "sol-ders", "sol-kod", "sol-github", "sol-liste"],
         VarsayilanSag = ["sag-widget", "sag-sohbet", "sag-not", "sag-aliskanlik", "sag-kelime", "sag-ses", "sag-ekran"],
         VarsayilanDockBas = ["dock-muzik"],
-        VarsayilanDockSon = ["dock-w-sarki", "dock-w-hava", "dock-w-pil", "dock-w-saat", "dock-indirilen", "dock-cop"],
+        VarsayilanDockSon = ["dock-w-akilli", "dock-w-sarki", "dock-w-hava", "dock-w-pil", "dock-w-saat", "dock-indirilen", "dock-cop", "dock-w-durum"],
         VarsayilanHizli = ["baglanti", "hafif", "ses", "kisayol", "pil"];
 
     public static (List<string> Sol, List<string> Sag) Paneller(Ayarlar a) => Dagit(VarsayilanSol, VarsayilanSag, a.PanelSol, a.PanelSag);

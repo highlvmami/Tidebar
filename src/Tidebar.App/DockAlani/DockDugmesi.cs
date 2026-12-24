@@ -25,7 +25,8 @@ internal sealed class DockDugmesi : Button
         Focusable = false;
         SetBinding(ForegroundProperty, new System.Windows.Data.Binding(nameof(Foreground)) { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(Window), 1) });
         Cursor = Cursors.Hand;
-        Content = _kok = new Grid { Background = Brushes.Transparent, Children = { _hale, gorsel, _gosterge } };
+        _kok = new Grid { Background = Brushes.Transparent, Children = { _hale, gorsel, _gosterge } };
+        Content = _dis = new Grid { Background = Brushes.Transparent, Children = { _kok } };
         RenderTransform = _zipla;
         AdAyarla(ad);
     }
@@ -42,7 +43,39 @@ internal sealed class DockDugmesi : Button
     public DockKlasoru? Klasoru { get; private init; }
     /// <summary>Sıra değişince eski yerinden yenisine kayması.</summary>
     public Yay Kay { get; } = new(0, sertlik: 380, sonum: 32);
-    private readonly Grid _kok;
+    /// <summary>İkonun sağına eklenen yazının eni. Öndeki uygulamada açılır.</summary>
+    public Yay Ek { get; } = new(0, sertlik: 260, sonum: 30);
+    private readonly Grid _kok, _dis;
+    private TextBlock? _yazi;
+
+    /// <summary>Uygulamanın adını ikonun yanında gösterir veya gizler. Eni yay açar.</summary>
+    public void Etiketle(bool acik)
+    {
+        if (!acik) { Ek.Hedef = 0; return; }
+        if (_yazi is null)
+        {
+            _yazi = new TextBlock { FontSize = 13, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left, TextTrimming = TextTrimming.CharacterEllipsis, IsHitTestVisible = false, MaxWidth = EtiketSiniri };
+            _dis.Children.Add(_yazi);
+        }
+        _yazi.Text = Ad;
+        _yazi.Measure(new Size(EtiketSiniri + 40, double.PositiveInfinity));
+        Ek.Hedef = Math.Ceiling(Math.Min(EtiketSiniri, _yazi.DesiredSize.Width - _yazi.Margin.Left)) + 16;
+    }
+    private const double EtiketSiniri = 132;
+
+    /// <summary>Düğmeyi yatay dock'ta boylar: ikon solda kare kalır, yazı kalan yere sığar.</summary>
+    public void Boyla(double ikon)
+    {
+        var ek = Math.Max(0, Ek.Deger);
+        (Width, Height) = (ikon * Oran + ek, ikon + AltPay);
+        if (_yazi is null) return;
+        var var_ = ek > 0.5;
+        (_kok.Width, _kok.HorizontalAlignment) = var_ ? (ikon, HorizontalAlignment.Left) : (double.NaN, HorizontalAlignment.Stretch);
+        _yazi.Visibility = var_ ? Visibility.Visible : Visibility.Collapsed;
+        _yazi.Margin = new Thickness(ikon + 6, 0, 0, AltPay);
+        _yazi.Opacity = Math.Clamp((ek - 14) / 34, 0, 1);
+        _dis.ClipToBounds = var_ && !Ek.Durdu;
+    }
     private Border? _baloncuk, _ses;
     private TextBlock? _sesSimgesi;
 
@@ -135,6 +168,49 @@ internal sealed class DockDugmesi : Button
         return new DockDugmesi(kimlik, "", boyut, new Viewbox { StretchDirection = StretchDirection.Both, Margin = new Thickness(0, 0, 0, AltPay), Child = new Grid { Width = 46 * oran, Height = 46, Children = { new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { ust, alt } } } } }) { Oran = oran, _ust = ust, _alt = alt };
     }
     private TextBlock? _ust, _alt;
+
+    /// <summary>Saat, ağ, ses ve pil tek parçada.</summary>
+    public static DockDugmesi Durum(string kimlik, double boyut)
+    {
+        TextBlock Simge(double boy) => new() { FontFamily = (FontFamily)Application.Current.FindResource("Simgeler"), FontSize = boy, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 9, 0) };
+        var (ag, ses, pil) = (Simge(19), Simge(19), Simge(22));
+        var saat = new TextBlock { FontSize = 18, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Right };
+        var gun = new TextBlock { FontSize = 13, Opacity = 0.82, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, -2, 0, 0) };
+        var satir = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Children = { ag, ses, pil, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0, 0, 0), Children = { saat, gun } } } };
+        return new DockDugmesi(kimlik, "", boyut, new Viewbox { Margin = new Thickness(0, 0, 0, AltPay), Child = new Grid { Width = 46 * DurumOrani, Height = 46, Children = { satir } } }) { Oran = DurumOrani, _ust = saat, _alt = gun, _simgeler = [ag, ses, pil] };
+    }
+    private const double DurumOrani = 3.7, AkilliOrani = 4.1;
+    private TextBlock[] _simgeler = [];
+
+    public void DurumYaz(string ag, string ses, string? pil, string saat, string gun, string ad)
+    {
+        (_simgeler[0].Text, _simgeler[1].Text, _simgeler[2].Text) = (ag, ses, pil ?? "");
+        _simgeler[2].Visibility = pil is null ? Visibility.Collapsed : Visibility.Visible;
+        (_ust!.Text, _alt!.Text) = (saat, gun);
+        AdAyarla(ad);
+    }
+
+    /// <summary>O an en gerekli bilgi: süren iş, çalan şarkı veya sıradaki ders.</summary>
+    public static DockDugmesi Akilli(string kimlik, double boyut)
+    {
+        var simge = new TextBlock { FontFamily = (FontFamily)Application.Current.FindResource("Simgeler"), FontSize = 20, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        var kapak = new Border { Width = 38, Height = 38, Kose = 10, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 10, 0), Background = Palet.OrtuFircasi(38), Child = simge };
+        const double yer = 46 * AkilliOrani - 58;
+        var ust = new TextBlock { FontSize = 16, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis, Width = yer };
+        var alt = new TextBlock { FontSize = 13, Opacity = 0.82, TextTrimming = TextTrimming.CharacterEllipsis, Width = yer, Margin = new Thickness(0, -1, 0, 0) };
+        var satir = new StackPanel { Orientation = Orientation.Horizontal, Children = { kapak, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { ust, alt } } } };
+        return new DockDugmesi(kimlik, "", boyut, new Viewbox { Margin = new Thickness(0, 0, 0, AltPay), Child = new Grid { Width = 46 * AkilliOrani, Height = 46, Children = { satir } } }) { Oran = AkilliOrani, _ust = ust, _alt = alt, _simgeler = [simge], _kapakYeri = kapak };
+    }
+    private Border? _kapakYeri;
+
+    public void AkilliYaz(string simge, ImageSource? kapak, string ust, string alt)
+    {
+        _simgeler[0].Text = kapak is null ? simge : "";
+        _kapakYeri!.Background = kapak is null ? Palet.OrtuFircasi(38) : new ImageBrush(kapak) { Stretch = Stretch.UniformToFill };
+        (_ust!.Text, _alt!.Text) = (ust, alt);
+        _alt.Visibility = alt.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        AdAyarla(alt.Length == 0 ? ust : $"{ust}, {alt}");
+    }
 
     public void KutuYaz(string ust, string alt, string ad, bool simge = false)
     {

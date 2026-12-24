@@ -376,3 +376,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN6 | Kısayol tuşlarını seçme | yapıldı | Dört genel kısayol. Acil çıkış ve sahne kısayolları sabit |
 | YN7 | Saate veya uygulamaya göre yerleşim | yapıldı | Koşul 5 saniyede bir bakılır. Elle yapılan değişiklik korunur |
 | YN19 | Sağ altta masaüstü düğmesi | yapıldı | İmleç yaklaşınca çıkar, uzaklaşınca kapanır |
+| DO1 | Etiketli dock | yapıldı | Öndeki uygulamanın adı ikonunun yanında, ayrı kapatılır |
+| DO2 | Dock durum parçası | yapıldı | Saat, internet, ses ve pil; tıklama, tekerlek ve orta tık |
+| DO3 | Dock akıllı bölme | yapıldı | Sıra: süren iş, çalan şarkı, üç saat içindeki ders |
+| DO4 | Eş boy ikonlar ve kayan vurgu | yapıldı | İki ayrı ayar |

@@ -14,4 +14,26 @@ public static class IkonOlcusu
                 if (bgra[(y * en + x) * 4 + 3] > 24) { sol = Math.Min(sol, x); sag = Math.Max(sag, x); ust = Math.Min(ust, y); alt = Math.Max(alt, y); }
         return sag >= 0 && (sag - sol + 1) * 2 < en && (alt - ust + 1) * 2 < boy;
     }
+
+    /// <summary>
+    /// Kenardaki boşluğu atıp çizimi kare bir alanın ortasına koyar, böylece ikonlar aynı boyda görünür.
+    /// Köşeleri dolu kare ikon gözü yuvarlaktan büyük doldurduğu için biraz daha pay alır.
+    /// </summary>
+    /// <returns>Yeni pikseller ve karenin kenarı. Çizim boşsa null.</returns>
+    public static (byte[] Bgra, int Kenar)? Esitle(byte[] bgra, int en, int boy)
+    {
+        int sol = en, sag = -1, ust = boy, alt = -1;
+        var dolu = 0;
+        for (var y = 0; y < boy; y++)
+            for (var x = 0; x < en; x++)
+                if (bgra[(y * en + x) * 4 + 3] > 24) { dolu++; sol = Math.Min(sol, x); sag = Math.Max(sag, x); ust = Math.Min(ust, y); alt = Math.Max(alt, y); }
+        if (sag < 0) return null;
+        var (w, h) = (sag - sol + 1, alt - ust + 1);
+        var uzun = Math.Max(w, h);
+        var kenar = (int)Math.Ceiling(uzun * (dolu > uzun * uzun * 0.9 ? 1.12 : 1.02));
+        var yeni = new byte[kenar * kenar * 4];
+        var (kx, ky) = ((kenar - w) / 2, (kenar - h) / 2);
+        for (var y = 0; y < h; y++) Array.Copy(bgra, ((ust + y) * en + sol) * 4, yeni, ((ky + y) * kenar + kx) * 4, w * 4);
+        return (yeni, kenar);
+    }
 }

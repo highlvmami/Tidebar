@@ -1889,3 +1889,23 @@ Masaüstü düğmesi	Desktop button
 İmleç ekranın sağ alt köşesine yaklaşınca masaüstünü gösteren düğme çıkar. Yeniden basınca pencereler geri gelir.	A button that shows the desktop appears when the pointer nears the bottom right corner. Press again to bring the windows back.
 Tidebar masaüstü düğmesi	Tidebar desktop button
 Masaüstünü göster, yeniden basınca pencereler geri gelir	Show the desktop, press again to bring windows back
+Bağlantı yok	No connection
+Kablolu bağlantı	Wired connection
+Ses kapalı	Sound off
+Ses %{0:0}	Sound {0:0}%
+Ses %{0}	Sound {0}%
+Şu an	Right now
+{0:HH:mm}, {1} dk sonra	{0:HH:mm}, in {1} min
+{0}, {1} dk sonra	{0}, in {1} min
+İndiriliyor	Downloading
+İnternet yok	No internet
+Dock: akıllı bölme	Dock: smart slot
+Süren sayaç veya indirme, çalan şarkı ya da yaklaşan ders. Gösterecek bir şey yoksa kaybolur.	A running timer or download, the playing song or the next class. Disappears when there is nothing to show.
+Dock: durum parçası	Dock: status piece
+Saat, internet, ses ve pil bir arada. Tıklayınca hızlı ayarlar açılır, üstünde tekerlek sesi ayarlar, orta tık sesi kapatır.	Clock, internet, sound and battery together. Click for quick settings, scroll to change the volume, middle click to mute.
+Dock: öndeki uygulamanın adı	Dock: name of the front app
+Kullandığın uygulamanın ikonu genişler ve adı yanında yazar.	The icon of the app you are using widens and shows its name.
+Dock: kayan vurgu	Dock: sliding highlight
+Öndeki uygulamanın arkasındaki ışıklı zemin, uygulama değişince yenisine kayar.	The lit background behind the front app slides to the new one when you switch.
+Dock: eş boy ikonlar	Dock: equal size icons
+İkonların kenarındaki boşluğu atar, hepsi aynı boyda durur.	Trims the empty edge of icons so they all look the same size.
