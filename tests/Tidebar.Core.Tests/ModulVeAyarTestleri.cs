@@ -20,11 +20,11 @@ public sealed class ModulVeAyarTestleri : IDisposable
         new(kimlik, kimlik, "", acik, etiket, () => m);
 
     [Theory]
-    [InlineData("Akilli", 1, DockGizlenme.YerAyir)]
+    [InlineData("Akilli", 1, DockGizlenme.Akilli)]
     [InlineData("HerZaman", 1, DockGizlenme.HerZaman)]
     [InlineData("Kapali", 1, DockGizlenme.Kapali)]
-    [InlineData("Akilli", 2, DockGizlenme.Akilli)]
-    public void Eski_ayarda_dock_yer_ayirmaya_gecer_secilen_korunur(string eski, int sema, DockGizlenme beklenen)
+    [InlineData("YerAyir", 2, DockGizlenme.YerAyir)]
+    public void Dock_gizlenmesi_eski_ayarda_da_secildigi_gibi_kalir(string eski, int sema, DockGizlenme beklenen)
     {
         File.WriteAllText(AyarYolu, $$"""{"SemaSurumu":{{sema}},"DockGizlenme":"{{eski}}"}""");
         var a = new AyarDeposu(AyarYolu).Simdiki;

@@ -11,7 +11,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Bütün uygulama ikonları aynı yuvarlak kutunun içinde duruyor.
 - Dock'ta sabitlediklerin, yalnızca açık olan uygulamalar ve saat bölümü ince çizgilerle ayrıldı.
 - Uygulama değiştirince adı ikonun yanında değil üstünde kısa süre görünür, dock artık yerinden oynamaz.
-- Dock hep açık durur, büyütülen pencereler onun önünde biter ve alt kısımları örtülmez. Eskisi gibi gizlenmesini istersen "Dock ne zaman gizlensin" ayarından seçebilirsin.
+- İstersen dock hep açık durur ve büyütülen pencereler onun önünde biter. "Dock ne zaman gizlensin" ayarından seçilir, kendiliğinden açılmaz.
 - Dock'un zemini koyulaştı, arkasındaki yazılar artık ikonlara karışmıyor. İstersen "Dock: dolu zemin" ayarından kapatabilirsin.
 - Yapay zekâ panelinde Gemini'nin kalan limiti ve sıfırlanma süresi de görünür. Bunun için Google'ın Antigravity komut satırı aracının kurulu olması gerekir.
 - Sağ üstteki yapay zekâ paneli yenilendi: kalan limit ve sıfırlanma süresi, bugünkü, 7 ve 30 günlük token sayısı ve günlük sütunlar. Codex kuruluysa o da görünür.
@@ -198,5 +198,6 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 
 ### Düzeltildi
 
+- Telefondan çok uzun metin gönderince "metin çok uzun" uyarısı artık kaybolmuyor.
 - Bir uygulamaya ikinci kez geçince dock'ta ikonu yandaki parçanın üstüne binmiyor, adı da yeniden görünüyor.
 - Büyük ikonu olmayan uygulamalar dock'ta küçücük ve çerçeveli görünmüyor.

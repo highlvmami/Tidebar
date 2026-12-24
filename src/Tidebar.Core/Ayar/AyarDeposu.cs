@@ -18,8 +18,8 @@ public sealed class AyarDeposu
     /// <summary>n. öğe, n+1 numaralı şemayı n+2'ye taşır.</summary>
     private static readonly Action<JsonObject>[] Tasimalar =
     [
-        // 1: dock artık varsayılan olarak kendine yer ayırır. Kendisi seçilmiş öteki davranışlar kalır.
-        kok => { if (kok[nameof(Ayarlar.DockGizlenme)]?.ToString() == nameof(DockGizlenme.Akilli)) kok[nameof(Ayarlar.DockGizlenme)] = nameof(DockGizlenme.YerAyir); },
+        // 1: bir deneme sürümü dock'un gizlenmesini değiştirmişti. Geri alındı, seçilen davranış olduğu gibi kalır.
+        _ => { },
     ];
 
     private const int EnFazlaGecmis = 20;

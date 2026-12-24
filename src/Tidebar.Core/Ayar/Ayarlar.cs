@@ -45,7 +45,7 @@ public sealed class Ayarlar
     /// <summary>Eşleşmiş araçlar (örneğin Claude Code) komut satırından Gemini'ye iş verebilsin mi.</summary>
     public bool KomuttanGemini { get; set; }
 
-    public DockGizlenme DockGizlenme { get; set; } = DockGizlenme.YerAyir;
+    public DockGizlenme DockGizlenme { get; set; }
 
     /// <summary>null: henüz kurulmadı, ilk açılışta görev çubuğundaki sabitlerden doldurulur.</summary>
     public List<SabitUygulama>? DockSabitleri { get; set; }
