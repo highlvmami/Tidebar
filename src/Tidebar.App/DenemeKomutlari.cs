@@ -22,7 +22,7 @@ internal static class DenemeKomutlari
         z.Tick += (_, _) =>
         {
             if (!File.Exists(dosya)) return;
-            try { var k = File.ReadAllText(dosya).Trim(); File.Delete(dosya); if (k == "yazilim") { System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly; return; } if (k == "kare") { if (s_kare.Count > 0) { s_kare.Sort(); File.WriteAllText(dosya + ".kare", $"{s_kare.Count} kare, orta {s_kare[s_kare.Count / 2]:0.0} ms, yuzde95 {s_kare[s_kare.Count * 95 / 100]:0.0} ms, en uzun {s_kare[^1]:0.0} ms"); } s_kare.Clear(); return; } if (k == "yigin") { GC.Collect(2, GCCollectionMode.Aggressive, true, true); Native.SurecBellegi.YiginlariKucult(); return; } if (k == "profil") { Profil(dosya); return; } if (k == "bellek") { Bellek(dosya); return; } if (!b.KomutCalistir(k)) File.WriteAllText(dosya + ".yok", k); }
+            try { var k = File.ReadAllText(dosya).Trim(); File.Delete(dosya); if (k == "yazilim") { System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly; return; } if (k == "kare") { if (s_kare.Count > 0) { s_kare.Sort(); File.WriteAllText(dosya + ".kare", $"{s_kare.Count} kare, orta {s_kare[s_kare.Count / 2]:0.0} ms, yuzde95 {s_kare[s_kare.Count * 95 / 100]:0.0} ms, en uzun {s_kare[^1]:0.0} ms"); } s_kare.Clear(); return; } if (k == "yigin") { GC.Collect(2, GCCollectionMode.Aggressive, true, true); Native.SurecBellegi.YiginlariKucult(); return; } if (k == "profil") { Profil(dosya); return; } if (k == "bellek") { Bellek(dosya); return; } if (k.StartsWith("yazitipi")) { _ = YaziTipiDene(dosya, int.Parse(k[8..])); return; } if (!b.KomutCalistir(k)) File.WriteAllText(dosya + ".yok", k); }
             catch (IOException) { }
         };
         z.Start();
@@ -54,6 +54,29 @@ internal static class DenemeKomutlari
     {
         File.WriteAllLines(dosya + ".profil", s_is.OrderByDescending(x => x.Value.Ms).Take(45).Select(x => $"{x.Value.Ms,8:0.0} ms {x.Value.Adet,5} kez enuzun {x.Value.Uzun,7:0.0}  {x.Key}"));
         s_is.Clear();
+    }
+
+    /// <summary>Windows'un yazı tipini veremediği anı taklit eder: ölçüm verilen sayıda hata verir, sonra düzelir.</summary>
+    private static async Task YaziTipiDene(string dosya, int kez)
+    {
+        var y = new BozukYazi { Dosya = dosya + ".y", Content = "deneme yazısı" };
+        new System.Windows.Window { Title = "yazi tipi denemesi", Width = 300, Height = 120, Content = y }.Show();
+        await Task.Delay(500);
+        y.Kez = kez;
+        y.InvalidateMeasure();
+    }
+
+    private sealed class BozukYazi : System.Windows.Controls.ContentControl
+    {
+        public int Kez;
+        public string Dosya = "";
+        protected override System.Windows.Size MeasureOverride(System.Windows.Size s)
+        {
+            if (Kez-- > 0) MS.Internal.Text.TextInterface.Deneme.At();
+            var o = base.MeasureOverride(s);
+            File.AppendAllText(Dosya, $"ölçüldü {o.Height:0}\n");
+            return o;
+        }
     }
 
     private static void Bellek(string dosya)

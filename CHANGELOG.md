@@ -211,6 +211,7 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 
 ### Düzeltildi
 
+- Windows bir yazı tipini anlık olarak veremeyince Tidebar artık kapanmıyor, ekranı yeniden çiziyor.
 - Telefondan çok uzun metin gönderince "metin çok uzun" uyarısı artık kaybolmuyor.
 - Bir uygulamaya ikinci kez geçince dock'ta ikonu yandaki parçanın üstüne binmiyor, adı da yeniden görünüyor.
 - Büyük ikonu olmayan uygulamalar dock'ta küçücük ve çerçeveli görünmüyor.

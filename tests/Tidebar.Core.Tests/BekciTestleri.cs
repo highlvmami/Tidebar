@@ -104,3 +104,15 @@ public sealed class BekciTestleri : IDisposable
         Assert.True(_eylem.Gizli);
     }
 }
+
+public class HataPayiTestleri
+{
+    [Fact]
+    public void SinirAsilincaBirakirSureGecinceYenidenSayar()
+    {
+        var p = new Tidebar.Core.HataPayi(3, TimeSpan.FromMinutes(1));
+        var t = new DateTime(2026, 1, 1);
+        Assert.Equal([1, 2, 3, 0, 0], Enumerable.Range(0, 5).Select(i => p.Say(t.AddSeconds(i))));
+        Assert.Equal(1, p.Say(t.AddSeconds(90)));
+    }
+}

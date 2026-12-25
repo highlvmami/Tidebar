@@ -43,6 +43,13 @@ public sealed class Palet : INotifyPropertyChanged
         static Color R(string s) { var (r, g, b) = Tema.Renk(s)!.Value; return Color.FromRgb(r, g, b); }
     }
 
+    /// <summary>Temanın yazı tipi okunamıyorsa tema değişene kadar her Windows'ta bulunan yazı tipine geçer.</summary>
+    public void YaziyiKurtar()
+    {
+        Yazi = new FontFamily("Segoe UI");
+        PropertyChanged?.Invoke(this, new(nameof(Yazi)));
+    }
+
     /// <summary>Verilen saydamlıkta tabaka fırçası.</summary>
     public static Brush OrtuFircasi(byte saydamlik)
     {
