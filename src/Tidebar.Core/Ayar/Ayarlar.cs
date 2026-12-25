@@ -171,6 +171,9 @@ public sealed class Ayarlar
     public List<string> HizliSirasi { get; set; } = [];
     public List<string> HizliGizli { get; set; } = [];
 
+    /// <summary>Tek parça eski görünümüyle kalacak menüler: ada, panel, baslat, hizli.</summary>
+    public List<string> EskiGorunum { get; set; } = [];
+
     public List<KayitliYerlesim> Yerlesimler { get; set; } = [];
 
     /// <summary>Kapalı adanın eni ve boyu, açık adanın eni ve köşelerin yuvarlaklığı (yüzde).</summary>

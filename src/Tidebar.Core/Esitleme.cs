@@ -42,7 +42,7 @@ public static class Esitleme
         nameof(Ayarlar.PanelEni), nameof(Ayarlar.PanelBoyu), nameof(Ayarlar.GeceBas), nameof(Ayarlar.GeceBit), nameof(Ayarlar.Koseler), nameof(Ayarlar.ImlecPaketi), nameof(Ayarlar.SesPaketi),
         nameof(Ayarlar.DockGizlenme), nameof(Ayarlar.DockZemini), nameof(Ayarlar.DockGosterge), nameof(Ayarlar.DockAcilim), nameof(Ayarlar.DockBoyu), nameof(Ayarlar.DockEnBuyuk),
         nameof(Ayarlar.BaslatGorunumu), nameof(Ayarlar.BaslatSirasi), nameof(Ayarlar.BaslatGizli), nameof(Ayarlar.HapEki), nameof(Ayarlar.SaatYuzu), nameof(Ayarlar.DunyaSehirleri),
-        nameof(Ayarlar.AdaSekmeSirasi), nameof(Ayarlar.AdaGizli), nameof(Ayarlar.PanelSol), nameof(Ayarlar.PanelSag), nameof(Ayarlar.HizliSirasi), nameof(Ayarlar.HizliGizli),
+        nameof(Ayarlar.AdaSekmeSirasi), nameof(Ayarlar.AdaGizli), nameof(Ayarlar.PanelSol), nameof(Ayarlar.PanelSag), nameof(Ayarlar.HizliSirasi), nameof(Ayarlar.HizliGizli), nameof(Ayarlar.EskiGorunum),
         nameof(Ayarlar.AdaHapEni), nameof(Ayarlar.AdaHapBoyu), nameof(Ayarlar.AdaKartEni), nameof(Ayarlar.AdaKose), nameof(Ayarlar.ParcaBicimleri)]).Select(a => typeof(Ayarlar).GetProperty(a)!)];
 
     private static readonly PropertyInfo[] YanAlanlari = [.. ((string[])[nameof(YanVeri.Dersler), nameof(YanVeri.Parcaciklar), nameof(YanVeri.Karisimlar)]).Select(a => typeof(YanVeri).GetProperty(a)!)];

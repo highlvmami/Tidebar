@@ -436,3 +436,5 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YE1 | Başlat araması ile komut kutusu birleşti | yapıldı | Windows+Alt+A Başlat menüsünü açar; Başlat kapalıysa eski arama kutusu çıkar |
 | YN30 | Dock: arka planda çalışanlar | yapıldı | Windows'un bildirim alanı kaydı çalışan süreçlerle eşleşir; simgenin kendi sağ tık menüsü Windows'tan alınamadığı için açma ve onaylı kapatma var. Windows'un kendi parçaları listelenmez |
 | YN31 | Dock: Adacıklar görünümü | yapıldı | Başlat, uygulamalar ve durum ayrı kapsüllerde; sol alt grup tek düğmeye toplanır, imleç veya sürüklenen dosya gelince açılır. Bu zeminde ikon kutusu, gölge ve yansıma çizilmez |
+| YN32 | Hızlı ayarlar: kapsüller | yapıldı | Gece ışığını açıp kapatmak için Windows'ta resmî bir yol yok; ayar sayfası dişli menüsünden açılır, yerinde Odak modu var |
+| YN33 | Başlat: adacık görünümü | yapıldı | Kartta sabitlenenler, sonra çok açılanlar, dock'takiler ve ekran süresinde öne çıkanlar; ızgara ve tam ekran yalnızca eski tasarımda |

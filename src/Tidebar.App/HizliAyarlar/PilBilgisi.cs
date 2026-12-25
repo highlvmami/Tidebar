@@ -23,6 +23,16 @@ internal static class PilBilgisi
         return Dil.B($"Bilgisayar %{PowerManager.RemainingChargePercent}, {ek}");
     }
 
+    /// <summary>Dar yere sığan biçim: yüzde ve varsa kalan süre.</summary>
+    public static string? Kisa()
+    {
+        if (PowerManager.BatteryStatus == BatteryStatus.NotPresent) return null;
+        var kalan = PowerManager.RemainingDischargeTime;
+        var ek = PowerManager.BatteryStatus == BatteryStatus.Charging ? Dil.C("şarj oluyor") : PowerManager.PowerSupplyStatus != PowerSupplyStatus.NotPresent ? Dil.C("fişte")
+            : kalan > TimeSpan.Zero && kalan < TimeSpan.FromDays(2) ? kalan.TotalHours < 1 ? Dil.B($"{kalan.Minutes} dk") : Dil.B($"{(int)kalan.TotalHours} sa {kalan.Minutes} dk") : Dil.C("pilde");
+        return Dil.B($"%{PowerManager.RemainingChargePercent}, {ek}");
+    }
+
     /// <summary>Güç modu ve pilini bildiren Bluetooth aygıtları, her biri kendi satırında.</summary>
     public static async Task<string> Ayrinti()
     {

@@ -436,13 +436,19 @@ internal sealed class YerlesimSayfasi : AyarSayfasi
                 l.Add(AnahtarSatiri("sol-panel"));
                 l.Add(AnahtarSatiri("sag-panel"));
                 break;
-            case "hizli": l.Add(AnahtarSatiri("hizli-ayarlar")); break;
+            case "hizli": l.Add(AnahtarSatiri("hizli-ayarlar")); GorunumSecimi(); break;
             case "baslat":
                 l.Add(AnahtarSatiri("baslat"));
+                GorunumSecimi();
                 l.Add(SecimSatiri(Dil.C("Görünümü"), [Dil.C("Liste"), Dil.C("Izgara"), Dil.C("Tam ekran")], (int)A.BaslatGorunumu, (a, i) => a.BaslatGorunumu = (BaslatGorunumu)i));
                 break;
             default: l.Add(AnahtarSatiri("kose")); break;
         }
+        void GorunumSecimi() => l.Add(SecimSatiri(Dil.C("Tasarımı"), [_bolge == "panel" ? Dil.C("Çekmece") : Dil.C("Adacıklar"), Dil.C("Tek parça (eski)")], A.EskiGorunum.Contains(_bolge) ? 1 : 0, (a, i) =>
+        {
+            a.EskiGorunum.Remove(_bolge);
+            if (i == 1) a.EskiGorunum.Add(_bolge);
+        }));
         var git = Dugme(Dil.C("Bu bölümün bütün ayarları"), () => _b.AyarBolumuAc(ayar));
         (git.HorizontalAlignment, git.Margin) = (HorizontalAlignment.Left, new Thickness(0, 8, 0, 0));
         l.Add(git);

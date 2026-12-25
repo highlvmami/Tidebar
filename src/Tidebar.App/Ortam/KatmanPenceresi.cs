@@ -128,19 +128,22 @@ public abstract class KatmanPenceresi : Window
         _ekSonKose = kose;
         kose *= Palet.Tek.Tema.Kose;
         while (_ekler.Count < yerler.Count) EkOlustur();
-        (_ekSekilleri, _ekKose) = ([.. yerler], kose);
+        _ekSekilleri = [.. yerler];
+        // Kısa kapsülde köşe yarım boyu geçmez, yoksa uçları sivrilir.
+        _ekKoseler = [.. yerler.Select(r => Math.Min(kose, Math.Min(r.Width, r.Height) / 2))];
         for (var i = 0; i < _ekler.Count; i++)
         {
             var (b, s) = _ekler[i];
             b.Visibility = s.Visibility = i < yerler.Count ? Visibility.Visible : Visibility.Collapsed;
             if (i >= yerler.Count) continue;
-            (b.Margin, b.Width, b.Height, b.CornerRadius) = (new Thickness(yerler[i].X, yerler[i].Y, 0, 0), yerler[i].Width, yerler[i].Height, new CornerRadius(kose));
-            s.Sekil(yerler[i], kose);
+            (b.Margin, b.Width, b.Height, b.CornerRadius) = (new Thickness(yerler[i].X, yerler[i].Y, 0, 0), yerler[i].Width, yerler[i].Height, new CornerRadius(_ekKoseler[i]));
+            s.Sekil(yerler[i], _ekKoseler[i]);
         }
     }
     private readonly List<(Border Govde, KatmanSusu Sus)> _ekler = [];
     private Rect[] _ekSekilleri = [];
-    private double _ekKose, _ekSonKose;
+    private double[] _ekKoseler = [];
+    private double _ekSonKose;
 
     private void EkOlustur()
     {
@@ -325,7 +328,7 @@ public abstract class KatmanPenceresi : Window
     {
         var o = Ekran.Olcek;
         _cam?.Sekil(_sekil.X * o, _sekil.Y * o, _sekil.Width * o, _sekil.Height * o, _kose * o);
-        for (var i = 0; i < _ekSekilleri.Length; i++) _cam?.Sekil(_ekSekilleri[i].X * o, _ekSekilleri[i].Y * o, _ekSekilleri[i].Width * o, _ekSekilleri[i].Height * o, _ekKose * o, i + 1);
+        for (var i = 0; i < _ekSekilleri.Length; i++) _cam?.Sekil(_ekSekilleri[i].X * o, _ekSekilleri[i].Y * o, _ekSekilleri[i].Width * o, _ekSekilleri[i].Height * o, _ekKoseler[i] * o, i + 1);
         _cam?.EkleriGizle(_ekSekilleri.Length + 1);
         if (_bagSekli.IsEmpty) _cam?.Bag(0, 0, 0, 0);
         else _cam?.Bag(_bagSekli.X * o, _bagSekli.Y * o, _bagSekli.Width * o, _bagSekli.Height * o);

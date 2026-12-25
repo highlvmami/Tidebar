@@ -54,9 +54,20 @@ internal sealed class HafifDugmesi(Ortam.Baglam b) : Bildiren
     public void Yenile() => Bildir("");
 }
 
+/// <summary>Öndeki pencere dışını karartan odak modu.</summary>
+internal sealed class OdakDugmesi(Ortam.Baglam b) : Bildiren
+{
+    public string Ad => Dil.C("Odak modu");
+    public bool Acik => b.ModulAcik("odak");
+    public string Ayrinti => Acik ? Dil.C("Çevre karardı") : Dil.C("Kapalı");
+    public void Cevir() { b.KomutCalistir(Acik ? "kapat:odak" : "ac:odak"); Bildir(""); }
+    public void Yenile() => Bildir("");
+}
+
 internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
 {
     public HafifDugmesi Hafif { get; } = new(b);
+    public OdakDugmesi Odak { get; } = new(b);
     private static readonly CultureInfo Tr = Dil.Kultur;
     private bool _yenileniyor;
 
@@ -92,6 +103,7 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
 
     public bool PilVar { get; private set; }
     public string PilYazisi { get; private set; } = "";
+    public string? PilKisa { get; private set; }
 
     public void SessizCevir()
     {
@@ -116,6 +128,7 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
             }
             PilOku();
             Hafif.Yenile();
+            Odak.Yenile();
             Bildir("");
             await RadyolariOku();
             await PilAyrintisiniOku();
@@ -144,6 +157,7 @@ internal sealed class HizliModel(Ortam.Baglam b) : Bildiren
     {
         PilYazisi = string.Join("\n", new[] { PilBilgisi.Bilgisayar(), _pilAyrintisi }.Where(y => !string.IsNullOrEmpty(y)));
         PilVar = PilYazisi.Length > 0;
+        PilKisa = PilBilgisi.Kisa();
     }
 
     /// <summary>Aygıtları sormak yavaştır; düzeyler gibi iki saniyede bir okunmaz.</summary>
