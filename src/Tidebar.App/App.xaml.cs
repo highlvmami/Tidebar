@@ -60,7 +60,7 @@ public partial class App : Application
 
         var guvenliMod = e.Args.Contains("--guvenli-mod");
         _bekci = new BekciBaglantisi(_gunluk);
-        var depo = new AyarDeposu(Yollar.Varsayilan.AyarDosyasi);
+        var depo = Isinma.Ayarlar;
         if (depo.BozukYedek is { } yedek) _gunluk.Yaz($"Ayar dosyası okunamadı, yedeklendi: {yedek}");
         _baglam = new Baglam(depo, _bekci, AyarlariGoster);
         _moduller = new ModulYoneticisi(ModulListesi.Olustur(_baglam), depo, guvenliMod, _gunluk.Yaz);

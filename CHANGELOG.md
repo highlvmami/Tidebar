@@ -206,6 +206,7 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 
 ### Değişti
 
+- Açılışta dock daha erken geliyor: ikonlar ve uygulama adları arka planda hazırlanıyor.
 - Bilgisayar boştayken Tidebar'ın işlemci kullanımı yarıdan aza indi.
 
 ### Düzeltildi

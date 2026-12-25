@@ -113,7 +113,14 @@ internal static class IkonDeposu
         return Bellek[yol] = i is not null && s_renk is { } r ? Boya(i, r) : i;
     }
 
-    private static BitmapSource? Buyuk(string yol)
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, BitmapSource> s_hazir = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>İkonu arka planda önceden alır. STA iş parçacığından çağrılır.</summary>
+    public static void Hazirla(string yol) { if (Oku(yol) is { } i) s_hazir[yol] = i; }
+
+    private static BitmapSource? Buyuk(string yol) => s_hazir.TryRemove(yol, out var i) ? i : Oku(yol);
+
+    private static BitmapSource? Oku(string yol)
     {
         if (Kabuktan(yol, Boyut) is not { } i) return null;
         var k = new FormatConvertedBitmap(i, PixelFormats.Bgra32, null, 0);

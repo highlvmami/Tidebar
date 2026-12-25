@@ -229,9 +229,20 @@ internal sealed class DockListesi : IDisposable
     private string Ad(string yol)
     {
         if (_adlar.TryGetValue(yol, out var ad)) return ad;
+        return _adlar[yol] = s_hazirAdlar.TryRemove(yol, out ad) ? ad : AdOku(yol);
+    }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> s_hazirAdlar = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Adı arka planda önceden alır.</summary>
+    public static void AdiHazirla(string yol) => s_hazirAdlar[yol] = AdOku(yol);
+
+    private static string AdOku(string yol)
+    {
+        string? ad = null;
         if (yol.StartsWith(Kabuk.UygulamaOneki, StringComparison.OrdinalIgnoreCase)) ad = Kabuk.GorunenAd(yol);
         else if (File.Exists(yol)) ad = FileVersionInfo.GetVersionInfo(yol).FileDescription;
-        return _adlar[yol] = string.IsNullOrWhiteSpace(ad) ? Path.GetFileNameWithoutExtension(yol) : ad.Trim();
+        return string.IsNullOrWhiteSpace(ad) ? Path.GetFileNameWithoutExtension(yol) : ad.Trim();
     }
 
     private static bool Ayni(string a, string b) => a.Equals(b, StringComparison.OrdinalIgnoreCase);

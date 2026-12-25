@@ -28,6 +28,7 @@ internal static class Program
             .Run();
 
         Dil.Kur(Dil.Secim(Yollar.Varsayilan.AyarDosyasi));
+        Isinma.Baslat();
         var uygulama = new App();
         uygulama.InitializeComponent();
         uygulama.Run();
