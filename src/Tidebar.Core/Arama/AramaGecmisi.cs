@@ -27,6 +27,8 @@ public sealed class AramaGecmisi
         catch (Exception h) when (h is IOException or UnauthorizedAccessException) { }
     }
 
+    public bool Var(string anahtar) => _k.ContainsKey(anahtar);
+
     /// <summary>Hiç seçilmemişler kendi sırasında, sonda kalır.</summary>
     public IReadOnlyList<T> Sirala<T>(IEnumerable<T> l, Func<T, string?> anahtar, DateTime simdi) =>
         [.. l.OrderByDescending(x => anahtar(x) is { } a && _k.TryGetValue(a, out var k) ? Eskit(k, simdi) : 0)];

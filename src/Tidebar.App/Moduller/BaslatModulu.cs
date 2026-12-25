@@ -10,7 +10,8 @@ internal sealed class BaslatModulu(Baglam baglam) : IModul
 {
     private UygulamaDeposu? _depo;
     private GenelKisayol? _kisayol;
-    private BaslatPenceresi? _pencere;
+    private KatmanPenceresi? _pencere;
+    private Action? _kapan;
 
     public void Baslat()
     {
@@ -23,16 +24,22 @@ internal sealed class BaslatModulu(Baglam baglam) : IModul
     {
         baglam.BaslatMenusu = null;
         _kisayol?.Dispose();
-        _pencere?.Kapan();
+        _kapan?.Invoke();
     }
 
     private void AcKapat(Ekran ekran)
     {
-        if (_pencere is not null) { _pencere.Kapan(); return; }
+        if (_pencere is not null) { _kapan!(); return; }
         // Eldeki liste hemen gösterilir, yeni kurulan uygulamalar arkadan gelir.
         _depo!.Yenile();
-        _pencere = new BaslatPenceresi(ekran, baglam, _depo);
-        _pencere.Closed += (_, _) => _pencere = null;
-        _pencere.Goster();
+        if (baglam.Ayarlar.Simdiki.EskiGorunum.Contains("baslat")) { var p = new BaslatPenceresi(ekran, baglam, _depo); Ac(p, p.Goster, p.Kapan); }
+        else { var p = new BaslatKapsulPenceresi(ekran, baglam, _depo); Ac(p, p.Goster, p.Kapan); }
+    }
+
+    private void Ac(KatmanPenceresi p, Action goster, Action kapan)
+    {
+        (_pencere, _kapan) = (p, kapan);
+        p.Closed += (_, _) => (_pencere, _kapan) = (null, null);
+        goster();
     }
 }

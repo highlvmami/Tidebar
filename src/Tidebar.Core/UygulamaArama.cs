@@ -26,6 +26,15 @@ public static class UygulamaArama
         return a.Length < 2 ? null : liste.Select(o => (Oge: o, Puan: Puan(Sadelestir(ad(o)), a))).Where(x => x.Puan >= 3).OrderByDescending(x => x.Puan).ThenBy(x => ad(x.Oge).Length).Select(x => x.Oge).FirstOrDefault();
     }
 
+    /// <summary>Çalışan programın bildirdiği addan ("WhatsApp.Root", "Zelvo") listedeki uygulamayı bulur. Emin olunmazsa null.</summary>
+    public static T? AddanBul<T>(IEnumerable<T> liste, string program, Func<T, string> ad) where T : class
+    {
+        var p = Sadelestir(program).Trim();
+        return liste.Select(o => (Oge: o, Ad: Sadelestir(ad(o)).Trim()))
+            .Where(x => x.Ad == p || x.Ad.Length >= 4 && p.StartsWith(x.Ad, StringComparison.Ordinal) && !char.IsLetterOrDigit(p[x.Ad.Length]))
+            .OrderByDescending(x => x.Ad.Length).FirstOrDefault().Oge;
+    }
+
     /// <summary>Listede altında toplanacağı harf. Harfle başlamayanlar "#" altındadır.</summary>
     public static string Harf(string ad) =>
         ad.Length > 0 && char.IsLetter(ad[0]) ? ad[..1].ToUpper(CultureInfo.GetCultureInfo("tr-TR")) : "#";

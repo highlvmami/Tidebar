@@ -36,4 +36,13 @@ public class UygulamaAramaTestleri
     [InlineData("7-Zip", "#")]
     [InlineData("", "#")]
     public void Harf_basligi(string ad, string harf) => Assert.Equal(harf, UygulamaArama.Harf(ad));
+
+    [Theory]
+    [InlineData("WhatsApp.Root", "WhatsApp")]
+    [InlineData("zelvo", "Zelvo")]
+    [InlineData("WhatsAppx", null)]
+    [InlineData("Not Defteri Artı", "Not Defteri")]
+    [InlineData("Git Bash", null)]
+    public void Program_adindan_uygulama_bulunur(string program, string? beklenen) =>
+        Assert.Equal(beklenen, UygulamaArama.AddanBul(["WhatsApp", "Zelvo", "Not Defteri", "Git"], program, a => a));
 }

@@ -61,6 +61,12 @@ internal sealed class AramaMotoru(Baglam baglam)
         return s;
     }
 
+    public void UygulamaSecildi(Uygulama u) { if (_baglam.Bayrak("arama-ogren")) _gecmis.Secildi("uyg:" + u.Yol, DateTime.Now); }
+
+    /// <summary>Aramadan ve Başlat'tan en çok açılan uygulamalar, çoktan aza.</summary>
+    public IEnumerable<Uygulama> SikUygulamalar(IEnumerable<Uygulama> l) =>
+        _baglam.Bayrak("arama-ogren") ? _gecmis.Sirala(l.Where(u => _gecmis.Var("uyg:" + u.Yol)), u => "uyg:" + u.Yol, DateTime.Now) : [];
+
     public void Calistir(AramaSonucu s)
     {
         if (s.Anahtar is { } a && _baglam.Bayrak("arama-ogren")) _gecmis.Secildi(a, DateTime.Now);
