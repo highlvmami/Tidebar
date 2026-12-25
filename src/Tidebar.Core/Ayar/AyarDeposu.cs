@@ -20,6 +20,8 @@ public sealed class AyarDeposu
     [
         // 1: bir deneme sürümü dock'un gizlenmesini değiştirmişti. Geri alındı, seçilen davranış olduğu gibi kalır.
         _ => { },
+        // 2: dock'un yeni görünümü ayrı kapsüller. Eskisinden kalan "Cam" yalnızca bir kez buna döner, sonra yine seçilebilir.
+        k => { if (k[nameof(Ayarlar.DockZemini)]?.ToString() == nameof(DockZemini.Cam)) k[nameof(Ayarlar.DockZemini)] = nameof(DockZemini.Adacik); },
     ];
 
     private const int EnFazlaGecmis = 20;

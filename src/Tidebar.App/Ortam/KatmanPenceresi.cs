@@ -53,11 +53,11 @@ public abstract class KatmanPenceresi : Window
         Loaded += (_, _) => SolmaUygula();
         Palet.Tek.Degisti += PaletDegisti;
         SusUygula();
-        MouseMove += (_, e) => _sus.Imlec(e.GetPosition(_sus));
-        MouseLeave += (_, _) => _sus.Imlec(null);
+        MouseMove += (_, e) => HerSus(s => s.Imlec(e.GetPosition(s)));
+        MouseLeave += (_, _) => HerSus(s => s.Imlec(null));
         PreviewMouseLeftButtonDown += (_, e) =>
         {
-            _sus.Tikla(e.GetPosition(_sus));
+            HerSus(s => s.Tikla(e.GetPosition(s)));
             var x = (Ekran.Alan.Sol + Ekran.Alan.Sag) / 2.0;
             _gorunum.SesCal(Core.SesTuru.Tik, (PointToScreen(e.GetPosition(this)).X - x) / (Ekran.Alan.Genislik / 2.0));
         };
@@ -122,6 +122,44 @@ public abstract class KatmanPenceresi : Window
         Dispatcher.InvokeAsync(() => { _camBekliyor = false; CamSekli(); }, System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
+    /// <summary>Asıl gövdenin yanındaki ayrı kapsüller; hepsi onun rengini, camını ve süsünü taşır.</summary>
+    protected void EkSekiller(IReadOnlyList<Rect> yerler, double kose)
+    {
+        _ekSonKose = kose;
+        kose *= Palet.Tek.Tema.Kose;
+        while (_ekler.Count < yerler.Count) EkOlustur();
+        (_ekSekilleri, _ekKose) = ([.. yerler], kose);
+        for (var i = 0; i < _ekler.Count; i++)
+        {
+            var (b, s) = _ekler[i];
+            b.Visibility = s.Visibility = i < yerler.Count ? Visibility.Visible : Visibility.Collapsed;
+            if (i >= yerler.Count) continue;
+            (b.Margin, b.Width, b.Height, b.CornerRadius) = (new Thickness(yerler[i].X, yerler[i].Y, 0, 0), yerler[i].Width, yerler[i].Height, new CornerRadius(kose));
+            s.Sekil(yerler[i], kose);
+        }
+    }
+    private readonly List<(Border Govde, KatmanSusu Sus)> _ekler = [];
+    private Rect[] _ekSekilleri = [];
+    private double _ekKose, _ekSonKose;
+
+    private void EkOlustur()
+    {
+        var b = new Border { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, BorderThickness = new Thickness(1), Background = Govde.Background, BorderBrush = Govde.BorderBrush };
+        var s = new KatmanSusu();
+        s.BayraklariUygula(_gorunum.Bayrak);
+        // Süsün hemen altına girer, içerik hepsinin üstünde kalır.
+        var l = ((Grid)Content).Children;
+        l.Insert(l.IndexOf(_sus), b);
+        l.Insert(l.IndexOf(_sus), s);
+        _ekler.Add((b, s));
+    }
+
+    private void HerSus(Action<KatmanSusu> yap)
+    {
+        yap(_sus);
+        foreach (var (_, s) in _ekler) yap(s);
+    }
+
     /// <summary>Gövdeyi komşusuna bağlayan ince boyun. Boş dikdörtgen bağı kaldırır.</summary>
     protected void BagAyarla(Rect r)
     {
@@ -178,7 +216,7 @@ public abstract class KatmanPenceresi : Window
 
     private void SusUygula()
     {
-        _sus.BayraklariUygula(_gorunum.Bayrak);
+        HerSus(s => s.BayraklariUygula(_gorunum.Bayrak));
         KenarUygula();
         IsikOlc();
     }
@@ -220,6 +258,7 @@ public abstract class KatmanPenceresi : Window
     {
         if (_cam is not null) { _cam.Renk = CamRengi; KenarUygula(); }
         if (!_sekil.IsEmpty && _sekil.Width > 0) SekilAyarla(_sekil.X, _sekil.Y, _sekil.Width, _sekil.Height, _sonKose);
+        if (_ekSekilleri.Length > 0) EkSekiller(_ekSekilleri, _ekSonKose);
         GorunumUygula();
     }
 
@@ -266,6 +305,7 @@ public abstract class KatmanPenceresi : Window
 
         Govde.Background = _gorunum.YuksekKontrast ? SystemColors.WindowBrush : _cam is null ? new SolidColorBrush(DuzRenk) : CamUstu;
         Govde.BorderBrush = _gorunum.YuksekKontrast ? SystemColors.WindowTextBrush : CamKenari;
+        foreach (var (b, _) in _ekler) (b.Background, b.BorderBrush) = (Govde.Background, Govde.BorderBrush);
         Foreground = _gorunum.YuksekKontrast ? SystemColors.WindowTextBrush : (Brush)FindResource("Metin");
     }
 
@@ -285,6 +325,8 @@ public abstract class KatmanPenceresi : Window
     {
         var o = Ekran.Olcek;
         _cam?.Sekil(_sekil.X * o, _sekil.Y * o, _sekil.Width * o, _sekil.Height * o, _kose * o);
+        for (var i = 0; i < _ekSekilleri.Length; i++) _cam?.Sekil(_ekSekilleri[i].X * o, _ekSekilleri[i].Y * o, _ekSekilleri[i].Width * o, _ekSekilleri[i].Height * o, _ekKose * o, i + 1);
+        _cam?.EkleriGizle(_ekSekilleri.Length + 1);
         if (_bagSekli.IsEmpty) _cam?.Bag(0, 0, 0, 0);
         else _cam?.Bag(_bagSekli.X * o, _bagSekli.Y * o, _bagSekli.Width * o, _bagSekli.Height * o);
     }

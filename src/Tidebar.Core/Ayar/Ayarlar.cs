@@ -13,7 +13,7 @@ public enum DockGizlenme
 
 public sealed class Ayarlar
 {
-    public const int GuncelSema = 2;
+    public const int GuncelSema = 3;
 
     public int SemaSurumu { get; set; } = GuncelSema;
 
@@ -99,7 +99,7 @@ public sealed class Ayarlar
     public List<DockKlasoru> DockKlasorleri { get; set; } = [];
 
     public DockKenar DockKenar { get; set; }
-    public DockZemini DockZemini { get; set; }
+    public DockZemini DockZemini { get; set; } = DockZemini.Adacik;
     public DockGosterge DockGosterge { get; set; }
     /// <summary>Klasör ve İndirilenler nasıl açılsın.</summary>
     public DockAcilim DockAcilim { get; set; } = DockAcilim.Izgara;

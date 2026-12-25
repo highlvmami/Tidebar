@@ -19,7 +19,8 @@ public sealed partial class CamKatmani : IDisposable
     private readonly nint _pencere;
     private readonly DesktopWindowTarget _hedef;
     private readonly ContainerVisual _kok;
-    private readonly CompositionRoundedRectangleGeometry _sekil;
+    /// <summary>İlki asıl gövde, sonrakiler yanındaki ayrı kapsüller. Hepsi aynı camı, gölgeyi ve kenarı taşır.</summary>
+    private readonly List<Kapsul> _kapsuller = [];
     private readonly CompositionColorBrush _renk;
     private ContainerVisual? _bag;
     private CompositionRoundedRectangleGeometry? _bagSekli;
@@ -33,10 +34,28 @@ public sealed partial class CamKatmani : IDisposable
         var acik = 1;
         Marshal.ThrowExceptionForHR(DwmSetWindowAttribute(_pencere, DWMWA_USE_HOSTBACKDROPBRUSH, ref acik, sizeof(int)));
 
-        _sekil = c.CreateRoundedRectangleGeometry();
         _renk = c.CreateColorBrush();
-        _kok.Children.InsertAtTop(Parca(c, _sekil));
+        KapsulEkle();
     }
+
+    private sealed class Kapsul
+    {
+        public required CompositionRoundedRectangleGeometry Sekil { get; init; }
+        public List<(CompositionRoundedRectangleGeometry Sekil, float Tasma)> Golge { get; } = [];
+        public ShapeVisual? Kenar { get; set; }
+    }
+
+    private void KapsulEkle()
+    {
+        var c = _kok.Compositor;
+        var k = new Kapsul { Sekil = c.CreateRoundedRectangleGeometry() };
+        _kapsuller.Add(k);
+        _kok.Children.InsertAtTop(Parca(c, k.Sekil));
+        if (_golge is { } g) GolgeCiz(k, g.Bulanik, g.Koyuluk);
+        if (_isik is { } i) KenarCiz(k, i.Kalinlik, i.Isik, i.Soluk);
+    }
+    private (double Bulanik, double Kayma, double Koyuluk)? _golge;
+    private (double Kalinlik, Color Isik, Color Soluk)? _isik;
 
     /// <summary>Tıklamayı geçiren, içine çizim yapılacak boş pencere.</summary>
     internal static nint BosPencere(out ContainerVisual kok, out DesktopWindowTarget hedef)
@@ -70,11 +89,16 @@ public sealed partial class CamKatmani : IDisposable
     /// <remarks>İç içe, giderek soluklaşan şekillerden oluşur. Windows'un hazır gölgesi uzun ve hareketli camda yarıda kesiliyor, siyah iz bırakıyordu.</remarks>
     public void Golge(double bulanik, double kayma, double koyuluk)
     {
-        if (_golgeKatlari.Count > 0) return;
+        if (_golge is not null) return;
+        _golge = (bulanik, kayma, koyuluk);
+        foreach (var k in _kapsuller) GolgeCiz(k, bulanik, koyuluk);
+    }
+
+    private void GolgeCiz(Kapsul k, double bulanik, double koyuluk)
+    {
         var c = _kok.Compositor;
         var g = c.CreateShapeVisual();
         g.RelativeSizeAdjustment = Vector2.One;
-        _golgeKaymasi = kayma;
         // En dıştaki kat en önce çizilir; her kat, kendi halkasındaki toplam koyuluğu tamamlar.
         double toplam = 0;
         for (var i = GolgeKati; i >= 1; i--)
@@ -87,34 +111,41 @@ public sealed partial class CamKatmani : IDisposable
             var dolgu = c.CreateSpriteShape(sekil);
             dolgu.FillBrush = c.CreateColorBrush(renk);
             g.Shapes.Add(dolgu);
-            _golgeKatlari.Add((sekil, (float)(bulanik * i / GolgeKati)));
+            k.Golge.Add((sekil, (float)(bulanik * i / GolgeKati)));
         }
+        // En altta durur, komşu kapsülün camını karartmaz.
         _kok.Children.InsertAtBottom(g);
-        GolgeYerlestir();
+        GolgeYerlestir(k);
     }
-    private readonly List<(CompositionRoundedRectangleGeometry Sekil, float Tasma)> _golgeKatlari = [];
-    private double _golgeKaymasi;
 
-    private void GolgeYerlestir()
+    private void GolgeYerlestir(Kapsul k)
     {
-        var (yer, boy) = (_sekil.Offset, _sekil.Size);
-        foreach (var (s, t) in _golgeKatlari)
+        var (yer, boy, kayma) = (k.Sekil.Offset, k.Sekil.Size, (float)(_golge?.Kayma ?? 0));
+        foreach (var (s, t) in k.Golge)
         {
             // Cam gizliyken gölgesi de kalmaz.
             s.Size = boy.X <= 0 || boy.Y <= 0 ? Vector2.Zero : boy + new Vector2(2 * t);
-            s.Offset = yer + new Vector2(-t, (float)_golgeKaymasi - t);
-            s.CornerRadius = _sekil.CornerRadius + new Vector2(t);
+            s.Offset = yer + new Vector2(-t, kayma - t);
+            s.CornerRadius = k.Sekil.CornerRadius + new Vector2(t);
         }
     }
 
     /// <summary>Kenarda ışığın büküldüğü ince halka. Ekran kartında çizilir, durağanken iş yapmaz. null kaldırır.</summary>
     public void Kenar(double kalinlik, Color? isik, Color soluk)
     {
-        if (_kenar is not null) { _kok.Children.Remove(_kenar); _kenar.Dispose(); _kenar = null; }
-        if (isik is not { } i) return;
+        _isik = isik is { } i ? (kalinlik, i, soluk) : null;
+        foreach (var k in _kapsuller)
+        {
+            if (k.Kenar is not null) { _kok.Children.Remove(k.Kenar); k.Kenar.Dispose(); k.Kenar = null; }
+            if (isik is { } r) KenarCiz(k, kalinlik, r, soluk);
+        }
+    }
+
+    private void KenarCiz(Kapsul kapsul, double kalinlik, Color i, Color soluk)
+    {
         var c = _kok.Compositor;
-        _kenar = c.CreateShapeVisual();
-        _kenar.RelativeSizeAdjustment = Vector2.One;
+        var kenar = kapsul.Kenar = c.CreateShapeVisual();
+        kenar.RelativeSizeAdjustment = Vector2.One;
         // Dıştaki geniş ve soluk, içteki ince ve parlak çizgi birlikte kalın bir cam kenarı gibi durur.
         foreach (var (k, renk) in ((double, Color)[])[(kalinlik * 6, soluk), (kalinlik * 3, soluk), (kalinlik * 2, i)])
         {
@@ -124,15 +155,14 @@ public sealed partial class CamKatmani : IDisposable
             f.ColorStops.Add(c.CreateColorGradientStop(0.35f, Color.FromArgb((byte)(renk.A / 5), renk.R, renk.G, renk.B)));
             f.ColorStops.Add(c.CreateColorGradientStop(0.65f, Color.FromArgb((byte)(renk.A / 8), renk.R, renk.G, renk.B)));
             f.ColorStops.Add(c.CreateColorGradientStop(1, Color.FromArgb((byte)(renk.A * 3 / 4), renk.R, renk.G, renk.B)));
-            var s = c.CreateSpriteShape(_sekil);
+            var s = c.CreateSpriteShape(kapsul.Sekil);
             (s.StrokeBrush, s.StrokeThickness) = (f, (float)k);
-            _kenar.Shapes.Add(s);
+            kenar.Shapes.Add(s);
         }
         // Çizginin yarısı dışarı taşar; şeklin içine kırpılır.
-        _kenar.Clip = c.CreateGeometricClip(_sekil);
-        _kok.Children.InsertAtTop(_kenar);
+        kenar.Clip = c.CreateGeometricClip(kapsul.Sekil);
+        _kok.Children.InsertAtTop(kenar);
     }
-    private ShapeVisual? _kenar;
 
     private Color? _sonRenk;
     /// <summary>İlkinden sonraki renkler yumuşakça geçer.</summary>
@@ -163,12 +193,21 @@ public sealed partial class CamKatmani : IDisposable
     public void Goster(bool gorunur) => ShowWindow(_pencere, gorunur ? SW_SHOWNA : SW_HIDE);
 
     /// <summary>Şekli pencere içinde, fiziksel piksel olarak ayarlar.</summary>
-    public void Sekil(double x, double y, double genislik, double yukseklik, double kose)
+    /// <param name="sira">0 asıl gövde, sonrakiler ek kapsüller. Ek kapsül ilk kullanıldığında oluşturulur.</param>
+    public void Sekil(double x, double y, double genislik, double yukseklik, double kose, int sira = 0)
     {
-        _sekil.Offset = new Vector2((float)x, (float)y);
-        _sekil.Size = new Vector2((float)Math.Max(0, genislik), (float)Math.Max(0, yukseklik));
-        _sekil.CornerRadius = new Vector2((float)kose);
-        GolgeYerlestir();
+        while (_kapsuller.Count <= sira) KapsulEkle();
+        var k = _kapsuller[sira];
+        k.Sekil.Offset = new Vector2((float)x, (float)y);
+        k.Sekil.Size = new Vector2((float)Math.Max(0, genislik), (float)Math.Max(0, yukseklik));
+        k.Sekil.CornerRadius = new Vector2((float)kose);
+        GolgeYerlestir(k);
+    }
+
+    /// <summary>Verilen sıradan sonraki ek kapsülleri gizler.</summary>
+    public void EkleriGizle(int ilk)
+    {
+        for (var i = ilk; i < _kapsuller.Count; i++) if (_kapsuller[i].Sekil.Size != Vector2.Zero) Sekil(0, 0, 0, 0, 0, i);
     }
 
     /// <summary>İkinci küçük cam parçası. Yalnızca ilk kullanıldığında oluşturulur.</summary>

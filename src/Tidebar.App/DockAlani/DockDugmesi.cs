@@ -39,6 +39,8 @@ internal sealed class DockDugmesi : Button
     /// <summary>Enin boya oranı; saat gibi bilgi kutuları ikondan geniştir.</summary>
     public double Oran { get; private init; } = 1;
     public bool Ayrac { get; private init; }
+    /// <summary>Çizgisi olmayan ayraç: iki kapsülün arası.</summary>
+    public bool Bosluk { get; private init; }
     /// <summary>Klasör düğmesinde klasörün kendisi.</summary>
     public DockKlasoru? Klasoru { get; private init; }
     /// <summary>Sıra değişince eski yerinden yenisine kayması.</summary>
@@ -120,6 +122,18 @@ internal sealed class DockDugmesi : Button
         _zipla.BeginAnimation(TranslateTransform.YProperty, a);
     }
 
+    /// <summary>Kapsülün içindeki düğme: ikon kenara değmesin diye biraz küçülür, kapsülden taşan gölge ve yansıma çizilmez.</summary>
+    public void Kapsulde()
+    {
+        if (Ayrac) return;
+        _kapsulde = true;
+        _gosterge.Margin = new Thickness(0, 0, 0, 3);
+        foreach (var e in (FrameworkElement?[])[_golge, _yansima]) if (e is not null) e.Visibility = Visibility.Collapsed;
+        (_golge, _yansima) = (null, null);
+        if (Oge is not null && _kok.Children[1] is FrameworkElement g) g.Margin = new Thickness(1.5, 0.5, 1.5, 2.5);
+    }
+    private bool _kapsulde;
+
     /// <summary>İkonun arkasındaki ayrı baloncuk.</summary>
     public void Baloncuk(bool acik)
     {
@@ -186,6 +200,14 @@ internal sealed class DockDugmesi : Button
         return new DockDugmesi(kimlik, Dil.C("Ayraç"), 14, cizgi) { Ayrac = true, _cizgi = cizgi };
     }
     private Rectangle? _cizgi;
+
+    /// <summary>Kapsüllerin arası. Neredeyse saydamdır, imleç aradan geçerken dock'tan çıkmış sayılmaz.</summary>
+    public static DockDugmesi BoslukYap(string kimlik)
+    {
+        var d = new DockDugmesi(kimlik, "", 14, new Grid()) { Ayrac = true, Bosluk = true, Cursor = Cursors.Arrow };
+        d._kok.Background = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0));
+        return d;
+    }
 
     /// <summary>Yandaki dock'ta ayraç yatay durur.</summary>
     public void AyracYonu(bool dikey)
@@ -370,7 +392,7 @@ internal sealed class DockDugmesi : Button
                 var v = Palet.Tek.Vurgu;
                 _gosterge.Children.Add(new Ellipse { Width = 40, Height = 13, Margin = new Thickness(0, 0, 0, -4), Opacity = onde ? 1 : 0.55, Fill = new RadialGradientBrush(Color.FromArgb(255, v.R, v.G, v.B), Color.FromArgb(0, v.R, v.G, v.B)) });
                 break;
-            default: Ekle(onde ? 16 : acik > 1 ? 9 : 4, 4); break;
+            default: Ekle(onde ? 16 : acik > 1 ? 9 : 4, 4, onde && _kapsulde); break;
         }
 
         Rectangle Ekle(double en, double boy, bool vurgulu = false)

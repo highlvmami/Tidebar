@@ -22,7 +22,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     protected override string Parca => "dock";
     protected override bool OdaktaSoluk => true;
 
-    private const double YanPay = 10, KenarSeridi = 3, InceSerit = 6, InceBoy = 5, InceEn = 190, AyracEni = 12;
+    private const double KenarSeridi = 3, InceSerit = 6, InceBoy = 5, InceEn = 190, AyracEni = 12;
     internal const double AltBosluk = 8, IkonPayi = 17;
     /// <summary>"En büyük ikon" ayarı bu boydaki dock'a göre yazılır; dock küçülünce büyüme de küçülür.</summary>
     private const double OlcuBoyu = 46;
@@ -92,8 +92,6 @@ internal sealed class DockPenceresi : KatmanPenceresi
         ((Grid)Content).Children.Add(_tuval);
         _tuval.Children.Add(_su);
         _tuval.Children.Add(_serit);
-        _vurgu.SetResourceReference(Border.BackgroundProperty, "Ortu2E");
-        _vurgu.SetResourceReference(Border.BorderBrushProperty, "Ortu26");
         _tuval.Children.Add(_vurgu);
         _tuval.Children.Add(_etiket);
         Panel.SetZIndex(_etiket, 1);
@@ -185,7 +183,10 @@ internal sealed class DockPenceresi : KatmanPenceresi
     /// <summary>Dock'un dizildiği eksenin uzunluğu.</summary>
     private double Eksen => (Dikey ? Ekran.CalismaAlani.Yukseklik : Ekran.Alan.Genislik) / Ekran.Olcek;
     private double Ana(Point p) => Dikey ? p.Y : p.X;
-    private double Aralik => _bicim.Zemin == DockZemini.Baloncuk ? 14 : Dikey ? 1 : 6;
+    private double Aralik => _bicim.Zemin == DockZemini.Baloncuk ? 14 : Dikey && !Adacik ? 1 : 6;
+    private bool Adacik => _bicim.Zemin == DockZemini.Adacik;
+    /// <summary>Gövdenin ilk ve son ikondan taşması.</summary>
+    private double YanPay => Adacik ? KoseGrubu.YanPay : 10;
     private bool Govdesiz => _bicim.Zemin is DockZemini.Baloncuk or DockZemini.Yok;
     private double AnaBoy(DockDugmesi d, double boyut) => d.Ayrac ? AyracEni : Dikey ? boyut + DockDugmesi.AltPay : boyut * d.Oran;
     private double[] NormalYerler() => DockYerlesimi.SolKenarlar([.. _dugmeler.Select(d => AnaBoy(d, _normal))], Aralik, Eksen / 2);
@@ -236,7 +237,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
     {
         var a = _baglam.Ayarlar.Simdiki;
         return new(a.IkonPaketi, _baglam.Bayrak("dock-tekrenk") ? Palet.Tek.Vurgu : null, a.DockKenar, a.DockZemini, a.DockGosterge, Boyu(a), _baglam.Bayrak("dock-esit"),
-            _baglam.Bayrak("dock-kutu") && a.DockZemini != DockZemini.Baloncuk ? 12 * Palet.Tek.Tema.Kose : null);
+            _baglam.Bayrak("dock-kutu") && a.DockZemini is not (DockZemini.Baloncuk or DockZemini.Adacik) ? 12 * Palet.Tek.Tema.Kose : null);
     }
 
     private void AyarDegisti()
@@ -244,7 +245,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var (egri, bicim) = (Egri(), BicimAl());
         if (bicim.Kenar == _bicim.Kenar && bicim.Boy == _bicim.Boy) YeriAyir();
         GizlilikHesapla();
-        if (egri == _egri && bicim == _bicim) return;
+        if (egri == _egri && bicim == _bicim) { VurguBoya(); return; }
         _egri = egri;
         if (bicim != _bicim)
         {
@@ -264,6 +265,18 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private void Zipla(string yol)
     {
         if (!AnimasyonMotoru.HareketAzalt) _dugmeler.Find(d => d.Kimlik.Equals(yol, StringComparison.OrdinalIgnoreCase))?.Zipla();
+    }
+
+    /// <summary>Kapsülde öndeki uygulama temanın vurgu renginin üstünde durur.</summary>
+    private void VurguBoya()
+    {
+        var v = Palet.Tek.Vurgu;
+        if (Adacik) (_vurgu.Background, _vurgu.BorderBrush) = (new SolidColorBrush(Color.FromArgb(51, v.R, v.G, v.B)), null);
+        else
+        {
+            _vurgu.SetResourceReference(Border.BackgroundProperty, "Ortu2E");
+            _vurgu.SetResourceReference(Border.BorderBrushProperty, "Ortu26");
+        }
     }
 
     private void Susle()
@@ -295,6 +308,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         var eski = _dugmeler.ToDictionary(d => d.Kimlik, StringComparer.OrdinalIgnoreCase);
         _dugmeler.Clear();
         _dugmeler.Add(Bul(BaslatKimligi, () => Simge(BaslatKimligi, Dil.C("Başlat"), null, BaslatAc)));
+        Bosluk("baslat");
         Ekler(_ekler.Bas);
         var klasorler = _baglam.Ayarlar.Simdiki.DockKlasorleri;
         var ogeler = _baglam.Bayrak("dock-ekran") && _baglam.Ayarlar.Simdiki.TumEkranlar ? DockListesi.EkraninOgeleri(_liste.Ogeler, Ekran.Tutamac) : _liste.Ogeler;
@@ -318,7 +332,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         // Yandaki dock dar olduğu için geniş parçalar yalnızca alttaki dock'ta durur.
         if (Dikey) son.RemoveAll(DockEkleri.Genis);
         var hizli = Dikey || !_baglam.Bayrak("dock-w-durum");
-        if (hizli || son.Count > 0) Bolum("son");
+        if (hizli || son.Count > 0) { Bosluk("durum"); Bolum("son"); }
         Ekler(son);
         if (hizli) _dugmeler.Add(Bul(HizliKimligi, () => Simge(HizliKimligi, Dil.C("Hızlı ayarlar"), "\uE9E9", HizliAc)));
         OndekiniSec(yeniOnde);
@@ -326,9 +340,15 @@ internal sealed class DockPenceresi : KatmanPenceresi
 
         foreach (var d in _dugmeler) (d.Boyut.Sertlik, d.Boyut.Sonum) = (_egri.Sertlik, _egri.Sonum);
         Sigdir();
+        VurguBoya();
         Susle();
         GizlilikHesapla();
         BoyutlariHedefle();
+
+        void Bosluk(string ad)
+        {
+            if (Adacik && !_dugmeler[^1].Bosluk) _dugmeler.Add(Bul(BolumOneki + ad, () => DockDugmesi.BoslukYap(BolumOneki + ad)));
+        }
 
         void Bolum(string ad)
         {
@@ -356,6 +376,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
             if (eski.Remove(kimlik, out var bulunan)) return bulunan;
             var yeni = olustur();
             yeni.Baloncuk(_bicim.Zemin == DockZemini.Baloncuk);
+            if (Adacik) yeni.Kapsulde();
             yeni.AyracYonu(Dikey);
             yeni.MouseEnter += (_, _) => { if (yeni.Ayrac || _surukleniyor) return; _ustundeki = yeni; EtiketiYaz(); OnizlemePlanla(); };
             yeni.PreviewMouseLeftButtonDown += (_, e) =>
@@ -386,8 +407,10 @@ internal sealed class DockPenceresi : KatmanPenceresi
     private void VurguYerles(double sol, double ust, DockDugmesi d)
     {
         if (_vurgu.Visibility != Visibility.Visible) return;
-        const double tasma = 3;
-        var (x, y, en, boy) = (sol - tasma, ust - 1, d.Width + tasma * 2, d.Height - DockDugmesi.AltPay + 3);
+        // Kapsülde vurgu ikonun çevresinde tam daire olur.
+        var tasma = Adacik ? 4 : 3;
+        var (x, y, en, boy) = Adacik ? (sol - tasma, ust - tasma, d.Width + tasma * 2, d.Height - DockDugmesi.AltPay + tasma * 2) : (sol - tasma, ust - 1, d.Width + tasma * 2, d.Height - DockDugmesi.AltPay + 3);
+        _vurgu.CornerRadius = new CornerRadius((Adacik ? Math.Min(en, boy) / 2 : 11) * Palet.Tek.Tema.Kose);
         if (_vurguEski is var (eskiYer, eskiEn))
         {
             _vurguEski = null;
@@ -958,7 +981,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         // Gizlenirken gövde ince bir çizgiye dönüşür, ikonlar solarak aşağı iner.
         var ince = Ince ? Math.Clamp(k / (GovdeBoyu + AltBosluk + 4), 0, 1) : 0;
         // İkonların kenara bakan yüzü.
-        var taban = AltBosluk + (Dikey ? (GovdeBoyu - _normal) / 2 : 3);
+        var taban = AltBosluk + (Dikey ? (GovdeBoyu - _normal) / 2 : Adacik ? KoseGrubu.AdacikTabani : 3);
         for (var i = 0; i < _dugmeler.Count; i++)
         {
             var d = _dugmeler[i];
@@ -993,7 +1016,8 @@ internal sealed class DockPenceresi : KatmanPenceresi
             DockKenar.Sag => new Rect(UstPay + k, sol, GovdeBoyu, en),
             _ => new Rect(sol, UstPay + k, en, GovdeBoyu),
         };
-        var kose = _bicim.Zemin == DockZemini.TekHap ? GovdeBoyu / 2 : KoseCapi;
+        var kose = Kose(_bicim.Zemin, GovdeBoyu);
+        var (olcek, incePay) = (1.0, 0.0);
         if (ince > 0)
         {
             double A(double x, double y) => x + (y - x) * ince;
@@ -1006,18 +1030,40 @@ internal sealed class DockPenceresi : KatmanPenceresi
                 _ => new Rect(bas, PencereBoyu - kenarda - boy, uzun, boy),
             };
             kose = Math.Min(kose, boy / 2);
+            (olcek, incePay) = (uzun / en, bas);
             _vurgu.Opacity = 1 - Math.Min(1, ince * 1.5);
         }
         else _vurgu.Opacity = 1;
+        List<Rect> kapsuller = [govde];
         if (Govdesiz) SekilAyarla(govde.X, govde.Y, 0, 0, 0);
-        else SekilAyarla(govde.X, govde.Y, govde.Width, govde.Height, kose);
+        else if (!Adacik)
+        {
+            SekilAyarla(govde.X, govde.Y, govde.Width, govde.Height, kose);
+            EkSekiller([], 0);
+        }
+        else
+        {
+            // Dock ince çizgiye dönüşürken her kapsül çizginin kendi payına küçülür.
+            kapsuller = DockYerlesimi.Kapsuller(sollar, boyutlar, [.. _dugmeler.Select(d => d.Bosluk)], YanPay).ConvertAll(p =>
+            {
+                var (b, u) = (ince > 0 ? incePay + (p.Bas - sol) * olcek : p.Bas, (p.Son - p.Bas) * olcek);
+                return Dikey ? new Rect(govde.X, b, govde.Width, u) : new Rect(b, govde.Y, u, govde.Height);
+            });
+            // Asıl gövde en geniş kapsüldür; ışık ölçümü onun arkasına bakar.
+            var asil = kapsuller.MaxBy(r => r.Width * r.Height);
+            SekilAyarla(asil.X, asil.Y, asil.Width, asil.Height, kose);
+            EkSekiller([.. kapsuller.Where(r => r != asil)], kose);
+        }
+        if (Govdesiz) EkSekiller([], 0);
         if (_su.Visibility == Visibility.Visible)
         {
             (_su.Width, _su.Height) = (govde.Width, govde.Height);
             Canvas.SetLeft(_su, govde.X);
             Canvas.SetTop(_su, govde.Y);
             var r = kose * Palet.Tek.Tema.Kose;
-            _su.Clip = new RectangleGeometry(new Rect(0, 0, govde.Width, govde.Height), r, r);
+            var kirp = new GeometryGroup();
+            foreach (var p in kapsuller) kirp.Children.Add(new RectangleGeometry(new Rect(p.X - govde.X, p.Y - govde.Y, p.Width, p.Height), r, r));
+            _su.Clip = kirp;
         }
 
         // Gövde çizilmeyince ikonların arası da imleci tutsun diye şerit bütün dock'u kaplar.
@@ -1034,5 +1080,6 @@ internal sealed class DockPenceresi : KatmanPenceresi
         etiket.SetResourceReference(Border.BorderBrushProperty, "Ortu33");
     }
 
-    internal const double KoseCapi = 20;
+    private const double KoseCapi = 20;
+    internal static double Kose(DockZemini z, double boy) => z is DockZemini.TekHap or DockZemini.Adacik ? boy / 2 : KoseCapi;
 }

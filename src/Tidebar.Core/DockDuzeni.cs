@@ -3,7 +3,7 @@ using Tidebar.Core.Ayar;
 namespace Tidebar.Core;
 
 public enum DockKenar { Alt, Sol, Sag }
-public enum DockZemini { Cam, TekHap, Baloncuk, Yok }
+public enum DockZemini { Cam, TekHap, Baloncuk, Yok, Adacik }
 public enum DockGosterge { Nokta, Cizgi, Isilti, HerPencere }
 public enum DockAcilim { Liste, Izgara, Yelpaze }
 

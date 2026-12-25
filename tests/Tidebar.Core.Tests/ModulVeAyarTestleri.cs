@@ -31,6 +31,16 @@ public sealed class ModulVeAyarTestleri : IDisposable
         Assert.Equal((beklenen, Ayarlar.GuncelSema), (a.DockGizlenme, a.SemaSurumu));
     }
 
+    [Theory]
+    [InlineData("Cam", 2, DockZemini.Adacik)]
+    [InlineData("TekHap", 2, DockZemini.TekHap)]
+    [InlineData("Cam", 3, DockZemini.Cam)]
+    public void Eski_cam_dock_yalnizca_bir_kez_adaciklara_doner(string eski, int sema, DockZemini beklenen)
+    {
+        File.WriteAllText(AyarYolu, $$"""{"SemaSurumu":{{sema}},"DockZemini":"{{eski}}"}""");
+        Assert.Equal(beklenen, new AyarDeposu(AyarYolu).Simdiki.DockZemini);
+    }
+
     [Fact]
     public void Kapali_modul_hic_olusturulmaz()
     {

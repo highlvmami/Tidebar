@@ -20,7 +20,9 @@ internal sealed class KoseGrubu : KatmanPenceresi
     protected override string Parca => "dock";
     protected override bool OdaktaSoluk => true;
 
-    private const double YanPay = 8, Aralik = 6, UstPay = 98, EnGenis = 760, KenarSeridi = 3;
+    /// <summary>Kapsülde ikonlar gövdenin tam ortasında durur, nokta altlarındaki paya sığar.</summary>
+    internal const double YanPay = 8.5, AdacikTabani = -0.5;
+    private const double Aralik = 6, UstPay = 98, EnGenis = 760, KenarSeridi = 3;
     private readonly record struct Bicim(DockKenar Kenar, DockZemini Zemin, double Boy, int EnBuyuk, int Yaricap, string Paket);
 
     private readonly Baglam _baglam;
@@ -42,6 +44,11 @@ internal sealed class KoseGrubu : KatmanPenceresi
     private double GovdeBoyu => _bicim.Boy + DockPenceresi.IkonPayi;
     private double PencereBoyu => UstPay + GovdeBoyu + DockPenceresi.AltBosluk;
     private bool Govdesiz => _bicim.Zemin is DockZemini.Baloncuk or DockZemini.Yok;
+    private bool Adacik => _bicim.Zemin == DockZemini.Adacik;
+    /// <summary>Boştayken tek düğme durur, üstüne gelince araçlar açılır.</summary>
+    private bool Toplanir => Adacik && _dugmeler.Count > 1;
+    private readonly Yay _acilma = new(0, sertlik: 340, sonum: 34);
+    private DockDugmesi? _acan;
     private double Sakli => GovdeBoyu + DockPenceresi.AltBosluk + 4;
 
     /// <summary>Alttaki dock'un üstüne taşmaması gereken en. Grup boşsa sıfırdır.</summary>
@@ -69,16 +76,16 @@ internal sealed class KoseGrubu : KatmanPenceresi
         MouseMove += (_, e) => ImlecOynadi(e.GetPosition(_tuval));
         MouseLeave += (_, _) => ImlecCikti();
         _serit.MouseEnter += (_, _) => { _gizlenme.Stop(); GizliligeGec(false); };
-        _gizlenme.Tick += (_, _) => { _gizlenme.Stop(); GizlilikHesapla(); };
+        _gizlenme.Tick += (_, _) => { _gizlenme.Stop(); if (!IsMouseOver) Ac(false); GizlilikHesapla(); };
         IsVisibleChanged += (_, e) => { if ((bool)e.NewValue) SiraylaGetir(); };
         AllowDrop = true;
-        PreviewDragEnter += (_, _) => { _gizlenme.Stop(); GizliligeGec(false); };
+        PreviewDragEnter += (_, _) => { _gizlenme.Stop(); GizliligeGec(false); Ac(true); };
         PreviewDragOver += (_, e) => Cop?.KapakAc(e.Data.GetDataPresent(DataFormats.FileDrop) && Math.Abs(e.GetPosition(_tuval).X - Orta(Cop)) < 60);
         DragLeave += (_, _) => { Cop?.KapakAc(false); _gizlenme.Start(); };
         PreviewDrop += (_, _) => _gizlenme.Start();
 
         _bicim = BicimAl();
-        _ekler = new DockEkleri(baglam, () => { if (_ekler is not null) Yenile(); }, kose: true) { DosyalariAc = DosyalariAc, HizliAc = HizliAc, ArkaAc = ArkaAc };
+        _ekler = new DockEkleri(baglam, () => { if (_ekler is not null) Yenile(); }, kose: true) { DosyalariAc = DosyalariAc, HizliAc = HizliAc, ArkaAc = ArkaAc, Indiriliyor = n => _acan?.Indiriyor(n) };
         _liste.Degisti += GizlilikHesapla;
         _baglam.Izleyici.Tiklandi += GizlilikHesapla;
         _baglam.Ayarlar.Degisti += AyarDegisti;
@@ -131,6 +138,7 @@ internal sealed class KoseGrubu : KatmanPenceresi
         var boyDegisti = yeni.Boy != _bicim.Boy;
         _bicim = yeni;
         foreach (var d in _dugmeler) _tuval.Children.Remove(d);
+        if (_acan is not null) { _tuval.Children.Remove(_acan); _acan = null; }
         _dugmeler.Clear();
         if (boyDegisti) Tasi();
         Yenile();
@@ -154,6 +162,14 @@ internal sealed class KoseGrubu : KatmanPenceresi
             _dugmeler.Add(d);
         }
         foreach (var d in eski.Values) { _tuval.Children.Remove(d); if (_ustundeki == d) (_ustundeki, _etiket.Visibility) = (null, Visibility.Collapsed); }
+        if (Toplanir && _acan is null)
+        {
+            _acan = DockDugmesi.Simgeli("*ac", Dil.C("Araçlar"), "\uE712", _bicim.Boy);
+            _acan.Click += (_, _) => Ac(true);
+            _tuval.Children.Add(_acan);
+        }
+        if (!Toplanir) _acilma.Atla(1);
+        else if (!IsMouseOver && !_menuAcik) Ac(false);
         CamYenile();
         GizlilikHesapla();
         BoyutlariHedefle();
@@ -191,10 +207,20 @@ internal sealed class KoseGrubu : KatmanPenceresi
 
     private void Kapandi() { _menuAcik = false; if (!IsMouseOver) ImlecCikti(); }
 
+    private void Ac(bool acik)
+    {
+        var hedef = acik || !Toplanir || _menuAcik ? 1 : 0;
+        if (_acilma.Hedef == hedef) return;
+        _acilma.Hedef = hedef;
+        if (AnimasyonMotoru.HareketAzalt) _acilma.Atla(hedef);
+        Oynat();
+    }
+
     private void ImlecOynadi(Point p)
     {
         _gizlenme.Stop();
         if (_kayma.Hedef > 0) { if (p.Y >= PencereBoyu - KenarSeridi) GizliligeGec(false); return; }
+        Ac(true);
         if (_imlec == p.X) return;
         _imlec = p.X;
         BoyutlariHedefle();
@@ -270,7 +296,8 @@ internal sealed class KoseGrubu : KatmanPenceresi
     private bool Kare(double saniye)
     {
         _kayma.Ilerle(saniye);
-        var suruyor = !_kayma.Durdu;
+        _acilma.Ilerle(saniye);
+        var suruyor = !_kayma.Durdu || !_acilma.Durdu;
         foreach (var d in _dugmeler) { d.Boyut.Ilerle(saniye); suruyor |= d.GelIlerle(saniye) || !d.Boyut.Durdu; }
         Yerles();
         return suruyor;
@@ -285,11 +312,18 @@ internal sealed class KoseGrubu : KatmanPenceresi
             return;
         }
         var (x, k) = (Bas, _kayma.Deger);
+        var acik = Toplanir ? Math.Clamp(_acilma.Deger, 0, 1) : 1;
+        var tam = _dugmeler.Sum(d => d.Boyut.Deger * d.Oran) + Aralik * (_dugmeler.Count - 1) + 2 * YanPay;
+        var en = GovdeBoyu + (tam - GovdeBoyu) * acik;
+        var taban = PencereBoyu - DockPenceresi.AltBosluk - (Adacik ? AdacikTabani : 3);
         foreach (var d in _dugmeler)
         {
             d.Boyla(d.Boyut.Deger);
-            var ust = PencereBoyu - DockPenceresi.AltBosluk - 3 - d.Height + k + d.Gel.Deger;
-            d.Opacity = 1 - Math.Clamp(d.Gel.Deger / GovdeBoyu, 0, 1);
+            var ust = taban - d.Height + k + d.Gel.Deger;
+            // Kapsül açılırken içine sığan düğme belirir.
+            var sigan = acik >= 1 ? 1 : Math.Clamp((DockPenceresi.AltBosluk + en - x - d.Width / 2) / d.Width * 2, 0, 1) * Math.Clamp(acik * 3 - 0.6, 0, 1);
+            d.Opacity = (1 - Math.Clamp(d.Gel.Deger / GovdeBoyu, 0, 1)) * sigan;
+            d.IsHitTestVisible = sigan > 0.5;
             Canvas.SetLeft(d, x);
             Canvas.SetTop(d, ust);
             if (d == _ustundeki)
@@ -299,9 +333,15 @@ internal sealed class KoseGrubu : KatmanPenceresi
             }
             x += d.Width + Aralik;
         }
-        var en = x - Aralik + YanPay - DockPenceresi.AltBosluk;
+        if (_acan is { } a)
+        {
+            a.Boyla(_bicim.Boy);
+            (a.Opacity, a.IsHitTestVisible) = (1 - Math.Clamp(acik * 3, 0, 1), acik < 0.2);
+            Canvas.SetLeft(a, DockPenceresi.AltBosluk + (GovdeBoyu - a.Width) / 2);
+            Canvas.SetTop(a, taban - a.Height + k);
+        }
         if (Govdesiz) SekilAyarla(DockPenceresi.AltBosluk, UstPay + k, 0, 0, 0);
-        else SekilAyarla(DockPenceresi.AltBosluk, UstPay + k, en, GovdeBoyu, _bicim.Zemin == DockZemini.TekHap ? GovdeBoyu / 2 : DockPenceresi.KoseCapi);
+        else SekilAyarla(DockPenceresi.AltBosluk, UstPay + k, en, GovdeBoyu, DockPenceresi.Kose(_bicim.Zemin, GovdeBoyu));
         // Gizliyken yalnızca ekranın dibindeki ince şerit imleci tutar.
         (_serit.Width, _serit.Height) = (en + DockPenceresi.AltBosluk, Govdesiz && _kayma.Hedef == 0 ? GovdeBoyu + DockPenceresi.AltBosluk : KenarSeridi);
         Canvas.SetTop(_serit, PencereBoyu - _serit.Height);

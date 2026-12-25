@@ -120,6 +120,8 @@ internal sealed class DockEkleri : IDisposable
 
     /// <summary>İndirilenler düğmesine basılınca ne açılacağını dock belirler: liste, ızgara veya yelpaze.</summary>
     public required Action<DockDugmesi, IReadOnlyList<string>, string> DosyalariAc { get; init; }
+    /// <summary>Süren indirme sayısı değişti; araçlar toplanmışken de görünsün diye.</summary>
+    public Action<int>? Indiriliyor { get; init; }
     public required Action HizliAc { get; init; }
     public required Action<DockDugmesi> ArkaAc { get; init; }
 
@@ -318,6 +320,7 @@ internal sealed class DockEkleri : IDisposable
                 var n = _baglam.IndirmeSayisi;
                 d.SimgeYaz("\uE896", n == 0 ? Dil.C("İndirilenler") : Dil.B($"İndirilenler, {n} indirme sürüyor"));
                 d.Indiriyor(n);
+                Indiriliyor?.Invoke(n);
                 break;
             case Ayar: d.SimgeYaz("\uE713", Dil.C("Tidebar ayarları")); break;
             case Arka: d.SimgeYaz("\uE70E", Dil.C("Arka planda çalışanlar")); break;

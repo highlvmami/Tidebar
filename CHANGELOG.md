@@ -6,6 +6,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Dock'un yeni görünümü: Adacıklar. Başlat, uygulamalar ve saat ayrı kapsüllerde durur. Sol altta tek düğme görünür, üstüne gelince araçlar açılır. Eski görünüm "Zemin" ayarında "Cam" adıyla duruyor.
 - Alttaki gruba arka planda çalışan uygulamaları gösteren bir düğme geldi. Listeden uygulamayı açabilir veya sorarak kapatabilirsin.
 - Başlat menüsünün arama kutusu artık uygulamaların yanında dosya, komut, hesap, döviz ve Windows ayarı da buluyor. Windows+Alt+A aynı yeri açar.
 - Yerleşim, görünüm paketleri, kısayollar ve sağlık artık ayrı pencere değil, ayarların solundaki menüde. Sesler ve eğlence de tek bölüm oldu.

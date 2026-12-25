@@ -9,7 +9,7 @@ namespace Tidebar.App.DockAlani;
 /// <summary>Dock'un boş yerine sağ tıklayınca çıkan menü: profil, yer ve görünüş.</summary>
 internal static class DockMenusu
 {
-    public static readonly IReadOnlyList<string> Kenarlar = [Dil.C("Altta"), Dil.C("Solda"), Dil.C("Sağda")], Zeminler = [Dil.C("Cam"), Dil.C("Tek hap"), Dil.C("Ayrı baloncuklar"), Dil.C("Zeminsiz")],
+    public static readonly IReadOnlyList<string> Kenarlar = [Dil.C("Altta"), Dil.C("Solda"), Dil.C("Sağda")], Zeminler = [Dil.C("Cam"), Dil.C("Tek hap"), Dil.C("Ayrı baloncuklar"), Dil.C("Zeminsiz"), Dil.C("Adacıklar")],
         Gostergeler = [Dil.C("Nokta"), Dil.C("Çizgi"), Dil.C("Işıltı"), Dil.C("Pencere başına nokta")], Acilimlar = [Dil.C("Liste"), Dil.C("Izgara"), Dil.C("Yelpaze")];
 
     public static ContextMenu Olustur(Baglam b)

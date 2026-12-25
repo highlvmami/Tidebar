@@ -18,4 +18,18 @@ public static class DockYerlesimi
         for (var i = 0; i < boyutlar.Count; i++) { sonuc[i] = x; x += boyutlar[i] + aralik; }
         return sonuc;
     }
+
+    /// <summary>Ayrı duran kapsüllerin başı ve sonu. Boşluk sayılan öğeler iki kapsülün arasıdır.</summary>
+    public static List<(double Bas, double Son)> Kapsuller(IReadOnlyList<double> sollar, IReadOnlyList<double> boyutlar, IReadOnlyList<bool> bosluk, double pay)
+    {
+        var sonuc = new List<(double, double)>();
+        double? bas = null;
+        for (var i = 0; i <= sollar.Count; i++)
+        {
+            if (i < sollar.Count && !bosluk[i]) { bas ??= sollar[i]; continue; }
+            if (bas is { } b) sonuc.Add((b - pay, sollar[i - 1] + boyutlar[i - 1] + pay));
+            bas = null;
+        }
+        return sonuc;
+    }
 }
