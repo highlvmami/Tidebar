@@ -95,23 +95,35 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
     private static bool Baslikli(nint p) => (GetWindowLongPtrW(p, -16) & 0x00C00000) == 0x00C00000;
 
     /// <summary>Süreç listesinin anlık görüntüsünden yalnızca adlara bakar, hiçbir süreci açmaz.</summary>
-    public static bool OyunCalisiyor(IReadOnlySet<string> adlar) => SurecBul((_, ad) => adlar.Contains(ad)) is not null;
-
-    public static string? SurecAdi(uint aranan) => SurecBul((pid, _) => pid == aranan);
-
-    private static string? SurecBul(Func<uint, string, bool> kosul)
+    public static bool OyunCalisiyor(IReadOnlySet<string> adlar)
     {
+        foreach (var ad in Surecler().Values) if (adlar.Contains(ad)) return true;
+        return false;
+    }
+
+    /// <param name="taze">false: son görüntü yeterli. Yalnızca adı göstermek için; süreç açılacaksa taze olmalı.</param>
+    public static string? SurecAdi(uint aranan, bool taze = true) =>
+        !taze && s_surecler.TryGetValue(aranan, out var ad) ? ad : Surecler().GetValueOrDefault(aranan);
+
+    // Oyun denetimi birkaç saniyede bir yeniler. Tablo hiç değiştirilmez, yenisiyle değişir; her iş parçacığından okunabilir.
+    private static volatile Dictionary<uint, string> s_surecler = [];
+
+    private static Dictionary<uint, string> Surecler()
+    {
+        var eski = s_surecler;
         var goruntu = CreateToolhelp32Snapshot(2, 0);
-        if (goruntu == -1) return null;
+        if (goruntu == -1) return [];
         try
         {
+            var yeni = new Dictionary<uint, string>(eski.Count + 16);
             var g = new PROCESSENTRY32W { dwSize = (uint)sizeof(PROCESSENTRY32W) };
             for (var devam = Process32FirstW(goruntu, &g); devam != 0; devam = Process32NextW(goruntu, &g))
             {
-                var ad = Path.GetFileNameWithoutExtension(new string(g.szExeFile));
-                if (kosul(g.th32ProcessID, ad)) return ad;
+                var ad = Path.GetFileNameWithoutExtension(MemoryMarshal.CreateReadOnlySpanFromNullTerminated(g.szExeFile));
+                // Aynı süreç için yeni yazı ayrılmaz: liste yüzlerce süreçtir ve sık okunur.
+                yeni[g.th32ProcessID] = eski.TryGetValue(g.th32ProcessID, out var e) && ad.SequenceEqual(e) ? e : ad.ToString();
             }
-            return null;
+            return s_surecler = yeni;
         }
         finally { CloseHandle(goruntu); }
     }

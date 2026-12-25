@@ -77,7 +77,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     private Action? _eylem;
     private const double Yakinlik = 170, Egilme = 3, NefesSuresi = 3;
     private readonly Yay _x = new(0, sertlik: 300, sonum: 14, esik: 0.02), _y = new(0, sertlik: 300, sonum: 20, esik: 0.02);
-    private readonly DispatcherTimer _imlec = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(120) };
+    // Yalnızca nokta boyunda: küçülme koşulu çalan müziğe ve haplara da bağlı.
+    private readonly DispatcherTimer _imlec = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(250) };
     private double _nefes = NefesSuresi;
     private (int X, int Y)? _basildi;
     private (int Orta, int Ust) _basilanYer;
@@ -191,7 +192,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         // Basılı tutunca kart tam panele büyür, bir daha tutunca karta döner.
         _basiliTut.Tick += (_, _) => { _basiliTut.Stop(); _panel = !_panel; Hedefle(); };
         _kuculme.Tick += (_, _) => { _kuculme.Stop(); NoktayaBak(kuculebilir: true); };
-        _imlec.Tick += (_, _) => ImleceBak();
+        _imlec.Tick += (_, _) => NoktayaBak();
         CanliYaz();
         baglam.AdaCanliDegisti += CanliYaz;
         baglam.Ayarlar.Degisti += Tasi;
@@ -278,20 +279,21 @@ internal sealed class AdaPenceresi : KatmanPenceresi
 
     private void CanliYaz()
     {
-        _imlec.IsEnabled = _baglam.AdaCanli || _baglam.AdaNokta;
-        ImleceBak();
+        _imlec.IsEnabled = _baglam.AdaNokta;
+        ImlecNabzi.Kipirdadi -= ImleceBak;
+        if (_baglam.AdaCanli || _baglam.AdaNokta) ImlecNabzi.Kipirdadi += ImleceBak;
+        ImleceBak(Pencere.Imlec());
         NoktayaBak();
     }
 
     /// <summary>Yaklaşan imlece birkaç piksel eğilir. İmleç uzaktayken yalnızca yerine bakılır, çizim yapılmaz.</summary>
-    private void ImleceBak()
+    private void ImleceBak((int X, int Y) n)
     {
         if (_baglam.AdaNokta) NoktayaBak();
         var (hx, hy) = (0.0, 0.0);
         if (_baglam.AdaCanli && !_buyuk && !Gizli && !AnimasyonMotoru.HareketAzalt)
         {
             var (orta, ust) = Konum(Ekran, _baglam.Ayarlar.Simdiki);
-            var n = Pencere.Imlec();
             var (dx, dy) = ((n.X - orta) / Ekran.Olcek, (n.Y - ust) / Ekran.Olcek - UstBosluk - Hap.Height / 2);
             var uzak = Math.Sqrt(dx * dx + dy * dy);
             if (uzak is > 1 and < Yakinlik) (hx, hy) = (dx / uzak * Egilme * (1 - uzak / Yakinlik), dy / uzak * Egilme * (1 - uzak / Yakinlik));
@@ -350,6 +352,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _baglam.SekmeIstendi -= _sekmeIste;
         _baglam.AdaCanliDegisti -= CanliYaz;
         _imlec.Stop();
+        ImlecNabzi.Kipirdadi -= ImleceBak;
         _naz.Stop();
         _baglam.RuhDegisti -= RuhuYaz;
         _baglam.HapDegisti -= SaatiYaz;
@@ -631,6 +634,8 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         _buyuk = _gecikme.Tag is true;
         if (_buyuk) { OncekiniTut(); _baglam.AdaAcildiBildir(); if (_sekmeIcerigi.Content is FrameworkElement ic) Dispatcher.InvokeAsync(() => Hareket.SiraylaGetir(ic), DispatcherPriority.Loaded); } else _panel = false;
         Hedefle();
+        // İmleç kıpırdamadan açılırsa eğik kalmasın.
+        ImleceBak(Pencere.Imlec());
     }
 
     private void Hedefle()

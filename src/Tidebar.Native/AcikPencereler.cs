@@ -14,7 +14,10 @@ public sealed unsafe partial class AcikPencereler : IDisposable
     // Birden çok dinleyici olabilir; Windows kancası bir kez kurulur ve olay hepsine iletilir.
     private static readonly List<AcikPencereler> s_dinleyenler = [];
     private static readonly List<nint> s_kancalar = [];
-    private readonly Dictionary<uint, string?> _yollar = [];
+    // Bir kerelik listeler de aynı yolları kullanır; her yeni süreç için sistemin süreç listesi okunur ve bu pahalıdır.
+    [ThreadStatic] private static Dictionary<uint, string?>? s_yollar;
+    [ThreadStatic] private static long s_sonListe;
+    private const long YolOmru = 30_000;
     private readonly Func<IReadOnlySet<string>> _oyunlar;
 
     /// <summary>Oluşturan iş parçacığının ileti döngüsü olmalıdır.</summary>
@@ -47,22 +50,38 @@ public sealed unsafe partial class AcikPencereler : IDisposable
         try { EnumWindows(&Topla, GCHandle.ToIntPtr(g)); }
         finally { g.Free(); }
 
+        var yollar = Yollar();
         var sonuc = new List<AcikPencere>();
         var gorulen = new HashSet<uint>();
         foreach (var p in tutamaclar)
-        {
-            if (!GorevCubugundaGorunur(p) || Baslik(p) is not { Length: > 0 } baslik) continue;
-            GetWindowThreadProcessId(p, out var pid);
-            if (pid == Environment.ProcessId) continue;
-            gorulen.Add(pid);
-            if (SinifAdi(p) == "ApplicationFrameWindow")
-            {
-                if (Kabuk.PencereKimligi(p) is { } kimlik) sonuc.Add(new(p, baslik, Kabuk.UygulamaOneki + kimlik));
-            }
-            else if (SurecYolu(pid) is { } yol) sonuc.Add(new(p, baslik, yol));
-        }
-        foreach (var pid in _yollar.Keys.Where(k => !gorulen.Contains(k)).ToList()) _yollar.Remove(pid);
+            if (Oku(p, yollar, out var pid) is { } acik) { gorulen.Add(pid); sonuc.Add(acik); }
+            else if (pid != 0) gorulen.Add(pid);
+        foreach (var pid in yollar.Keys.Where(k => !gorulen.Contains(k)).ToList()) yollar.Remove(pid);
         return sonuc;
+    }
+
+    /// <summary>Öndeki pencere listede görünecek türdense bilgisi. Bütün listeyi çıkarmaktan çok ucuzdur.</summary>
+    public AcikPencere? OndekiPencere() => GetForegroundWindow() is var p and not 0 ? Oku(p, Yollar(), out _) : null;
+
+    private static Dictionary<uint, string?> Yollar()
+    {
+        // Uzun süre bakılmadıysa süreç numaraları başkasına geçmiş olabilir.
+        var simdi = Environment.TickCount64;
+        if (s_yollar is null || simdi - s_sonListe > YolOmru) s_yollar = [];
+        s_sonListe = simdi;
+        return s_yollar;
+    }
+
+    /// <param name="pid">Pencere listeye uygun türdeyse süreci, değilse 0.</param>
+    private AcikPencere? Oku(nint p, Dictionary<uint, string?> yollar, out uint pid)
+    {
+        pid = 0;
+        if (!GorevCubugundaGorunur(p) || Baslik(p) is not { Length: > 0 } baslik) return null;
+        GetWindowThreadProcessId(p, out var surec);
+        if (surec == Environment.ProcessId) return null;
+        pid = surec;
+        if (SinifAdi(p) == "ApplicationFrameWindow") return Kabuk.PencereKimligi(p) is { } kimlik ? new(p, baslik, Kabuk.UygulamaOneki + kimlik) : null;
+        return SurecYolu(surec, yollar) is { } yol ? new(p, baslik, yol) : null;
     }
 
     /// <summary>Pencerenin sürecinin şimdiye kadar harcadığı işlemci süresi. Yalnızca listelenen pencereler için çağrılır; oyunlar listede yoktur.</summary>
@@ -136,18 +155,18 @@ public sealed unsafe partial class AcikPencereler : IDisposable
         return DwmGetWindowAttribute(p, 14, out var gizli, 4) != 0 || gizli == 0;
     }
 
-    private string? SurecYolu(uint pid)
+    private string? SurecYolu(uint pid, Dictionary<uint, string?> yollar)
     {
-        if (_yollar.TryGetValue(pid, out var yol)) return yol;
+        if (yollar.TryGetValue(pid, out var yol)) return yol;
         // Hile korumalı oyunun sürecine bilgi sormak için bile dokunma.
-        if (OrtamIzleyici.SurecAdi(pid) is not { } ad || _oyunlar().Contains(ad)) return _yollar[pid] = null;
+        if (OrtamIzleyici.SurecAdi(pid) is not { } ad || _oyunlar().Contains(ad)) return yollar[pid] = null;
         var s = OpenProcess(0x1000, false, pid);
-        if (s == 0) return _yollar[pid] = null;
+        if (s == 0) return yollar[pid] = null;
         try
         {
             var tampon = stackalloc char[1024];
             var boy = 1024u;
-            return _yollar[pid] = QueryFullProcessImageNameW(s, 0, tampon, ref boy) ? new string(tampon, 0, (int)boy) : null;
+            return yollar[pid] = QueryFullProcessImageNameW(s, 0, tampon, ref boy) ? new string(tampon, 0, (int)boy) : null;
         }
         finally { CloseHandle(s); }
     }

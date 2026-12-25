@@ -204,6 +204,10 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 - Paketlerdeki kod önceden derlenir, Tidebar ve panelleri ilk açılışta daha az bekletir.
 - Uzun süren bir Gemini işi artık diğer `tidebar` komutlarını bekletmez.
 
+### Değişti
+
+- Bilgisayar boştayken Tidebar'ın işlemci kullanımı yarıdan aza indi.
+
 ### Düzeltildi
 
 - Telefondan çok uzun metin gönderince "metin çok uzun" uyarısı artık kaybolmuyor.

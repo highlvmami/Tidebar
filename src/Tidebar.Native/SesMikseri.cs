@@ -57,7 +57,7 @@ public static partial class Ses
                     var sistem = denetim.IsSystemSoundsSession() == 0;
                     // Birden çok süreçli oturumda hata kodu döner ama kimlik yine geçerlidir.
                     _ = denetim.GetProcessId(out var pid);
-                    if ((sistem ? "" : OrtamIzleyici.SurecAdi(pid)) is { } ad) isle(ad, (ISimpleAudioVolume)oturum, durum == 1);
+                    if ((sistem ? "" : OrtamIzleyici.SurecAdi(pid, taze: false)) is { } ad) isle(ad, (ISimpleAudioVolume)oturum, durum == 1);
                 }
                 finally { Marshal.ReleaseComObject(oturum); }
             }

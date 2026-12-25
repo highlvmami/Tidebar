@@ -63,8 +63,7 @@ internal sealed class OdakTakibi(Baglam baglam) : IModul
     {
         _birikme.Stop();
         if (_sayac is null || _izleyici is null) return;
-        var onde = AcikPencereler.Ondeki();
-        var p = _izleyici.Listele().Find(x => x.Tutamac == onde);
+        var p = _izleyici.OndekiPencere();
         var ad = p is null ? null : SureModulu.UygulamaAdi(p);
         var dagitan = p is not null && baglam.Ayarlar.Simdiki.DikkatDagitan.Contains(Anahtar(p.Yol));
         if (_sayac.Onde(ad, dagitan, DateTime.Now) && baglam.Bayrak("odak-bekci"))

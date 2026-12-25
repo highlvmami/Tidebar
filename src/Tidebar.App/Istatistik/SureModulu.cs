@@ -46,8 +46,8 @@ internal sealed class SureModulu(Baglam baglam) : IModul
 
     private string? Ad()
     {
-        var onde = AcikPencereler.Ondeki();
-        return IzgaraModulu.Pencereler(baglam).Find(p => p.Tutamac == onde) is { } p ? UygulamaAdi(p) : null;
+        using var l = new AcikPencereler(() => Oyunlar.Liste(baglam.Ayarlar.Simdiki.EkOyunlar), dinle: false);
+        return l.OndekiPencere() is { } p ? UygulamaAdi(p) : null;
     }
 
     public static string UygulamaAdi(AcikPencere p)
@@ -64,22 +64,18 @@ internal sealed class SureModulu(Baglam baglam) : IModul
 internal sealed class FareYoluModulu(Baglam baglam) : IModul
 {
     private const double MetreInc = 0.0254, VarsayilanDpi = 96;
-    private readonly DispatcherTimer _tik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(100) };
     private (int X, int Y) _son;
     private double _piksel;
     private int _sayac;
 
-    public void Baslat() { _son = Pencere.Imlec(); _tik.Tick += Bak; _tik.Start(); }
-    public void Durdur() { _tik.Stop(); _tik.Tick -= Bak; Yaz(); }
+    public void Baslat() { _son = Pencere.Imlec(); ImlecNabzi.Kipirdadi += Bak; }
+    public void Durdur() { ImlecNabzi.Kipirdadi -= Bak; Yaz(); }
 
-    private void Bak(object? s, EventArgs e)
+    private void Bak((int X, int Y) n)
     {
-        var n = Pencere.Imlec();
         _piksel += Math.Sqrt(Math.Pow(n.X - _son.X, 2) + Math.Pow(n.Y - _son.Y, 2));
         _son = n;
         if (++_sayac % 600 == 0) Yaz();
-        // Boştayken seyrek bakılır.
-        _tik.Interval = TimeSpan.FromMilliseconds(KullanimDurumu.Bosta > TimeSpan.FromSeconds(20) ? 1000 : 100);
     }
 
     private void Yaz()

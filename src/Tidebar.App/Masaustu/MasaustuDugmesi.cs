@@ -16,21 +16,25 @@ internal sealed class MasaustuDugmesiModulu(Baglam baglam) : IModul
 {
     private const double Yakin = 110, Uzak = 150;
     private const int SolDugme = 1;
-    private readonly DispatcherTimer _tik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(120) };
+    // Yalnızca düğme açıkken: imleç dursa da tam ekrana geçilince kapanmalı.
+    private readonly DispatcherTimer _tik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(250) };
     private MasaustuDugmesi? _pencere;
 
-    public void Baslat() { _tik.Tick += Bak; _tik.Start(); }
+    public void Baslat() { _tik.Tick += Yokla; ImlecNabzi.Kipirdadi += Bak; }
 
     public void Durdur()
     {
         _tik.Stop();
-        _tik.Tick -= Bak;
+        _tik.Tick -= Yokla;
+        ImlecNabzi.Kipirdadi -= Bak;
         _pencere?.Close();
     }
 
-    private void Bak(object? s, EventArgs e)
+    private void Yokla(object? s, EventArgs e) => Bak(Pencere.Imlec());
+
+    private void Bak((int X, int Y) n)
     {
-        var (x, y) = Pencere.Imlec();
+        var (x, y) = n;
         if (_pencere is { } p)
         {
             var kal = baglam.Izleyici.TamEkran != p.Ekran.Tutamac && Uzaklik(p.Ekran, x, y) < Uzak;
@@ -41,7 +45,8 @@ internal sealed class MasaustuDugmesiModulu(Baglam baglam) : IModul
         if (Native.Masaustu.TusBasili(SolDugme)) return;
         if (Ekran.Hepsi().FirstOrDefault(k => Uzaklik(k, x, y) < Yakin) is not { } ekran || ekran.Tutamac == baglam.Izleyici.TamEkran) return;
         _pencere = new MasaustuDugmesi(ekran, baglam);
-        _pencere.Closed += (_, _) => _pencere = null;
+        _pencere.Closed += (_, _) => { _pencere = null; _tik.Stop(); };
+        _tik.Start();
         _pencere.Show();
         _pencere.Ac();
     }
