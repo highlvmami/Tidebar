@@ -75,7 +75,7 @@
         </Style>
     </Window.Resources>
     <Grid>
-        <Grid.ColumnDefinitions><ColumnDefinition Width="212" /><ColumnDefinition /></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="212" MaxWidth="290" /><ColumnDefinition /></Grid.ColumnDefinitions>
         <DockPanel Margin="16,18,8,16">
             <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
                 <TextBox x:Name="Arama" Style="{StaticResource Kutu}" AutomationProperties.Name="{g:Dil 'Ayarlarda ara'}" TextChanged="Ara" />
@@ -154,7 +154,7 @@
                         </Border>
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding ArayuzDili}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Dil'}">
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding ArayuzDili}" MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Dil'}">
                                     <ComboBoxItem Content="{g:Dil 'Windows\'un dili'}" />
                                     <ComboBoxItem Content="Türkçe" />
                                     <ComboBoxItem Content="English" />
@@ -167,7 +167,7 @@
                         </Border>
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding Yogunluk}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Satır aralığı'}">
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding Yogunluk}" MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Satır aralığı'}">
                                     <ComboBoxItem Content="{g:Dil 'Sıkışık'}" />
                                     <ComboBoxItem Content="Normal" />
                                     <ComboBoxItem Content="{g:Dil 'Ferah'}" />
@@ -190,8 +190,8 @@
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <ComboBox ItemsSource="{Binding SaatListesi, Mode=OneWay}" SelectedIndex="{Binding GeceBas}" Width="80" AutomationProperties.Name="{g:Dil 'Gece başlangıcı'}" />
-                                    <ComboBox ItemsSource="{Binding SaatListesi, Mode=OneWay}" SelectedIndex="{Binding GeceBit}" Width="80" Margin="8,0,0,0" AutomationProperties.Name="{g:Dil 'Gece bitişi'}" />
+                                    <ComboBox ItemsSource="{Binding SaatListesi, Mode=OneWay}" SelectedIndex="{Binding GeceBas}" MinWidth="80" AutomationProperties.Name="{g:Dil 'Gece başlangıcı'}" />
+                                    <ComboBox ItemsSource="{Binding SaatListesi, Mode=OneWay}" SelectedIndex="{Binding GeceBit}" MinWidth="80" Margin="8,0,0,0" AutomationProperties.Name="{g:Dil 'Gece bitişi'}" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Text="{g:Dil 'Gece saatleri'}" />
@@ -201,7 +201,7 @@
                         </Border>
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding ImlecPaketi}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'İmleç paketi'}">
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding ImlecPaketi}" MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'İmleç paketi'}">
                                     <ComboBoxItem Content="{g:Dil 'Temanın rengi'}" />
                                     <ComboBoxItem Content="{g:Dil 'Siyah'}" />
                                     <ComboBoxItem Content="{g:Dil 'Büyük beyaz'}" />
@@ -228,7 +228,7 @@
                         <TextBlock Text="{g:Dil 'Dinamik ada'}" Style="{StaticResource BolumBasligi}" />
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding HapEkleri, Mode=OneWay}" SelectedIndex="{Binding HapEki}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Saatin yanında göster'}" />
+                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding HapEkleri, Mode=OneWay}" SelectedIndex="{Binding HapEki}" MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Saatin yanında göster'}" />
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Text="{g:Dil 'Saatin yanında göster'}" />
                                     <TextBlock Text="{g:Dil 'Kapalı adada saatin yanında duran kısa bilgi.'}" Style="{StaticResource Alt}" />
@@ -237,7 +237,7 @@
                         </Border>
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding SaatYuzu}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Saat yüzü'}">
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding SaatYuzu}" MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Saat yüzü'}">
                                     <ComboBoxItem Content="{g:Dil 'Rakamlı'}" />
                                     <ComboBoxItem Content="{g:Dil 'İbreli'}" />
                                     <ComboBoxItem Content="{g:Dil 'Yazıyla'}" />
@@ -268,7 +268,7 @@
                         <TextBlock Text="Dock" Style="{StaticResource BolumBasligi}" />
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding DockGizlenme}" Width="210" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Dock ne zaman gizlensin'}">
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding DockGizlenme}" MinWidth="210" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Dock ne zaman gizlensin'}">
                                     <ComboBoxItem Content="{g:Dil 'Üstüne pencere gelince'}" />
                                     <ComboBoxItem Content="{g:Dil 'Her zaman'}" />
                                     <ComboBoxItem Content="{g:Dil 'Hiçbir zaman'}" />
@@ -284,11 +284,11 @@
                             <StackPanel>
                                 <TextBlock Text="{g:Dil 'Yer ve görünüş'}" />
                                 <TextBlock Text="{g:Dil 'Dock\'un boş yerine sağ tıklayınca da aynı seçenekler çıkar. Her profilin kendi uygulamaları olur.'}" Style="{StaticResource Alt}" />
-                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockProfilleri, Mode=OneWay}" SelectedIndex="{Binding DockProfili}" AutomationProperties.Name="{g:Dil 'Dock profili'}" /><TextBlock Text="{g:Dil 'Dock profili'}" VerticalAlignment="Center" /></DockPanel>
-                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockKenarlari, Mode=OneWay}" SelectedIndex="{Binding DockKenar}" AutomationProperties.Name="{g:Dil 'Dock\'un yeri'}" /><TextBlock Text="{g:Dil 'Dock\'un yeri'}" VerticalAlignment="Center" /></DockPanel>
-                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockZeminleri, Mode=OneWay}" SelectedIndex="{Binding DockZemini}" AutomationProperties.Name="{g:Dil 'Zemin'}" /><TextBlock Text="{g:Dil 'Zemin'}" VerticalAlignment="Center" /></DockPanel>
-                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockGostergeleri, Mode=OneWay}" SelectedIndex="{Binding DockGosterge}" AutomationProperties.Name="{g:Dil 'Açık uygulama işareti'}" /><TextBlock Text="{g:Dil 'Açık uygulama işareti'}" VerticalAlignment="Center" /></DockPanel>
-                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="210" ItemsSource="{Binding DockAcilimlari, Mode=OneWay}" SelectedIndex="{Binding DockAcilim}" AutomationProperties.Name="{g:Dil 'Klasörler nasıl açılsın'}" /><TextBlock Text="{g:Dil 'Klasörler nasıl açılsın'}" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" MinWidth="210" ItemsSource="{Binding DockProfilleri, Mode=OneWay}" SelectedIndex="{Binding DockProfili}" AutomationProperties.Name="{g:Dil 'Dock profili'}" /><TextBlock Text="{g:Dil 'Dock profili'}" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" MinWidth="210" ItemsSource="{Binding DockKenarlari, Mode=OneWay}" SelectedIndex="{Binding DockKenar}" AutomationProperties.Name="{g:Dil 'Dock\'un yeri'}" /><TextBlock Text="{g:Dil 'Dock\'un yeri'}" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" MinWidth="210" ItemsSource="{Binding DockZeminleri, Mode=OneWay}" SelectedIndex="{Binding DockZemini}" AutomationProperties.Name="{g:Dil 'Zemin'}" /><TextBlock Text="{g:Dil 'Zemin'}" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" MinWidth="210" ItemsSource="{Binding DockGostergeleri, Mode=OneWay}" SelectedIndex="{Binding DockGosterge}" AutomationProperties.Name="{g:Dil 'Açık uygulama işareti'}" /><TextBlock Text="{g:Dil 'Açık uygulama işareti'}" VerticalAlignment="Center" /></DockPanel>
+                                <DockPanel Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" MinWidth="210" ItemsSource="{Binding DockAcilimlari, Mode=OneWay}" SelectedIndex="{Binding DockAcilim}" AutomationProperties.Name="{g:Dil 'Klasörler nasıl açılsın'}" /><TextBlock Text="{g:Dil 'Klasörler nasıl açılsın'}" VerticalAlignment="Center" /></DockPanel>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KartStili}">
@@ -326,7 +326,7 @@
                         <TextBlock Text="{g:Dil 'Pencereler'}" Style="{StaticResource BolumBasligi}" />
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding IzgaraDuzeni}" Width="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Izgara düzeni'}">
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding IzgaraDuzeni}" MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Izgara düzeni'}">
                                     <ComboBoxItem Content="{g:Dil 'İki yarı'}" />
                                     <ComboBoxItem Content="{g:Dil 'Üç sütun'}" />
                                     <ComboBoxItem Content="{g:Dil 'Dört köşe'}" />
@@ -377,7 +377,7 @@
                         <TextBlock Text="{g:Dil 'Sesler ve eğlence'}" Style="{StaticResource BolumBasligi}" />
                         <Border Style="{StaticResource KartStili}">
                             <DockPanel>
-                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding SesPaketleri, Mode=OneWay}" SelectedIndex="{Binding SesPaketi}" Width="130" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Ses paketi'}" />
+                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding SesPaketleri, Mode=OneWay}" SelectedIndex="{Binding SesPaketi}" MinWidth="130" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Ses paketi'}" />
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Text="{g:Dil 'Ses paketi'}" />
                                     <TextBlock Text="{g:Dil 'Etkileşim sesleri açıkken kullanılan tını. Seçince bir örnek çalar.'}" Style="{StaticResource Alt}" />

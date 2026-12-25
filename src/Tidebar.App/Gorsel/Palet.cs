@@ -24,6 +24,10 @@ public sealed class Palet : INotifyPropertyChanged
     public Color SolukMetin { get; private set; }
     public Color Vurgu { get; private set; }
     public Color Uyari { get; private set; }
+    /// <summary>Seçili düğmenin üstünde okunan vurgu rengi.</summary>
+    public Color VurguYazi { get; private set; }
+    /// <summary>Vurgu rengiyle dolu yüzeyin üstündeki yazı.</summary>
+    public Color VurguUstu { get; private set; }
     /// <summary>Zeminin üstüne ince tabaka çizmek için: koyu temada beyaz, açık temada siyah.</summary>
     public Color Ortu { get; private set; }
     public FontFamily Yazi { get; private set; } = new("Segoe UI");
@@ -36,7 +40,9 @@ public sealed class Palet : INotifyPropertyChanged
         if (!t.Gecerli) return;
         Tema = t;
         (Zemin, Kart, Kenar, Metin, SolukMetin, Vurgu, Uyari) = (R(t.Zemin), R(t.Kart), R(t.Kenar), R(t.Metin), R(t.Soluk), R(t.Vurgu), R(t.Uyari));
-        Ortu = t.AcikMi ? Colors.Black : Colors.White;
+        (VurguYazi, VurguUstu) = (R(t.VurguYazi), R(t.VurguUstu));
+        var o = t.AcikMi ? Colors.Black : Colors.White;
+        Ortu = Color.FromArgb((byte)(255 * t.OrtuOrani), o.R, o.G, o.B);
         Yazi = new FontFamily(t.Yazi);
         PropertyChanged?.Invoke(this, new(null));
         Degisti?.Invoke();

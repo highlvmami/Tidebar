@@ -23,6 +23,18 @@ public class TemaTestleri
     }
 
     [Fact]
+    public void Vurgu_uzerindeki_ve_secili_dugmedeki_yazi_okunur()
+    {
+        foreach (var t in Tema.Hazir)
+        {
+            Assert.True(Tema.Karsitlik(t.VurguUstu, t.Vurgu) >= 4.5, $"{t.Ad} vurgu üstü");
+            var ((r, g, b), o, k) = (Tema.Renk(t.Zemin)!.Value, 0.22 * t.OrtuOrani, t.AcikMi ? 0 : 255);
+            var dugme = Tema.Hex((int)(r * (1 - o) + k * o), (int)(g * (1 - o) + k * o), (int)(b * (1 - o) + k * o));
+            Assert.True(Tema.Karsitlik(t.VurguYazi, dugme) >= 4.5, $"{t.Ad} seçili düğme {t.VurguYazi} {dugme}");
+        }
+    }
+
+    [Fact]
     public void Tema_dosyaya_gider_gelir_bozuk_dosya_reddedilir()
     {
         Assert.Equal(Tema.Hazir[3], Tema.Oku(Tema.Hazir[3].Yaz()));

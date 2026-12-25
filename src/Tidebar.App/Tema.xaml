@@ -9,6 +9,8 @@
     <SolidColorBrush x:Key="Metin" Color="{Binding Metin, Source={x:Static g:Palet.Tek}}" />
     <SolidColorBrush x:Key="SolukMetin" Color="{Binding SolukMetin, Source={x:Static g:Palet.Tek}}" />
     <SolidColorBrush x:Key="Vurgu" Color="{Binding Vurgu, Source={x:Static g:Palet.Tek}}" />
+    <SolidColorBrush x:Key="VurguYazi" Color="{Binding VurguYazi, Source={x:Static g:Palet.Tek}}" />
+    <SolidColorBrush x:Key="VurguUstu" Color="{Binding VurguUstu, Source={x:Static g:Palet.Tek}}" />
     <SolidColorBrush x:Key="Uyari" Color="{Binding Uyari, Source={x:Static g:Palet.Tek}}" />
     <SolidColorBrush x:Key="Ortu22" Opacity="0.133" Color="{Binding Ortu, Source={x:Static g:Palet.Tek}}" />
     <SolidColorBrush x:Key="Ortu24" Opacity="0.141" Color="{Binding Ortu, Source={x:Static g:Palet.Tek}}" />
@@ -140,7 +142,7 @@
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Govde" Property="Background" Value="{StaticResource Ortu38}" />
-                            <Setter TargetName="Dolu" Property="Foreground" Value="{StaticResource Vurgu}" />
+                            <Setter TargetName="Dolu" Property="Foreground" Value="{StaticResource VurguYazi}" />
                             <Setter TargetName="Ad" Property="Visibility" Value="Visible" />
                             <Trigger.EnterActions>
                                 <BeginStoryboard>

@@ -223,7 +223,7 @@ internal sealed class AjandaPenceresi : AracPenceresi
     private Border Olay(TakvimOlayi o, double boy)
     {
         var ad = Uzun(o.Ad, 12);
-        (ad.Margin, ad.FontWeight, ad.TextTrimming) = (default, FontWeights.SemiBold, TextTrimming.CharacterEllipsis);
+        (ad.Margin, ad.FontWeight, ad.TextTrimming, ad.TextWrapping) = (default, FontWeights.SemiBold, TextTrimming.CharacterEllipsis, boy > 60 ? TextWrapping.Wrap : TextWrapping.NoWrap);
         var ic = new StackPanel { Children = { ad } };
         if (boy > 38) ic.Children.Add(Yazi($"{o.Bas:HH:mm} - {o.Bit:HH:mm}{(o.Yer.Length > 0 ? ", " + o.Yer : "")}", 11));
         var k = new Border { Child = ic, Kose = 8, Height = boy, VerticalAlignment = VerticalAlignment.Top, Padding = new Thickness(8, 3, 6, 3), ClipToBounds = true, ToolTip = $"{o.Ad}\n{o.Bas:HH:mm} - {o.Bit:HH:mm}{(o.Yer.Length > 0 ? "\n" + o.Yer : "")}" };

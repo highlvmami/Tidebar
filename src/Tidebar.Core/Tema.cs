@@ -89,6 +89,31 @@ public sealed record Tema(string Ad, string Zemin, string Kart, string Kenar, st
 
     public bool AcikMi => Parlaklik(Zemin) > 0.4;
 
+    /// <summary>Kart ve düğme tabakalarının koyuluk çarpanı. Açık zeminde siyah tabaka aynı oranda çok daha ağır görünür.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public double OrtuOrani => AcikMi ? 0.5 : 1;
+
+    /// <summary>Vurgu renginin seçili düğmenin üstünde de okunan hâli.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string VurguYazi
+    {
+        get
+        {
+            var (o, (zr, zg, zb), ort) = (0.22 * OrtuOrani, Renk(Zemin) ?? default, AcikMi ? 0 : 255);
+            var dugme = Hex(K(zr), K(zg), K(zb));
+            var (r, g, b) = Renk(Vurgu) ?? default;
+            var (hr, hg, hb) = Renk(Metin) ?? default;
+            for (var i = 0.0; i < 1; i += 0.05)
+                if (Hex(Ara(r, hr, i), Ara(g, hg, i), Ara(b, hb, i)) is var renk && Karsitlik(renk, dugme) >= 4.5) return renk;
+            return Metin;
+            int K(byte k) => (int)(k * (1 - o) + ort * o);
+            static int Ara(byte x, byte y, double i) => (int)(x + (y - x) * i);
+        }
+    }
+
+    /// <summary>Vurgu rengiyle dolu yüzeyin üstündeki yazının rengi.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string VurguUstu => Karsitlik("#FFFFFF", Vurgu) >= Karsitlik("#0A1F2E", Vurgu) ? "#FFFFFF" : "#0A1F2E";
+
     /// <returns>Dosya geçerli bir tema değilse null.</returns>
     public static Tema? Oku(string json)
     {

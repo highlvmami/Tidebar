@@ -27,11 +27,13 @@ internal sealed class AdaPenceresi : KatmanPenceresi
 
     private readonly Baglam _baglam;
     private const double KartBoyu = 232, KartKosesi = 30, PanelKosesi = 36;
-    private (int HapEni, int HapBoyu, int KartEni, int Kose) _olcu;
+    private (int HapEni, int HapBoyu, int KartEni, int Kose, double Yazi) _olcu;
     private Size Hap => new(_olcu.HapEni, _olcu.HapBoyu);
-    private Size Kart => new(_olcu.KartEni, KartBoyu);
+    private Size Kart => new(Math.Min(Panel.Width, _olcu.KartEni * Yakin), KartBoyu * Yakin);
+    /// <summary>Büyük yazıda kartın içi bütünüyle büyür; sekmelerin ölçüleri normal yazıya göredir.</summary>
+    private double Yakin => Math.Max(1, _olcu.Yazi);
     private double HapKosesi => Hap.Height / 2 * _olcu.Kose / 100;
-    internal static (int HapEni, int HapBoyu, int KartEni, int Kose) OlcuAl(Core.Ayar.Ayarlar a) => (Math.Clamp(a.AdaHapEni, 110, 260), Math.Clamp(a.AdaHapBoyu, 28, 46), Math.Clamp(a.AdaKartEni, 380, 620), Math.Clamp(a.AdaKose, 0, 100));
+    internal static (int HapEni, int HapBoyu, int KartEni, int Kose, double Yazi) OlcuAl(Core.Ayar.Ayarlar a) => (Math.Clamp(a.AdaHapEni, 110, 260), Math.Clamp(a.AdaHapBoyu, 28, 46), Math.Clamp(a.AdaKartEni, 380, 620), Math.Clamp(a.AdaKose, 0, 100), Olcek.YaziCarpani(a.YaziBoyu));
     private readonly Yay _en = new(IlkHap.Width), _boy = new(IlkHap.Height), _kose = new(IlkHap.Height / 2);
     private readonly Yay _acik = new(0, sertlik: 260, sonum: 30, esik: 0.002);
     private readonly DonenYazi _saat = new();
@@ -138,11 +140,14 @@ internal sealed class AdaPenceresi : KatmanPenceresi
             Visibility = Visibility.Collapsed,
             Children = { serit, _sekmeIcerigi },
         };
+        IciniYakinlastir();
         cubuk.IlkiniSec();
         _sekmeIste = k =>
         {
             cubuk.Sec(k);
             if (_sekmeIcerigi.Content is Moduller.IYaziIsteyen y && Ekran == Ekran.Hepsi().First(e => e.Ana)) Dispatcher.InvokeAsync(() => { KlavyeyiAl(); y.YaziKutusu.Focus(); }, DispatcherPriority.Input);
+            // Ada komutla açıldıysa her yeni sekme kapanma süresini baştan başlatır.
+            if (_buyuk && _gecikme.IsEnabled && !Govde.IsMouseOver) Planla(false, _sekmeIcerigi.Content is Moduller.IYaziIsteyen ? 30000 : 5000);
             if (_buyuk || Ekran != Ekran.Hepsi().First(e => e.Ana)) return;
             _gecikme.Tag = true;
             GecikmeBitti();
@@ -400,11 +405,21 @@ internal sealed class AdaPenceresi : KatmanPenceresi
 
     private static string HapSimgesi(string kimlik) => kimlik switch { "indirme" => "\uE896", "kopya" => "\uE8C8", "baglanti" => "\uEB5E", "github" => "\uE774", _ => "\uE916" };
 
+    private void IciniYakinlastir()
+    {
+        foreach (var (ad, boyut) in Olcek.Yazilar) if (Yakin > 1) _kartIcerik.Resources[ad] = boyut; else _kartIcerik.Resources.Remove(ad);
+        _kartIcerik.LayoutTransform = Yakin > 1 ? new System.Windows.Media.ScaleTransform(Yakin, Yakin) : System.Windows.Media.Transform.Identity;
+        KartBoyunuYaz(Kart);
+    }
+
+    private void KartBoyunuYaz(Size b) => (_kartIcerik.Width, _kartIcerik.Height) = ((b.Width - 2) / Yakin, (b.Height - 2) / Yakin);
+
     private void OlcuDegisti()
     {
         var o = OlcuAl(_baglam.Ayarlar.Simdiki);
         if (o == _olcu) return;
         _olcu = o;
+        IciniYakinlastir();
         _hapIcerik.Height = Hap.Height - 2;
         _pikapKutusu.Height = Math.Min(PikapBoyu, Hap.Height - 8);
         HapEniniOlc();
@@ -645,7 +660,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
         if (_buyuk || _iletiSatiri.Visibility == Visibility.Visible) _nokta = false;
         var b = !_buyuk ? _nokta ? Nokta : new Size(hapEni, Hap.Height) : _panel ? Panel : Kart;
         // Kapanırken içerik eski boyunda kalır, yalnızca solar.
-        if (_buyuk) (_kartIcerik.Width, _kartIcerik.Height) = (b.Width - 2, b.Height - 2);
+        if (_buyuk) KartBoyunuYaz(b);
         (_en.Hedef, _boy.Hedef) = (b.Width, b.Height);
         _kose.Hedef = _buyuk ? (_panel ? PanelKosesi : KartKosesi) * _olcu.Kose / 100 : _nokta ? b.Height / 2 : HapKosesi;
         _acik.Hedef = _buyuk ? 1 : 0;

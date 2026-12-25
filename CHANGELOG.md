@@ -206,11 +206,15 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 
 ### Değişti
 
+- Açık temalarda kartlar ve seçili düğmeler artık ağır gri değil, üstlerindeki yazılar daha rahat okunuyor.
+- Yazı boyunu büyütünce adanın açık hâli de büyüyor, sekmelerdeki yazı ve düğmeler kesilmiyor.
 - Açılışta dock daha erken geliyor: ikonlar ve uygulama adları arka planda hazırlanıyor.
 - Bilgisayar boştayken Tidebar'ın işlemci kullanımı yarıdan aza indi.
 
 ### Düzeltildi
 
+- Ada komutla açıkken başka sekmeye geçince kart erkenden kapanmıyor.
+- Büyük yazıda ayarların sol menüsündeki ve açılır listelerdeki yazılar kesilmiyor.
 - Windows bir yazı tipini anlık olarak veremeyince Tidebar artık kapanmıyor, ekranı yeniden çiziyor.
 - Telefondan çok uzun metin gönderince "metin çok uzun" uyarısı artık kaybolmuyor.
 - Bir uygulamaya ikinci kez geçince dock'ta ikonu yandaki parçanın üstüne binmiyor, adı da yeniden görünüyor.

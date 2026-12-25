@@ -19,7 +19,7 @@
                             </Trigger>
                             <DataTrigger Binding="{Binding Acik}" Value="True">
                                 <Setter TargetName="Zemin" Property="Background" Value="{StaticResource Vurgu}" />
-                                <Setter Property="Foreground" Value="#0A1F2E" />
+                                <Setter Property="Foreground" Value="{StaticResource VurguUstu}" />
                             </DataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
