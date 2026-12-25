@@ -2310,7 +2310,9 @@ Kaydedilmemiş iş kaybolabilir.	Unsaved work may be lost.
 {0} uygulamasını kapat	Close {0}
 {0} kapatılsın mı?	Close {0}?
 {0} kapatılıyor	Closing {0}
-{0} hâlâ açık, penceresinde bir şey soruyor olabilir.	{0} is still open. Its window may be asking you something.
 {0} kapatılamadı, Windows izin vermedi.	{0} could not be closed. Windows did not allow it.
 Görev Yöneticisi	Task Manager
 Listeyi gizle	Hide the list
+{0} kapanmadı	{0} did not close
+Bir şey soruyor olabilir, penceresine bak.	It may be asking something, check its window.
+Zorla kapat	Force close

@@ -98,21 +98,22 @@ internal sealed class ArkaPlanListesi : StackPanel
         return Yanyana(ac, kapat);
     }
 
-    private Grid Soru(Border yuva, TepsiUygulamasi u, string ad, nint pencere)
+    private Grid Soru(Border yuva, TepsiUygulamasi u, string ad, nint pencere, bool zorla = false)
     {
         var yazi = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 4, 8, 4) };
-        yazi.Children.Add(new TextBlock { Text = Dil.B($"{ad} kapatılsın mı?"), Boy = 13, TextWrapping = TextWrapping.Wrap });
-        yazi.Children.Add(Soluk(Dil.C("Kaydedilmemiş iş kaybolabilir."), default));
-        var evet = new Button { Content = Dil.C("Kapat"), Style = Bul("KucukDugme"), Focusable = false };
+        yazi.Children.Add(new TextBlock { Text = zorla ? Dil.B($"{ad} kapanmadı") : Dil.B($"{ad} kapatılsın mı?"), Boy = 13, TextWrapping = TextWrapping.Wrap });
+        yazi.Children.Add(Soluk(zorla ? Dil.C("Bir şey soruyor olabilir, penceresine bak.") : Dil.C("Kaydedilmemiş iş kaybolabilir."), default));
+        var evet = new Button { Content = zorla ? Dil.C("Zorla kapat") : Dil.C("Kapat"), Style = Bul("KucukDugme"), Focusable = false };
         var hayir = new Button { Content = Dil.C("Vazgeç"), Style = Bul("KucukDugme"), Margin = new Thickness(0, 0, 6, 0), Focusable = false };
+        yazi.Loaded += (_, _) => yuva.BringIntoView();
         hayir.Click += (_, _) => yuva.Child = Satir(yuva, u, ad, pencere);
         evet.Click += async (_, _) =>
         {
             yuva.Child = Soluk(Dil.B($"{ad} kapatılıyor"), new Thickness(8, 14, 8, 14));
             var oyun = Oyun;
-            var sonuc = await Task.Run(() => TepsiUygulamalari.Kapat(u.Yol, oyun));
-            if (sonuc == KapatmaSonucu.Kapandi) { Doldur(); return; }
-            yuva.Child = Soluk(sonuc == KapatmaSonucu.Soruyor ? Dil.B($"{ad} hâlâ açık, penceresinde bir şey soruyor olabilir.") : Dil.B($"{ad} kapatılamadı, Windows izin vermedi."), new Thickness(8, 8, 8, 8));
+            var sonuc = await Task.Run(() => TepsiUygulamalari.Kapat(u.Yol, oyun, zorla));
+            if (sonuc == KapatmaSonucu.Kapandi) Doldur();
+            else yuva.Child = sonuc == KapatmaSonucu.Soruyor ? Soru(yuva, u, ad, pencere, zorla: true) : Soluk(Dil.B($"{ad} kapatılamadı, Windows izin vermedi."), new Thickness(8));
         };
         return Yanyana(yazi, new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0), Children = { hayir, evet } });
     }

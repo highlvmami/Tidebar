@@ -31,11 +31,12 @@ public static unsafe partial class TepsiUygulamalari
 
     /// <summary>
     /// Önce pencerelerinden kapanmaları istenir, sonra arka planda kalan süreç bitirilir. Pencere hâlâ açıksa
-    /// uygulama kaydetmek gibi bir şey soruyordur; o zaman zorlanmaz. Bekler, arayüz iş parçacığından çağrılmaz.
+    /// uygulama bir şey soruyor veya kapanma isteğini saymıyordur; karar kullanıcınındır. Bekler, arayüz iş parçacığından çağrılmaz.
     /// </summary>
-    public static KapatmaSonucu Kapat(string yol, IReadOnlySet<string> oyunlar)
+    /// <param name="zorla">Pencerelere sormadan süreci bitirir.</param>
+    public static KapatmaSonucu Kapat(string yol, IReadOnlySet<string> oyunlar, bool zorla = false)
     {
-        var pencereler = Pencereler(yol, oyunlar);
+        var pencereler = zorla ? [] : Pencereler(yol, oyunlar);
         foreach (var p in pencereler) AcikPencereler.Kapat(p);
         for (var i = 0; i < 25 && pencereler.Count > 0; i++)
         {
@@ -44,16 +45,26 @@ public static unsafe partial class TepsiUygulamalari
             pencereler = Pencereler(yol, oyunlar);
         }
         if (pencereler.Count > 0) return KapatmaSonucu.Soruyor;
-        // Yalnızca bu programın süreçleri: başlattığı başka uygulamalar açık kalır.
-        foreach (var pid in Surecler(yol, oyunlar))
-            try
-            {
-                using var s = Process.GetProcessById((int)pid);
-                s.Kill();
-                s.WaitForExit(1500);
-            }
-            catch (Exception h) when (h is ArgumentException or Win32Exception or InvalidOperationException) { }
+        // Yalnızca bu programın süreçleri: başlattığı başka uygulamalar açık kalır. Ana süreç, biten yardımcısını
+        // son anda yeniden başlatabilir; bu yüzden bir kez bitirmek yetmez.
+        for (var tur = 0; tur < 5; tur++)
+        {
+            var kalan = Surecler(yol, oyunlar);
+            if (kalan.Count == 0) return KapatmaSonucu.Kapandi;
+            foreach (var pid in kalan) Bitir(pid);
+            Thread.Sleep(250);
+        }
         return Surecler(yol, oyunlar).Count == 0 ? KapatmaSonucu.Kapandi : KapatmaSonucu.Olmadi;
+    }
+
+    private static void Bitir(uint pid)
+    {
+        try
+        {
+            using var s = Process.GetProcessById((int)pid);
+            s.Kill();
+        }
+        catch (Exception h) when (h is ArgumentException or Win32Exception or InvalidOperationException) { }
     }
 
     private static List<nint> Pencereler(string yol, IReadOnlySet<string> oyunlar)
