@@ -423,6 +423,7 @@ internal sealed class YerlesimSayfasi : AyarSayfasi
         {
             case "ada":
                 l.Add(AnahtarSatiri("ada"));
+                GorunumSecimi();
                 l.Add(AnahtarSatiri("ada-grup", Dil.C("Gruplu sekmeler (sıra grubun içinde geçerli olur)")));
                 l.Add(SecimSatiri(Dil.C("Saatin yanında"), Ada.HapEkleri.Secenekler.Select(s => s.Ad), Ada.HapEkleri.Secenekler.ToList().FindIndex(s => s.Kimlik == A.HapEki), (a, i) => a.HapEki = Ada.HapEkleri.Secenekler[i].Kimlik));
                 break;
@@ -449,6 +450,8 @@ internal sealed class YerlesimSayfasi : AyarSayfasi
         {
             a.EskiGorunum.Remove(_bolge);
             if (i == 1) a.EskiGorunum.Add(_bolge);
+            // Ada hep açık durur, yeni tasarım için yeniden kurulur.
+            if (_bolge == "ada") Dispatcher.InvokeAsync(_b.SekmeleriYenile);
         }));
         var git = Dugme(Dil.C("Bu bölümün bütün ayarları"), () => _b.AyarBolumuAc(ayar));
         (git.HorizontalAlignment, git.Margin) = (HorizontalAlignment.Left, new Thickness(0, 8, 0, 0));

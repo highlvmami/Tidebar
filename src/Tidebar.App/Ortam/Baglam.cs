@@ -211,7 +211,8 @@ public sealed class Baglam : IDisposable
     public HapIsi? IkinciHap => _hap.FirstOrDefault(i => i.Eylem is not null) ?? _hap.FirstOrDefault(i => i != BirinciHap && i != YandakiHap);
     /// <summary>Adanın kendisinde, ilk işin yanında duran ikinci iş.</summary>
     public HapIsi? YandakiHap => !Bayrak("ada-ikili") || BirinciHap is not { } b ? null : _hap.FirstOrDefault(i => i.Eylem is null && i != b);
-    private HapIsi? BirinciHap => _hap.FirstOrDefault(i => i.Eylem is null);
+    /// <summary>Adanın kendisinde duran ilk iş.</summary>
+    public HapIsi? BirinciHap => _hap.FirstOrDefault(i => i.Eylem is null);
 
     /// <summary>Ada boştaki boyunda mı. Büyükken veya ileti gösterirken ikinci hapın yeri yoktur.</summary>
     public bool AdaSade
@@ -246,6 +247,7 @@ public sealed class Baglam : IDisposable
     public event Action<double?, System.Windows.Media.Brush?>? Dalga;
     /// <summary>Çalan şarkının kapağı. Oynatıcı vermiyorsa null.</summary>
     public System.Windows.Media.ImageSource? CalanKapak { get; set; }
+    public string CalanAd { get; set; } = "";
     public void DalgaYaz(double? tepe, System.Windows.Media.Brush? renk) => Dalga?.Invoke(tepe, renk);
 
     /// <summary>Kapalı adanın genişliği. Saatin yanına bilgi eklenince büyür, ikinci hap ona göre yer değiştirir.</summary>

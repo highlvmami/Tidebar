@@ -9,6 +9,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Başlat menüsü küçüldü ve dock'un hemen üstüne geldi: en çok açtığın uygulamalar kartta, arama altta. "Hepsi" bütün uygulamaları açar.
 - Hızlı ayarlar ayrı kapsüllerden oluşuyor. Açık olan renkle dolar, ses ve parlaklık kalın kaydırıcılarla ayarlanır. Odak modu da burada.
 - Yan paneller kenara yapışık birer çekmece oldu. Sekmeler adıyla yazıyor, iç içe kutular kalktı, Notlar kaç iş kaldığını söylüyor.
+- Üstteki ada ayrı kapsüllere bölündü: solda çalan şarkının adı, ortada saat, sağda süren iş veya sayaç. Açılınca içerik kartı ve yuvarlak sekmeler altında ayrı durur.
 - Bu menülerin eski hâli Yerleşim sayfasındaki "Tasarımı" seçeneğinden geri gelir.
 - Dock'un yeni görünümü: Adacıklar. Başlat, uygulamalar ve saat ayrı kapsüllerde durur. Sol altta tek düğme görünür, üstüne gelince araçlar açılır. Eski görünüm "Zemin" ayarında "Cam" adıyla duruyor.
 - Alttaki gruba arka planda çalışan uygulamaları gösteren bir düğme geldi. Listeden uygulamayı açabilir veya sorarak kapatabilirsin.

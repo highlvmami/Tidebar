@@ -167,6 +167,7 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
             if (oturum == _oturum) 
             {
                 (_renk, baglam.CalanKapak) = (kapak is null ? null : Canli(kapak), kapak);
+                baglam.CalanAd = b.Title ?? "";
                 _sarkiRengi = kapak is null ? null : Gorsel.TemaHizmeti.Renk(kapak);
                 RengiBildir();
             }

@@ -439,3 +439,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN32 | Hızlı ayarlar: kapsüller | yapıldı | Gece ışığını açıp kapatmak için Windows'ta resmî bir yol yok; ayar sayfası dişli menüsünden açılır, yerinde Odak modu var |
 | YN33 | Başlat: adacık görünümü | yapıldı | Kartta sabitlenenler, sonra çok açılanlar, dock'takiler ve ekran süresinde öne çıkanlar; ızgara ve tam ekran yalnızca eski tasarımda |
 | YN34 | Yan paneller: çekmece | yapıldı | Kenara yapışık ve tam boy; panel boyu ayarı yalnızca eski tasarımda geçerli |
+| YN35 | Ada: ayrı kapsüller | yapıldı | Şarkı, saat ve süren iş yan yana; kapsüle tıklayınca kendi sekmesi açılır |

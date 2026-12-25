@@ -20,9 +20,11 @@ internal sealed class SekmeCubugu : StackPanel
     private RadioButton? _tutulan;
     private double _basladigiX;
     private bool _surukleniyor;
+    private readonly bool _daire;
 
-    public SekmeCubugu(IReadOnlyList<AdaSekmesi> sekmeler, bool gruplu)
+    public SekmeCubugu(IReadOnlyList<AdaSekmesi> sekmeler, bool gruplu, bool daire = false)
     {
+        _daire = daire;
         Orientation = Orientation.Horizontal;
         HorizontalAlignment = HorizontalAlignment.Center;
         // Sığan az sayıda sekmeyi gruplamak yalnızca fazladan tıklama olurdu.
@@ -34,8 +36,8 @@ internal sealed class SekmeCubugu : StackPanel
             if (grup is not null) Children.Add(_gruplar[grup.Kimlik] = GrupDugmesi(grup));
             foreach (var s in uyeler)
             {
-                var d = new RadioButton { Content = s.Simge, ToolTip = s.Ad, GroupName = null, Style = (Style)Application.Current.FindResource("SekmeDugmesi") };
-                (d.MinWidth, d.Margin) = (32, new Thickness(-1, 0, -1, 0));
+                var d = new RadioButton { Content = s.Simge, ToolTip = s.Ad, GroupName = null, Style = (Style)Application.Current.FindResource(daire ? "DaireSekme" : "SekmeDugmesi") };
+                if (!daire) (d.MinWidth, d.Margin) = (32, new Thickness(-1, 0, -1, 0));
                 Etiket.SetMetin(d, s.Ad);
                 AutomationProperties.SetName(d, s.Ad);
                 d.Checked += (_, _) => { GrubuAc(grup?.Kimlik); Secildi?.Invoke(s); d.Dispatcher.InvokeAsync(d.BringIntoView, System.Windows.Threading.DispatcherPriority.Loaded); };
@@ -56,6 +58,7 @@ internal sealed class SekmeCubugu : StackPanel
     private Button GrupDugmesi(SekmeGruplari.Grup g)
     {
         var d = new Button { Content = new TextBlock { Text = g.Simge, Style = (Style)Application.Current.FindResource("Simge"), FontSize = 16 }, Style = (Style)Application.Current.FindResource("SimgeDugmesi"), Width = 30, Height = 32, Margin = new Thickness(1, 0, 1, 0), ToolTip = g.Ad, Opacity = 0.6 };
+        if (_daire) (d.Width, d.Height, d.Margin) = (40, 40, new Thickness(0));
         AutomationProperties.SetName(d, Dil.B($"{g.Ad} grubu"));
         d.Click += (_, _) => Sirali.First(b => b.Grup == g.Kimlik).Dugme.IsChecked = true;
         Tasima.Bekleyince(d, () => Sirali.First(b => b.Grup == g.Kimlik).Dugme.IsChecked = true, Tasima.Ic);
