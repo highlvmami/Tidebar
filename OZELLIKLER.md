@@ -438,3 +438,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN31 | Dock: Adacıklar görünümü | yapıldı | Başlat, uygulamalar ve durum ayrı kapsüllerde; sol alt grup tek düğmeye toplanır, imleç veya sürüklenen dosya gelince açılır. Bu zeminde ikon kutusu, gölge ve yansıma çizilmez |
 | YN32 | Hızlı ayarlar: kapsüller | yapıldı | Gece ışığını açıp kapatmak için Windows'ta resmî bir yol yok; ayar sayfası dişli menüsünden açılır, yerinde Odak modu var |
 | YN33 | Başlat: adacık görünümü | yapıldı | Kartta sabitlenenler, sonra çok açılanlar, dock'takiler ve ekran süresinde öne çıkanlar; ızgara ve tam ekran yalnızca eski tasarımda |
+| YN34 | Yan paneller: çekmece | yapıldı | Kenara yapışık ve tam boy; panel boyu ayarı yalnızca eski tasarımda geçerli |

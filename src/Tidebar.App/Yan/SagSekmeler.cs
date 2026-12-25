@@ -20,7 +20,7 @@ internal sealed partial class YanSekmeler
     private IReadOnlyList<YanSekme> Sag =>
     [
         new("sag-widget", "\uF246", Dil.C("Pano"), Widgetlar),
-        new("sag-not", "\uE70B", Dil.C("Notlar"), Notlar),
+        new("sag-not", "\uE70B", Dil.C("Notlar"), Notlar, () => baglam.Notlar.Isler.Count(i => !i.Bitti) is > 0 and var n ? Dil.B($"Bugün {n} iş kaldı") : baglam.Notlar.Isler.Count > 0 ? Dil.C("Bütün işler bitti") : Dil.C("Bugün için iş yok")),
         new("sag-aliskanlik", "\uE9D5", Dil.C("Her gün"), () => new AltSekmeler(baglam, "sag-aliskanlik",
             new("aliskanlik", Dil.C("Alışkanlıklar"), Aliskanliklar), new("kelime", Dil.C("İngilizce kelimeler"), KelimeSekmesi))),
         new("sag-ses", "\uE767", Dil.C("Ortam sesleri"), OrtamSesleri),

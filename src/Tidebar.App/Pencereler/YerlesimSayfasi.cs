@@ -435,6 +435,7 @@ internal sealed class YerlesimSayfasi : AyarSayfasi
             case "panel":
                 l.Add(AnahtarSatiri("sol-panel"));
                 l.Add(AnahtarSatiri("sag-panel"));
+                GorunumSecimi();
                 break;
             case "hizli": l.Add(AnahtarSatiri("hizli-ayarlar")); GorunumSecimi(); break;
             case "baslat":

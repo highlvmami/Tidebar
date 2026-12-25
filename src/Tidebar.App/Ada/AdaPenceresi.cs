@@ -493,7 +493,7 @@ internal sealed class AdaPenceresi : KatmanPenceresi
     }
 
     /// <summary>O yönde başka sekme varsa kenar solar.</summary>
-    private static void KenarlariSoldur(ScrollViewer s)
+    internal static void KenarlariSoldur(ScrollViewer s)
     {
         var (sol, sag) = (s.HorizontalOffset > 1, s.HorizontalOffset < s.ScrollableWidth - 1);
         if (!sol && !sag) { s.OpacityMask = null; return; }

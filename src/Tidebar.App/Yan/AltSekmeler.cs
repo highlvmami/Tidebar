@@ -19,7 +19,9 @@ internal sealed class AltSekmeler : DockPanel
     public AltSekmeler(Baglam b, string sekme, params AltSekme[] bolumler)
     {
         var icerik = new ContentControl { Focusable = false };
-        var serit = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, sekme.StartsWith("sag-") || sekme.StartsWith("sol-") ? 10 : 0) };
+        // Çekmecede her şey sola yaslıdır.
+        var solda = (sekme.StartsWith("sag-") || sekme.StartsWith("sol-")) && !b.Ayarlar.Simdiki.EskiGorunum.Contains("panel");
+        var serit = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = solda ? HorizontalAlignment.Left : HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, sekme.StartsWith("sag-") || sekme.StartsWith("sol-") ? 10 : 0) };
         var acik = new Dictionary<string, FrameworkElement>();
         foreach (var a in bolumler)
         {
