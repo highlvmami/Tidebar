@@ -24,14 +24,14 @@ internal sealed class YanKulp : KatmanPenceresi
     private readonly bool _sol;
     private double? _basma;
 
-    public YanKulp(Ekran ekran, Baglam baglam, bool sol, Action<Ekran, double?> ac) : base(ekran, baglam.Gorunum)
+    public YanKulp(Ekran ekran, Baglam baglam, bool sol, Action<Ekran, double?, bool> ac) : base(ekran, baglam.Gorunum)
     {
         _sol = sol;
         var ad = sol ? Dil.C("Sol panel") : Dil.C("Sağ panel");
         Title = Dil.B($"Tidebar {ad} kulpu");
         var dugme = new Button { Opacity = 0, Cursor = Cursors.Hand, Focusable = false };
         AutomationProperties.SetName(dugme, ad);
-        dugme.Click += (_, _) => ac(ekran, null);
+        dugme.Click += (_, _) => ac(ekran, null, false);
         dugme.PreviewMouseLeftButtonDown += (_, e) => _basma = PointToScreen(e.GetPosition(this)).X;
         dugme.PreviewMouseMove += (_, e) =>
         {
@@ -40,10 +40,10 @@ internal sealed class YanKulp : KatmanPenceresi
             if (cekme < 6) return;
             _basma = null;
             dugme.ReleaseMouseCapture();
-            ac(ekran, b);
+            ac(ekran, b, false);
         };
         dugme.PreviewMouseLeftButtonUp += (_, _) => _basma = null;
-        Tasima.Bekleyince(dugme, () => ac(ekran, null), d => Tasima.Metin(d) || d.GetDataPresent(DataFormats.FileDrop));
+        Tasima.Bekleyince(dugme, () => ac(ekran, null, false), d => Tasima.Metin(d) || d.GetDataPresent(DataFormats.FileDrop));
         _ritim = () => { if (baglam.Bayrak("ritim") && !AnimasyonMotoru.HareketAzalt) Vur(); };
         baglam.AdaAcildi += _ritim;
         Closed += (_, _) => baglam.AdaAcildi -= _ritim;
@@ -55,6 +55,34 @@ internal sealed class YanKulp : KatmanPenceresi
         _ayarlar = baglam.Ayarlar;
         _dockta = Dockta;
         _ayarlar.Degisti += AyarDegisti;
+        _bekle.Tick += (_, _) =>
+        {
+            _bekle.Stop();
+            if (!_kurulu || !Yakin(Pencere.Imlec())) return;
+            _kurulu = false;
+            ac(ekran, null, true);
+        };
+        ImlecNabzi.Kipirdadi += ImleceBak;
+    }
+
+    private const double YakinEn = 12, YakinBoy = 0.2;
+    private readonly System.Windows.Threading.DispatcherTimer _bekle = new() { Interval = TimeSpan.FromMilliseconds(110) };
+    /// <summary>Panel kapandıktan sonra imleç kenardan bir kez uzaklaşmadan yeniden açılmaz.</summary>
+    private bool _kurulu = true;
+
+    // Kenardan geçip giden imleç açmaz, kısa bir an durması gerekir. Tuş basılıyken pencere veya yazı sürükleniyordur.
+    private void ImleceBak((int X, int Y) n)
+    {
+        if (!Yakin(n)) { _bekle.Stop(); _kurulu = true; }
+        else if (_kurulu && !_bekle.IsEnabled) _bekle.Start();
+    }
+
+    private bool Yakin((int X, int Y) n)
+    {
+        if (Gizli || !_ayarlar.Simdiki.PanelYaklasinca || Native.Masaustu.TusBasili(1) || Native.Masaustu.TusBasili(2)) return false;
+        var (o, c, y) = (Ekran.Olcek, Ekran.CalismaAlani, Yer);
+        return (_sol ? n.X >= c.Sol && n.X < c.Sol + YakinEn * o : n.X < c.Sag && n.X >= c.Sag - YakinEn * o)
+            && Math.Abs(n.Y - (y.Ust + y.Alt) / 2) <= Math.Max(Boy * o / 2, c.Yukseklik * (Dockta ? 0 : YakinBoy));
     }
 
     private readonly Action _ritim;
@@ -90,6 +118,8 @@ internal sealed class YanKulp : KatmanPenceresi
     protected override void OnClosed(EventArgs e)
     {
         _ayarlar.Degisti -= AyarDegisti;
+        ImlecNabzi.Kipirdadi -= ImleceBak;
+        _bekle.Stop();
         base.OnClosed(e);
     }
 
@@ -226,12 +256,41 @@ internal sealed class YanPanel : KatmanPenceresi
     }
 
     /// <param name="cekme">Kulptan çekilerek açıldıysa imlecin bastığı yer.</param>
-    public void Goster(double? cekme)
+    /// <param name="yaklasti">İmleç kenara geldiği için açıldıysa odak alınmaz ve imleç uzaklaşınca kapanır.</param>
+    public void Goster(double? cekme, bool yaklasti = false)
     {
         Show();
-        Activate();
+        if (yaklasti) UzaklasincaKapat(); else Activate();
         if (cekme is { } x) { _kayma.Atla(Genislik); CekmeBaslat(x, Genislik); }
         Oynat();
+    }
+
+    /// <summary>İçine tıklanınca panel odağı alır; o andan sonra yalnızca dışarı tıklanınca kapanır.</summary>
+    private void UzaklasincaKapat()
+    {
+        const int EnCokDisarida = 3;
+        var disarida = 0;
+        var tik = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+        tik.Tick += (_, _) =>
+        {
+            if (IsActive || _kapaniyor || _kapandi) { tik.Stop(); return; }
+            var (n, y) = (Pencere.Imlec(), Yer);
+            var icinde = n.X >= y.Sol && n.X < y.Sag && n.Y >= y.Ust && n.Y < y.Alt;
+            disarida = icinde || Tut || _cekme is not null || Mouse.Captured is not null ? 0 : disarida + 1;
+            if (disarida < EnCokDisarida) return;
+            tik.Stop();
+            Kapan();
+        };
+        Closed += (_, _) => tik.Stop();
+        tik.Start();
+    }
+
+    /// <summary>Kulpa basılınca panel hep açılır: kapanmaktaysa geri döner, zaten açıksa odağı alır.</summary>
+    public void AcikKal(bool yaklasti)
+    {
+        var donuyor = _kapaniyor;
+        if (donuyor) { _kapaniyor = false; (_kayma.Sertlik, _kayma.Sonum, _kayma.Hedef) = (300, 27, 0); Oynat(); }
+        if (!yaklasti) Activate(); else if (donuyor) UzaklasincaKapat();
     }
 
     public void Kapan()
@@ -267,7 +326,8 @@ internal sealed class YanPanel : KatmanPenceresi
         if (_cekme is null) return;
         _cekme = null;
         Mouse.Capture(null);
-        if (_kayma.Deger > Genislik * 0.35) Kapan();
+        // Kulptan çekilen panel, el erken bırakılsa da açılır.
+        if (_cekmeBasi == 0 && _kayma.Deger > Genislik * 0.35) Kapan();
         else { _kayma.Hedef = 0; Oynat(); }
     }
 
@@ -301,7 +361,7 @@ internal sealed class YanPanelModulu(Baglam baglam, bool sol) : Tidebar.Core.Mod
     public void Baslat()
     {
         _sekmeler = new YanSekmeler(baglam, () => _panel);
-        _kulplar = new EkranPencereleri<YanKulp>(baglam, e => new YanKulp(e, baglam, sol, AcKapat));
+        _kulplar = new EkranPencereleri<YanKulp>(baglam, e => new YanKulp(e, baglam, sol, KulptanAc));
         _kulplar.Baslat();
         if (sol) baglam.SolPanel = Ac; else baglam.SagPanel = Ac;
         baglam.SekmeleriYenile(); // Notlar adadan panele geçer.
@@ -319,17 +379,22 @@ internal sealed class YanPanelModulu(Baglam baglam, bool sol) : Tidebar.Core.Mod
     private void Ac(string? sekme)
     {
         if (sekme is not null) _son = sekme;
-        if (_panel is not null) { _panel.Closed += (_, _) => AcKapat(Ekran.Hepsi().First(e => e.Ana), null); _panel.Kapan(); }
-        else AcKapat(Ekran.Hepsi().First(e => e.Ana), null);
+        if (_panel is not null) { _panel.Closed += (_, _) => Olustur(Ekran.Hepsi().First(e => e.Ana), null, false); _panel.Kapan(); }
+        else Olustur(Ekran.Hepsi().First(e => e.Ana), null, false);
     }
 
-    private void AcKapat(Ekran ekran, double? cekme)
+    private void KulptanAc(Ekran ekran, double? cekme, bool yaklasti)
     {
-        if (_panel is not null) { _panel.Kapan(); return; }
+        if (_panel is null) Olustur(ekran, cekme, yaklasti);
+        else _panel.AcikKal(yaklasti);
+    }
+
+    private void Olustur(Ekran ekran, double? cekme, bool yaklasti)
+    {
         var (solda, sagda) = Yerlesim.Paneller(baglam.Ayarlar.Simdiki);
         var hepsi = _sekmeler!.Hepsi;
         _panel = new YanPanel(ekran, baglam, sol, [.. (sol ? solda : sagda).Where(baglam.Bayrak).Select(k => hepsi.First(s => s.Kimlik == k))], _son, s => _son = s);
         _panel.Closed += (_, _) => _panel = null;
-        _panel.Goster(cekme);
+        _panel.Goster(cekme, yaklasti);
     }
 }

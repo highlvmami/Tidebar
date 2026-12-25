@@ -440,3 +440,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN33 | Başlat: adacık görünümü | yapıldı | Kartta sabitlenenler, sonra çok açılanlar, dock'takiler ve ekran süresinde öne çıkanlar; ızgara ve tam ekran yalnızca eski tasarımda |
 | YN34 | Yan paneller: çekmece | yapıldı | Kenara yapışık ve tam boy; panel boyu ayarı yalnızca eski tasarımda geçerli |
 | YN35 | Ada: ayrı kapsüller | yapıldı | Şarkı, saat ve süren iş yan yana; kapsüle tıklayınca kendi sekmesi açılır |
+| YN36 | Yan paneller: kenara yaklaşınca açılma | yapıldı | Kenarın orta bölümünde çalışır; fare tuşu basılıyken ve tam ekranda açılmaz |

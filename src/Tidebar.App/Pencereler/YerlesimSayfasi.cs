@@ -437,6 +437,7 @@ internal sealed class YerlesimSayfasi : AyarSayfasi
                 l.Add(AnahtarSatiri("sol-panel"));
                 l.Add(AnahtarSatiri("sag-panel"));
                 GorunumSecimi();
+                l.Add(SecimSatiri(Dil.C("Açılması"), [Dil.C("Kenara yaklaşınca"), Dil.C("Tıklayınca")], A.PanelYaklasinca ? 0 : 1, (a, i) => a.PanelYaklasinca = i == 0));
                 break;
             case "hizli": l.Add(AnahtarSatiri("hizli-ayarlar")); GorunumSecimi(); break;
             case "baslat":

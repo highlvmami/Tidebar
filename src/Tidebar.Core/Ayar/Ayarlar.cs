@@ -174,6 +174,9 @@ public sealed class Ayarlar
     /// <summary>Tek parça eski görünümüyle kalacak menüler: ada, panel, baslat, hizli.</summary>
     public List<string> EskiGorunum { get; set; } = [];
 
+    /// <summary>İmleç ekran kenarına gelince yan panel tıklamadan açılsın.</summary>
+    public bool PanelYaklasinca { get; set; } = true;
+
     public List<KayitliYerlesim> Yerlesimler { get; set; } = [];
 
     /// <summary>Kapalı adanın eni ve boyu, açık adanın eni ve köşelerin yuvarlaklığı (yüzde).</summary>
