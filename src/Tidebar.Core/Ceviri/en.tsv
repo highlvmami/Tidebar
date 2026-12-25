@@ -2299,3 +2299,17 @@ Sesler ve eğlence	Sounds and fun
 Sağlık	Health
 Hazır görünümler	Ready-made looks
 Başlat menüsünün arama kutusunda çalışır, kısayolu da var (ilk hâli Windows+Alt+A). Uygulama, dosya adı, komut, hesap ve döviz arar. Dosyaların içine bakmaz.	Works in the Start menu search box and has its own shortcut (Windows+Alt+A at first). Finds apps, file names, commands, sums and currencies. It does not look inside files.
+Dock: arka planda çalışanlar	Dock: running in the background
+Sağ alttaki Windows simgelerinin yerine geçer: simgesi olan açık uygulamaları listeler, basınca açar, sorarak kapatır.	Replaces the Windows icons at the bottom right: lists running apps that have an icon there, opens them on click and closes them after asking.
+Arka planda çalışanlar	Running in the background
+Arka planda çalışan uygulama yok.	No apps are running in the background.
+Penceresi açık	Window open
+Arka planda	In the background
+Kaydedilmemiş iş kaybolabilir.	Unsaved work may be lost.
+{0} uygulamasını aç	Open {0}
+{0} uygulamasını kapat	Close {0}
+{0} kapatılsın mı?	Close {0}?
+{0} kapatılıyor	Closing {0}
+{0} hâlâ açık, penceresinde bir şey soruyor olabilir.	{0} is still open. Its window may be asking you something.
+{0} kapatılamadı, Windows izin vermedi.	{0} could not be closed. Windows did not allow it.
+Görev Yöneticisi	Task Manager

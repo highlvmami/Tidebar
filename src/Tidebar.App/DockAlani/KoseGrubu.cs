@@ -78,7 +78,7 @@ internal sealed class KoseGrubu : KatmanPenceresi
         PreviewDrop += (_, _) => _gizlenme.Start();
 
         _bicim = BicimAl();
-        _ekler = new DockEkleri(baglam, () => { if (_ekler is not null) Yenile(); }, kose: true) { DosyalariAc = DosyalariAc, HizliAc = HizliAc };
+        _ekler = new DockEkleri(baglam, () => { if (_ekler is not null) Yenile(); }, kose: true) { DosyalariAc = DosyalariAc, HizliAc = HizliAc, ArkaAc = ArkaAc };
         _liste.Degisti += GizlilikHesapla;
         _baglam.Izleyici.Tiklandi += GizlilikHesapla;
         _baglam.Ayarlar.Degisti += AyarDegisti;
@@ -173,6 +173,12 @@ internal sealed class KoseGrubu : KatmanPenceresi
         if (bicim == DockAcilim.Liste) { MenuGoster(DockAcilimi.Menu(ogeler), d); return; }
         (_menuAcik, _etiket.Visibility) = (true, Visibility.Collapsed);
         DockAcilimi.Ac(d, d.Ad, ogeler, bicim, DockKenar.Alt, Kapandi);
+    }
+
+    private void ArkaAc(DockDugmesi d)
+    {
+        (_menuAcik, _etiket.Visibility) = (true, Visibility.Collapsed);
+        ArkaPlanListesi.Ac(_baglam, d, DockKenar.Alt, Kapandi);
     }
 
     private void MenuGoster(ContextMenu menu, DockDugmesi d)

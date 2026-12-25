@@ -13,11 +13,11 @@ using Tidebar.Native;
 
 namespace Tidebar.App.DockAlani;
 
-/// <summary>Dock'un uygulama dışındaki düğmeleri: müzik, indirilenler, çöp kutusu.</summary>
+/// <summary>Dock'un uygulama dışındaki düğmeleri: müzik, indirilenler, çöp kutusu, arka planda çalışanlar.</summary>
 internal sealed class DockEkleri : IDisposable
 {
     public const string Cop = "*cop";
-    private const string Muzik = "*muzik", Indirilen = "*indirilen", Ayar = "*ayarlar";
+    private const string Muzik = "*muzik", Indirilen = "*indirilen", Ayar = "*ayarlar", Arka = "*arka";
     private readonly Baglam _baglam;
     private readonly Action _degisti;
     private readonly DispatcherTimer _copTik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(60) };
@@ -85,7 +85,7 @@ internal sealed class DockEkleri : IDisposable
         "dock-w-akilli" => AkilliBak() is not null,
         "dock-w-pil" => Windows.System.Power.PowerManager.BatteryStatus != Windows.System.Power.BatteryStatus.NotPresent,
         _ => true,
-    }).Select(e => e switch { "dock-muzik" => Muzik, "dock-indirilen" => Indirilen, "dock-cop" => Cop, "dock-ayarlar" => Ayar, _ => KutuOneki + e["dock-w-".Length..] });
+    }).Select(e => e switch { "dock-muzik" => Muzik, "dock-indirilen" => Indirilen, "dock-cop" => Cop, "dock-ayarlar" => Ayar, "dock-arka" => Arka, _ => KutuOneki + e["dock-w-".Length..] });
 
     public DockDugmesi Olustur(string kimlik, double boyut, Action<ContextMenu, DockDugmesi> menuAc)
     {
@@ -97,6 +97,7 @@ internal sealed class DockEkleri : IDisposable
             if (kimlik == Muzik) _medya?.CalDuraklat();
             else if (kimlik == Cop) Ac("explorer.exe", "shell:RecycleBinFolder");
             else if (kimlik == Ayar) _baglam.AyarlariAc();
+            else if (kimlik == Arka) ArkaAc(d);
             else IndirilenAc(d);
         };
         if (kimlik == Indirilen) _indirilen = d;
@@ -120,6 +121,7 @@ internal sealed class DockEkleri : IDisposable
     /// <summary>İndirilenler düğmesine basılınca ne açılacağını dock belirler: liste, ızgara veya yelpaze.</summary>
     public required Action<DockDugmesi, IReadOnlyList<string>, string> DosyalariAc { get; init; }
     public required Action HizliAc { get; init; }
+    public required Action<DockDugmesi> ArkaAc { get; init; }
 
     private void IndirilenAc(DockDugmesi d)
     {
@@ -318,6 +320,7 @@ internal sealed class DockEkleri : IDisposable
                 d.Indiriyor(n);
                 break;
             case Ayar: d.SimgeYaz("\uE713", Dil.C("Tidebar ayarları")); break;
+            case Arka: d.SimgeYaz("\uE70E", Dil.C("Arka planda çalışanlar")); break;
             case Cop: d.CopYaz(_copOge == 0 ? Dil.C("Çöp kutusu boş") : Dil.B($"Çöp kutusu, {_copOge} öğe"), 1 + Math.Min(0.35, _copOge / 150.0)); break;
         }
     }
@@ -379,6 +382,7 @@ internal sealed class DockEkleri : IDisposable
             Ekle(m, Dil.C("Tidebar ayarları"), _baglam.AyarlariAc);
             Ekle(m, Dil.C("Yerleşimi yönet"), () => _baglam.KomutCalistir("yonetim"));
         }
+        else if (kimlik == Arka) Ekle(m, Dil.C("Görev Yöneticisi"), () => Ac("taskmgr.exe"));
         else return null;
         return m;
     }

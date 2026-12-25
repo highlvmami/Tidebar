@@ -101,6 +101,9 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
         return false;
     }
 
+    /// <summary>Süreç numaraları, adlarına göre. Hiçbir süreci açmaz.</summary>
+    internal static ILookup<string, uint> SurecNumaralari() => Surecler().ToLookup(s => s.Value, s => s.Key, StringComparer.OrdinalIgnoreCase);
+
     /// <param name="taze">false: son görüntü yeterli. Yalnızca adı göstermek için; süreç açılacaksa taze olmalı.</param>
     public static string? SurecAdi(uint aranan, bool taze = true) =>
         !taze && s_surecler.TryGetValue(aranan, out var ad) ? ad : Surecler().GetValueOrDefault(aranan);

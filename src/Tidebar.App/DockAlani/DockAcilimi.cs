@@ -25,19 +25,34 @@ internal static class DockAcilimi
         p.Child = yelpaze ? Yelpaze(ogeler, Kapat) : Izgara(baslik, ogeler, Kapat, adlandir);
         p.CustomPopupPlacementCallback = (boy, hedef, _) =>
         [
-            kenar switch
-            {
-                DockKenar.Sol => new(new Point(hedef.Width + 16, (hedef.Height - boy.Height) / 2), PopupPrimaryAxis.Vertical),
-                DockKenar.Sag => new(new Point(-boy.Width - 16, (hedef.Height - boy.Height) / 2), PopupPrimaryAxis.Vertical),
-                // Yelpazede ikon sütunu düğmenin tam üstüne gelir.
-                _ => new(new Point(yelpaze ? hedef.Width / 2 - boy.Width * (YelpazeEni - 100) / YelpazeEni : (hedef.Width - boy.Width) / 2, -boy.Height - (yelpaze ? 2 : 14)), PopupPrimaryAxis.Horizontal),
-            },
+            // Yelpazede ikon sütunu düğmenin tam üstüne gelir.
+            yelpaze ? new(new Point(hedef.Width / 2 - boy.Width * (YelpazeEni - 100) / YelpazeEni, -boy.Height - 2), PopupPrimaryAxis.Horizontal) : Yan(kenar, boy, hedef),
         ];
         p.Closed += (_, _) => kapandi();
         p.IsOpen = true;
 
         void Kapat() => p.IsOpen = false;
     }
+
+    /// <summary>Düğmenin yanında kendi içeriği olan bir kutu açar.</summary>
+    /// <param name="icerik">Kutuyu kapatacak işi alır, içeriği verir.</param>
+    public static void PanelAc(UIElement dugme, Func<Action, UIElement> icerik, DockKenar kenar, Action kapandi)
+    {
+        var p = new Popup { PlacementTarget = dugme, AllowsTransparency = true, StaysOpen = false, Placement = PlacementMode.Custom };
+        var k = new Border { Kose = 16, Padding = new Thickness(8), BorderThickness = new Thickness(1), Child = icerik(() => p.IsOpen = false) };
+        Boya(k);
+        p.Child = k;
+        p.CustomPopupPlacementCallback = (boy, hedef, _) => [Yan(kenar, boy, hedef)];
+        p.Closed += (_, _) => kapandi();
+        p.IsOpen = true;
+    }
+
+    private static CustomPopupPlacement Yan(DockKenar kenar, Size boy, Size hedef) => kenar switch
+    {
+        DockKenar.Sol => new(new Point(hedef.Width + 16, (hedef.Height - boy.Height) / 2), PopupPrimaryAxis.Vertical),
+        DockKenar.Sag => new(new Point(-boy.Width - 16, (hedef.Height - boy.Height) / 2), PopupPrimaryAxis.Vertical),
+        _ => new(new Point((hedef.Width - boy.Width) / 2, -boy.Height - 14), PopupPrimaryAxis.Horizontal),
+    };
 
     public static ContextMenu Menu(IReadOnlyList<AcilimOgesi> ogeler)
     {

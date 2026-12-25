@@ -141,7 +141,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         Palet.Tek.Degisti += AyarDegisti;
         _egri = Egri();
         _bicim = BicimAl();
-        _ekler = new DockEkleri(baglam, () => { if (_ekler is not null) ListeDegisti(); }) { DosyalariAc = DosyalariAc, HizliAc = HizliAc };
+        _ekler = new DockEkleri(baglam, () => { if (_ekler is not null) ListeDegisti(); }) { DosyalariAc = DosyalariAc, HizliAc = HizliAc, ArkaAc = ArkaAc };
         ListeDegisti();
         _kayma.Atla(_kayma.Hedef);
         Yerles();
@@ -500,6 +500,13 @@ internal sealed class DockPenceresi : KatmanPenceresi
     {
         var enFazla = _baglam.Ayarlar.Simdiki.DockAcilim == DockAcilim.Yelpaze ? DockAcilimi.YelpazeSiniri : 15;
         Ac(d, d.Ad, DockEkleri.DosyaOgeleri([.. dosyalar.Take(enFazla)], klasor));
+    }
+
+    private void ArkaAc(DockDugmesi d)
+    {
+        OnizlemeKapat();
+        (_menuAcik, _etiket.Visibility) = (true, Visibility.Collapsed);
+        ArkaPlanListesi.Ac(_baglam, d, _bicim.Kenar, () => { _menuAcik = false; if (!IsMouseOver) ImlecCikti(); });
     }
 
     /// <summary>Klasörü seçilen biçimde açar: liste, ızgara veya yelpaze.</summary>

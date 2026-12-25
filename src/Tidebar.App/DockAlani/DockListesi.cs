@@ -237,7 +237,7 @@ internal sealed class DockListesi : IDisposable
     /// <summary>Adı arka planda önceden alır.</summary>
     public static void AdiHazirla(string yol) => s_hazirAdlar[yol] = AdOku(yol);
 
-    private static string AdOku(string yol)
+    internal static string AdOku(string yol)
     {
         string? ad = null;
         if (yol.StartsWith(Kabuk.UygulamaOneki, StringComparison.OrdinalIgnoreCase)) ad = Kabuk.GorunenAd(yol);
