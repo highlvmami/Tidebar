@@ -22,7 +22,14 @@ internal sealed class ArkaPlanListesi : StackPanel
     private ArkaPlanListesi(Baglam baglam, Action kapat)
     {
         (_baglam, _kapat, Width) = (baglam, kapat, 330);
-        Children.Add(new TextBlock { Text = Dil.C("Arka planda çalışanlar"), Boy = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(8, 2, 0, 8) });
+        var baslik = new TextBlock { Text = Dil.C("Arka planda çalışanlar"), Boy = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+        var gizle = new Button { Content = new TextBlock { Text = "\uE70D", Style = Bul("Simge"), FontSize = 12 }, Style = Bul("SimgeDugmesi"), Width = 32, Height = 32, Margin = new Thickness(4, 0, 4, 0), ToolTip = Dil.C("Listeyi gizle"), Focusable = false };
+        gizle.SetResourceReference(Control.ForegroundProperty, "Metin");
+        AutomationProperties.SetName(gizle, Dil.C("Listeyi gizle"));
+        gizle.Click += (_, _) => _kapat();
+        var ust = Yanyana(baslik, gizle);
+        ust.Margin = new Thickness(0, 0, 0, 4);
+        Children.Add(ust);
         Children.Add(new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, MaxHeight = 400, Content = _satirlar });
         Doldur();
     }

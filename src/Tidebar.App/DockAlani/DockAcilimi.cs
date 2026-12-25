@@ -5,6 +5,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using Tidebar.App.Gorsel;
+using Tidebar.App.Ortam;
 using Tidebar.Core;
 using Tidebar.Render;
 
@@ -28,10 +29,37 @@ internal static class DockAcilimi
             // Yelpazede ikon sütunu düğmenin tam üstüne gelir.
             yelpaze ? new(new Point(hedef.Width / 2 - boy.Width * (YelpazeEni - 100) / YelpazeEni, -boy.Height - 2), PopupPrimaryAxis.Horizontal) : Yan(kenar, boy, hedef),
         ];
-        p.Closed += (_, _) => kapandi();
-        p.IsOpen = true;
+        Goster(p, dugme, kapandi);
 
         void Kapat() => p.IsOpen = false;
+    }
+
+    private static (UIElement Dugme, long An)? s_kapanan;
+
+    /// <summary>Kutuyu açar. Kutu açıkken kendi düğmesine basmak onu kapatır, yeniden açmaz.</summary>
+    private static void Goster(Popup p, UIElement dugme, Action kapandi)
+    {
+        // Basış kutuyu kapatır, bırakış düğmenin tıklamasını getirir.
+        var ayni = s_kapanan is { } s && s.Dugme == dugme && Environment.TickCount64 - s.An < 1000;
+        s_kapanan = null;
+        if (ayni) { kapandi(); return; }
+        IDisposable? izle = null;
+        p.Closed += (_, _) =>
+        {
+            izle?.Dispose();
+            if (dugme.IsMouseOver && System.Windows.Input.Mouse.LeftButton == System.Windows.Input.MouseButtonState.Pressed) s_kapanan = (dugme, Environment.TickCount64);
+            kapandi();
+        };
+        p.IsOpen = true;
+        izle = DisariTik.Izle(() => p.IsOpen = false);
+    }
+
+    /// <summary>Dock ve köşe grubunun sağ tık menüsünü açar.</summary>
+    public static void MenuAc(ContextMenu menu)
+    {
+        menu.IsOpen = true;
+        var izle = DisariTik.Izle(() => menu.IsOpen = false);
+        menu.Closed += (_, _) => izle.Dispose();
     }
 
     /// <summary>Düğmenin yanında kendi içeriği olan bir kutu açar.</summary>
@@ -43,8 +71,7 @@ internal static class DockAcilimi
         Boya(k);
         p.Child = k;
         p.CustomPopupPlacementCallback = (boy, hedef, _) => [Yan(kenar, boy, hedef)];
-        p.Closed += (_, _) => kapandi();
-        p.IsOpen = true;
+        Goster(p, dugme, kapandi);
     }
 
     private static CustomPopupPlacement Yan(DockKenar kenar, Size boy, Size hedef) => kenar switch

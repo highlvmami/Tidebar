@@ -755,7 +755,7 @@ internal sealed class DockPenceresi : KatmanPenceresi
         menu.Closed += (_, _) => { _menuAcik = false; if (!IsMouseOver) ImlecCikti(); };
         _menuAcik = true;
         _etiket.Visibility = Visibility.Collapsed;
-        menu.IsOpen = true;
+        DockAcilimi.MenuAc(menu);
     }
 
     private void MenuAc(DockDugmesi d)

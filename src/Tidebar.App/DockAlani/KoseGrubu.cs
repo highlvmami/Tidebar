@@ -186,7 +186,7 @@ internal sealed class KoseGrubu : KatmanPenceresi
         (menu.PlacementTarget, menu.Placement) = (d, System.Windows.Controls.Primitives.PlacementMode.Top);
         menu.Closed += (_, _) => Kapandi();
         (_menuAcik, _etiket.Visibility) = (true, Visibility.Collapsed);
-        menu.IsOpen = true;
+        DockAcilimi.MenuAc(menu);
     }
 
     private void Kapandi() { _menuAcik = false; if (!IsMouseOver) ImlecCikti(); }

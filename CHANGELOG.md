@@ -214,6 +214,7 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 
 ### Düzeltildi
 
+- Dock'tan açılan listeler ve menüler artık başka bir yere tıklayınca veya kendi düğmesine yeniden basınca kapanıyor.
 - Ada komutla açıkken başka sekmeye geçince kart erkenden kapanmıyor.
 - Büyük yazıda ayarların sol menüsündeki ve açılır listelerdeki yazılar kesilmiyor.
 - Windows bir yazı tipini anlık olarak veremeyince Tidebar artık kapanmıyor, ekranı yeniden çiziyor.

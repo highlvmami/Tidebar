@@ -28,6 +28,24 @@ public static partial class Pencere
     public static (int X, int Y) Imlec() => GetCursorPos(out var n) != 0 ? ((int)(n & 0xFFFFFFFF), (int)(n >> 32)) : (0, 0);
     [LibraryImport("user32.dll")] private static partial int GetCursorPos(out long n);
 
+    /// <summary>Son bakıştan beri fare düğmesine basıldı ve imleç başka bir uygulamanın üstünde.</summary>
+    public static bool DisariTiklandi()
+    {
+        // Üç düğme de okunur: okumak "basıldı" işaretini siler.
+        var basildi = GetAsyncKeyState(1) != 0 | GetAsyncKeyState(2) != 0 | GetAsyncKeyState(4) != 0;
+        return basildi && GetCursorPos(out var n) != 0 && !Bizim(WindowFromPoint(n));
+    }
+
+    public static bool Bizim(nint p)
+    {
+        _ = GetWindowThreadProcessId(p, out var pid);
+        return pid == Environment.ProcessId;
+    }
+
+    [LibraryImport("user32.dll")] private static partial short GetAsyncKeyState(int tus);
+    [LibraryImport("user32.dll")] private static partial nint WindowFromPoint(long nokta);
+    [LibraryImport("user32.dll")] private static partial uint GetWindowThreadProcessId(nint p, out uint pid);
+
     public static nint Ondeki() => GetForegroundWindow();
     public static void OneGetir(nint p) => SetForegroundWindow(p);
 
