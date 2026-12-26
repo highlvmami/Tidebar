@@ -96,9 +96,15 @@ internal sealed class DockDugmesi : Button
     private readonly TranslateTransform _zipla = new();
 
     /// <summary>Simgeli düğmede yazıyı ve büyüklüğü değiştirir (çöp kutusu doldukça şişer).</summary>
-    public void SimgeYaz(string simge, string ad, double sisme = 1)
+    /// <param name="vurgulu">Açık duran bir anahtar vurgu renginde görünür.</param>
+    public void SimgeYaz(string simge, string ad, double sisme = 1, bool vurgulu = false)
     {
-        if (_simge is not null) { _simge.Text = simge; _simge.Boy = SimgeBoyu * sisme; }
+        if (_simge is not null)
+        {
+            _simge.Text = simge;
+            _simge.Boy = SimgeBoyu * sisme;
+            if (vurgulu) _simge.SetResourceReference(TextBlock.ForegroundProperty, "VurguYazi"); else _simge.ClearValue(TextBlock.ForegroundProperty);
+        }
         AdAyarla(ad);
     }
 

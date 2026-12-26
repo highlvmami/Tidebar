@@ -11,6 +11,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Yan paneller kenara yapışık birer çekmece oldu. Sekmeler adıyla yazıyor, iç içe kutular kalktı, Notlar kaç iş kaldığını söylüyor.
 - Üstteki ada ayrı kapsüllere bölündü: solda çalan şarkının adı, ortada saat, sağda süren iş veya sayaç. Açılınca içerik kartı ve yuvarlak sekmeler altında ayrı durur.
 - Yan paneller, fareyi ekranın kenarına götürünce tıklamadan açılıyor ve uzaklaşınca kapanıyor. İçine tıklarsan açık kalır. İstersen Yerleşim sayfasından "Tıklayınca" seçilir.
+- Sol alttaki araçlara hafif mod düğmesi geldi: bir tıkla süsler durur, bir tıkla geri gelir.
 - Bu menülerin eski hâli Yerleşim sayfasındaki "Tasarımı" seçeneğinden geri gelir.
 - Dock'un yeni görünümü: Adacıklar. Başlat, uygulamalar ve saat ayrı kapsüllerde durur. Sol altta tek düğme görünür, üstüne gelince araçlar açılır. Eski görünüm "Zemin" ayarında "Cam" adıyla duruyor.
 - Alttaki gruba arka planda çalışan uygulamaları gösteren bir düğme geldi. Listeden uygulamayı açabilir veya sorarak kapatabilirsin.

@@ -17,7 +17,7 @@ namespace Tidebar.App.DockAlani;
 internal sealed class DockEkleri : IDisposable
 {
     public const string Cop = "*cop";
-    private const string Muzik = "*muzik", Indirilen = "*indirilen", Ayar = "*ayarlar", Arka = "*arka";
+    private const string Muzik = "*muzik", Indirilen = "*indirilen", Ayar = "*ayarlar", Arka = "*arka", Hafif = "*hafif";
     private readonly Baglam _baglam;
     private readonly Action _degisti;
     private readonly DispatcherTimer _copTik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(60) };
@@ -34,6 +34,7 @@ internal sealed class DockEkleri : IDisposable
     {
         (_baglam, _degisti, _kose) = (baglam, degisti, kose);
         _bizim = Bizim();
+        _hafif = HafifMod.Acik(baglam.Ayarlar.Simdiki);
         _copTik.Tick += (_, _) => CopaBak();
         _kutuTik.Tick += (_, _) => KutulariYaz();
         _agTik.Tick += (_, _) => { _agTik.Stop(); AgaBak(); };
@@ -62,8 +63,15 @@ internal sealed class DockEkleri : IDisposable
 
     private bool Var(string ek) => _bizim.Contains(ek) && _baglam.Bayrak(ek);
 
+    private bool _hafif;
+
     private void AyarDegisti()
     {
+        if (_hafif != HafifMod.Acik(_baglam.Ayarlar.Simdiki))
+        {
+            _hafif = !_hafif;
+            if (Var("dock-hafif")) _degisti();
+        }
         var yeni = Bizim();
         if (yeni.SequenceEqual(_bizim)) return;
         _bizim = yeni;
@@ -85,7 +93,7 @@ internal sealed class DockEkleri : IDisposable
         "dock-w-akilli" => AkilliBak() is not null,
         "dock-w-pil" => Windows.System.Power.PowerManager.BatteryStatus != Windows.System.Power.BatteryStatus.NotPresent,
         _ => true,
-    }).Select(e => e switch { "dock-muzik" => Muzik, "dock-indirilen" => Indirilen, "dock-cop" => Cop, "dock-ayarlar" => Ayar, "dock-arka" => Arka, _ => KutuOneki + e["dock-w-".Length..] });
+    }).Select(e => e switch { "dock-muzik" => Muzik, "dock-indirilen" => Indirilen, "dock-cop" => Cop, "dock-ayarlar" => Ayar, "dock-arka" => Arka, "dock-hafif" => Hafif, _ => KutuOneki + e["dock-w-".Length..] });
 
     public DockDugmesi Olustur(string kimlik, double boyut, Action<ContextMenu, DockDugmesi> menuAc)
     {
@@ -98,6 +106,7 @@ internal sealed class DockEkleri : IDisposable
             else if (kimlik == Cop) Ac("explorer.exe", "shell:RecycleBinFolder");
             else if (kimlik == Ayar) _baglam.AyarlariAc();
             else if (kimlik == Arka) ArkaAc(d);
+            else if (kimlik == Hafif) _baglam.HafifModCevir();
             else IndirilenAc(d);
         };
         if (kimlik == Indirilen) _indirilen = d;
@@ -323,6 +332,7 @@ internal sealed class DockEkleri : IDisposable
                 Indiriliyor?.Invoke(n);
                 break;
             case Ayar: d.SimgeYaz("\uE713", Dil.C("Tidebar ayarları")); break;
+            case Hafif: d.SimgeYaz("\uE945", _hafif ? Dil.C("Hafif moddan çık") : Dil.C("Hafif moda geç"), vurgulu: _hafif); break;
             case Arka: d.SimgeYaz("\uE70E", Dil.C("Arka planda çalışanlar")); break;
             case Cop: d.CopYaz(_copOge == 0 ? Dil.C("Çöp kutusu boş") : Dil.B($"Çöp kutusu, {_copOge} öğe"), 1 + Math.Min(0.35, _copOge / 150.0)); break;
         }
@@ -385,6 +395,7 @@ internal sealed class DockEkleri : IDisposable
             Ekle(m, Dil.C("Tidebar ayarları"), _baglam.AyarlariAc);
             Ekle(m, Dil.C("Yerleşimi yönet"), () => _baglam.KomutCalistir("yonetim"));
         }
+        else if (kimlik == Hafif) Ekle(m, _hafif ? Dil.C("Hafif moddan çık") : Dil.C("Hafif moda geç"), _baglam.HafifModCevir);
         else if (kimlik == Arka) Ekle(m, Dil.C("Görev Yöneticisi"), () => Ac("taskmgr.exe"));
         else return null;
         return m;

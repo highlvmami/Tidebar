@@ -441,3 +441,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN34 | Yan paneller: çekmece | yapıldı | Kenara yapışık ve tam boy; panel boyu ayarı yalnızca eski tasarımda geçerli |
 | YN35 | Ada: ayrı kapsüller | yapıldı | Şarkı, saat ve süren iş yan yana; kapsüle tıklayınca kendi sekmesi açılır |
 | YN36 | Yan paneller: kenara yaklaşınca açılma | yapıldı | Kenarın orta bölümünde çalışır; fare tuşu basılıyken ve tam ekranda açılmaz |
+| YN37 | Sol alt grup: hafif mod düğmesi | yapıldı | Açıkken simgesi vurgu renginde; dock yandayken dock'un içinde durur |

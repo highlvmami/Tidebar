@@ -2333,3 +2333,5 @@ Bugün için iş yok	No tasks for today
 Açılması	Opens
 Kenara yaklaşınca	When the pointer reaches the edge
 Tıklayınca	On click
+Dock: hafif mod düğmesi	Dock: lite mode button
+Sol alttaki grupta tek tıkla hafif moda geçer, bir daha basınca geri döner. Açıkken simgesi renklidir.	Switches to lite mode with one click from the bottom-left group; click again to go back. The icon is colored while it is on.
