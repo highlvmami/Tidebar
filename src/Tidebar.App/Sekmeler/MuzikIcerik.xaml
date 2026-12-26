@@ -54,6 +54,9 @@
                     <Button x:Name="Sonraki" Style="{StaticResource SimgeDugmesi}" Click="SonrakiTikla" AutomationProperties.Name="{g:Dil 'Sonraki'}">
                         <TextBlock Style="{StaticResource Simge}" Text="&#xE893;" />
                     </Button>
+                    <Button x:Name="Sabit" Style="{StaticResource SimgeDugmesi}" Click="SabitTikla" Margin="8,0,0,0">
+                        <TextBlock x:Name="SabitSimgesi" FontSize="14" Style="{StaticResource Simge}" />
+                    </Button>
                 </StackPanel>
             </StackPanel>
         </DockPanel>

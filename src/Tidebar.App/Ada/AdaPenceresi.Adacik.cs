@@ -106,7 +106,7 @@ internal sealed partial class AdaPenceresi
     }
 
     private bool IletiVar => _iletiSatiri.Visibility == Visibility.Visible;
-    private bool SolGorunur => _caliyor && !IletiVar;
+    private bool SolGorunur => _caliyor && !IletiVar && !_baglam.MuzikSabit;
     private bool SagGorunur => _baglam.BirinciHap is not null && !IletiVar;
 
     /// <summary>İkinci hap, sağdaki kapsülün de sağında durur.</summary>

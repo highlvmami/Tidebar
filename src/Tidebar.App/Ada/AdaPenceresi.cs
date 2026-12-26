@@ -158,6 +158,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
             if (!_alan.IsMouseOver) Planla(false, _sekmeIcerigi.Content is Moduller.IYaziIsteyen ? 30000 : 5000);
         };
         baglam.SekmeIstendi += _sekmeIste;
+        baglam.AdaKapanmali += HemenKapan;
 
         Govde.ClipToBounds = true;
         _pikapKutusu = new Viewbox { Child = _pikap, Height = Math.Min(PikapBoyu, Hap.Height - 8), Margin = new Thickness(9, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
@@ -361,6 +362,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         _baglam.Ayarlar.Degisti -= SaatiYaz;
         _baglam.CizgiDegisti -= CizgiyiYaz;
         _baglam.SekmeIstendi -= _sekmeIste;
+        _baglam.AdaKapanmali -= HemenKapan;
         _baglam.AdaCanliDegisti -= CanliYaz;
         _imlec.Stop();
         ImlecNabzi.Kipirdadi -= ImleceBak;
@@ -639,6 +641,9 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         }
     }
 
+    internal static Size AcikBoy => Panel;
+    private void HemenKapan() => Planla(false, 250);
+
     private void Planla(bool buyuk, int ms)
     {
         _gecikme.Stop();
@@ -664,6 +669,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
     private void Hedefle()
     {
         var hapEni = _iletiSatiri.Visibility == Visibility.Visible ? Math.Max(Hap.Width, _iletiSatiri.DesiredSize.Width + 36) : _hapEni;
+        _baglam.AdaAcik = _buyuk;
         _baglam.AdaSade = !_buyuk && _iletiSatiri.Visibility != Visibility.Visible;
         if (_buyuk || _iletiSatiri.Visibility == Visibility.Visible) _nokta = false;
         if (_adacik) AdaciklariHedefle();

@@ -221,6 +221,29 @@ public sealed class Baglam : IDisposable
         set { if (_adaSade == value) return; _adaSade = value; HapDegisti?.Invoke(); }
     }
 
+    /// <summary>Ada kartı açık mı. Altında duranlar o sırada geri çekilir.</summary>
+    public bool AdaAcik
+    {
+        get => _adaAcik;
+        set { if (_adaAcik == value) return; _adaAcik = value; AdaAcikDegisti?.Invoke(); }
+    }
+    private bool _adaAcik;
+    public event Action? AdaAcikDegisti;
+    public event Action? AdaKapanmali;
+
+    /// <summary>Müzik küçük oynatıcıda sabit mi; öyleyse ada şarkıyı bir daha yazmaz.</summary>
+    public bool MuzikSabit { get; set; }
+
+    /// <summary>Çalan müziği küçük oynatıcıda sabitler veya sabitlemeyi kaldırır.</summary>
+    public void MuzikSabitle()
+    {
+        if (Moduller is not { } m || m.Tanimlar.FirstOrDefault(t => t.Kimlik == "muzik-sabit") is not { } t) return;
+        var ac = !m.AcikMi(t);
+        m.AcKapat(t, ac);
+        // Oynatıcı adanın altında durur, görünsün diye ada kapanır.
+        if (ac) AdaKapanmali?.Invoke();
+    }
+
     /// <summary>Süren bir işin yazısını koyar veya null ile kaldırır.</summary>
     public void HapYaz(string kimlik, string? yazi, Action? eylem = null)
     {

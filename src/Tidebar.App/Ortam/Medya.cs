@@ -17,6 +17,9 @@ internal sealed class Medya : IDisposable
     public event Action? Degisti;
     public bool Var => _oturum is not null;
     public bool Caliyor { get; private set; }
+    /// <summary>Şarkının kapağı da alınsın mı. Kapak büyük olabildiği için yalnızca gösteren ister.</summary>
+    public bool KapakIste { get; init; }
+    public System.Windows.Media.ImageSource? Kapak { get; private set; }
     public string Sarki { get; private set; } = "";
     public string Baslik { get; private set; } = "";
     public string Sanatci { get; private set; } = "";
@@ -51,7 +54,7 @@ internal sealed class Medya : IDisposable
     private void Arayuzde(Action i) => _dongu.InvokeAsync(() => { if (!_durdu) i(); });
     private void OturumDegisti(Yonetici s, CurrentSessionChangedEventArgs e) => Arayuzde(Al);
     private void DurumDegisti(Oturum s, PlaybackInfoChangedEventArgs e) => Arayuzde(Bak);
-    private void SarkiDegisti(Oturum s, MediaPropertiesChangedEventArgs e) => Arayuzde(Bak);
+    private void SarkiDegisti(Oturum s, MediaPropertiesChangedEventArgs e) => Arayuzde(() => { Bak(); KapagaBak(); });
 
     private void Birak()
     {
@@ -71,6 +74,20 @@ internal sealed class Medya : IDisposable
             _oturum.MediaPropertiesChanged += SarkiDegisti;
         }
         Bak();
+        KapagaBak();
+    }
+
+    private int _kapakSurumu;
+    private async void KapagaBak()
+    {
+        if (!KapakIste) return;
+        var (o, surum) = (_oturum, ++_kapakSurumu);
+        System.Windows.Media.ImageSource? kapak = null;
+        try { if (o is not null && await o.TryGetMediaPropertiesAsync() is { Thumbnail: { } k }) kapak = await Sekmeler.MuzikIcerik.KapakAl(k); }
+        catch (COMException) { }
+        if (_durdu || surum != _kapakSurumu) return;
+        Kapak = kapak;
+        Degisti?.Invoke();
     }
 
     private async void Bak()

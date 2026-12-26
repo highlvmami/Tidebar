@@ -33,6 +33,7 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
         baglam.BayrakDegisti -= BayrakDegisti;
         baglam.AdaIletisi -= Goster;
         _adalar.Dispose();
+        baglam.AdaAcik = false;
         _balonlar.Dispose();
     }
 
@@ -53,7 +54,7 @@ internal sealed class AdaModulu(Baglam baglam) : IModul
         {
             _bekleyen = false;
             if (_durdu) return;
-            baglam.AdaSade = true;
+            (baglam.AdaSade, baglam.AdaAcik) = (true, false);
             _adalar.Kur();
         });
     }

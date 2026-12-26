@@ -36,9 +36,14 @@ internal sealed partial class MuzikIcerik : UserControl
         catch (Exception h) when (h is COMException or UnauthorizedAccessException) { return (null, ""); }
     }
 
-    public MuzikIcerik()
+    private readonly Ortam.Baglam _baglam;
+
+    public MuzikIcerik(Ortam.Baglam baglam)
     {
+        _baglam = baglam;
         InitializeComponent();
+        // Eski tek parça adada kartın altı sekmelerle sürer, yeni kartın dört köşesi de yuvarlaktır.
+        if (!baglam.Ayarlar.Simdiki.EskiGorunum.Contains("ada")) Renkli.CornerRadius = new CornerRadius(29);
         _saniye.Tick += (_, _) => KonumuYaz();
         IsVisibleChanged += async (_, _) => { if (IsVisible) await Dinle(); else Birak(); };
         Unloaded += (_, _) => Birak();
@@ -49,6 +54,7 @@ internal sealed partial class MuzikIcerik : UserControl
         try { _yonetici ??= await Yonetici.RequestAsync(); }
         catch (Exception h) when (h is COMException or UnauthorizedAccessException) { return; }
         if (!IsVisible) return;
+        SabitiYaz();
         _yonetici.CurrentSessionChanged -= OturumDegisti;
         _yonetici.CurrentSessionChanged += OturumDegisti;
         OturumuAl();
@@ -199,6 +205,16 @@ internal sealed partial class MuzikIcerik : UserControl
     {
         var hedef = Konum.Value * _sure;
         await Komut(o => o.TryChangePlaybackPositionAsync((o.GetTimelineProperties().StartTime + hedef).Ticks).AsTask());
+    }
+
+    private void SabitTikla(object s, RoutedEventArgs e) { _baglam.MuzikSabitle(); SabitiYaz(); }
+
+    private void SabitiYaz()
+    {
+        var ad = _baglam.MuzikSabit ? Dil.C("Sabitlemeyi kaldır") : Dil.C("Müziği sabitle");
+        SabitSimgesi.Text = _baglam.MuzikSabit ? "\uE77A" : "\uE718";
+        Sabit.ToolTip = ad;
+        AutomationProperties.SetName(Sabit, ad);
     }
 
     private async void OncekiTikla(object s, RoutedEventArgs e) => await Komut(o => o.TrySkipPreviousAsync().AsTask());

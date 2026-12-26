@@ -2335,3 +2335,9 @@ Kenara yaklaşınca	When the pointer reaches the edge
 Tıklayınca	On click
 Dock: hafif mod düğmesi	Dock: lite mode button
 Sol alttaki grupta tek tıkla hafif moda geçer, bir daha basınca geri döner. Açıkken simgesi renklidir.	Switches to lite mode with one click from the bottom-left group; click again to go back. The icon is colored while it is on.
+Tidebar sabitlenen müzik	Tidebar pinned music
+Sabitlenen müzik	Pinned music
+Sabitlemeyi kaldır	Unpin
+Müziği sabitle	Pin music
+Müziğin sabitlemesini kaldır	Unpin music
+Çalan şarkıyı kapağı ve düğmeleriyle adanın altında küçük bir oynatıcıda tutar. Sürükleyip istediğin yere koyabilirsin. Müzik sekmesindeki raptiyeyle de açılır.	Keeps the current song with its cover and buttons in a small player under the island. Drag it anywhere you like. The pin on the Music tab turns it on too.

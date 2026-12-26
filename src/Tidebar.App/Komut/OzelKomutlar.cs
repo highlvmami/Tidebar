@@ -55,6 +55,7 @@ internal static class OzelKomutlar
         yield return new("muzik", Dil.C("Müziği çal veya duraklat"), "\uE768", () => Kabuk.MedyaTusu(0xB3), Aramada: true);
         yield return new("muzik-sonraki", Dil.C("Sonraki şarkı"), "\uE893", () => Kabuk.MedyaTusu(0xB0), Aramada: true);
         yield return new("muzik-onceki", Dil.C("Önceki şarkı"), "\uE892", () => Kabuk.MedyaTusu(0xB1), Aramada: true);
+        yield return new("muzik-sabitle", b.MuzikSabit ? Dil.C("Müziğin sabitlemesini kaldır") : Dil.C("Müziği sabitle"), b.MuzikSabit ? "\uE77A" : "\uE718", b.MuzikSabitle, Aramada: true);
         foreach (var s in b.Sekmeler) yield return new("sekme:" + s.Kimlik, Dil.B($"Adada aç: {s.Ad}"), s.Simge, () => b.SekmeIste(s.Kimlik));
         if (b.NotlarPanelde) yield return new("sekme:notlar", Dil.C("Notlar ve yapılacaklar"), "\uE70B", () => b.SekmeIste("notlar"));
         yield return new("sekme:dunya", Dil.C("Dünya saatleri"), "\uE774", () => b.SekmeIste("dunya"), Aramada: true);
