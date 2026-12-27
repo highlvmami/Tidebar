@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using Tidebar.App.Gorsel;
 using Tidebar.App.Ortam;
 using Tidebar.Core;
@@ -43,13 +44,16 @@ internal sealed class MiniOynatici : KatmanPenceresi
     protected override string Parca => "ada";
     protected override bool OdaktaSoluk => true;
 
-    private const double En = 336, Boy = 60, Pay = 10, KapakBoyu = 44, AdaArasi = 8, UstBosluk = 8;
+    private const double En = 336, Boy = 60, Pay = 10, KapakBoyu = 44, AdaArasi = 8, UstBosluk = 8, SesAdimi = 0.04;
     private readonly Baglam _baglam;
     private readonly Medya _medya;
     private readonly ImageBrush _kapak = new() { Stretch = Stretch.UniformToFill };
     private readonly Border _renk = new() { Opacity = 0.26, IsHitTestVisible = false };
     private readonly TextBlock _ad = Yazi(FontWeights.SemiBold, 1), _sanatci = Yazi(FontWeights.Normal, 0.8);
     private readonly TextBlock _nota = new() { Text = "\uE8D6", FontSize = 20, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+    private readonly ScaleTransform _oran = new(0, 1);
+    private readonly Grid _ilerleme;
+    private readonly DispatcherTimer _saniye = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1) }, _sesYazisi = new() { Interval = TimeSpan.FromSeconds(1.2) };
     private readonly Button _oynat;
     private readonly Grid _ic;
     private readonly Yay _acik = new(0, sertlik: 260, sonum: 26, esik: 0.002);
@@ -81,7 +85,16 @@ internal sealed class MiniOynatici : KatmanPenceresi
         DockPanel.SetDock(kapak, Dock.Left);
         DockPanel.SetDock(dugmeler, Dock.Right);
         var satir = new DockPanel { Children = { kapak, dugmeler, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { _ad, _sanatci } } } };
-        _ic = new Grid { Width = En - 2, Height = Boy - 2, Children = { _renk, satir } };
+        var dolu = new Border { CornerRadius = new CornerRadius(1), RenderTransform = _oran };
+        dolu.SetResourceReference(Border.BackgroundProperty, "Vurgu");
+        _ilerleme = new Grid
+        {
+            Height = 2, Margin = new Thickness(7 + KapakBoyu + 10, 0, 20, 4), VerticalAlignment = VerticalAlignment.Bottom, IsHitTestVisible = false,
+            Children = { new Border { CornerRadius = new CornerRadius(1), Background = Palet.OrtuFircasi(40) }, dolu },
+        };
+        _saniye.Tick += (_, _) => IlerlemeyiYaz();
+        _sesYazisi.Tick += (_, _) => { _sesYazisi.Stop(); SanatciyiYaz(); };
+        _ic = new Grid { Width = En - 2, Height = Boy - 2, Children = { _renk, satir, _ilerleme } };
         Govde.Child = _ic;
         Govde.Cursor = Cursors.Hand;
 
@@ -99,6 +112,7 @@ internal sealed class MiniOynatici : KatmanPenceresi
             Birak();
             if (!tasindi) _baglam.SekmeIste("muzik");
         };
+        Govde.MouseWheel += (_, e) => { e.Handled = true; SesiDegistir(e.Delta > 0 ? SesAdimi : -SesAdimi); };
         // Yakalama başka bir pencereye geçerse pencere imlece yapışık kalmasın.
         Govde.LostMouseCapture += (_, _) => Birak();
 
@@ -111,6 +125,8 @@ internal sealed class MiniOynatici : KatmanPenceresi
 
     protected override void OnClosed(EventArgs e)
     {
+        _saniye.Stop();
+        _sesYazisi.Stop();
         _medya.Degisti -= Yaz;
         _baglam.AdaAcikDegisti -= Gorun;
         _baglam.Ayarlar.Degisti -= AyarDegisti;
@@ -187,8 +203,7 @@ internal sealed class MiniOynatici : KatmanPenceresi
         if (_medya.Var)
         {
             _ad.Text = string.IsNullOrWhiteSpace(_medya.Baslik) ? Dil.C("Adsız") : _medya.Baslik;
-            _sanatci.Text = _medya.Sanatci;
-            _sanatci.Visibility = _medya.Sanatci.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (!_sesYazisi.IsEnabled) SanatciyiYaz();
             ((TextBlock)_oynat.Content).Text = _medya.Caliyor ? "\uE769" : "\uE768";
             Adla(_oynat, _medya.Caliyor ? Dil.C("Duraklat") : Dil.C("Oynat"));
             if (_sonKapak != _medya.Kapak)
@@ -200,10 +215,40 @@ internal sealed class MiniOynatici : KatmanPenceresi
         Gorun();
     }
 
+    private void SanatciyiYaz() => AltYaz(_medya.Sanatci);
+
+    private void AltYaz(string metin)
+    {
+        _sanatci.Text = metin;
+        _sanatci.Visibility = metin.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>Tekerlek Windows'un sesini değiştirir, yeni düzey kısa süre sanatçının yerinde yazar.</summary>
+    private void SesiDegistir(double fark)
+    {
+        if (Ses.Oku() is not { } s) return;
+        if (s.Sessiz) Ses.SessizYaz(false);
+        var duzey = Math.Clamp(s.Duzey + fark, 0, 1);
+        Ses.DuzeyYaz(duzey);
+        AltYaz(Dil.B($"Ses %{duzey * 100:0}"));
+        _sesYazisi.Stop();
+        _sesYazisi.Start();
+    }
+
+    private void IlerlemeyiYaz()
+    {
+        var oran = _medya.Oran;
+        _ilerleme.Visibility = oran is null ? Visibility.Collapsed : Visibility.Visible;
+        _oran.ScaleX = oran ?? 0;
+    }
+
     /// <summary>Çalan bir şey yokken ve açık ada üstüne gelecekken geri çekilir.</summary>
     private void Gorun()
     {
         _acik.Hedef = _medya.Var && !(_baglam.AdaAcik && AdayaDeger()) ? 1 : 0;
+        // Gizliyken veya şarkı duruyorken saniyede bir uyanmaya gerek yok.
+        _saniye.IsEnabled = _acik.Hedef > 0 && _medya.Caliyor;
+        if (_acik.Hedef > 0) IlerlemeyiYaz();
         if (AnimasyonMotoru.HareketAzalt) { _acik.Atla(_acik.Hedef); Yerles(); }
         else AnimasyonMotoru.Baslat(_kare, "ada");
     }

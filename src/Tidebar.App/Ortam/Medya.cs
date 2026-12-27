@@ -20,6 +20,22 @@ internal sealed class Medya : IDisposable
     /// <summary>Şarkının kapağı da alınsın mı. Kapak büyük olabildiği için yalnızca gösteren ister.</summary>
     public bool KapakIste { get; init; }
     public System.Windows.Media.ImageSource? Kapak { get; private set; }
+    /// <summary>Şarkının neresinde olunduğu, 0 ile 1 arası. Canlı yayın gibi süresi bilinmeyen içerikte null.</summary>
+    public double? Oran
+    {
+        get
+        {
+            try
+            {
+                if (_oturum?.GetTimelineProperties() is not { } z || z.EndTime <= z.StartTime) return null;
+                var konum = z.Position - z.StartTime;
+                // Oynatıcılar konumu seyrek bildirir; aradaki süre hesaplanır.
+                if (Caliyor) konum += (DateTimeOffset.Now - z.LastUpdatedTime) * (_oturum.GetPlaybackInfo()?.PlaybackRate ?? 1);
+                return Math.Clamp(konum / (z.EndTime - z.StartTime), 0, 1);
+            }
+            catch (COMException) { return null; }
+        }
+    }
     public string Sarki { get; private set; } = "";
     public string Baslik { get; private set; } = "";
     public string Sanatci { get; private set; } = "";
