@@ -7,6 +7,20 @@ public static partial class Guc
 {
     public static bool Kilitle() => LockWorkStation();
 
+    /// <summary>Bu oturumun ekranı kilitli mi.</summary>
+    public static bool Kilitli
+    {
+        get
+        {
+            if (!WTSQuerySessionInformationW(0, BuOturum, OturumBilgisi, out var p, out var boy)) return false;
+            try { return boy > BayrakYeri + sizeof(int) && Marshal.ReadInt32(p) == 1 && Marshal.ReadInt32(p, BayrakYeri) == 0; }
+            finally { WTSFreeMemory(p); }
+        }
+    }
+
+    // WTSINFOEX: düzey, hizalama boşluğu, oturum no, durum, bayrak. Bayrak kilitliyken 0, açıkken 1'dir.
+    private const int BuOturum = -1, OturumBilgisi = 25, BayrakYeri = 16;
+
     public static bool Uyut() => SetSuspendState(false, false, false);
 
     // Zorlama yok: kaydedilmemiş işi olan uygulama kapanmayı durdurup sorabilir.
@@ -20,6 +34,9 @@ public static partial class Guc
             CreateNoWindow = true,
         })?.Dispose();
 
+    [LibraryImport("wtsapi32.dll")] [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool WTSQuerySessionInformationW(nint sunucu, int oturum, int tur, out nint bilgi, out int boy);
+    [LibraryImport("wtsapi32.dll")] private static partial void WTSFreeMemory(nint p);
     [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool LockWorkStation();
     [LibraryImport("powrprof.dll")] [return: MarshalAs(UnmanagedType.U1)]
     private static partial bool SetSuspendState([MarshalAs(UnmanagedType.U1)] bool hazirda, [MarshalAs(UnmanagedType.U1)] bool zorla, [MarshalAs(UnmanagedType.U1)] bool uyandirmaKapali);

@@ -113,8 +113,10 @@ internal sealed class BeklemeModulu(Baglam baglam) : IModul
 
     private void Bak(object? s, EventArgs e)
     {
-        if (_acik.Count > 0 || KullanimDurumu.Bosta < TimeSpan.FromMinutes(Math.Clamp(baglam.Ayarlar.Simdiki.BeklemeDakika, 1, 120))) return;
-        if (baglam.Izleyici.TamEkran != 0 || KullanimDurumu.KayitVeyaGorusme || Native.Masaustu.EkranAcikKalsinIsteniyor()) return;
+        // Kilit ekranının arkasında kimse görmez, orada boşuna çizmesin.
+        if (_acik.Count > 0) { if (Guc.Kilitli) Kapat(); return; }
+        if (KullanimDurumu.Bosta < TimeSpan.FromMinutes(Math.Clamp(baglam.Ayarlar.Simdiki.BeklemeDakika, 1, 120))) return;
+        if (baglam.Izleyici.TamEkran != 0 || KullanimDurumu.KayitVeyaGorusme || Native.Masaustu.EkranAcikKalsinIsteniyor() || Guc.Kilitli) return;
         Goster();
     }
 
