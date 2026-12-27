@@ -113,6 +113,23 @@ internal static class IkonDeposu
         return Bellek[yol] = i is not null && s_renk is { } r ? Boya(i, r) : i;
     }
 
+    /// <summary>Verilen yolların ikonunu arayüzü bekletmeden alır. Bittiğinde <see cref="Al"/> hemen döner.</summary>
+    public static Task HepsiniHazirla(IEnumerable<string> yollar)
+    {
+        var eksik = yollar.Where(y => !Bellek.ContainsKey(y)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        return eksik.Count == 0 ? Task.CompletedTask : KabukIsi(() => { eksik.ForEach(Hazirla); return true; });
+    }
+
+    /// <summary>Kabuk nesnesi kullanan işi arkada yapar. Bunlar tek iş parçacıklı daire (STA) ister.</summary>
+    public static Task<T> KabukIsi<T>(Func<T> i)
+    {
+        var s = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var t = new Thread(() => { try { s.SetResult(i()); } catch (Exception h) { s.SetException(h); } }) { IsBackground = true, Name = "Kabuk" };
+        t.SetApartmentState(ApartmentState.STA);
+        t.Start();
+        return s.Task;
+    }
+
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, BitmapSource> s_hazir = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>İkonu arka planda önceden alır. STA iş parçacığından çağrılır.</summary>

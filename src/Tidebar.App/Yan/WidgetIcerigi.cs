@@ -35,8 +35,25 @@ internal static class WidgetIcerigi
                 var (cpu, ram) = (Yazi(Dil.C("İşlemci"), 13), Yazi(Dil.C("Bellek"), 13));
                 var p = Dikey(cpu, ram);
                 SistemOlcer? olcer = null;
-                p.Unloaded += (_, _) => { olcer?.Dispose(); olcer = null; };
-                Periyodik(p, TimeSpan.FromSeconds(2), () => { var o = (olcer ??= new SistemOlcer()).Oku(); (cpu.Text, ram.Text) = (o.Cpu is { } c ? Dil.B($"İşlemci %{c:0}") : Dil.C("İşlemci ölçülüyor"), Dil.B($"Bellek %{100.0 * o.BellekDolu / Math.Max(1, o.BellekToplam):0}")); });
+                var mesgul = false;
+                p.Unloaded += async (_, _) =>
+                {
+                    while (mesgul) await Task.Delay(50);
+                    olcer?.Dispose();
+                    olcer = null;
+                };
+                // Sayaçları ilk kez açmak bir saniyeyi bulabiliyor; panel açılırken arayüzü bekletmesin.
+                Periyodik(p, TimeSpan.FromSeconds(2), async () =>
+                {
+                    if (mesgul) return;
+                    mesgul = true;
+                    try
+                    {
+                        var o = await Task.Run(() => (olcer ??= new SistemOlcer()).Oku());
+                        (cpu.Text, ram.Text) = (o.Cpu is { } c ? Dil.B($"İşlemci %{c:0}") : Dil.C("İşlemci ölçülüyor"), Dil.B($"Bellek %{100.0 * o.BellekDolu / Math.Max(1, o.BellekToplam):0}"));
+                    }
+                    finally { mesgul = false; }
+                });
                 return p;
             case "gun":
                 return baglam.Notlar.Gunler.FirstOrDefault(g => g.Tarih >= bugun) is { } yakin

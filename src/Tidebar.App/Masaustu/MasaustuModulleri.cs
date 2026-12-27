@@ -60,7 +60,7 @@ internal static class MasaustuModulleri
             Bayrak("ses-gece", Dil.C("Gece sesleri kıs"), Dil.C("Gece saatlerinde Tidebar'ın sesleri kısılır."), true),
             new("ses-acilis", Dil.C("Açılış ve kapanış melodisi"), Dil.C("Tidebar açılırken ve kapanırken kısa bir melodi çalar."), false, ModulEtiketi.Yok, () => new MelodiModulu(b)),
             new("bellek-diyeti", Dil.C("Bellek diyeti"), Dil.C("Panelleri işlemciyle çizer ve boşta belleği geri verir. Büyük ekranda animasyon takılırsa kapat."), true, ModulEtiketi.Yok, () => new Moduller.BellekDiyeti()),
-            Bayrak("dusuk-kaynak", Dil.C("Düşük kaynak modu"), Dil.C("Cam kapanır, animasyonlar saniyede 30 kareye iner."), false),
+            Bayrak("dusuk-kaynak", Dil.C("Düşük kaynak modu"), Dil.C("Cam kapanır, uzun süren süsler saniyede 30 kareye iner. Menüler akıcı açılmaya devam eder."), false),
             new("oyun-modu", Dil.C("Oyunda düşük kaynak"), Dil.C("Tam ekran bir uygulama açıkken düşük kaynak modu kendiliğinden açılır."), true, ModulEtiketi.Yok, () => new OyunModuModulu(b)),
         ];
     }

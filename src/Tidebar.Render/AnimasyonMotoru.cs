@@ -9,10 +9,13 @@ namespace Tidebar.Render;
 public static class AnimasyonMotoru
 {
     private static readonly List<(Func<double, bool> Kare, string Sahip)> Isler = [];
+    /// <summary>Kısa açılışlar bu süre boyunca kare sınırına takılmaz.</summary>
+    private static readonly TimeSpan Serbest = TimeSpan.FromSeconds(1.5);
     private static TimeSpan s_onceki;
+    private static long s_sonIs;
     private static bool s_calisiyor;
 
-    /// <summary>Saniyedeki en fazla kare. Pilde düşürülür, 0 sınırsız demektir.</summary>
+    /// <summary>Uzun süren hareketlerde saniyedeki en fazla kare. Pilde ve düşük kaynak modunda düşürülür, 0 sınırsız demektir.</summary>
     public static int EnFazlaKare { get; set; }
 
     /// <summary>Hareketi azalt açıkken yaylar hedefe doğrudan gider.</summary>
@@ -32,7 +35,7 @@ public static class AnimasyonMotoru
     /// <summary>İşi döngüye ekler. İş, hareket bittiğinde false döndürür ve listeden çıkar.</summary>
     public static void Baslat(Func<double, bool> kare, string sahip)
     {
-        if (!Isler.Exists(i => i.Kare == kare)) Isler.Add((kare, sahip));
+        if (!Isler.Exists(i => i.Kare == kare)) { Isler.Add((kare, sahip)); s_sonIs = Stopwatch.GetTimestamp(); }
         if (s_calisiyor) return;
         s_calisiyor = true;
         s_onceki = TimeSpan.Zero;
@@ -44,7 +47,7 @@ public static class AnimasyonMotoru
         var simdi = ((RenderingEventArgs)e).RenderingTime;
         if (simdi == s_onceki) return; // WPF aynı kare için olayı birden çok kez gönderebiliyor.
         var gecen = s_onceki == TimeSpan.Zero ? 1.0 / 60 : (simdi - s_onceki).TotalSeconds;
-        if (EnFazlaKare > 0 && s_onceki != TimeSpan.Zero && gecen < 0.9 / EnFazlaKare) return;
+        if (EnFazlaKare > 0 && Stopwatch.GetElapsedTime(s_sonIs) > Serbest && s_onceki != TimeSpan.Zero && gecen < 0.9 / EnFazlaKare) return;
         s_onceki = simdi;
 
         for (var i = Isler.Count - 1; i >= 0; i--)

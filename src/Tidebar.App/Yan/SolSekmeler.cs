@@ -63,15 +63,21 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel)
     private FrameworkElement Dosyalar()
     {
         var liste = new StackPanel();
-        void Yaz()
+        var surum = 0;
+        // Kısayol çözmek ve ikon almak diski bekler; panel açılırken takılmasın diye ikisi de arkada yapılır.
+        async void Yaz()
         {
+            var bu = ++surum;
+            var son = await IkonDeposu.KabukIsi(() => SonDosyalar.Al(18));
+            await IkonDeposu.HepsiniHazirla([.. D.Veri.FavoriKlasorler, .. son]);
+            if (bu != surum) return;
             liste.Children.Clear();
             liste.Children.Add(Baslik(Dil.C("Favori klasörler")));
             foreach (var k in D.Veri.FavoriKlasorler)
                 liste.Children.Add(Satir(Path.GetFileName(k) is { Length: > 0 } a ? a : k, k, () => KlasorAc(k), IkonDeposu.Al(k), Simge("\uE711", Dil.B($"Favorilerden çıkar: {k}"), () => { D.Degistir(v => v.FavoriKlasorler.Remove(k)); Yaz(); }, 26)));
             liste.Children.Add(Dugme(Dil.C("Klasör ekle"), () => { if (KlasorSec(Dil.C("Favori klasör")) is { } k && !D.Veri.FavoriKlasorler.Contains(k)) { D.Degistir(v => v.FavoriKlasorler.Add(k)); Yaz(); } }));
             liste.Children.Add(Baslik(Dil.C("Son dosyalar, boşluk tuşu önizler")));
-            foreach (var f in SonDosyalar.Al(18))
+            foreach (var f in son)
             {
                 var s = Satir(Path.GetFileName(f), Path.GetDirectoryName(f), () => Calistir(f), IkonDeposu.Al(f), Simge("\uE7B3", Dil.B($"Önizle: {Path.GetFileName(f)}"), () => Onizle(f), 26));
                 s.PreviewKeyDown += (_, e) => { if (e.Key == Key.Space) { e.Handled = true; Onizle(f); } };
