@@ -444,3 +444,6 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN37 | Sol alt grup: hafif mod düğmesi | yapıldı | Açıkken simgesi vurgu renginde; dock yandayken dock'un içinde durur |
 | YN38 | Ada: müziği küçük oynatıcıda sabitleme | yapıldı | Varsayılan olarak kapalı; müzik yokken, tam ekranda ve ada üstüne açılınca gizlenir |
 | YN39 | Ada: sade ana sayfa | yapıldı | Gün, hava ve sıradaki ders, iş, iki hafta içindeki sınav; şarkı sol kapsülde yazdığı için buradan kalktı |
+| YN40 | Sabitlenen müzik: ilerleme çizgisi ve tekerlekle ses | yapıldı | Süresi bilinmeyen yayında çizgi görünmez; tekerlek Windows'un sesini değiştirir |
+| YN41 | Ayarlar: kısa sayfa | yapıldı | On seçenek ve Yerleşim; kalanı Tüm ayarlar düğmesinde |
+| YN42 | Akıcı açılış | yapıldı | Hafif modda menüler 60 kare açılır; yan panellerin ilk açılışı ölçümde 1064 ms yerine 93 ms |

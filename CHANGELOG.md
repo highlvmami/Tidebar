@@ -12,6 +12,10 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Üstteki ada ayrı kapsüllere bölündü: solda çalan şarkının adı, ortada saat, sağda süren iş veya sayaç. Açılınca içerik kartı ve yuvarlak sekmeler altında ayrı durur.
 - Yan paneller, fareyi ekranın kenarına götürünce tıklamadan açılıyor ve uzaklaşınca kapanıyor. İçine tıklarsan açık kalır. İstersen Yerleşim sayfasından "Tıklayınca" seçilir.
 - Adanın ana sayfası sadeleşti: dört kutu yerine büyük yazıyla gün, hava ve sıradaki ders, iş ve yakın sınav var. Boş olan hiç yer tutmuyor.
+- Yan paneller ilk açılışta takılmıyor. Son dosyalar, ikonlar ve sistem ölçümü artık arkada hazırlanıyor.
+- Hafif modda ve pilde menüler artık takılmadan açılıyor. Kare sınırı yalnızca uzun süren süslere uygulanıyor.
+- Ayarlar artık kısa bir sayfayla açılıyor: tema, yazı boyu, dock ve neyin görüneceği. Kalanı "Tüm ayarlar" düğmesinde, arama hepsine bakar.
+- Sabitlenen müzikte ince bir ilerleme çizgisi var, üstünde tekerleği çevirince ses değişir.
 - Müzik sekmesine sabitle düğmesi geldi. Basınca şarkı kapağı, adı ve düğmeleriyle küçük bir oynatıcıda ekranda kalır; sürükleyip istediğin yere koyabilirsin.
 - Sol alttaki araçlara hafif mod düğmesi geldi: bir tıkla süsler durur, bir tıkla geri gelir.
 - Bu menülerin eski hâli Yerleşim sayfasındaki "Tasarımı" seçeneğinden geri gelir.

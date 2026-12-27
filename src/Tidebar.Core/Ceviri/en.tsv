@@ -701,7 +701,7 @@ Tidebar açılırken ve kapanırken kısa bir melodi çalar.	Plays a short melod
 Bellek diyeti	Memory diet
 Panelleri işlemciyle çizer ve boşta belleği geri verir. Büyük ekranda animasyon takılırsa kapat.	Draws panels with the processor and gives back idle memory. Turn it off if animations stutter on a large screen.
 Düşük kaynak modu	Low resource mode
-Cam kapanır, animasyonlar saniyede 30 kareye iner.	Glass turns off and animations drop to 30 frames a second.
+Cam kapanır, uzun süren süsler saniyede 30 kareye iner. Menüler akıcı açılmaya devam eder.	Glass turns off and long-running decorations drop to 30 frames per second. Menus still open smoothly.
 Oyunda düşük kaynak	Low resources in games
 Tam ekran bir uygulama açıkken düşük kaynak modu kendiliğinden açılır.	Low resource mode turns on by itself while a full-screen app is open.
 Tamam	OK
@@ -2343,3 +2343,8 @@ Müziğin sabitlemesini kaldır	Unpin music
 Çalan şarkıyı kapağı ve düğmeleriyle adanın altında küçük bir oynatıcıda tutar. Sürükleyip istediğin yere koyabilirsin. Müzik sekmesindeki raptiyeyle de açılır.	Keeps the current song with its cover and buttons in a small player under the island. Drag it anywhere you like. The pin on the Music tab turns it on too.
 Ada günle, havayla ve sıradaki işlerle açılır: ders, yapılacak ve iki hafta içindeki sınav. Tıklayınca kendi sekmesine geçer.	The island opens with the day, the weather and what comes next: a class, a task and an exam within two weeks. Click one to go to its own tab.
 İş ekle	Add a task
+Sık kullanılanlar	Most used
+Tüm ayarlar	All settings
+Daha az göster	Show less
+Neler görünsün	What to show
+Resimleriyle görmek için: Tüm ayarlar, Görünüm.	To see them with pictures: All settings, Appearance.

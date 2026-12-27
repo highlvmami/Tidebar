@@ -16,6 +16,7 @@ public partial class AyarPenceresi : Window
         Closed += (_, _) => model.Dispose();
         Galeri.Bagla(model.Baglam);
         Bolumler.ItemsSource = _bolumler;
+        TumuGoster(false);
         foreach (var b in Govde.Children.OfType<StackPanel>()) if (Moduller(b) is { } l) l.ItemsSource = model.Grup((string)b.Tag);
         Bolumler.SelectedIndex = 0;
         (Width, Height) = (Math.Min(Width, SystemParameters.WorkArea.Width - 40), Math.Min(Height, SystemParameters.WorkArea.Height - 20));
@@ -36,9 +37,12 @@ public partial class AyarPenceresi : Window
         /// <summary>Kendi düzeni olan sayfa. Yoksa bölüm bu pencerenin kartlarından oluşur.</summary>
         internal Func<Ortam.Baglam, AyarSayfasi>? Kur { get; init; }
     }
+    /// <summary>Pencere bu kısa sayfayla açılır. Kartları öbür bölümlerdekilerin aynısıdır.</summary>
+    private const string Kisa = "kisa";
+    private bool _tumu;
     private static readonly Bolum[] _bolumler =
     [
-        new("genel", "\uE713", Dil.C("Genel")), new("yerlesim", "\uE70F", Dil.C("Yerleşim")) { Kur = b => new YerlesimSayfasi(b) }, new("gorunum", "\uE790", Dil.C("Görünüm")),
+        new(Kisa, "\uE734", Dil.C("Sık kullanılanlar")), new("genel", "\uE713", Dil.C("Genel")), new("yerlesim", "\uE70F", Dil.C("Yerleşim")) { Kur = b => new YerlesimSayfasi(b) }, new("gorunum", "\uE790", Dil.C("Görünüm")),
         new("ada", "\uEB42", Dil.C("Dinamik ada")), new("dock", "\uE7F4", "Dock"), new("panel", "\uE8A0", Dil.C("Yan paneller")), new("baslat", "\uE721", Dil.C("Başlat ve arama")),
         new("pencere", "\uE78A", Dil.C("Pencereler")), new("ekran", "\uE72E", Dil.C("Ekran ve gizlilik")), new("eglence", "\uE7FC", Dil.C("Sesler ve eğlence")),
         new("kisayol", "\uE765", Dil.C("Kısayol tuşları")) { Kur = b => new KisayolSayfasi(b) }, new("saglik", "\uE95E", Dil.C("Sağlık")) { Kur = b => new SaglikSayfasi(b) },
@@ -47,7 +51,23 @@ public partial class AyarPenceresi : Window
 
     private static ItemsControl? Moduller(StackPanel bolum) => bolum.Children.OfType<ItemsControl>().FirstOrDefault(i => i.Tag is "moduller");
 
-    public void BolumAc(string kimlik) => Bolumler.SelectedItem = _bolumler.First(b => b.Kimlik == kimlik);
+    public void BolumAc(string kimlik)
+    {
+        var b = _bolumler.First(b => b.Kimlik == kimlik);
+        if (!Bolumler.Items.Contains(b)) TumuGoster(true);
+        Bolumler.SelectedItem = b;
+    }
+
+    private void Tumu_Click(object s, RoutedEventArgs e) => TumuGoster(!_tumu);
+
+    private void TumuGoster(bool tumu)
+    {
+        _tumu = tumu;
+        Bolumler.Items.Filter = tumu ? null : o => o is Bolum { Kimlik: Kisa or "yerlesim" };
+        Tumu.Content = tumu ? Dil.C("Daha az göster") : Dil.C("Tüm ayarlar");
+        // Seçili bölüm süzülüp gittiyse kısa sayfaya dönülür.
+        if (Bolumler.SelectedItem is null) Bolumler.SelectedIndex = 0;
+    }
 
     private void BolumSecildi(object s, SelectionChangedEventArgs e)
     {
@@ -89,11 +109,13 @@ public partial class AyarPenceresi : Window
         (Sayfa.Visibility, Kaydirma.Visibility) = (Visibility.Collapsed, Visibility.Visible);
         BulunanSayfalar.Children.Clear();
         if (a.Length > 0)
-            foreach (var b in _bolumler.Where(b => AyarArama.Uyar(a, b.Ad)))
-                BulunanSayfalar.Children.Add(Yan.Arayuz.Dugme(b.Ad, () => { Bolumler.SelectedItem = null; Bolumler.SelectedItem = b; }));
+            foreach (var b in _bolumler.Where(b => b.Kimlik != Kisa && AyarArama.Uyar(a, b.Ad)))
+                BulunanSayfalar.Children.Add(Yan.Arayuz.Dugme(b.Ad, () => { Bolumler.SelectedItem = null; BolumAc(b.Kimlik); }));
         var sonuc = BulunanSayfalar.Children.Count;
         foreach (var p in Govde.Children.OfType<StackPanel>().Where(p => p != Bulunamadi))
         {
+            // Kısa sayfadakiler kendi bölümlerinde de bulunur, iki kez çıkmasın.
+            if (a.Length > 0 && (string)p.Tag == Kisa) { p.Visibility = Visibility.Collapsed; continue; }
             var bulunan = 0;
             foreach (FrameworkElement k in p.Children)
             {

@@ -63,7 +63,15 @@ public sealed class AyarModeli : Bildiren, IDisposable
 
     private readonly IReadOnlyList<ModulSatiri> _moduller;
     /// <summary>Ayar penceresinin o bölümündeki modüller.</summary>
-    public IReadOnlyList<ModulSatiri> Grup(string bolum) => [.. _moduller.Where(m => ModulGruplari.Bul(m.Kimlik) == bolum)];
+    public IReadOnlyList<ModulSatiri> Grup(string bolum) => bolum == "kisa"
+        ? [.. KisaModuller.Select(k => _moduller.First(m => m.Kimlik == k))]
+        : [.. _moduller.Where(m => ModulGruplari.Bul(m.Kimlik) == bolum)];
+
+    private static readonly string[] KisaModuller = ["ada", "dock", "baslat", "hizli-ayarlar", "sol-panel", "sag-panel"];
+
+    private IReadOnlyList<Tema> TemaSirasi => [.. Tema.Hazir, .. _depo.Simdiki.OzelTemalar.Where(o => o.Gecerli)];
+    public IReadOnlyList<string> Temalar => [.. TemaSirasi.Select(t => t.Gorunen)];
+    public int SeciliTema { get => TemaSirasi.ToList().FindIndex(t => t.Ad == _depo.Simdiki.Tema); set { if (value >= 0 && TemaSirasi[value].Ad is var ad && ad != _depo.Simdiki.Tema) _depo.Degistir(a => a.Tema = ad); } }
 
     public double YaziBoyu { get => Math.Round(_depo.Simdiki.YaziBoyu * 100); set { _depo.Degistir(a => a.YaziBoyu = Olcek.YaziCarpani(value / 100)); Bildir(); Bildir(nameof(YaziBoyuYazisi)); } }
     public int ArayuzDili { get => Math.Max(0, Array.IndexOf(Diller, _depo.Simdiki.ArayuzDili)); set { if (value >= 0) _depo.Degistir(a => a.ArayuzDili = Diller[value]); } }

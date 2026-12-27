@@ -82,6 +82,7 @@
                 <TextBlock x:Name="AramaIpucu" Text="{g:Dil 'Ayarlarda ara'}" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{StaticResource SolukMetin}" />
             </Grid>
             <StackPanel DockPanel.Dock="Bottom">
+                <Button x:Name="Tumu" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Margin="0,0,0,12" Click="Tumu_Click" />
                 <TextBlock Text="{Binding Surum, Mode=OneWay}" Style="{StaticResource Alt}" Margin="4,0,0,8" MouseLeftButtonDown="Surum_Tiklandi" />
                 <Button Content="{g:Dil 'Tidebar\'ı kapat'}" Style="{StaticResource KucukDugme}" HorizontalAlignment="Left" Click="Kapat_Click" />
             </StackPanel>
@@ -98,6 +99,54 @@
             <ScrollViewer x:Name="Kaydirma" VerticalScrollBarVisibility="Auto" Focusable="False">
                 <StackPanel x:Name="Govde" Margin="0,0,14,20" HorizontalAlignment="Left">
                     <WrapPanel x:Name="BulunanSayfalar" />
+                    <StackPanel Tag="kisa">
+                        <TextBlock Text="{g:Dil 'Sık kullanılanlar'}" Style="{StaticResource BolumBasligi}" />
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding Temalar, Mode=OneWay}" SelectedIndex="{Binding SeciliTema}" MinWidth="210" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Tema'}" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="{g:Dil 'Tema'}" />
+                                    <TextBlock Text="{g:Dil 'Resimleriyle görmek için: Tüm ayarlar, Görünüm.'}" Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding YaziBoyuYazisi, Mode=OneWay}" Foreground="{StaticResource SolukMetin}" />
+                                    <TextBlock Text="{g:Dil 'Yazı boyu'}" />
+                                </DockPanel>
+                                <TextBlock Text="{g:Dil 'Yalnızca Tidebar\'ın yazıları büyür, Windows\'un ölçeği değişmez.'}" Style="{StaticResource Alt}" />
+                                <Slider Minimum="90" Maximum="140" Value="{Binding YaziBoyu, Delay=150}" Margin="0,6,0,0" SmallChange="5" LargeChange="10" TickFrequency="5" IsSnapToTickEnabled="True" AutomationProperties.Name="{g:Dil 'Yazı boyu'}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" SelectedIndex="{Binding DockGizlenme}" MinWidth="210" VerticalAlignment="Center" AutomationProperties.Name="{g:Dil 'Dock ne zaman gizlensin'}">
+                                    <ComboBoxItem Content="{g:Dil 'Üstüne pencere gelince'}" />
+                                    <ComboBoxItem Content="{g:Dil 'Her zaman'}" />
+                                    <ComboBoxItem Content="{g:Dil 'Hiçbir zaman'}" />
+                                    <ComboBoxItem Content="{g:Dil 'Hiçbir zaman, pencereler önünde bitsin'}" />
+                                </ComboBox>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="{g:Dil 'Dock ne zaman gizlensin'}" />
+                                    <TextBlock Text="{g:Dil 'Gizliyken imleci dock\'un olduğu kenara götürünce geri gelir.'}" Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource KartStili}">
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Anahtar}" IsChecked="{Binding WindowsIleBasla}"
+                                          AutomationProperties.Name="{g:Dil 'Windows ile başlat'}" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="{g:Dil 'Windows ile başlat'}" />
+                                    <TextBlock Text="{g:Dil 'Oturum açınca Tidebar kendiliğinden gelir.'}" Style="{StaticResource Alt}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <TextBlock Text="{g:Dil 'Neler görünsün'}" Margin="0,10,0,8" />
+                        <ItemsControl ItemTemplate="{StaticResource ModulKarti}" Focusable="False" Tag="moduller" />
+                    </StackPanel>
                     <StackPanel Tag="genel">
                         <TextBlock Text="{g:Dil 'Genel'}" Style="{StaticResource BolumBasligi}" />
                         <Border Style="{StaticResource KartStili}">
