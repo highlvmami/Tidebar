@@ -24,18 +24,6 @@ internal sealed partial class MuzikIcerik : UserControl
     private int _surum;
     private IReadOnlyList<SarkiSozu.Satir> _soz = [];
 
-    /// <summary>Şu an çalan şarkı, dinlemeye başlamadan bir kez sorar.</summary>
-    public static async Task<(string? Sarki, string Sanatci)> Calan()
-    {
-        try
-        {
-            var y = await Yonetici.RequestAsync();
-            if (y.GetCurrentSession() is not { } o || await o.TryGetMediaPropertiesAsync() is not { } b || string.IsNullOrWhiteSpace(b.Title)) return (null, "");
-            return (b.Title, string.IsNullOrWhiteSpace(b.Artist) ? Dil.C("Çalıyor") : b.Artist);
-        }
-        catch (Exception h) when (h is COMException or UnauthorizedAccessException) { return (null, ""); }
-    }
-
     private readonly Ortam.Baglam _baglam;
 
     public MuzikIcerik(Ortam.Baglam baglam)

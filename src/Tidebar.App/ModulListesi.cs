@@ -20,7 +20,7 @@ internal static class ModulListesi
             Dil.C("Çalan şarkıyı kapağı ve düğmeleriyle adanın altında küçük bir oynatıcıda tutar. Sürükleyip istediğin yere koyabilirsin. Müzik sekmesindeki raptiyeyle de açılır."),
             VarsayilanAcik: false, ModulEtiketi.Yok, () => new MiniOynaticiModulu(baglam)),
         new("ozet", Dil.C("Özet sayfası"),
-            Dil.C("Ada önce hava, sıradaki ders, çalan şarkı ve bugünün işiyle açılır. Karta tıklayınca kendi sekmesine geçer."),
+            Dil.C("Ada günle, havayla ve sıradaki işlerle açılır: ders, yapılacak ve iki hafta içindeki sınav. Tıklayınca kendi sekmesine geçer."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("ozet", Dil.C("Özet"), "\uE80F", () => new OzetIcerik(baglam)))),
         new("ada-grup", Dil.C("Gruplu sekmeler"),
             Dil.C("Adanın sekmeleri günlük, araçlar ve bilgisayar diye üç grupta toplanır. Kapalıyken hepsi yan yana durur."),
