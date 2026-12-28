@@ -21,6 +21,8 @@ internal sealed class YanKulp : KatmanPenceresi
     protected override string Parca => "panel";
 
     private const double Boy = 96, En = 14, Dar = 5;
+    /// <summary>Sol üst köşe araç menüsünündür; sol kulp bu yüzden daha aşağıdadır.</summary>
+    private const double SolOrta = 0.58, SagOrta = 0.42;
     private readonly bool _sol;
     private double? _basma;
 
@@ -105,7 +107,7 @@ internal sealed class YanKulp : KatmanPenceresi
 
     private readonly Core.Ayar.AyarDeposu _ayarlar;
     private bool _dockta;
-    /// <summary>Dock da bu kenardaysa kulp yukarı çekilir.</summary>
+    /// <summary>Dock da bu kenardaysa kulp köşeye çekilir.</summary>
     private bool Dockta => _ayarlar?.Simdiki.DockKenar == (_sol ? DockKenar.Sol : DockKenar.Sag);
 
     private void AyarDegisti()
@@ -128,7 +130,7 @@ internal sealed class YanKulp : KatmanPenceresi
         get
         {
             var (o, c) = (Ekran.Olcek, Ekran.CalismaAlani);
-            var ust = c.Ust + (int)(c.Yukseklik * (Dockta ? 0.06 : 0.42) - Boy * o / 2);
+            var ust = c.Ust + (int)(c.Yukseklik * (Dockta ? (_sol ? 0.94 : 0.06) : _sol ? SolOrta : SagOrta) - Boy * o / 2);
             var en = (int)(En * o);
             return _sol ? new Dikdortgen(c.Sol, ust, c.Sol + en, ust + (int)(Boy * o)) : new Dikdortgen(c.Sag - en, ust, c.Sag, ust + (int)(Boy * o));
         }
@@ -143,7 +145,7 @@ internal sealed class YanPanel : KatmanPenceresi
     protected override string Parca => "panel";
 
     private readonly double Genislik;
-    private const double Esneme = 70, AltPay = 90, KoseCapi = 22, CekmeceKosesi = 24;
+    private const double Esneme = 70, AltPay = 90, SolUst = 72, KoseCapi = 22, CekmeceKosesi = 24;
     /// <summary>Çekmecenin ekran dışında kalan kısmı: dış köşeler görünmez, içeri çekilince kenar açılmaz.</summary>
     private const double Tasma = Esneme + 40;
     private readonly bool _cekmece;
@@ -165,12 +167,12 @@ internal sealed class YanPanel : KatmanPenceresi
     {
         _sol = sol;
         _cekmece = !baglam.Ayarlar.Simdiki.EskiGorunum.Contains("panel");
-        (KenarPayi, Ust) = _cekmece ? (0, 0) : (12, 40);
+        (KenarPayi, Ust) = _cekmece ? (0, sol ? SolUst : 0) : (12, sol ? SolUst : 40);
         Title = sol ? Dil.C("Tidebar sol panel") : Dil.C("Tidebar sağ panel");
         AutomationProperties.SetName(this, Title);
         Genislik = Math.Clamp(baglam.Ayarlar.Simdiki.PanelEni, Core.Ayar.Ayarlar.EnAzPanelEni, Core.Ayar.Ayarlar.EnCokPanelEni);
         _kayma = new(Genislik + KenarPayi, sertlik: 300, sonum: 27) { Hedef = 0 };
-        _boy = _cekmece ? ekran.CalismaAlani.Yukseklik / ekran.Olcek : Math.Min(Math.Clamp(baglam.Ayarlar.Simdiki.PanelBoyu, Core.Ayar.Ayarlar.EnAzPanelBoyu, Core.Ayar.Ayarlar.EnCokPanelBoyu), ekran.CalismaAlani.Yukseklik / ekran.Olcek - Ust - AltPay);
+        _boy = _cekmece ? ekran.CalismaAlani.Yukseklik / ekran.Olcek - Ust : Math.Min(Math.Clamp(baglam.Ayarlar.Simdiki.PanelBoyu, Core.Ayar.Ayarlar.EnAzPanelBoyu, Core.Ayar.Ayarlar.EnCokPanelBoyu), ekran.CalismaAlani.Yukseklik / ekran.Olcek - Ust - AltPay);
         var ad = Arayuz.Yazi("", 15, kalin: true);
         var tutamac = new Border { Background = System.Windows.Media.Brushes.Transparent, Child = ad, Padding = new Thickness(4, 4, 0, 4), Cursor = Cursors.SizeWE };
         if (_cekmece) (ad.Boy, ad.Visibility) = (20, Visibility.Collapsed);

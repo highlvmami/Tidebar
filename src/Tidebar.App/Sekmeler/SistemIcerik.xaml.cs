@@ -17,11 +17,10 @@ internal sealed partial class SistemIcerik : UserControl
 
     private readonly SistemGecmisi _gecmis;
 
-    public SistemIcerik(SistemGecmisi gecmis, Ortam.Baglam baglam)
+    public SistemIcerik(SistemGecmisi gecmis)
     {
         InitializeComponent();
         _gecmis = gecmis;
-        foreach (var d in (Button[])[Yoran, Disk, Programlar]) d.Click += (_, _) => baglam.KomutCalistir((string)d.Tag);
         _tik.Tick += async (_, _) => await Yenile();
         IsVisibleChanged += async (_, _) =>
         {

@@ -32,6 +32,9 @@ internal static class OzelKomutlar
         yield return new("kasma", Dil.C("Bilgisayarı ne yoruyor?"), "\uE9D9", () => Bakim.KasmaPenceresi.Ac(b));
         yield return new("disk", Dil.C("Disk temizliği"), "\uE74D", () => AracPenceresi.Goster(() => new Bakim.DiskPenceresi()));
         yield return new("programlar", Dil.C("Programları güncelle"), "\uE777", () => AracPenceresi.Goster(() => new Bakim.ProgramPenceresi()));
+        yield return new("cetvel", Dil.C("Ekran cetveli"), "\uED5E", EkranArac.Cetvel.Ac);
+        if (b.Bayrak("sol-kod") && b.Paneli("sol-kod") is not null) yield return new("kod-parcaciklari", Dil.C("Kod parçacıkları"), "\uE8C8", () => b.PanelSekmesiAc("sol-kod"));
+        if (b.Bayrak("sol-proje") && b.Paneli("sol-proje") is not null) yield return new("github-panel", Dil.C("GitHub katkıları ve depolar"), "\uE943", () => b.PanelSekmesiAc("sol-proje", "github"));
         yield return new("indirilenler", Dil.C("İndirilenleri düzenle"), "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
         yield return new("masaustu-duzenle", Dil.C("Masaüstünü düzenle"), "\uE7F4", () => AracPenceresi.Goster(() => new MasaustuDuzenPenceresi(b)));
         yield return new("gorunum", Dil.C("Görünüm paketleri ve yazı tipi"), "\uE790", () => b.AyarBolumuAc("gorunum"));

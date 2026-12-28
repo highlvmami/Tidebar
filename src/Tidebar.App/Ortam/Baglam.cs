@@ -127,7 +127,8 @@ public sealed class Baglam : IDisposable
         _bolum = (sekme, bolum);
         Paneli(sekme)?.Invoke(sekme);
     }
-    private Action<string?>? Paneli(string sekme) => Yerlesim.Paneller(Ayarlar.Simdiki).Sol.Contains(sekme) ? SolPanel : SagPanel;
+    /// <summary>Sekmenin durduğu yan panel. O panel kapalıysa null.</summary>
+    internal Action<string?>? Paneli(string sekme) => Yerlesim.Paneller(Ayarlar.Simdiki).Sol.Contains(sekme) ? SolPanel : SagPanel;
 
     /// <summary>Notlar yan panelde mi. Panel veya sekmesi kapalıysa notlar adada durur.</summary>
     public bool NotlarPanelde => Bayrak("sag-not") && Paneli("sag-not") is not null;

@@ -43,11 +43,6 @@
                 <TextBlock x:Name="GpuYazi" Style="{StaticResource Deger}" />
                 <ProgressBar x:Name="Gpu" AutomationProperties.Name="{g:Dil 'Ekran kartı kullanımı'}" />
             </DockPanel>
-            <UniformGrid Rows="1" Margin="-3,6,-3,0">
-                <Button x:Name="Yoran" Tag="kasma" Content="{g:Dil 'Ne yoruyor?'}" Style="{StaticResource KucukDugme}" Margin="3,0" />
-                <Button x:Name="Disk" Tag="disk" Content="{g:Dil 'Disk temizliği'}" Style="{StaticResource KucukDugme}" Margin="3,0" />
-                <Button x:Name="Programlar" Tag="programlar" Content="{g:Dil 'Güncellemeler'}" Style="{StaticResource KucukDugme}" Margin="3,0" />
-            </UniformGrid>
         </StackPanel>
         <Grid Margin="0,0,0,8" ToolTip="{g:Dil 'Son bir dakika'}">
             <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="18" /><ColumnDefinition /></Grid.ColumnDefinitions>

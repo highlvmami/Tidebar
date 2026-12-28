@@ -2409,3 +2409,26 @@ Programları güncelle	Update programs
 Ne yoruyor?	What is slow?
 Güncellemeler	Updates
 Boşalt	Empty
+İki nokta arasını sürükle. Shift düz tutar, Esc kapatır	Drag between two points. Shift keeps it straight, Esc closes
+Tidebar ekran cetveli	Tidebar screen ruler
+Ekran cetveli	Screen ruler
+{0:0} piksel	{0:0} pixels
+{0:0} piksel, yatay {1:0}, dikey {2:0}	{0:0} pixels, horizontal {1:0}, vertical {2:0}
+Araç menüsü	Tool menu
+Tidebar araç menüsü	Tidebar tool menu
+İmleç ekranın sol üst köşesinde kısa bir an durunca açılır: ekran, bakım, gizlilik ve geliştirici araçları.	Opens when the pointer rests briefly in the top-left corner: screen, maintenance, privacy and developer tools.
+Görüntü al	Capture
+Yazıyı al	Get text
+Renk seç	Pick color
+Cetvel	Ruler
+Bakım	Maintenance
+Temizlik	Cleanup
+Panik	Panic
+Ayna	Mirror
+Geliştirici	Developer
+Sunucular	Servers
+Kodlar	Snippets
+{0} (kapalı)	{0} (off)
+{0} kapalı. Açılsın mı?	{0} is off. Turn it on?
+GitHub katkıları ve depolar	GitHub contributions and repos
+Bu araç yan panelde durur, önce yan paneli aç	This tool lives in the side panel, turn on the side panel first

@@ -450,3 +450,8 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | GE1 | Kasma dedektifi | yapıldı | Öndeki uygulama ve Windows'un parçaları sayılmaz; ölçüm süreçleri açmadan tek çağrıyla yapılır, oyunda kapanır |
 | GE2 | Disk temizliği | yapıldı | Seçilenler onayla çöp kutusuna gider; buluttaki dosyalara, git projelerine ve kalacak kopyaya dokunulmaz |
 | HK2 | Program güncelleyici | yapıldı | winget kullanır; yalnızca seçilenler onaydan sonra sırayla kurulur |
+| SU1 | Araç menüsü: ekran araçları | yapıldı | Sol üst köşede açılır; kapalı araç basınca açılmayı sorar |
+| SU2 | Araç menüsü: bakım | yapıldı | Sistem sekmesindeki üç düğme buraya taşındı |
+| SU3 | Araç menüsü: gizlilik | yapıldı | Panik tuşu, kamera aynası, internete bağlı uygulamalar |
+| SU4 | Araç menüsü: geliştirici | yapıldı | Çalışan sunucular, kod parçacıkları, projeler ve GitHub |
+| SU7 | Ekran cetveli | yapıldı | Saydam örtüdür, ekran görüntüsü almaz |

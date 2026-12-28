@@ -12,6 +12,9 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Üstteki ada ayrı kapsüllere bölündü: solda çalan şarkının adı, ortada saat, sağda süren iş veya sayaç. Açılınca içerik kartı ve yuvarlak sekmeler altında ayrı durur.
 - Yan paneller, fareyi ekranın kenarına götürünce tıklamadan açılıyor ve uzaklaşınca kapanıyor. İçine tıklarsan açık kalır. İstersen Yerleşim sayfasından "Tıklayınca" seçilir.
 - Adanın ana sayfası sadeleşti: dört kutu yerine büyük yazıyla gün, hava ve sıradaki ders, iş ve yakın sınav var. Boş olan hiç yer tutmuyor.
+- Araç menüsü: fareyi sol üst köşede kısa bir an tutunca ekran, bakım, gizlilik ve geliştirici araçları açılır. Kapalı araçlar soluk durur, basınca açmayı sorar.
+- Ekran cetveli: iki nokta arasını sürükleyerek piksel olarak ölçer.
+- Sol panel ekranın üst kısmından açılmıyor, orası araç menüsünün yeri.
 - Kasma dedektifi: arkada bir uygulama işlemciyi dakikalarca yorarsa ada adını söyler. İletiye tıklayınca neyin yorduğunu görür, istersen kapatırsın.
 - Disk temizliği: eski geçici dosyaları, aynı dosyanın kopyalarını, eski kurulum dosyalarını ve büyük dosyaları gösterir. Seçtiklerin onayınla çöp kutusuna gider.
 - Program güncelleyici: yeni sürümü çıkan programları listeler, seçtiklerini sırayla günceller.
