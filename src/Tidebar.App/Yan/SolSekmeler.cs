@@ -82,8 +82,8 @@ internal sealed partial class YanSekmeler(Baglam baglam, Func<YanPanel?> panel)
                 var s = Satir(Path.GetFileName(f), Path.GetDirectoryName(f), () => Calistir(f), IkonDeposu.Al(f), Simge("\uE7B3", Dil.B($"Önizle: {Path.GetFileName(f)}"), () => Onizle(f), 26));
                 s.PreviewKeyDown += (_, e) => { if (e.Key == Key.Space) { e.Handled = true; Onizle(f); } };
                 s.PreviewKeyUp += (_, e) => { if (e.Key == Key.Space) e.Handled = true; };
-                // Fareyle üstüne gelince de boşluk çalışsın.
-                s.MouseEnter += (_, _) => (((DockPanel)s).Children[^1] as Button)?.Focus();
+                // Fareyle üstüne gelince de boşluk çalışsın. Panel öndeyken yapılır: yoksa odağı başka uygulamadan alır ve panel uzaklaşınca kapanmaz.
+                s.MouseEnter += (_, _) => { if (panel() is { IsActive: true }) (((DockPanel)s).Children[^1] as Button)?.Focus(); };
                 liste.Children.Add(s);
             }
         }
