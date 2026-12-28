@@ -2348,3 +2348,64 @@ Tüm ayarlar	All settings
 Daha az göster	Show less
 Neler görünsün	What to show
 Resimleriyle görmek için: Tüm ayarlar, Görünüm.	To see them with pictures: All settings, Appearance.
+Kasma dedektifi	Slowdown detective
+Arkada bir uygulama işlemciyi dört dakika aralıksız yorarsa adını söyler. İletiye tıklayınca neyin ne kadar yorduğu açılır.	Names the app when it keeps the processor busy in the background for four minutes straight. Click the message to see what is using how much.
+{0} bilgisayarı yoruyor. Bak	{0} is slowing down your PC. Look
+Tidebar bilgisayarı ne yoruyor	Tidebar what is slowing down the PC
+Bilgisayarı ne yoruyor?	What is slowing down the PC?
+En çok yoran üsttedir, liste iki saniyede bir yenilenir.	The heaviest app is on top. The list refreshes every two seconds.
+Ölçülüyor...	Measuring...
+İşlemci %{0:0}, bellek %{1:0} dolu	Processor {0:0}%, memory {1:0}% full
+İşlemci %{0:0.#}, bellek {1}	Processor {0:0.#}%, memory {1}
+, bir çekirdeği tek başına dolduruyor	, filling a whole core on its own
+Haber ver	Notify me
+Kapalıysa bu uygulama yorsa da ada söylemez	When off, the island stays quiet even if this app is heavy
+{0} için haber ver	Notify me about {0}
+{0} kapatılsın mı? Kaydedilmemiş iş kaybolabilir.	Close {0}? Unsaved work may be lost.
+{0} kapanmadı, bir şey soruyor olabilir. Zorla kapatılsın mı?	{0} did not close, it may be asking something. Force it to close?
+Tidebar disk temizliği	Tidebar disk cleanup
+Disk temizliği	Disk cleanup
+Taranıyor, bir dakika kadar sürebilir...	Scanning, this can take about a minute...
+Seçtiklerin çöp kutusuna taşınır, vazgeçersen oradan geri yükleyebilirsin. Sen seçmeden hiçbir dosya silinmez.	What you select moves to the Recycle Bin, where you can restore it if you change your mind. Nothing is deleted unless you select it.
+Yeniden tara	Scan again
+Geçici dosyalar	Temporary files
+Bir haftadır kullanılmayan {0} öğe, {1}	{0} items unused for a week, {1}
+Programların bıraktığı artıklar. Silmek güvenlidir.	Leftovers from programs. Safe to delete.
+Aynı dosyanın kopyaları	Copies of the same file
+Kalacak olan: {0}	Will be kept: {0}
+Eski kurulum dosyaları	Old installers
+{0:d MMMM yyyy} tarihli	From {0:d MMMM yyyy}
+Büyük dosyalar	Large files
+Temizlenecek bir şey bulunmadı.	Nothing to clean up.
+Çöp kutusu boşaltıldı.	The Recycle Bin was emptied.
+{0} öğe, {1}	{0} items, {1}
+Klasörde göster: {0}	Show in folder: {0}
+Silmek için seç	Select items to delete
+{0} öğeyi çöp kutusuna taşı, {1}	Move {0} items to the Recycle Bin, {1}
+{0} öğe çöp kutusuna taşınsın mı? Vazgeçersen çöp kutusundan geri yükleyebilirsin.	Move {0} items to the Recycle Bin? You can restore them from there if you change your mind.
+Taşınıyor...	Moving...
+{0} öğe çöp kutusuna taşındı, {1}. Yer, çöp kutusu boşalınca açılır.	{0} items moved to the Recycle Bin, {1}. The space is freed when the bin is emptied.
+ {0} öğe kullanıldığı veya değiştiği için yerinde kaldı.	 {0} items stayed because they were in use or had changed.
+Tidebar program güncelleyici	Tidebar program updater
+Bu program bitince duracak	Will stop after this program
+Program güncelleyici	Program updater
+Windows'un kendi paket yöneticisi winget kullanılır. Program, kendi yayıncısının adresinden iner.	Uses winget, the package manager built into Windows. Programs download from their own publisher.
+Güncellemelere bakılıyor...	Checking for updates...
+Bu bilgisayarda winget yok. Microsoft Store'dan "Uygulama Yükleyicisi"ni kurunca burası çalışır.	This PC does not have winget. Install "App Installer" from the Microsoft Store to use this page.
+Bütün programların güncel.	All your programs are up to date.
+Güncellemelere bakılamadı. İnternetini denetleyip yeniden dene.	Could not check for updates. Check your internet connection and try again.
+Yeniden bak	Check again
+Hepsini seç	Select all
+{0} sürümünden {1} sürümüne	From version {0} to {1}
+Güncellemek için seç	Select programs to update
+{0} programı güncelle	Update {0} programs
+{0} program güncellensin mi?	Update {0} programs?
+Güncellenen program açıksa kapanabilir, önce işini kaydet. Windows her kurulum için izin sorabilir. Devam edersen programların lisans koşullarını kabul etmiş olursun.	A program may close while it updates, so save your work first. Windows may ask for permission for each one. By continuing you accept the programs' license terms.
+Güncelleniyor...	Updating...
+Güncellendi, sürüm {0}	Updated to version {0}
+Güncellenemedi, winget kodu 0x{0:X8}. Programı kendi içinden güncellemeyi dene.	Could not update, winget code 0x{0:X8}. Try updating from inside the program.
+Güncellenemedi, winget çalışmadı.	Could not update, winget did not run.
+Programları güncelle	Update programs
+Ne yoruyor?	What is slow?
+Güncellemeler	Updates
+Boşalt	Empty

@@ -181,6 +181,9 @@ public sealed class Ayarlar
     /// <summary>İmleç ekran kenarına gelince yan panel tıklamadan açılsın.</summary>
     public bool PanelYaklasinca { get; set; } = true;
 
+    /// <summary>İşlemciyi yorsa da adanın haber vermeyeceği süreçler.</summary>
+    public List<string> KasmaSessiz { get; set; } = [];
+
     public List<KayitliYerlesim> Yerlesimler { get; set; } = [];
 
     /// <summary>Kapalı adanın eni ve boyu, açık adanın eni ve köşelerin yuvarlaklığı (yüzde).</summary>

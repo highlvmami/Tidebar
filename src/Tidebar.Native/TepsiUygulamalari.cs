@@ -94,7 +94,8 @@ public static unsafe partial class TepsiUygulamalari
         return [.. (numaralar ?? OrtamIzleyici.SurecNumaralari())[ad].Where(p => yol.Equals(Yolu(p), StringComparison.OrdinalIgnoreCase))];
     }
 
-    private static string? Yolu(uint pid)
+    /// <summary>Sürecin program dosyası. Windows vermiyorsa null.</summary>
+    public static string? Yolu(uint pid)
     {
         var s = OpenProcess(0x1000, false, pid);
         if (s == 0) return null;
@@ -108,7 +109,7 @@ public static unsafe partial class TepsiUygulamalari
     }
 
     /// <summary>Mağaza uygulamasının kimliği. Öteki programlarda null.</summary>
-    private static string? Kimligi(uint pid)
+    public static string? Kimligi(uint pid)
     {
         var s = OpenProcess(0x1000, false, pid);
         if (s == 0) return null;

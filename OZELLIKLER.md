@@ -447,3 +447,6 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN40 | Sabitlenen müzik: ilerleme çizgisi ve tekerlekle ses | yapıldı | Süresi bilinmeyen yayında çizgi görünmez; tekerlek Windows'un sesini değiştirir |
 | YN41 | Ayarlar: kısa sayfa | yapıldı | On seçenek ve Yerleşim; kalanı Tüm ayarlar düğmesinde |
 | YN42 | Akıcı açılış | yapıldı | Hafif modda menüler 60 kare açılır; yan panellerin ilk açılışı ölçümde 1064 ms yerine 93 ms |
+| GE1 | Kasma dedektifi | yapıldı | Öndeki uygulama ve Windows'un parçaları sayılmaz; ölçüm süreçleri açmadan tek çağrıyla yapılır, oyunda kapanır |
+| GE2 | Disk temizliği | yapıldı | Seçilenler onayla çöp kutusuna gider; buluttaki dosyalara, git projelerine ve kalacak kopyaya dokunulmaz |
+| HK2 | Program güncelleyici | yapıldı | winget kullanır; yalnızca seçilenler onaydan sonra sırayla kurulur |

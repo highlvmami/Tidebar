@@ -29,6 +29,9 @@ internal static class OzelKomutlar
     public static IEnumerable<Komut> Liste(Baglam b)
     {
         yield return new("kurallar", Dil.C("Kurallar ve profiller"), "\uE945", () => AracPenceresi.Goster(() => new KuralPenceresi(b)));
+        yield return new("kasma", Dil.C("Bilgisayarı ne yoruyor?"), "\uE9D9", () => Bakim.KasmaPenceresi.Ac(b));
+        yield return new("disk", Dil.C("Disk temizliği"), "\uE74D", () => AracPenceresi.Goster(() => new Bakim.DiskPenceresi()));
+        yield return new("programlar", Dil.C("Programları güncelle"), "\uE777", () => AracPenceresi.Goster(() => new Bakim.ProgramPenceresi()));
         yield return new("indirilenler", Dil.C("İndirilenleri düzenle"), "\uE896", () => AracPenceresi.Goster(() => new IndirilenPenceresi(b)));
         yield return new("masaustu-duzenle", Dil.C("Masaüstünü düzenle"), "\uE7F4", () => AracPenceresi.Goster(() => new MasaustuDuzenPenceresi(b)));
         yield return new("gorunum", Dil.C("Görünüm paketleri ve yazı tipi"), "\uE790", () => b.AyarBolumuAc("gorunum"));
