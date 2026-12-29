@@ -181,6 +181,9 @@ public sealed class Ayarlar
     /// <summary>İmleç ekran kenarına gelince yan panel tıklamadan açılsın.</summary>
     public bool PanelYaklasinca { get; set; } = true;
 
+    /// <summary>Çember menünün dilimleri, üstten saat yönünde: komut kimliği veya uygulama yolu. Boşsa hazır takım.</summary>
+    public List<string> Cember { get; set; } = [];
+
     /// <summary>İşlemciyi yorsa da adanın haber vermeyeceği süreçler.</summary>
     public List<string> KasmaSessiz { get; set; } = [];
 

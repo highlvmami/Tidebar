@@ -2433,5 +2433,23 @@ Tidebar kaçırdıkların	Tidebar what you missed
 Kaçırdıkların	What you missed
 Windows bildirimleri	Windows notifications
 Diğer uygulamaların bildirimlerini Windows'un kendi listesinde açar	Opens other apps' notifications in Windows' own list
+Çember menü	Ring menu
+Çember menüyü düzenle	Edit ring menu
+Tidebar çember menü	Tidebar ring menu
+Tidebar çember menüyü düzenle	Tidebar edit ring menu
+Boş, düzenlemek için seç	Empty, select to edit
+Bu araç kapalı, başkasını seç	This tool is off, pick another
+Yöne götür, bırak	Point and release
+{0} tuşlarını basılı tut, fareyi istediğin yöne götür ve bırak. Kısa basarsan açık kalır, tıklayarak seçersin.	Hold {0}, move the mouse in a direction and release. A short press keeps it open so you can click.
+Boş	Empty
+Uygulama: {0}	App: {0}
+Üst	Top
+Sağ	Right
+Alt	Bottom
+Sol	Left
+Hazır takıma dön	Restore defaults
+Tuşları değiştir	Change keys
 Sağ üstte kaçırdıkların	What you missed, top right
 İmleç ekranın sağ üst köşesinde yarım saniye durunca adadan geçen son iletiler açılır. Windows'un bildirim listesine de buradan gidilir.	Resting the pointer in the top-right corner for half a second shows the latest island messages. It also links to Windows' notification list.
+Kısayolunu (ilk hâli Windows+Alt+Q) basılı tutunca farenin çevresinde sekiz dilim açılır; imleci birine götürüp bırakınca çalışır. Dilimleri kendin seçersin.	Hold its shortcut (Windows+Alt+Q by default) to open eight slices around the pointer; move to one and release to run it. You choose the slices.
+Kapalı: {0}	Off: {0}

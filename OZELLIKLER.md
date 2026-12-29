@@ -456,3 +456,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | SU4 | Araç menüsü: geliştirici | yapıldı | Çalışan sunucular, kod parçacıkları, projeler ve GitHub |
 | SU7 | Ekran cetveli | yapıldı | Saydam örtüdür, ekran görüntüsü almaz |
 | GZ1 | Sağ üst köşede kaçırdıkların | yapıldı | Adanın iletileri listelenir; Windows bildirimleri imzasız uygulamaya okutulmadığı için Windows'un kendi listesine düğme var |
+| GZ4 | Çember menü | yapıldı | Basılı tut ve bırak veya kısa basıp tıkla; sekiz dilim araç veya uygulama olabilir |

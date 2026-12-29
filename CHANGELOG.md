@@ -13,6 +13,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Yan paneller, fareyi ekranın kenarına götürünce tıklamadan açılıyor ve uzaklaşınca kapanıyor. İçine tıklarsan açık kalır. İstersen Yerleşim sayfasından "Tıklayınca" seçilir.
 - Adanın ana sayfası sadeleşti: dört kutu yerine büyük yazıyla gün, hava ve sıradaki ders, iş ve yakın sınav var. Boş olan hiç yer tutmuyor.
 - Sağ üst köşe: fareyi köşede yarım saniye tutunca adadan geçen son iletiler ve kaçırdıkların açılır. Windows'un bildirim listesine de buradan gidilir. Adadaki Kaçırdıklarım sekmesi buraya taşındı.
+- Çember menü: Windows+Alt+Q tuşlarını basılı tut, fareyi bir yöne götür ve bırak. Sekiz dilime istediğin aracı veya uygulamayı koyabilirsin.
 - Araç menüsü: fareyi sol üst köşede kısa bir an tutunca ekran, bakım, gizlilik ve geliştirici araçları açılır. Kapalı araçlar soluk durur, basınca açmayı sorar.
 - Ekran cetveli: iki nokta arasını sürükleyerek piksel olarak ölçer.
 - Sol panel ekranın üst kısmından açılmıyor, orası araç menüsünün yeri.

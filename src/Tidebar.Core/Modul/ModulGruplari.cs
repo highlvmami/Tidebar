@@ -11,7 +11,7 @@ public static class ModulGruplari
         ["dock"] = ["dock", "dock-"],
         ["panel"] = ["sag-", "sol-", "yapay-zeka", "pano-ai"],
         ["baslat"] = ["arama", "arama-", "baslat", "harfler"],
-        ["pencere"] = ["pencere-", "kose", "masaustu-dugmesi", "arac-menusu", "sag-ust-menu", "odak", "odak-"],
+        ["pencere"] = ["pencere-", "kose", "masaustu-dugmesi", "arac-menusu", "sag-ust-menu", "cember", "odak", "odak-"],
         ["ekran"] = ["ekran-", "gorunmez", "panik", "baglantilar", "sunucular", "pano-parola", "oyun-modu", "istatistik"],
         ["eglence"] = ["sesler", "ses-", "yercekimi", "konami", "kusme", "ruh", "rozetler", "oyunlar", "fare-yolu"],
     };
