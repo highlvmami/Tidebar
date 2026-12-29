@@ -68,6 +68,8 @@ public class GorunumTestleri
     [InlineData(11, 24, "Öğretmenler Günü")]
     [InlineData(7, 3, null)]
     [InlineData(12, 24, null)]
+    [InlineData(12, 30, null)]
+    [InlineData(1, 1, "Yılbaşı")]
     [InlineData(2, 5, null)]
     public void Ozel_gun(int ay, int gun, string? ad) => Assert.Equal(ad, Zamanli.OzelGun(new DateOnly(2026, ay, gun)));
 

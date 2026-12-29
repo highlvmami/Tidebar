@@ -207,8 +207,8 @@ public static class Zamanli
         return (t.GetMonth(z), t.GetDayOfMonth(z)) switch { (10, <= 3) => Dil.C("Ramazan Bayramı"), (12, >= 10 and <= 13) => Dil.C("Kurban Bayramı"), _ => null };
     }
 
-    /// <summary>Gün mevsimden ayrı bir ad taşıyorsa o ad.</summary>
-    public static string? OzelGun(DateOnly g) => Mevsim(g).Ad is var ad && ad != Mevsim(new DateOnly(g.Year, g.Month is 12 or 1 or 2 ? 1 : g.Month is <= 5 ? 4 : g.Month is <= 8 ? 7 : 10, 15)).Ad ? ad : null;
+    /// <summary>Gün mevsimden ayrı bir ad taşıyorsa o ad. Yılbaşı rengi 30 Aralık'ta başlar ama günün kendisi 1 Ocak'tır.</summary>
+    public static string? OzelGun(DateOnly g) => g.Month == 12 ? null : Mevsim(g).Ad is var ad && ad != Mevsim(new DateOnly(g.Year, g.Month is 12 or 1 or 2 ? 1 : g.Month is <= 5 ? 4 : g.Month is <= 8 ? 7 : 10, 15)).Ad ? ad : null;
 
     /// <summary>Güneşin gölgesi: sabah sola, akşam sağa uzar. Kaydırma -1 ile 1, uzama 1 ile 1.8 arası. Gece gölge kısadır.</summary>
     public static (double Kaydir, double Uza) Golge(double saat)
