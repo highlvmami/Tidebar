@@ -81,7 +81,7 @@ internal sealed class YanKulp : KatmanPenceresi
 
     private bool Yakin((int X, int Y) n)
     {
-        if (Gizli || !_ayarlar.Simdiki.PanelYaklasinca || Native.Masaustu.TusBasili(1) || Native.Masaustu.TusBasili(2)) return false;
+        if (Gizli || Masaustu.KosePenceresi.Acik || !_ayarlar.Simdiki.PanelYaklasinca || Native.Masaustu.TusBasili(1) || Native.Masaustu.TusBasili(2)) return false;
         var (o, c, y) = (Ekran.Olcek, Ekran.CalismaAlani, Yer);
         return (_sol ? n.X >= c.Sol && n.X < c.Sol + YakinEn * o : n.X < c.Sag && n.X >= c.Sag - YakinEn * o)
             && Math.Abs(n.Y - (y.Ust + y.Alt) / 2) <= Math.Max(Boy * o / 2, c.Yukseklik * (Dockta ? 0 : YakinBoy));

@@ -319,7 +319,7 @@ public sealed class Baglam : IDisposable
     // Düzey göstergeleri ve kopyalanan metinden çıkan öneriler tutulmaz; öneride kullanıcının metni yazar.
     private void IletiyiTut(AdaIletisi i)
     {
-        if (i.Oran is not null || i.Eylem is not null) return;
+        if (i.Oran is not null || i.Eylem is not null && !i.Kalici) return;
         if (_iletiler.Count >= EnCokIleti) _iletiler.RemoveAt(0);
         _iletiler.Add(new GecenIleti(i, DateTime.Now, Izleyici.TamEkran != 0 || KullanimDurumu.Bosta > TimeSpan.FromMinutes(1)));
         IletilerDegisti?.Invoke();

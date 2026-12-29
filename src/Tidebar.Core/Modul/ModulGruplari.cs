@@ -7,11 +7,11 @@ public static class ModulGruplari
     {
         ["genel"] = ["gorev-cubugu", "kurulum", "telefon", "telefon-", "dusuk-kaynak", "bellek-diyeti", "hizli-ayarlar", "yerlesim-kural"],
         ["gorunum"] = ["cam-okunur", "isik-donus", "renk-koru", "bekleme", "masaustu-", "ritim", "odak-gorunum", "imlec-", "gorsel-", "tema-"],
-        ["ada"] = ["ada", "ada-", "ajanda", "acilis", "esitleme", "ozel-gun", "kopya", "kulaklik", "hizli-not", "baglanti", "bellek", "kasma", "canli", "ceviri", "dalga", "hava", "hesap", "ozet", "ders-zili", "kacirdim", "indirme", "kamera", "klavye", "kullanim", "mikrofon", "muzik", "oneri", "pano", "pil-", "qr", "raf", "sistem", "sayac", "takvim", "usb", "mola"],
+        ["ada"] = ["ada", "ada-", "ajanda", "acilis", "esitleme", "ozel-gun", "kopya", "kulaklik", "hizli-not", "baglanti", "bellek", "kasma", "canli", "ceviri", "dalga", "hava", "hesap", "ozet", "ders-zili", "indirme", "kamera", "klavye", "kullanim", "mikrofon", "muzik", "oneri", "pano", "pil-", "qr", "raf", "sistem", "sayac", "takvim", "usb", "mola"],
         ["dock"] = ["dock", "dock-"],
         ["panel"] = ["sag-", "sol-", "yapay-zeka", "pano-ai"],
         ["baslat"] = ["arama", "arama-", "baslat", "harfler"],
-        ["pencere"] = ["pencere-", "kose", "masaustu-dugmesi", "arac-menusu", "odak", "odak-"],
+        ["pencere"] = ["pencere-", "kose", "masaustu-dugmesi", "arac-menusu", "sag-ust-menu", "odak", "odak-"],
         ["ekran"] = ["ekran-", "gorunmez", "panik", "baglantilar", "sunucular", "pano-parola", "oyun-modu", "istatistik"],
         ["eglence"] = ["sesler", "ses-", "yercekimi", "konami", "kusme", "ruh", "rozetler", "oyunlar", "fare-yolu"],
     };

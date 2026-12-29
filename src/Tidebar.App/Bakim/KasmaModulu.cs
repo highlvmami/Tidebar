@@ -34,7 +34,7 @@ internal sealed class KasmaModulu(Baglam baglam) : IModul
         if (_dedektif.Bak(yukler, Onde(), baglam.Ayarlar.Simdiki.KasmaSessiz, simdi) is not { } u || baglam.Izleyici.TamEkran != 0) return;
         var oyunlar = Oyunlar.Liste(baglam.Ayarlar.Simdiki.EkOyunlar);
         var ad = await Task.Run(() => Uygulama.Bul(okuma, u.Ad, oyunlar).Ad);
-        baglam.AdadaGoster(new AdaIletisi(Dil.B($"{ad} bilgisayarı yoruyor. Bak"), "\uE9D9", Eylem: () => KasmaPenceresi.Ac(baglam)));
+        baglam.AdadaGoster(new AdaIletisi(Dil.B($"{ad} bilgisayarı yoruyor. Bak"), "\uE9D9", Eylem: () => KasmaPenceresi.Ac(baglam), Kalici: true));
     }
 
     private string? Onde()

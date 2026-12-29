@@ -21,9 +21,6 @@ Adaya metin bırakma	Drop text on the island
 Seçtiğin metni adaya sürükleyince yapılacaklara ekleme, not alma, QR yapma ve çevirme düğmeleri çıkar. Basmadan hiçbir şey yapılmaz.	Drag selected text onto the island to add it to your to-do list, take a note, make a QR code or translate it. Nothing happens until you press a button.
 Ders zili	Class bell
 Dersten 10 dakika önce haber verir, ders sürerken adanın altında ince bir çizgi dolar. Program sol paneldeki Dersler'den gelir.	Tells you 10 minutes before a class and fills a thin line under the island during it. The timetable comes from Classes in the left panel.
-Neyi kaçırdım	What did I miss
-Sen bilgisayarın başında değilken adadan geçen iletileri listeler. Son 30 ileti yalnızca bellekte durur.	Lists the messages that passed through the island while you were away. The last 30 messages are kept in memory only.
-Kaçırdıklarım	What I missed
 Dünya saatleri	World clocks
 Seçtiğin şehirlerde saat kaç ve orada gece mi. İnternete bağlanmaz.	Shows the time in the cities you pick and whether it is night there. Does not use the internet.
 Dünya	World
@@ -2432,3 +2429,9 @@ Kodlar	Snippets
 {0} kapalı. Açılsın mı?	{0} is off. Turn it on?
 GitHub katkıları ve depolar	GitHub contributions and repos
 Bu araç yan panelde durur, önce yan paneli aç	This tool lives in the side panel, turn on the side panel first
+Tidebar kaçırdıkların	Tidebar what you missed
+Kaçırdıkların	What you missed
+Windows bildirimleri	Windows notifications
+Diğer uygulamaların bildirimlerini Windows'un kendi listesinde açar	Opens other apps' notifications in Windows' own list
+Sağ üstte kaçırdıkların	What you missed, top right
+İmleç ekranın sağ üst köşesinde yarım saniye durunca adadan geçen son iletiler açılır. Windows'un bildirim listesine de buradan gidilir.	Resting the pointer in the top-right corner for half a second shows the latest island messages. It also links to Windows' notification list.

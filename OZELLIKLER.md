@@ -313,7 +313,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | AD8 | Senkronlu şarkı sözleri | yapıldı | Kullanıcının koyduğu .lrc dosyalarından. İnternetten söz indirmek kaynağın koşulları onaylanmadan eklenmedi |
 | AD9 | Suyla dolan pomodoro | yapıldı |  |
 | AD10 | Ders zili | yapıldı | 10 dakika önce haber, ders sürerken adanın altında ince çizgi |
-| AD11 | Neyi kaçırdım listesi | yapıldı | Son 30 ileti, yalnızca bellekte |
+| AD11 | Neyi kaçırdım listesi | yapıldı | Son 30 ileti, yalnızca bellekte. Adadaki sekmeden sağ üst köşe menüsüne taşındı (GZ1) |
 | AD12 | Son dakikanın işlemci ve ağ grafikleri | yapıldı |  |
 | AD13 | Hareketli hava kartı | yapıldı |  |
 | AD14 | Gün doğumu, batımı ve ay evresi | yapıldı | Ay evresi hesaplanır, birkaç saat yanılabilir |
@@ -455,3 +455,4 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | SU3 | Araç menüsü: gizlilik | yapıldı | Panik tuşu, kamera aynası, internete bağlı uygulamalar |
 | SU4 | Araç menüsü: geliştirici | yapıldı | Çalışan sunucular, kod parçacıkları, projeler ve GitHub |
 | SU7 | Ekran cetveli | yapıldı | Saydam örtüdür, ekran görüntüsü almaz |
+| GZ1 | Sağ üst köşede kaçırdıkların | yapıldı | Adanın iletileri listelenir; Windows bildirimleri imzasız uygulamaya okutulmadığı için Windows'un kendi listesine düğme var |

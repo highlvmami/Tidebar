@@ -17,6 +17,7 @@ internal sealed class KacirdimIcerik : DockPanel
         _b = b;
         Margin = new Thickness(18, 10, 12, 2);
         Children.Add(Kaydir(_liste));
+        _liste.SizeChanged += (_, e) => BoyDegisti?.Invoke(e.NewSize.Height);
         IsVisibleChanged += (_, _) =>
         {
             b.IletilerDegisti -= Yaz;
@@ -25,6 +26,9 @@ internal sealed class KacirdimIcerik : DockPanel
             else b.IletileriGordu();
         };
     }
+
+    /// <summary>Listenin kaydırmasız boyu.</summary>
+    public event Action<double>? BoyDegisti;
 
     private void Yaz()
     {
@@ -46,6 +50,12 @@ internal sealed class KacirdimIcerik : DockPanel
             var satir = new DockPanel { Margin = new Thickness(6, 4, 6, 4), Children = { s, saat, Uzun(i.Ileti.Metin, 13) } };
             SetDock(saat, Dock.Right);
             saat.Margin = new Thickness(10, 0, 0, 0);
+            if (i.Ileti.Eylem is { } yap)
+            {
+                satir.Background = System.Windows.Media.Brushes.Transparent;
+                satir.Cursor = System.Windows.Input.Cursors.Hand;
+                satir.MouseLeftButtonUp += (_, _) => yap();
+            }
             _liste.Children.Add(satir);
         }
     }

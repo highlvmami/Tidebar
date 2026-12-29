@@ -9,7 +9,7 @@ public static class SekmeGruplari
     [
         new("gunluk", Dil.C("Günlük"), "\uE80F", ["ozet", "muzik", "saat", "takvim", "notlar", "hava", "sayac"]),
         new("arac", Dil.C("Araçlar"), "\uE945", ["pano", "raf", "ceviri", "hesap", "qr", "telefon", "kamera", "oyunlar"]),
-        new("sistem", Dil.C("Bilgisayar"), "\uE9D9", ["sistem", "usb", "kacirdim"]),
+        new("sistem", Dil.C("Bilgisayar"), "\uE9D9", ["sistem", "usb"]),
     ];
 
     public static Grup Bul(string sekme) => Hepsi.FirstOrDefault(g => g.Sekmeler.Contains(sekme)) ?? Hepsi[1];
