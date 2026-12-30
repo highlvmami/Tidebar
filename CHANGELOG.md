@@ -238,6 +238,7 @@ Farenin gittiği yol ve aylık bilgisayar karnesi.
 
 ### Düzeltildi
 
+- Ekran kaydı videoları artık baş aşağı çıkmaz.
 - Kapanma isteğini saymayan uygulamalar arka planda çalışanlar listesinden "Zorla kapat" ile kapatılabiliyor.
 - Dock'tan açılan listeler ve menüler artık başka bir yere tıklayınca veya kendi düğmesine yeniden basınca kapanıyor.
 - Ada komutla açıkken başka sekmeye geçince kart erkenden kapanmıyor.

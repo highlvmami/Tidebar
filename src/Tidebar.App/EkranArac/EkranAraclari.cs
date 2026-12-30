@@ -23,6 +23,8 @@ namespace Tidebar.App.EkranArac;
 public sealed class EkranAraclari(Baglam baglam)
 {
     private const int KareHizi = 15;
+    /// <summary>MF_MT_DEFAULT_STRIDE</summary>
+    private static readonly Guid SatirAdimi = new("644b4e48-1e02-4516-b0eb-c01ca9d49ac6");
     private CancellationTokenSource? _kayit;
 
     public bool Kaydediyor => _kayit is not null;
@@ -107,6 +109,8 @@ public sealed class EkranAraclari(Baglam baglam)
     {
         var ozellik = VideoEncodingProperties.CreateUncompressed(MediaEncodingSubtypes.Bgra8, (uint)alan.Genislik, (uint)alan.Yukseklik);
         (ozellik.FrameRate.Numerator, ozellik.FrameRate.Denominator) = (KareHizi, 1);
+        // Satır adımı yazılmazsa Windows ham RGB görüntüyü alttan yukarı sayar ve video baş aşağı çıkar.
+        ozellik.Properties[SatirAdimi] = (uint)(alan.Genislik * 4);
         var kaynak = new MediaStreamSource(new VideoStreamDescriptor(ozellik)) { BufferTime = TimeSpan.Zero };
         using var ekran = new EkranYakala(alan);
         var saat = System.Diagnostics.Stopwatch.StartNew();
