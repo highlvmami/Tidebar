@@ -32,6 +32,7 @@ public partial class App : Application
     private ApiSunucusu? _api;
     private EventWaitHandle? _kapan;
     private Guncelleyici? _guncelleyici;
+    private PaketTakibi? _paketler;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -85,6 +86,7 @@ public partial class App : Application
         if (!e.Args.Contains("--baslangic") && depo.Simdiki.SonGorulenSurum is not null) AyarlariGoster();
         await _bekci.IlkYanit;
         _moduller.Uygula();
+        _paketler = new PaketTakibi(depo, _gunluk);
         if (_guncelleyici.BildirimiAl() is { } bildirim) MessageBox.Show(bildirim, "Tidebar", MessageBoxButton.OK, MessageBoxImage.Warning);
         YenilikleriGoster(depo, _baglam);
 #if DENEME_KOPYASI
@@ -110,6 +112,7 @@ public partial class App : Application
         if (_baglam is not null) _baglam.Kapaniyor = true;
         _guncelleyici?.Onayla();
         _guncelleyici?.Dispose();
+        _paketler?.Dispose();
         _api?.Dispose();
         _moduller?.Dispose();
         _baglam?.Dispose();
