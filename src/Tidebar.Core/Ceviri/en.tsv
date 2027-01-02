@@ -2337,7 +2337,7 @@ Sabitlenen müzik	Pinned music
 Sabitlemeyi kaldır	Unpin
 Müziği sabitle	Pin music
 Müziğin sabitlemesini kaldır	Unpin music
-Çalan şarkıyı kapağı ve düğmeleriyle adanın altında küçük bir oynatıcıda tutar. Sürükleyip istediğin yere koyabilirsin. Müzik sekmesindeki raptiyeyle de açılır.	Keeps the current song with its cover and buttons in a small player under the island. Drag it anywhere you like. The pin on the Music tab turns it on too.
+Çalan şarkıyı kapağı ve düğmeleriyle adanın altında küçük bir oynatıcıda tutar. Sürükleyip istediğin yere koyabilirsin: köşede kare kapağa, yan kenarda dikey şeride dönüşür, ekranın dışına itince yalnızca ucu kalır. Üstünde tekerlek boyunu, Ctrl ile tekerlek sesi değiştirir. Müzik sekmesindeki raptiyeyle de açılır.	Keeps the current song with its cover and buttons in a small player under the island. Drag it anywhere you like: in a corner it becomes a square cover, on a side edge a vertical strip, and pushed off the screen only its tip stays. The wheel changes its size, Ctrl and the wheel change the volume. The pin on the Music tab turns it on too.
 Ada günle, havayla ve sıradaki işlerle açılır: ders, yapılacak ve iki hafta içindeki sınav. Tıklayınca kendi sekmesine geçer.	The island opens with the day, the weather and what comes next: a class, a task and an exam within two weeks. Click one to go to its own tab.
 İş ekle	Add a task
 Sık kullanılanlar	Most used
@@ -2471,3 +2471,4 @@ Büyük müzik modu	Large music mode
 Tidebar büyük müzik modu	Tidebar large music mode
 Çalan uygulamanın penceresi bulunamadı	Couldn't find the window of the playing app
 Adada çalan şarkıyı pikabıyla gösterir. Pikaba tıklayınca çalan uygulama açılır, üstünde tekerlek yalnızca onun sesini değiştirir. Söz klasörüne koyduğun .lrc dosyaları şarkıyla birlikte akar. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır.	Shows the playing song on a turntable in the island. Clicking the turntable opens the playing app, and the wheel over it changes only that app's volume. .lrc files you put in the lyrics folder scroll with the song. Works with Spotify, browsers and other players that report to Windows.
+Tidebar yapışma izi	Tidebar snap outline

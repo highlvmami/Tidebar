@@ -150,6 +150,10 @@ public sealed class Ayarlar
     /// <summary>Sabitlenen müziğin ortası ve üst kenarı, ekrana oranı. null: adanın altında.</summary>
     public double? MuzikYatay { get; set; }
     public double MuzikDikey { get; set; }
+    /// <summary>Köşeye veya kenara yapıştıysa aldığı biçim. Kenardayken <see cref="MuzikDikey"/> ortasının oranıdır.</summary>
+    public MuzikBicimi MuzikBicimi { get; set; }
+    /// <summary>0 küçük, 1 orta, 2 büyük.</summary>
+    public int MuzikBoyu { get; set; } = 1;
 
     /// <summary>Kapalı adada saatin yanında ne yazsın: hava, pil, ders veya tarih. Boşsa yalnızca saat.</summary>
     public string HapEki { get; set; } = "";

@@ -6,6 +6,9 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Sabitlenen müzik bırakıldığı yere göre biçim değiştirir: köşede kare kapağa, yan kenarda dikey şeride dönüşür, ekranın dışına itince yalnızca ucu kalır. Taşırken nereye oturacağı soluk bir çerçeveyle görünür.
+- Sabitlenen müziğin üstünde tekerlek artık boyunu değiştirir: küçük, orta, büyük. Ses için Ctrl ile çevir.
+- Sabitlenen müziğin zemini koyulaştı, arkadaki yazılar içinden görünmüyor.
 - Müzik sekmesi yenilendi: şarkı adı büyüdü, sığmayan ad yavaşça kayıyor, oynat düğmesi öne çıktı. Karıştır ve tekrarla düğmeleri geldi.
 - Aynı anda birkaç uygulama çalıyorsa hangisini yöneteceğini Müzik sekmesinden seçebilirsin. Seçim dock, sabitlenen müzik ve komutlar için de geçerli.
 - Videolarda ve uzun yayınlarda on saniye geri ve ileri düğmeleri çıkıyor.
@@ -31,7 +34,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 - Yan paneller ilk açılışta takılmıyor. Son dosyalar, ikonlar ve sistem ölçümü artık arkada hazırlanıyor.
 - Hafif modda ve pilde menüler artık takılmadan açılıyor. Kare sınırı yalnızca uzun süren süslere uygulanıyor.
 - Ayarlar artık kısa bir sayfayla açılıyor: tema, yazı boyu, dock ve neyin görüneceği. Kalanı "Tüm ayarlar" düğmesinde, arama hepsine bakar.
-- Sabitlenen müzikte ince bir ilerleme çizgisi var, üstünde tekerleği çevirince ses değişir.
+- Sabitlenen müzikte ince bir ilerleme çizgisi var.
 - Müzik sekmesine sabitle düğmesi geldi. Basınca şarkı kapağı, adı ve düğmeleriyle küçük bir oynatıcıda ekranda kalır; sürükleyip istediğin yere koyabilirsin.
 - Sol alttaki araçlara hafif mod düğmesi geldi: bir tıkla süsler durur, bir tıkla geri gelir.
 - Bu menülerin eski hâli Yerleşim sayfasındaki "Tasarımı" seçeneğinden geri gelir.

@@ -52,7 +52,7 @@ internal sealed class OynaticiDugmeleri : StackPanel
         Goster(_tekrar, m.Izin.Tekrar && !atla);
         (_oynat.IsEnabled, _onceki.IsEnabled, _sonraki.IsEnabled) = (m.Izin.Oynat, m.Izin.Onceki, m.Izin.Sonraki);
         Yaz(_oynat, m.Caliyor ? "\uE769" : "\uE768", m.Caliyor ? Dil.C("Duraklat") : Dil.C("Oynat"));
-        Ortala((TextBlock)_oynat.Content);
+        SimgeOrtala.Yap((TextBlock)_oynat.Content, dolu: true);
         Yaz(_karistir, "\uE8B1", m.Karisik ? Dil.C("Karıştırmayı kapat") : Dil.C("Karıştır"));
         Yaz(_tekrar, m.Tekrar == MediaPlaybackAutoRepeatMode.Track ? "\uE8ED" : "\uE8EE", m.Tekrar switch
         {
@@ -69,14 +69,6 @@ internal sealed class OynaticiDugmeleri : StackPanel
             ((TextBlock)d.Content).Text = simge;
             d.ToolTip = ad;
             AutomationProperties.SetName(d, ad);
-        }
-        // Oynat ve duraklat simgesi harf kutusunun ortasında durmaz; yuvarlağın içinde bu belli olur.
-        static void Ortala(TextBlock t)
-        {
-            t.Text = (string)new DoluSimge().Convert(t.Text, typeof(string), null, System.Globalization.CultureInfo.InvariantCulture);
-            var y = new FormattedText(t.Text, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(t.FontFamily, t.FontStyle, t.FontWeight, t.FontStretch), t.FontSize, Brushes.Black, 1);
-            var s = y.BuildGeometry(default).Bounds;
-            if (!s.IsEmpty) t.RenderTransform = new TranslateTransform(y.WidthIncludingTrailingWhitespace / 2 - (s.Left + s.Width / 2), 0);
         }
         static void Renk(Button d, bool acik)
         {

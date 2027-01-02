@@ -444,7 +444,7 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | YN37 | Sol alt grup: hafif mod düğmesi | yapıldı | Açıkken simgesi vurgu renginde; dock yandayken dock'un içinde durur |
 | YN38 | Ada: müziği küçük oynatıcıda sabitleme | yapıldı | Varsayılan olarak kapalı; müzik yokken, tam ekranda ve ada üstüne açılınca gizlenir |
 | YN39 | Ada: sade ana sayfa | yapıldı | Gün, hava ve sıradaki ders, iş, iki hafta içindeki sınav; şarkı sol kapsülde yazdığı için buradan kalktı |
-| YN40 | Sabitlenen müzik: ilerleme çizgisi ve tekerlekle ses | yapıldı | Süresi bilinmeyen yayında çizgi görünmez; tekerlek Windows'un sesini değiştirir |
+| YN40 | Sabitlenen müzik: ilerleme çizgisi ve tekerlekle ses | yapıldı | Süresi bilinmeyen yayında çizgi görünmez; Ctrl ile tekerlek Windows'un sesini değiştirir |
 | YN41 | Ayarlar: kısa sayfa | yapıldı | On seçenek ve Yerleşim; kalanı Tüm ayarlar düğmesinde |
 | YN42 | Akıcı açılış | yapıldı | Hafif modda menüler 60 kare açılır; yan panellerin ilk açılışı ölçümde 1064 ms yerine 93 ms |
 | GE1 | Kasma dedektifi | yapıldı | Öndeki uygulama ve Windows'un parçaları sayılmaz; ölçüm süreçleri açmadan tek çağrıyla yapılır, oyunda kapanır |
@@ -465,3 +465,9 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | MO6 | Müzik sekmesi: yeni yerleşim | yapıldı |  |
 | MO7 | Müzik: plak değişme hareketi | yapıldı | Animasyonlar azaltılmışsa kapak doğrudan değişir |
 | MO8 | Büyük müzik modu | yapıldı | Fişe takılıyken ve çalarken ekran kararmaz |
+| SM1 | Sabitlenen müzik: köşe modu | yapıldı | Alt köşelerde dock araçlarının ve masaüstü düğmesinin üstünde durur |
+| SM2 | Sabitlenen müzik: kenar modu | yapıldı | Şarkının adı ipucunda yazar |
+| SM3 | Sabitlenen müzik: yapışma izi | yapıldı |  |
+| SM4 | Sabitlenen müzik: tekerlekle boy | yapıldı | Ses Ctrl ile tekerleğe geçti |
+| SM5 | Sabitlenen müzik: kenara saklanma | yapıldı | Uç, yan panelin açıldığı orta bölüme konmaz |
+| SM6 | Sabitlenen müzik: okunaklı zemin | yapıldı | Görünüm ayarında adanın doluluğu elle seçildiyse o geçerlidir |
