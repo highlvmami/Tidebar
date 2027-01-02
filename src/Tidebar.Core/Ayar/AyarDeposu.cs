@@ -22,6 +22,14 @@ public sealed class AyarDeposu
         _ => { },
         // 2: dock'un yeni görünümü ayrı kapsüller. Eskisinden kalan "Cam" yalnızca bir kez buna döner, sonra yine seçilebilir.
         k => { if (k[nameof(Ayarlar.DockZemini)]?.ToString() == nameof(DockZemini.Cam)) k[nameof(Ayarlar.DockZemini)] = nameof(DockZemini.Adacik); },
+        // 3: sabitlenen müziğin yeri ve boyu bütün yüzen kutuların ortak listesine geçti.
+        k =>
+        {
+            var (bicim, boy) = (k["MuzikBicimi"]?.DeepClone(), k["MuzikBoyu"]?.DeepClone());
+            if (bicim is null && boy is null) return;
+            var yer = new JsonObject { ["Yatay"] = k["MuzikYatay"]?.DeepClone(), ["Dikey"] = k["MuzikDikey"]?.DeepClone() ?? 0, ["Bicim"] = bicim ?? nameof(KutuBicimi.Serbest) };
+            k[nameof(Ayarlar.Kutular)] = new JsonObject { ["muzik"] = new JsonObject { ["Yer"] = yer, ["Boy"] = boy ?? 1 } };
+        },
     ];
 
     private const int EnFazlaGecmis = 20;

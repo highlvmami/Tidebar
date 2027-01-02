@@ -471,3 +471,19 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | SM4 | Sabitlenen müzik: tekerlekle boy | yapıldı | Ses Ctrl ile tekerleğe geçti |
 | SM5 | Sabitlenen müzik: kenara saklanma | yapıldı | Uç, yan panelin açıldığı orta bölüme konmaz |
 | SM6 | Sabitlenen müzik: okunaklı zemin | yapıldı | Görünüm ayarında adanın doluluğu elle seçildiyse o geçerlidir |
+| SB1 | Sabitlenen sayaç | yapıldı | Köşede halka, kenarda çubuk, bitince büyür; kapalı gelir |
+| SB2 | Sabitlenen yapılacaklar | yapıldı | Sıradaki üç iş; kapalı gelir |
+| SB3 | Küçük karta dönüşen yapışkan not | yapıldı | Kapalı gelir, nottaki küçültme düğmesi açar |
+| SB4 | Sabitlenen indirme ve kopyalama | yapıldı | Yalnızca iş sürerken görünür; indirmenin toplam boyu bilinmediğinden yüzde yerine inen kısım yazar |
+| SB5 | Sabitlenen Claude ve Gemini limiti | yapıldı | Yalnızca limiti bilinen araç gösterilir |
+| YS2 | Küçük kutuların kenetlenmesi | yapıldı | Birlikte taşınır, sağ tıkla çözülür |
+| YS3 | Küçük kutuyu köşeye fırlatma | yapıldı |  |
+| YS4 | Altında çalışırken çekilme | yapıldı | Tuşlar okunmaz; yazı imlecinin yerini bildirmeyen uygulamada yalnızca tıklamayla çalışır |
+| YS5 | Her uygulamada ayrı yer | yapıldı | En çok 40 uygulama |
+| SM7 | Sabitlenen müzik: köşede dönen plak | yapıldı | Sağ tık menüsünden |
+| SM8 | Sabitlenen müzik: şarkı sözü | yapıldı | Söz klasöründe .lrc dosyası olan şarkılarda |
+| SM9 | Sabitlenen müzik: çizgiyle gezme | yapıldı | Oynatıcı izin veriyorsa |
+| SM10 | Sabitlenen müzik: şarkı değişince ad | yapıldı | Kenara saklanmışken |
+| HR1 | Küçük kutuların akarak dönüşmesi | yapıldı |  |
+| HR2 | Kenara yapışınca esneme ve ses | yapıldı | Ses, uygulamanın ses ayarına uyar |
+| HR3 | Her kutuya ayrı saydamlık | yapıldı |  |

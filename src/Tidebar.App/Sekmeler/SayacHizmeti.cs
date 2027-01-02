@@ -56,7 +56,7 @@ internal sealed class SayacHizmeti : IDisposable
             foreach (var b in bitenler)
                 _baglam.AdadaGoster(new AdaIletisi(simdi - b.Bitis > TimeSpan.FromMinutes(1) ? Dil.B($"{b.Ad} süresi {b.Bitis.ToLocalTime():HH:mm} saatinde doldu") : Dil.B($"{b.Ad} süresi doldu"), "\uEA8F"));
             _calma = 0;
-            if (bitenler.Any(b => simdi - b.Bitis < TimeSpan.FromMinutes(1))) _zil.Start();
+            if (bitenler.LastOrDefault(b => simdi - b.Bitis < TimeSpan.FromMinutes(1)) is { } son) { _zil.Start(); Bitti?.Invoke(son.Ad); }
         }
         GeriSayimYaz();
         Degisti?.Invoke();
@@ -72,6 +72,8 @@ internal sealed class SayacHizmeti : IDisposable
     public Sayac Sayac { get; } = new(Yollar.Varsayilan.SayacDurumu);
 
     public event Action? Degisti;
+    /// <summary>Süresi dolan sayacın adı.</summary>
+    public event Action<string>? Bitti;
 
     public static string AsamaAdi(PomodoroAsamasi a) => a switch
     {
@@ -121,12 +123,14 @@ internal sealed class SayacHizmeti : IDisposable
     {
         _tik.Stop();
         var odak = Sayac.Tur == SayacTuru.Pomodoro && Sayac.Asama == PomodoroAsamasi.Odak;
+        var ad = Sayac.Tur == SayacTuru.Pomodoro ? AsamaAdi(Sayac.Asama) : Dil.C("Geri sayım");
         if (Sayac.Denetle() is { } bitti)
         {
             if (odak && Sayac.Asama != PomodoroAsamasi.Odak) _baglam.OlayBildir("pomodoro");
             SystemSounds.Asterisk.Play();
             _baglam.AdadaGoster(bitti);
             _baglam.OdakYaz(false, tamam: true);
+            Bitti?.Invoke(ad);
         }
         _baglam.OdakYaz(Sayac.Calisiyor && Sayac.Tur == SayacTuru.Pomodoro && Sayac.Asama == PomodoroAsamasi.Odak);
         GeriSayimYaz();

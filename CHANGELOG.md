@@ -6,6 +6,13 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Sayaç, yapılacaklar, yapışkan not, indirme ile kopyalama ve Claude ile Gemini limiti de müzik gibi küçük kutularla ekrana sabitlenebiliyor. Kapalı gelir, adaya sağ tıklayınca açılan "Ekrana sabitle" menüsünden açılır.
+- İki küçük kutu yan yana bırakılınca kenetlenir ve birlikte taşınır. Hızlı bırakılan kutu en yakın köşeye kayar.
+- Küçük kutunun altında yazı yazınca veya oraya tıklayınca kutu kenara çekilir, işin bitince geri gelir.
+- Küçük kutular her uygulama için ayrı yer hatırlar.
+- Her küçük kutunun saydamlığı sağ tık menüsünden ayrı ayarlanır.
+- Kutular biçim değiştirirken akarak dönüşür, kenara oturunca hafifçe esner ve kısa bir ses çıkarır.
+- Sabitlenen müzikte köşede dönen plak seçeneği, şarkının o anki sözü ve çizgiye tıklayıp şarkıda gezme var. Kenara saklanmışken şarkı değişince adı kısa süre görünür.
 - Sabitlenen müzik bırakıldığı yere göre biçim değiştirir: köşede kare kapağa, yan kenarda dikey şeride dönüşür, ekranın dışına itince yalnızca ucu kalır. Taşırken nereye oturacağı soluk bir çerçeveyle görünür.
 - Sabitlenen müziğin üstünde tekerlek artık boyunu değiştirir: küçük, orta, büyük. Ses için Ctrl ile çevir.
 - Sabitlenen müziğin zemini koyulaştı, arkadaki yazılar içinden görünmüyor.

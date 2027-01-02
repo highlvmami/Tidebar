@@ -13,7 +13,7 @@ public enum DockGizlenme
 
 public sealed class Ayarlar
 {
-    public const int GuncelSema = 3;
+    public const int GuncelSema = 4;
 
     public int SemaSurumu { get; set; } = GuncelSema;
 
@@ -147,13 +147,12 @@ public sealed class Ayarlar
     /// <summary>Adanın ekranın üstünden uzaklığı, ekran boyuna oranı.</summary>
     public double AdaDikey { get; set; }
 
-    /// <summary>Sabitlenen müziğin ortası ve üst kenarı, ekrana oranı. null: adanın altında.</summary>
-    public double? MuzikYatay { get; set; }
-    public double MuzikDikey { get; set; }
-    /// <summary>Köşeye veya kenara yapıştıysa aldığı biçim. Kenardayken <see cref="MuzikDikey"/> ortasının oranıdır.</summary>
-    public MuzikBicimi MuzikBicimi { get; set; }
-    /// <summary>0 küçük, 1 orta, 2 büyük.</summary>
-    public int MuzikBoyu { get; set; } = 1;
+    /// <summary>Ekranda yüzen kutular: muzik, sayac, is, not, indirme, limit. Hiç dokunulmayan kutu listede yoktur.</summary>
+    public Dictionary<string, KutuAyari> Kutular { get; set; } = [];
+    /// <summary>Küçük karta dönüştürülen yapışkan notun kimliği.</summary>
+    public Guid? KutuNotu { get; set; }
+    public KutuAyari KutuAl(string kimlik) => Kutular.GetValueOrDefault(kimlik) ?? new();
+    public KutuAyari KutuYaz(string kimlik) { if (!Kutular.TryGetValue(kimlik, out var k)) Kutular[kimlik] = k = new(); return k; }
 
     /// <summary>Kapalı adada saatin yanında ne yazsın: hava, pil, ders veya tarih. Boşsa yalnızca saat.</summary>
     public string HapEki { get; set; } = "";

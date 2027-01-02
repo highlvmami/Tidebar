@@ -70,6 +70,7 @@ internal static class HapMenusu
             if (b.Ayarlar.Simdiki.HapEki == kimlik) o.Icon = new TextBlock { Text = "\uE73E", Style = Yan.Arayuz.Kaynak<System.Windows.Style>("Simge"), FontSize = 12 };
         }
         m.Items.Add(ek);
+        Kutular.KutuMenusu.Sabitlenenler(m, b);
         return m;
     }
 }

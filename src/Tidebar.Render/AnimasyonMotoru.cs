@@ -13,7 +13,7 @@ public static class AnimasyonMotoru
     private static readonly TimeSpan Serbest = TimeSpan.FromSeconds(1.5);
     private static TimeSpan s_onceki;
     private static long s_sonIs;
-    private static bool s_calisiyor;
+    private static bool s_calisiyor, s_karede;
 
     /// <summary>Uzun süren hareketlerde saniyedeki en fazla kare. Pilde ve düşük kaynak modunda düşürülür, 0 sınırsız demektir.</summary>
     public static int EnFazlaKare { get; set; }
@@ -44,12 +44,26 @@ public static class AnimasyonMotoru
 
     private static void Kare(object? _, EventArgs e)
     {
+        // Pencere taşımak bekleyen çizimi hemen yaptırabilir; o çizimin olayı bu karenin içine girer.
+        if (s_karede) return;
         var simdi = ((RenderingEventArgs)e).RenderingTime;
         if (simdi == s_onceki) return; // WPF aynı kare için olayı birden çok kez gönderebiliyor.
         var gecen = s_onceki == TimeSpan.Zero ? 1.0 / 60 : (simdi - s_onceki).TotalSeconds;
         if (EnFazlaKare > 0 && Stopwatch.GetElapsedTime(s_sonIs) > Serbest && s_onceki != TimeSpan.Zero && gecen < 0.9 / EnFazlaKare) return;
         s_onceki = simdi;
 
+        s_karede = true;
+        try { Islet(gecen); }
+        finally { s_karede = false; }
+        KareCizildi?.Invoke(gecen * 1000);
+
+        if (Isler.Count > 0) return;
+        CompositionTarget.Rendering -= Kare;
+        s_calisiyor = false;
+    }
+
+    private static void Islet(double gecen)
+    {
         for (var i = Isler.Count - 1; i >= 0; i--)
         {
             var (kare, sahip) = Isler[i];
@@ -60,10 +74,5 @@ public static class AnimasyonMotoru
             finally { if (!surer) Isler.RemoveAt(i); }
             SureOlculdu?.Invoke(sahip, Stopwatch.GetElapsedTime(bas).TotalMilliseconds);
         }
-        KareCizildi?.Invoke(gecen * 1000);
-
-        if (Isler.Count > 0) return;
-        CompositionTarget.Rendering -= Kare;
-        s_calisiyor = false;
     }
 }

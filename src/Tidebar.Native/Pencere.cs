@@ -42,6 +42,55 @@ public static partial class Pencere
         return pid == Environment.ProcessId;
     }
 
+    /// <summary>İmlecin altındaki pencere Tidebar'ın mı.</summary>
+    public static bool ImlecBizde() => GetCursorPos(out var n) != 0 && Bizim(WindowFromPoint(n));
+
+    /// <summary>Öndeki uygulamanın süreç adı. Tidebar'ın kendisi öndeyse veya ad bilinmiyorsa null. Süreç açılmaz.</summary>
+    public static string? OndekiUygulama()
+    {
+        if (GetWindowThreadProcessId(GetForegroundWindow(), out var pid) == 0 || pid == Environment.ProcessId) return null;
+        // Mağaza uygulamalarının hepsi aynı süreçte görünür; hangisi olduğu adından anlaşılmaz.
+        return OrtamIzleyici.SurecAdi(pid, taze: false) is { } ad && !ad.Equals("ApplicationFrameHost", StringComparison.OrdinalIgnoreCase) ? ad.ToLowerInvariant() : null;
+    }
+
+    /// <summary>
+    /// Öndeki pencerede yazı imlecinin yeri, fiziksel piksel. Bildirmeyen uygulamada null. Tuşlara ve yazılan metne bakılmaz.
+    /// Karşı uygulama yanıt vermezse bekletebilir, arayüz iş parçacığında çağrılmaz.
+    /// </summary>
+    public static unsafe (int X, int Y)? YaziImleci()
+    {
+        var onde = GetForegroundWindow();
+        var is_ = GetWindowThreadProcessId(onde, out var pid);
+        if (is_ == 0 || pid == Environment.ProcessId) return null;
+        var b = new GUITHREADINFO { cbSize = (uint)sizeof(GUITHREADINFO) };
+        if (GetGUIThreadInfo(is_, ref b) != 0 && b.Yazan != 0 && b.Imlec.Alt > b.Imlec.Ust)
+        {
+            var n = new NOKTA { X = b.Imlec.Sol, Y = (b.Imlec.Ust + b.Imlec.Alt) / 2 };
+            if (ClientToScreen(b.Yazan, ref n) != 0) return (n.X, n.Y);
+        }
+        // Tarayıcılar ve yeni düzenleyiciler imleci yalnızca erişilebilirlik üzerinden bildirir.
+        var tur = new Guid("618736E0-3C3D-11CF-810C-00AA00389B71");
+        if (AccessibleObjectFromWindow(b.Odak != 0 ? b.Odak : onde, 0xFFFFFFF8, ref tur, out var nesne) != 0 || nesne == 0) return null;
+        try
+        {
+            int sol = 0, ust = 0, en = 0, boy = 0;
+            var ben = new VARIANT { Tur = 3 };
+            var yer = (delegate* unmanaged<nint, int*, int*, int*, int*, VARIANT, int>)(*(void***)nesne)[22];
+            return yer(nesne, &sol, &ust, &en, &boy, ben) == 0 && boy > 0 ? (sol, ust + boy / 2) : null;
+        }
+        finally { Marshal.Release(nesne); }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct GUITHREADINFO { public uint cbSize, flags; public nint Etkin, Odak, Yakalayan, Menu, Tasinan, Yazan; public Dikdortgen Imlec; }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NOKTA { public int X, Y; }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct VARIANT { public ushort Tur, A, B, C; public nint Deger, Ek; }
+    [LibraryImport("user32.dll")] private static partial int GetGUIThreadInfo(uint is_, ref GUITHREADINFO b);
+    [LibraryImport("user32.dll")] private static partial int ClientToScreen(nint p, ref NOKTA n);
+    [LibraryImport("oleacc.dll")] private static partial int AccessibleObjectFromWindow(nint p, uint nesne, ref Guid tur, out nint sonuc);
+
     [LibraryImport("user32.dll")] private static partial short GetAsyncKeyState(int tus);
     [LibraryImport("user32.dll")] private static partial nint WindowFromPoint(long nokta);
     [LibraryImport("user32.dll")] private static partial uint GetWindowThreadProcessId(nint p, out uint pid);

@@ -23,10 +23,12 @@ internal sealed class SayacModulu(Baglam baglam) : IModul
         _hizmet = new SayacHizmeti(baglam);
         _sekme = new AdaSekmesi("sayac", Dil.C("Sayaç"), "\uE916", () => new SayacIcerik(_hizmet));
         baglam.SekmeEkle(_sekme);
+        baglam.SayacHizmeti = _hizmet;
     }
 
     public void Durdur()
     {
+        baglam.SayacHizmeti = null;
         if (_sekme is not null) baglam.SekmeCikar(_sekme);
         _hizmet?.Dispose();
     }

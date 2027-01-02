@@ -32,6 +32,7 @@ internal sealed class YapiskanModulu(Baglam baglam) : IModul
         foreach (var n in baglam.Yan.Veri.YapiskanNotlar) Goster(n, odakla: false);
         baglam.BayrakDegisti += Gizle;
         baglam.VerilerYenilendi += Yenile;
+        baglam.Ayarlar.Degisti += Gizle;
         Gizle();
     }
 
@@ -39,6 +40,7 @@ internal sealed class YapiskanModulu(Baglam baglam) : IModul
     {
         baglam.BayrakDegisti -= Gizle;
         baglam.VerilerYenilendi -= Yenile;
+        baglam.Ayarlar.Degisti -= Gizle;
         baglam.BayrakYaz("sag-not", false);
         (baglam.YapiskanEkle, baglam.YapiskanGoster, baglam.YapiskanMetin) = (null, null, null);
         foreach (var p in _acik.Values.ToList()) p.Close();
@@ -53,15 +55,27 @@ internal sealed class YapiskanModulu(Baglam baglam) : IModul
         Gizle();
     }
 
-    /// <summary>Ekran paylaşılırken notlar görünmesin.</summary>
-    private void Gizle() { foreach (var p in _acik.Values) p.Visibility = baglam.Bayrak("gizle") ? Visibility.Hidden : Visibility.Visible; }
+    /// <summary>Ekran paylaşılırken notlar görünmesin. Küçük karta dönüşen not da açıkken durmaz.</summary>
+    private void Gizle()
+    {
+        var kucuk = baglam.ModulAcik("kutu-not") ? baglam.Ayarlar.Simdiki.KutuNotu : null;
+        foreach (var (k, p) in _acik) p.Visibility = baglam.Bayrak("gizle") || k == kucuk ? Visibility.Hidden : Visibility.Visible;
+    }
+
+    /// <summary>Notu ekranın köşesinde duran küçük karta dönüştürür.</summary>
+    private void Kucult(YapiskanNot n)
+    {
+        baglam.Ayarlar.Degistir(a => a.KutuNotu = n.Kimlik);
+        if (!baglam.ModulAcik("kutu-not")) baglam.ModulCevir("kutu-not");
+        Gizle();
+    }
 
     private void Goster(YapiskanNot n) => Goster(n, true);
     private void Goster(YapiskanNot n, bool odakla)
     {
         if (!_acik.TryGetValue(n.Kimlik, out var p))
         {
-            p = new YapiskanPencere(n, () => baglam.Yan.Degistir(_ => { }), () => { baglam.Yan.Degistir(v => v.YapiskanNotlar.Remove(n)); });
+            p = new YapiskanPencere(n, () => baglam.Yan.Degistir(_ => { }), () => { baglam.Yan.Degistir(v => v.YapiskanNotlar.Remove(n)); }, () => Kucult(n));
             p.Closed += (_, _) => _acik.Remove(n.Kimlik);
             _acik[n.Kimlik] = p;
             p.Show();
@@ -77,7 +91,7 @@ internal sealed class YapiskanPencere : Window
     /// <summary>Not dışarıdan değişti; yazılmaktaysa dokunmaz.</summary>
     public Action Yenile { get; }
 
-    public YapiskanPencere(YapiskanNot n, Action kaydet, Action sil)
+    public YapiskanPencere(YapiskanNot n, Action kaydet, Action sil, Action kucult)
     {
         (WindowStyle, ResizeMode, AllowsTransparency, Background, ShowInTaskbar, ShowActivated) = (WindowStyle.None, ResizeMode.CanResizeWithGrip, true, Brushes.Transparent, false, false);
         WindowStartupLocation = WindowStartupLocation.Manual;
@@ -113,10 +127,12 @@ internal sealed class YapiskanPencere : Window
             Close();
         }, 26);
         var renk = Arayuz.Simge("\uE790", Dil.C("Rengi değiştir"), () => { n.Renk = (n.Renk + 1) % Renkler.Length; govde.Background = new SolidColorBrush(Renkler[n.Renk]); Planla(); }, 26);
+        var kucuk = Arayuz.Simge("\uE73F", Dil.C("Küçük karta dönüştür"), kucult, 26);
         Foreground = koyu;
         DockPanel.SetDock(kapat, Dock.Right);
+        DockPanel.SetDock(kucuk, Dock.Right);
         DockPanel.SetDock(renk, Dock.Right);
-        var ust = new DockPanel { Background = Brushes.Transparent, Height = 28, Cursor = Cursors.SizeAll, Children = { kapat, renk, new TextBlock() } };
+        var ust = new DockPanel { Background = Brushes.Transparent, Height = 28, Cursor = Cursors.SizeAll, Children = { kapat, renk, kucuk, new TextBlock() } };
         ust.MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed) DragMove(); };
         DockPanel.SetDock(ust, Dock.Top);
         govde.Child = new DockPanel { Children = { ust, kutu } };

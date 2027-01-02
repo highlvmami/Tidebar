@@ -203,6 +203,7 @@ internal sealed class SozYazisi : StackPanel
     }
 
     public bool Var => _soz.Count > 0;
+    public string Simdiki => _simdi.Text;
     public bool TekSatir { set => _sonra.Visibility = value ? Visibility.Collapsed : Visibility.Visible; }
 
     public async Task Yaz(Medya m)

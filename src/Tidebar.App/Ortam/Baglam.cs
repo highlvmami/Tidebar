@@ -209,11 +209,11 @@ public sealed class Baglam : IDisposable
     public HapIsi? SurenIs => _hap.FirstOrDefault(i => i.Kimlik != "mikrofon");
 
     /// <summary>Tıklanabilen iş hep ikinci hapta durur, çünkü adanın kendisi üstüne gelince büyür.</summary>
-    public HapIsi? IkinciHap => _hap.FirstOrDefault(i => i.Eylem is not null) ?? _hap.FirstOrDefault(i => i != BirinciHap && i != YandakiHap);
+    public HapIsi? IkinciHap => AdaIsleri.FirstOrDefault(i => i.Eylem is not null) ?? AdaIsleri.FirstOrDefault(i => i != BirinciHap && i != YandakiHap);
     /// <summary>Adanın kendisinde, ilk işin yanında duran ikinci iş.</summary>
-    public HapIsi? YandakiHap => !Bayrak("ada-ikili") || BirinciHap is not { } b ? null : _hap.FirstOrDefault(i => i.Eylem is null && i != b);
+    public HapIsi? YandakiHap => !Bayrak("ada-ikili") || BirinciHap is not { } b ? null : AdaIsleri.FirstOrDefault(i => i.Eylem is null && i != b);
     /// <summary>Adanın kendisinde duran ilk iş.</summary>
-    public HapIsi? BirinciHap => _hap.FirstOrDefault(i => i.Eylem is null);
+    public HapIsi? BirinciHap => AdaIsleri.FirstOrDefault(i => i.Eylem is null);
 
     /// <summary>Ada boştaki boyunda mı. Büyükken veya ileti gösterirken ikinci hapın yeri yoktur.</summary>
     public bool AdaSade
@@ -236,14 +236,48 @@ public sealed class Baglam : IDisposable
     /// <summary>Müzik küçük oynatıcıda sabit mi; öyleyse ada şarkıyı bir daha yazmaz.</summary>
     public bool MuzikSabit { get; set; }
 
+    /// <summary>Ekranda yüzen küçük kutular.</summary>
+    internal Kutular.KutuMasasi KutuMasa => _kutuMasa ??= new(this);
+    private Kutular.KutuMasasi? _kutuMasa;
+
+    /// <summary>Çalışan sayaçlar. Sayaç modülü kapalıysa null.</summary>
+    internal Sekmeler.SayacHizmeti? SayacHizmeti { get => _sayacHizmeti; set { _sayacHizmeti = value; SayacHizmetiDegisti?.Invoke(); } }
+    private Sekmeler.SayacHizmeti? _sayacHizmeti;
+    public event Action? SayacHizmetiDegisti;
+
+    /// <summary>Yapay zekâ araçlarının kalan limitleri. Panel modülü kapalıysa null.</summary>
+    internal YapayZeka.PanelModeli? YapayZeka { get => _yapayZeka; set { _yapayZeka = value; YapayZekaDegisti?.Invoke(); } }
+    private YapayZeka.PanelModeli? _yapayZeka;
+    public event Action? YapayZekaDegisti;
+    public Action<Native.Ekran>? YapayZekaAc { get; set; }
+
     /// <summary>Çalan müziği küçük oynatıcıda sabitler veya sabitlemeyi kaldırır.</summary>
-    public void MuzikSabitle()
+    public void MuzikSabitle() => KutuCevir("muzik-sabit");
+
+    /// <summary>Bir kutuyu ekrana sabitler veya kaldırır. Kutu adanın altında kalmasın diye ada kapanır.</summary>
+    public void KutuCevir(string modul)
     {
-        if (Moduller is not { } m || m.Tanimlar.FirstOrDefault(t => t.Kimlik == "muzik-sabit") is not { } t) return;
+        if (!ModulCevir(modul)) return;
+        AdayiKapat();
+        // Not seçilmediyse ilki küçülür; hangisi olduğu kutunun menüsünden değişir.
+        if (modul == "kutu-not" && Ayarlar.Simdiki.KutuNotu is null && Yan.Veri.YapiskanNotlar.FirstOrDefault() is { } n) Ayarlar.Degistir(a => a.KutuNotu = n.Kimlik);
+        System.Windows.Application.Current.Dispatcher.InvokeAsync(() => { if (!KutuMasa.Gorunen(modul)) AdadaGoster(Dil.C("Açıldı. Gösterecek bir şey olunca ekranda belirir.")); }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+    }
+
+    /// <summary>Küçük kutuda duran iş adada bir daha yazılmaz.</summary>
+    private bool Kutuda(HapIsi i) => i.Kimlik is "sayac" or "sayac-ad" ? ModulAcik("kutu-sayac") : i.Kimlik is "indirme" or "kopya" && ModulAcik("kutu-indirme");
+    private IEnumerable<HapIsi> AdaIsleri => _hap.Where(i => !Kutuda(i));
+    /// <summary>Süren işin yazısı, nerede gösterildiğinden bağımsız.</summary>
+    public string? HapAl(string kimlik) => _hap.Find(i => i.Kimlik == kimlik)?.Yazi;
+
+    /// <returns>Modül açıldıysa true.</returns>
+    public bool ModulCevir(string kimlik)
+    {
+        if (Moduller is not { } m || m.Tanimlar.FirstOrDefault(t => t.Kimlik == kimlik) is not { } t) return false;
         var ac = !m.AcikMi(t);
         m.AcKapat(t, ac);
-        // Oynatıcı adanın altında durur, görünsün diye ada kapanır.
-        if (ac) AdayiKapat();
+        HapDegisti?.Invoke();
+        return ac;
     }
 
     /// <summary>Süren bir işin yazısını koyar veya null ile kaldırır.</summary>

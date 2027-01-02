@@ -645,7 +645,12 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         }
     }
 
-    internal static Size AcikBoy => Panel;
+    /// <summary>Açık kartın ekranda kapladığı yer, fiziksel piksel.</summary>
+    internal static Dikdortgen AcikYer(Ekran e, Tidebar.Core.Ayar.Ayarlar a)
+    {
+        var ((orta, ust), yarim) = (Konum(e, a), (int)(Panel.Width / 2 * e.Olcek));
+        return new(orta - yarim, ust, orta + yarim, ust + (int)((Panel.Height + UstBosluk) * e.Olcek));
+    }
     private void HemenKapan() => Planla(false, 250);
 
     private void Planla(bool buyuk, int ms)

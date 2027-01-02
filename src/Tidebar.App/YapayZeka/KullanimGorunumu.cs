@@ -191,7 +191,7 @@ internal sealed class KullanimGorunumu : StackPanel
 
     private static Geometry Dondur(string yol) { var g = Geometry.Parse(yol); g.Freeze(); return g; }
 
-    private static Brush Renk(AracTuru tur)
+    internal static Brush Renk(AracTuru tur)
     {
         var acik = Palet.Tek.Tema.AcikMi;
         return tur switch
@@ -202,7 +202,7 @@ internal sealed class KullanimGorunumu : StackPanel
         };
     }
 
-    private static Path Isaret(AracTuru tur, double boy)
+    internal static Path Isaret(AracTuru tur, double boy)
     {
         var (sekil, dolu) = Isaretler[tur];
         var p = new Path { Data = sekil, Width = boy, Height = boy, Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };

@@ -2472,3 +2472,43 @@ Tidebar büyük müzik modu	Tidebar large music mode
 Çalan uygulamanın penceresi bulunamadı	Couldn't find the window of the playing app
 Adada çalan şarkıyı pikabıyla gösterir. Pikaba tıklayınca çalan uygulama açılır, üstünde tekerlek yalnızca onun sesini değiştirir. Söz klasörüne koyduğun .lrc dosyaları şarkıyla birlikte akar. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır.	Shows the playing song on a turntable in the island. Clicking the turntable opens the playing app, and the wheel over it changes only that app's volume. .lrc files you put in the lyrics folder scroll with the song. Works with Spotify, browsers and other players that report to Windows.
 Tidebar yapışma izi	Tidebar snap outline
+Sıradaki iş: {0}	Next task: {0}
+%{0}, üstüne gelince tam	{0}%, full on hover
+{0} için ayrılan yeri unut	Forget the place kept for {0}
+5 saatlik limit: %{0:0} kaldı, {1} sonra sıfırlanır	5-hour limit: {0:0}% left, resets in {1}
+Haftalık limit: %{0:0} kaldı, {1} sonra sıfırlanır	Weekly limit: {0:0}% left, resets in {1}
+Çalan şarkıyı kapağı ve düğmeleriyle adanın altında küçük bir oynatıcıda tutar. Sürükleyip istediğin yere koyabilirsin: köşede kare kapağa, yan kenarda dikey şeride dönüşür, ekranın dışına itince yalnızca ucu kalır, hızlı bırakınca köşeye kayar. Çizgisine tıklayınca şarkıda gezilir. Üstünde tekerlek boyunu, Ctrl ile tekerlek sesi değiştirir, sağ tıkta görünüm seçenekleri vardır. Müzik sekmesindeki raptiyeyle de açılır.	Keeps the playing song in a small player below the island, with its cover and buttons. Drag it anywhere: in a corner it becomes a square cover, on a side edge a vertical strip, pushed off the screen only its tip stays, and when you throw it, it slides to a corner. Click its line to move through the song. The wheel changes its size, Ctrl and the wheel the volume, and right-click has the look options. You can also turn it on with the pin in the Music tab.
+Sabitlenen sayaç	Pinned timer
+Sayaç çalışırken kalan süre küçük bir kutuda durur: köşede halka, kenarda ince çubuk olur. Süre dolunca büyür. Açıkken süre adada ayrıca yazmaz.	While a timer runs, the time left stays in a small box: a ring in a corner, a thin bar on an edge. It grows when time is up. While this is on, the island doesn't show the time as well.
+Sabitlenen yapılacaklar	Pinned to-do list
+Sıradaki üç iş küçük bir kutuda durur. Tıkladığın işin üstü çizilir ve yerine sıradaki gelir.	Your next three tasks stay in a small box. Click a task to cross it out, and the next one takes its place.
+Küçültülen yapışkan not	Shrunken sticky note
+Yapışkan notun üstündeki küçültme düğmesi notu küçük bir karta dönüştürür. Karta tıklayınca not yeniden açılır.	The shrink button on a sticky note turns it into a small card. Click the card to open the note again.
+Sabitlenen indirme ve kopyalama	Pinned downloads and copies
+Dosya inerken veya kopyalanırken köşede bir halka belirir, iş bitince kaybolur. Kopyada yüzde, indirmede inen kısım yazar. İndirme ve kopyalama takibi açık olmalıdır.	A ring appears in the corner while a file downloads or copies, and goes away when it's done. It shows the percentage for copies and the downloaded amount for downloads. Download and copy tracking must be on.
+Sabitlenen Claude ve Gemini limiti	Pinned Claude and Gemini limits
+Kalan limit küçük bir halkada durur. Limiti bilinmeyen araç gösterilmez. Claude ve Gemini paneli açık olmalıdır.	The limit you have left stays in a small ring. A tool whose limit isn't known isn't shown. The Claude and Gemini panel must be on.
+Kutular her uygulamada ayrı yerde	A separate place for boxes in each app
+Küçük kutu, bıraktığın sırada öndeki uygulamayla birlikte yerini hatırlar. O uygulamaya dönünce kutu da o yere gider. Kaydı olmayan uygulamada en son bıraktığın yerde durur.	A small box remembers its place together with the app in front when you drop it. Go back to that app and the box returns there. In an app with no saved place, it stays where you last left it.
+Kutular altında çalışırken çekilir	Boxes move away while you work under them
+Küçük kutunun altına tıklayınca veya orada yazı yazınca kutu kenara çekilir, yalnızca ucu kalır. İşin bitince geri gelir. Bastığın tuşlara bakılmaz, yalnızca yazı imlecinin yeri sorulur. Oyunda çalışmaz.	When you click or type right where a small box is, it moves to the edge and only its tip stays. It comes back when you're done. Your keystrokes are never read, only the position of the text cursor. It doesn't run in games.
+Tidebar sabitlenen indirme	Tidebar pinned download
+İndirme ve kopyalama	Downloads and copies
+Tidebar sabitlenen işler	Tidebar pinned tasks
+Claude ve Gemini limiti	Claude and Gemini limits
+Boyu	Size
+Görünürlüğü	Visibility
+Tam	Full
+Kenetlenmeyi çöz	Detach from the others
+Her uygulamada ayrı yer	Separate place in each app
+Altında çalışırken kenara çekil	Move away while I work under it
+Ekrana sabitle	Pin to screen
+Tidebar sabitlenen limit	Tidebar pinned limit
+Köşede dönen plak	Spinning record in the corner
+Tidebar küçültülen not	Tidebar shrunken note
+Küçültülen not	Shrunken note
+Hangi not	Which note
+Tidebar sabitlenen sayaç	Tidebar pinned timer
+Duraklatıldı	Paused
+Açıldı. Gösterecek bir şey olunca ekranda belirir.	Turned on. It appears when there is something to show.
+Küçük karta dönüştür	Turn into a small card

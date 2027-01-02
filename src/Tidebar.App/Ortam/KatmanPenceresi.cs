@@ -205,16 +205,19 @@ public abstract class KatmanPenceresi : Window
 
     /// <summary>Odak süresinde geri çekilsin mi. İmleç gelince eski hâline döner.</summary>
     protected virtual bool OdaktaSoluk => false;
+    /// <summary>Pencerenin kendi saydamlığı, 0-1. İmleç üstüne gelince tam görünür.</summary>
+    protected virtual double Saydamlik => 1;
     private const double SolukOran = 0.42;
     private double _solma = 1;
 
-    private void SolmaUygula()
+    protected void SolmaUygula()
     {
-        var hedef = _gorunum.Odak && OdaktaSoluk && !IsMouseOver ? SolukOran : 1;
+        var odakta = _gorunum.Odak && OdaktaSoluk;
+        var hedef = IsMouseOver ? 1 : Saydamlik * (odakta ? SolukOran : 1);
         if (_solma == hedef) return;
         _solma = hedef;
         if (_cam is not null) _cam.Renk = CamRengi;
-        ((UIElement)Content).BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(hedef, AnimasyonMotoru.HareketAzalt ? TimeSpan.Zero : TimeSpan.FromMilliseconds(hedef < 1 ? 900 : 160)));
+        ((UIElement)Content).BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(hedef, AnimasyonMotoru.HareketAzalt ? TimeSpan.Zero : TimeSpan.FromMilliseconds(hedef == 1 ? 160 : odakta ? 900 : 260)));
     }
 
     private void SusUygula()
