@@ -29,6 +29,9 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
     /// <summary>Üstünde tam ekran pencere olan monitör, yoksa 0.</summary>
     public nint TamEkran { get; private set; }
 
+    /// <summary>Tidebar'ın bütün ekranı kaplayan kendi penceresi; öndeyken o ekran tam ekran sayılır.</summary>
+    public static nint KendiTamEkrani { get; set; }
+
     public bool OyunVar { get; private set; }
 
     public event Action? Degisti;
@@ -79,7 +82,7 @@ public sealed unsafe partial class OrtamIzleyici : IDisposable
         var p = GetForegroundWindow();
         if (p == 0 || p == GetShellWindow() || Baslikli(p)) return 0;
         GetWindowThreadProcessId(p, out var pid);
-        if (pid == Environment.ProcessId) return 0;
+        if (pid == Environment.ProcessId) return p == KendiTamEkrani ? Ekran.PencereninEkrani(p) : 0;
         var ad = stackalloc char[64];
         var sinif = new string(ad, 0, GetClassNameW(p, ad, 64));
         if (sinif is "WorkerW" or "Progman" or "XamlExplorerHostIslandWindow" or "Windows.UI.Core.CoreWindow") return 0;

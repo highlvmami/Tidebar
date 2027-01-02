@@ -457,3 +457,11 @@ Durumlar: **bekliyor**, **yapıldı**, **yapılamıyor** (denendi, olmadı), **�
 | SU7 | Ekran cetveli | yapıldı | Saydam örtüdür, ekran görüntüsü almaz |
 | GZ1 | Sağ üst köşede kaçırdıkların | yapıldı | Adanın iletileri listelenir; Windows bildirimleri imzasız uygulamaya okutulmadığı için Windows'un kendi listesine düğme var |
 | GZ4 | Çember menü | yapıldı | Basılı tut ve bırak veya kısa basıp tıkla; sekiz dilim araç veya uygulama olabilir |
+| MO1 | Müzik: kaynak seçme | yapıldı | Seçim Tidebar kapanana kadar geçerli; seçilen uygulama kapanınca Windows'un öne koyduğu gelir |
+| MO2 | Müzik: karıştır ve tekrarla | yapıldı | Yalnızca oynatıcı izin veriyorsa görünür |
+| MO3 | Müzik: on saniye geri ve ileri | yapıldı | Tarayıcı videoyu da müzik diye bildirdiği için geniş kapağa ve yirmi dakikadan uzun süreye bakılır |
+| MO4 | Müzik: yalnızca çalan uygulamanın sesi | yapıldı | Pikabın üstünde tekerlek |
+| MO5 | Müzik: pikaptan uygulamayı açma | yapıldı | Penceresi kapalıysa uygulama yeniden açılır |
+| MO6 | Müzik sekmesi: yeni yerleşim | yapıldı |  |
+| MO7 | Müzik: plak değişme hareketi | yapıldı | Animasyonlar azaltılmışsa kapak doğrudan değişir |
+| MO8 | Büyük müzik modu | yapıldı | Fişe takılıyken ve çalarken ekran kararmaz |

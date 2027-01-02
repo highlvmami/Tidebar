@@ -16,9 +16,17 @@ internal sealed class BellekDiyeti : IModul
     private readonly DispatcherTimer _tik = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMinutes(1) };
     private bool _cizdi, _kirli = true;
 
+    private static bool s_diyet, s_kart;
+
+    /// <summary>Saydam olmayan, ekranı kaplayan ve sürekli oynayan pencere açıkken çizim ekran kartına geçer; orada kart işlemciyi çok hafifletir.</summary>
+    public static void KartIste(bool iste) { s_kart = iste; Sec(); }
+
+    private static void Sec() => RenderOptions.ProcessRenderMode = s_diyet && !s_kart ? RenderMode.SoftwareOnly : RenderMode.Default;
+
     public void Baslat()
     {
-        RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
+        s_diyet = true;
+        Sec();
         AnimasyonMotoru.KareCizildi += Cizildi;
         _tik.Tick += Bak;
         _tik.Start();
@@ -26,7 +34,8 @@ internal sealed class BellekDiyeti : IModul
 
     public void Durdur()
     {
-        RenderOptions.ProcessRenderMode = RenderMode.Default;
+        s_diyet = false;
+        Sec();
         AnimasyonMotoru.KareCizildi -= Cizildi;
         _tik.Tick -= Bak;
         _tik.Stop();

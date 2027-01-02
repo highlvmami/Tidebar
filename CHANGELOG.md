@@ -6,6 +6,12 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sü
 
 ### Eklendi
 
+- Müzik sekmesi yenilendi: şarkı adı büyüdü, sığmayan ad yavaşça kayıyor, oynat düğmesi öne çıktı. Karıştır ve tekrarla düğmeleri geldi.
+- Aynı anda birkaç uygulama çalıyorsa hangisini yöneteceğini Müzik sekmesinden seçebilirsin. Seçim dock, sabitlenen müzik ve komutlar için de geçerli.
+- Videolarda ve uzun yayınlarda on saniye geri ve ileri düğmeleri çıkıyor.
+- Pikaba tıklayınca çalan uygulama öne geliyor, üstünde tekerleği çevirince yalnızca onun sesi değişiyor.
+- Şarkı değişince kol kalkıyor, yeni plak geliyor ve kol iniyor.
+- Büyük müzik modu: pikap, saat ve şarkı bütün ekranı kaplar. Müzik sekmesindeki düğmeyle veya aramadan açılır, Esc ile kapanır.
 - Başlat menüsü küçüldü ve dock'un hemen üstüne geldi: en çok açtığın uygulamalar kartta, arama altta. "Hepsi" bütün uygulamaları açar.
 - Hızlı ayarlar ayrı kapsüllerden oluşuyor. Açık olan renkle dolar, ses ve parlaklık kalın kaydırıcılarla ayarlanır. Odak modu da burada.
 - Yan paneller kenara yapışık birer çekmece oldu. Sekmeler adıyla yazıyor, iç içe kutular kalktı, Notlar kaç iş kaldığını söylüyor.

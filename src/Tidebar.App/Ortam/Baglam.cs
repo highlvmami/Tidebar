@@ -231,6 +231,7 @@ public sealed class Baglam : IDisposable
     private bool _adaAcik;
     public event Action? AdaAcikDegisti;
     public event Action? AdaKapanmali;
+    public void AdayiKapat() => AdaKapanmali?.Invoke();
 
     /// <summary>Müzik küçük oynatıcıda sabit mi; öyleyse ada şarkıyı bir daha yazmaz.</summary>
     public bool MuzikSabit { get; set; }
@@ -242,7 +243,7 @@ public sealed class Baglam : IDisposable
         var ac = !m.AcikMi(t);
         m.AcKapat(t, ac);
         // Oynatıcı adanın altında durur, görünsün diye ada kapanır.
-        if (ac) AdaKapanmali?.Invoke();
+        if (ac) AdayiKapat();
     }
 
     /// <summary>Süren bir işin yazısını koyar veya null ile kaldırır.</summary>

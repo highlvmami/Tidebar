@@ -76,6 +76,8 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
         catch (Exception h) when (h is COMException or UnauthorizedAccessException) { return; }
         if (_durdu) return;
         _yonetici.CurrentSessionChanged += OturumDegisti;
+        _yonetici.SessionsChanged += OturumlarDegisti;
+        MedyaKaynagi.Degisti += OturumuAl;
         MediaDevice.DefaultAudioRenderDeviceChanged += CikisDegisti;
         OturumuAl();
     }
@@ -86,6 +88,8 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
         if (_yonetici is not null)
         {
             _yonetici.CurrentSessionChanged -= OturumDegisti;
+            _yonetici.SessionsChanged -= OturumlarDegisti;
+            MedyaKaynagi.Degisti -= OturumuAl;
             MediaDevice.DefaultAudioRenderDeviceChanged -= CikisDegisti;
         }
         OturumuBirak();
@@ -96,6 +100,7 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
 
     private void Arayuzde(Action i) => _dongu.InvokeAsync(() => { if (!_durdu) i(); });
     private void OturumDegisti(Yonetici s, CurrentSessionChangedEventArgs e) => Arayuzde(OturumuAl);
+    private void OturumlarDegisti(Yonetici s, SessionsChangedEventArgs e) => Arayuzde(OturumuAl);
     private void DurumDegisti(GlobalSystemMediaTransportControlsSession s, PlaybackInfoChangedEventArgs e) => Arayuzde(Bak);
     private void SarkiDegisti(GlobalSystemMediaTransportControlsSession s, MediaPropertiesChangedEventArgs e) => Arayuzde(() => _ = RengiAl());
     private void CikisDegisti(object s, DefaultAudioRenderDeviceChangedEventArgs e) => Arayuzde(() => { OlceriBirak(); });
@@ -111,7 +116,7 @@ internal sealed class DalgaModulu(Baglam baglam) : IModul
     private void OturumuAl()
     {
         OturumuBirak();
-        _oturum = _yonetici?.GetCurrentSession();
+        _oturum = MedyaKaynagi.Bul(_yonetici);
         if (_oturum is not null)
         {
             _oturum.PlaybackInfoChanged += DurumDegisti;

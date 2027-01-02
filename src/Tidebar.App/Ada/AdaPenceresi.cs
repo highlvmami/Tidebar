@@ -379,10 +379,14 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
     }
 
     /// <summary>İmlecin altındaki listede o yönde kayacak yer var mı.</summary>
+    /// <summary>Tekerleği kendi kullanan parçanın etiketi; üstündeyken sekme değişmez.</summary>
+    internal const string TekerlekSahibi = "tekerlek";
+
     private static bool Kayabilir(DependencyObject? o, int delta)
     {
         for (; o is System.Windows.Media.Visual; o = System.Windows.Media.VisualTreeHelper.GetParent(o))
-            if (o is ScrollViewer { ScrollableHeight: > 0 } s && (delta > 0 ? s.VerticalOffset > 0 : s.VerticalOffset < s.ScrollableHeight)) return true;
+            if (o is FrameworkElement { Tag: TekerlekSahibi }) return true;
+            else if (o is ScrollViewer { ScrollableHeight: > 0 } s && (delta > 0 ? s.VerticalOffset > 0 : s.VerticalOffset < s.ScrollableHeight)) return true;
         return false;
     }
 

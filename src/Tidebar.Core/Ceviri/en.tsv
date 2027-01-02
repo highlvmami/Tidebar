@@ -2453,3 +2453,21 @@ Sağ üstte kaçırdıkların	What you missed, top right
 İmleç ekranın sağ üst köşesinde yarım saniye durunca adadan geçen son iletiler açılır. Windows'un bildirim listesine de buradan gidilir.	Resting the pointer in the top-right corner for half a second shows the latest island messages. It also links to Windows' notification list.
 Kısayolunu (ilk hâli Windows+Alt+Q) basılı tutunca farenin çevresinde sekiz dilim açılır; imleci birine götürüp bırakınca çalışır. Dilimleri kendin seçersin.	Hold its shortcut (Windows+Alt+Q by default) to open eight slices around the pointer; move to one and release to run it. You choose the slices.
 Kapalı: {0}	Off: {0}
+Karıştır	Shuffle
+Karıştırmayı kapat	Turn shuffle off
+On saniye geri	Back ten seconds
+On saniye ileri	Forward ten seconds
+Tekrarla	Repeat
+Listeyi tekrarla	Repeat the list
+Bu şarkıyı tekrarla	Repeat this song
+Tekrarı kapat	Turn repeat off
+{0} uygulamasını aç. Tekerlek yalnızca onun sesini değiştirir.	Open {0}. The wheel changes only its volume.
+{0} sesi %{1:0}	{0} volume {1:0}%
+Bu uygulamanın sesi şu an ayrı ayarlanamıyor	This app's volume can't be set separately right now
+Seçimi bırak, en son çalan gelsin	Clear the choice and follow the latest player
+{0} yönetilsin	Control {0}
+Büyük mod	Large mode
+Büyük müzik modu	Large music mode
+Tidebar büyük müzik modu	Tidebar large music mode
+Çalan uygulamanın penceresi bulunamadı	Couldn't find the window of the playing app
+Adada çalan şarkıyı pikabıyla gösterir. Pikaba tıklayınca çalan uygulama açılır, üstünde tekerlek yalnızca onun sesini değiştirir. Söz klasörüne koyduğun .lrc dosyaları şarkıyla birlikte akar. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır.	Shows the playing song on a turntable in the island. Clicking the turntable opens the playing app, and the wheel over it changes only that app's volume. .lrc files you put in the lyrics folder scroll with the song. Works with Spotify, browsers and other players that report to Windows.

@@ -23,7 +23,7 @@ internal sealed class MiniOynaticiModulu(Baglam baglam) : IModul
     public void Baslat()
     {
         baglam.MuzikSabit = true;
-        var m = _medya = new Medya { KapakIste = true };
+        var m = _medya = new Medya { KapakEni = 176 };
         _pencereler = new(baglam, e => new MiniOynatici(e, baglam, m));
         _pencereler.Baslat();
         m.Baslat();

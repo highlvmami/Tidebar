@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using Tidebar.Render;
 
 namespace Tidebar.App.Gorsel;
@@ -23,8 +24,12 @@ internal sealed class Pikap : Canvas
     private readonly ImageBrush _kapak = new() { Stretch = Stretch.UniformToFill };
     private readonly TextBlock _nota = new() { Text = "\uE8D6", FontSize = 26, Foreground = Brushes.White, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly Ellipse _isik = new() { Width = 5, Height = 5, Opacity = 0.25 };
+    private readonly TranslateTransform _kay = new();
+    private readonly Grid _plakYuzu;
+    private readonly DispatcherTimer _degis = new();
+    private ImageSource? _gelen;
     private AnimationClock? _donus;
-    private bool _caliyor;
+    private bool _caliyor, _degisiyor;
     private double _oran;
 
     public Pikap() : this(false) { }
@@ -43,7 +48,7 @@ internal sealed class Pikap : Canvas
         // Tabla sabit durur, plak üstünde döner.
         Daire(this, Merkez, PlakCapi + 6, Firca(0xFF23262C), Firca(0x55FFFFFF), kucuk ? 3 : 1);
 
-        var plak = new Grid { Width = PlakCapi, Height = PlakCapi, RenderTransformOrigin = new Point(0.5, 0.5), RenderTransform = _plak };
+        var plak = _plakYuzu = new Grid { Width = PlakCapi, Height = PlakCapi, RenderTransformOrigin = new Point(0.5, 0.5), RenderTransform = new TransformGroup { Children = { _plak, _kay } } };
         plak.Children.Add(new Ellipse { Fill = Firca(0xFF0E0F12) });
         if (!kucuk) for (var b = 3.5; b < (PlakCapi - kapak) / 2; b += 3.2) plak.Children.Add(new Ellipse { Margin = new Thickness(b), Stroke = Firca(0x24FFFFFF), StrokeThickness = 0.7 });
         plak.Children.Add(new Ellipse { Width = kapak, Height = kapak, Fill = Firca(0xFF2B3038) });
@@ -68,6 +73,7 @@ internal sealed class Pikap : Canvas
         if (!kucuk) Daire(this, new Point(130, 101), 13, metal, Firca(0x66000000), 1);
         _isik.SetResourceReference(Shape.FillProperty, "Vurgu");
         if (!kucuk) Koy(_isik, 110, 104);
+        _degis.Tick += (_, _) => { _degis.Stop(); KapagiKoy(_gelen); _gelen = null; };
 
         void Kutu(double x, double y, double en, double boy, Brush f)
         {
@@ -81,8 +87,50 @@ internal sealed class Pikap : Canvas
     public ImageSource? Kapak
     {
         get => _kapak.ImageSource;
-        set { if (_kapak.ImageSource == value) return; _kapak.ImageSource = value; _nota.Visibility = value is null ? Visibility.Visible : Visibility.Hidden; }
+        // Plak değişirken gelen kapak yeni plağa konur.
+        set { if (_degis.IsEnabled) _gelen = value; else KapagiKoy(value); }
     }
+
+    private void KapagiKoy(ImageSource? k)
+    {
+        if (_kapak.ImageSource == k) return;
+        _kapak.ImageSource = k;
+        _nota.Visibility = k is null ? Visibility.Visible : Visibility.Hidden;
+    }
+
+    /// <summary>Yeni şarkı: kol kalkar, plak yana çekilir, yenisi gelir ve kol iner.</summary>
+    public void PlakDegistir(ImageSource? kapak)
+    {
+        if (AnimasyonMotoru.HareketAzalt || !IsVisible) { Kapak = kapak; return; }
+        (_gelen, _oran, _degisiyor) = (kapak, 0, true);
+        _degis.Interval = Hareket.Sure(560);
+        _degis.Stop();
+        _degis.Start();
+        const double Cekilme = 70;
+        _kay.BeginAnimation(TranslateTransform.XProperty, Yol((280, 0, null), (540, -Cekilme, Hareket.Gidis), (600, -Cekilme, null), (960, 0, Hareket.Gelis)));
+        _plakYuzu.BeginAnimation(OpacityProperty, Yol((300, 1, null), (540, 0, Hareket.Gidis), (600, 0, null), (860, 1, Hareket.Gelis)));
+        var kol = Yol((0, _kol.Angle, null), (300, Kalkik, Hareket.Gelis), (1000, Kalkik, null), (1600, Yer, new CubicEase { EasingMode = EasingMode.EaseInOut }));
+        kol.Completed += (_, _) =>
+        {
+            // Arada başka şarkı geldiyse onun hareketi sürüyordur.
+            if (!ReferenceEquals(_kolHareketi, kol)) return;
+            _degisiyor = false;
+            KoluGotur();
+        };
+        _kolHareketi = kol;
+        _kol.BeginAnimation(RotateTransform.AngleProperty, kol);
+
+        static DoubleAnimationUsingKeyFrames Yol(params (double Ms, double Deger, IEasingFunction? Gecis)[] l)
+        {
+            var a = new DoubleAnimationUsingKeyFrames { FillBehavior = FillBehavior.Stop };
+            foreach (var (ms, d, g) in l) a.KeyFrames.Add(new EasingDoubleKeyFrame(d, KeyTime.FromTimeSpan(Hareket.Sure(ms)), g));
+            return a;
+        }
+    }
+    private object? _kolHareketi;
+
+    /// <summary>Büyük çizilirken dönen yüzey bir kez resme çevrilir, her karede yeniden çizilmez.</summary>
+    public void Onbellekle(double olcek) => _plakYuzu.CacheMode = new BitmapCache(olcek);
 
     /// <summary>Şarkının çalınan kısmı, 0-1.</summary>
     public double Oran
@@ -105,16 +153,28 @@ internal sealed class Pikap : Canvas
         set
         {
             if (_caliyor == value) return;
-            var bas = _kol.Angle;
             _caliyor = value;
             _isik.Opacity = value ? 1 : 0.25;
+            // Plak değişiyorsa kol yerini hareketin sonunda bulur.
+            if (!_degisiyor) KoluGotur();
+        }
+    }
+
+    private void KoluGotur()
+    {
+        var (bas, hedef) = (_kol.Angle, Yer);
+        _kol.BeginAnimation(RotateTransform.AngleProperty, null);
+        _kol.Angle = hedef;
+        if (AnimasyonMotoru.HareketAzalt || !IsVisible || Math.Abs(bas - hedef) < 0.5) return;
+        var a = new DoubleAnimation(bas, hedef, Inis) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }, FillBehavior = FillBehavior.Stop };
+        a.Completed += (_, _) =>
+        {
+            if (!ReferenceEquals(_kolHareketi, a)) return;
             _kol.BeginAnimation(RotateTransform.AngleProperty, null);
             _kol.Angle = Yer;
-            if (AnimasyonMotoru.HareketAzalt || !IsVisible) return;
-            var a = new DoubleAnimation(bas, Yer, Inis) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }, FillBehavior = FillBehavior.Stop };
-            a.Completed += (_, _) => { if (_caliyor == value) { _kol.BeginAnimation(RotateTransform.AngleProperty, null); _kol.Angle = Yer; } };
-            _kol.BeginAnimation(RotateTransform.AngleProperty, a);
-        }
+        };
+        _kolHareketi = a;
+        _kol.BeginAnimation(RotateTransform.AngleProperty, a);
     }
 
     /// <summary>Kendi saatiyle döndürür. Durunca plak olduğu açıda kalır.</summary>

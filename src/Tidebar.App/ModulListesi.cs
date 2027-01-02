@@ -14,7 +14,7 @@ internal static class ModulListesi
             Dil.C("Ekranın üstünde duran hap. Üstüne gelince sekmeli karta dönüşür."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new AdaModulu(baglam)),
         new("muzik", Dil.C("Müzik sekmesi"),
-            Dil.C("Adada çalan şarkıyı, dönen kapağını ve oynatma düğmelerini gösterir. Söz klasörüne koyduğun .lrc dosyaları şarkıyla birlikte akar. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır."),
+            Dil.C("Adada çalan şarkıyı pikabıyla gösterir. Pikaba tıklayınca çalan uygulama açılır, üstünde tekerlek yalnızca onun sesini değiştirir. Söz klasörüne koyduğun .lrc dosyaları şarkıyla birlikte akar. Spotify, tarayıcı ve Windows'a bildiren diğer oynatıcılarla çalışır."),
             VarsayilanAcik: true, ModulEtiketi.Yok, () => new SekmeModulu(baglam, new AdaSekmesi("muzik", Dil.C("Müzik"), "\uE8D6", () => new MuzikIcerik(baglam)))),
         new("muzik-sabit", Dil.C("Sabitlenen müzik"),
             Dil.C("Çalan şarkıyı kapağı ve düğmeleriyle adanın altında küçük bir oynatıcıda tutar. Sürükleyip istediğin yere koyabilirsin. Müzik sekmesindeki raptiyeyle de açılır."),

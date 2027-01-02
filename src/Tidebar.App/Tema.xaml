@@ -458,6 +458,52 @@
         </Setter>
     </Style>
 
+    <!-- Çizginin kendisini arkadaki dalga çizer; kaydırıcı yalnızca topuz ve tıklama alanıdır. -->
+    <Style x:Key="BosTus" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent" /></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="SeffafKaydirici" TargetType="Slider" BasedOn="{StaticResource {x:Type Slider}}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Track x:Name="PART_Track" Height="26">
+                        <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource BosTus}" /></Track.DecreaseRepeatButton>
+                        <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource BosTus}" /></Track.IncreaseRepeatButton>
+                        <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="13" Height="13" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Slider}}" /></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+                    </Track>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Müzikteki dolu, yuvarlak oynat düğmesi. Simgesi boyuyla ölçeklenir. -->
+    <Style x:Key="OynatDugmesi" TargetType="Button" BasedOn="{StaticResource SimgeDugmesi}">
+        <Setter Property="Foreground" Value="{StaticResource VurguUstu}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Ellipse Fill="{StaticResource Vurgu}" />
+                        <Ellipse x:Name="Ust" Fill="{StaticResource VurguUstu}" Opacity="0" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Ust" Property="Opacity" Value="0.14" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Yalnızca tıklama alanı; içeriği kendisi çizer. -->
+    <Style x:Key="CiplakDugme" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource OdakCizgisi}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="#01FFFFFF"><ContentPresenter /></Border></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
     <Style TargetType="ContextMenu">
         <Setter Property="Foreground" Value="{StaticResource Metin}" />
         <Setter Property="FontSize" Value="{DynamicResource YaziNormal}" />

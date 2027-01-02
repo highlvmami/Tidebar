@@ -99,9 +99,9 @@ internal sealed class TelefonHizmeti : IDisposable
         const byte Sol = 0x25, Sag = 0x27;
         switch (komut)
         {
-            case "cal": Kabuk.MedyaTusu(0xB3); break;
-            case "sonraki": Kabuk.MedyaTusu(0xB0); break;
-            case "onceki": Kabuk.MedyaTusu(0xB1); break;
+            case "cal": Ortam.MedyaKaynagi.CalDuraklat(); break;
+            case "sonraki": Ortam.MedyaKaynagi.Sonraki(); break;
+            case "onceki": Ortam.MedyaKaynagi.Onceki(); break;
             case "sesartir" or "sesazalt" when Ses.Oku() is { } s: Ses.DuzeyYaz(Math.Clamp(s.Duzey + (komut == "sesartir" ? 0.05 : -0.05), 0, 1)); break;
             case "geri": Kabuk.MedyaTusu(Sol); break;
             case "ileri": Kabuk.MedyaTusu(Sag); break;
