@@ -196,9 +196,8 @@ internal abstract class KutuPenceresi : KatmanPenceresi
     private static KutuIci Icerik(KutuBicimi b) => Kutu.Sakli(b) ? KutuIci.Uc : Kutu.Koseli(b) ? KutuIci.Kose : Kutu.Kenarli(b) ? KutuIci.Kenar : KutuIci.Serbest;
 
     /// <summary>Dock, sol alttaki araçlar ve sağ alttaki masaüstü düğmesi açılınca kutu altlarında kalmaz.</summary>
-    private KutuBoslugu Bosluk()
+    internal static KutuBoslugu Bosluk(Tidebar.Core.Ayar.Ayarlar a)
     {
-        var a = Baglam.Ayarlar.Simdiki;
         bool Acik(string m) => a.Moduller.GetValueOrDefault(m, true);
         double Dock(DockKenar k) => Acik("dock") && a.DockKenar == k ? DockPenceresi.Pay(a) : Kutu.Ust;
         return new(Dock(DockKenar.Sol), Dock(DockKenar.Sag), Dock(DockKenar.Alt), Math.Max(Kutu.Ust, Acik("masaustu-dugmesi") ? 72 : 0));
@@ -207,7 +206,7 @@ internal abstract class KutuPenceresi : KatmanPenceresi
     private Cerceve Yapisik(KutuBicimi b, double orta, KutuIci ic, double oran)
     {
         var ((en, boy), (w, h)) = (Alan, ic == KutuIci.Uc ? (0, 0) : Boyut(ic, oran));
-        return Kutu.Ayir(Kutu.Yer(b, w, h, orta, en, boy, Bosluk()), Masa.Dolu(this), en, boy, Kutu.Altta(b));
+        return Kutu.Ayir(Kutu.Yer(b, w, h, orta, en, boy, Bosluk(Baglam.Ayarlar.Simdiki)), Masa.Dolu(this), en, boy, Kutu.Altta(b));
     }
 
     /// <summary>Kutunun serbest yeri; yeri yoksa adanın hemen altı.</summary>

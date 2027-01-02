@@ -67,7 +67,7 @@ public static class Kutu
     private const double YanPay = 24, DikeyPay = 48, ItmePayi = 6;
     /// <summary>Yan panel, kenarın ortasındaki bu orana imleç gelince açılır; saklı uç oraya konmaz.</summary>
     private const double PanelOrani = 0.2, PanelPayi = 12;
-    private const double KenetPayi = 18;
+    private const double KenetPayi = 18, AdaKosePayi = 110, AdaKenarPayi = 60;
     /// <summary>Saniyede bu hızın üstünde bırakılan kutu fırlatılmış sayılır ve bu kadar süre daha kayar.</summary>
     private const double FirlatmaHizi = 1300, KaymaSuresi = 0.22;
     private static readonly double[] Oranlar = [0.85, 1, 1.3];
@@ -96,6 +96,14 @@ public static class Kutu
         if (g.Alt >= boy - DikeyPay) return sol ? KutuBicimi.SolAlt : KutuBicimi.SagAlt;
         if (sol ? imlecX <= ItmePayi : imlecX >= en - 1 - ItmePayi) return sol ? KutuBicimi.SolSakli : KutuBicimi.SagSakli;
         return sol ? KutuBicimi.SolKenar : KutuBicimi.SagKenar;
+    }
+
+    /// <summary>Taşınan ada, imleç bir köşeye veya yan kenara yaklaşınca o biçimi alır. Ada geniş olduğundan gövdesine değil imlece bakılır.</summary>
+    public static KutuBicimi AdaSec(double x, double y, double en, double boy)
+    {
+        var (sol, yan, dikey) = (x < en / 2, Math.Min(x, en - x), Math.Min(y, boy - y));
+        if (yan < AdaKosePayi && dikey < AdaKosePayi) return y < boy / 2 ? sol ? KutuBicimi.SolUst : KutuBicimi.SagUst : sol ? KutuBicimi.SolAlt : KutuBicimi.SagAlt;
+        return yan >= AdaKenarPayi ? KutuBicimi.Serbest : sol ? KutuBicimi.SolKenar : KutuBicimi.SagKenar;
     }
 
     /// <summary>Yapışık biçimin yeri. <paramref name="orta"/> yalnızca kenarda ve saklıyken kullanılır, 0-1.</summary>

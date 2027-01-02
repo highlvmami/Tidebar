@@ -147,4 +147,16 @@ public class KutuTestleri
         }
         finally { Directory.Delete(klasor, true); }
     }
+
+    [Theory]
+    [InlineData(960, 500, KutuBicimi.Serbest)]
+    [InlineData(960, 5, KutuBicimi.Serbest)]
+    [InlineData(40, 30, KutuBicimi.SolUst)]
+    [InlineData(1880, 90, KutuBicimi.SagUst)]
+    [InlineData(100, 1000, KutuBicimi.SolAlt)]
+    [InlineData(1919, 1039, KutuBicimi.SagAlt)]
+    [InlineData(30, 300, KutuBicimi.SolKenar)]
+    [InlineData(1900, 700, KutuBicimi.SagKenar)]
+    [InlineData(90, 300, KutuBicimi.Serbest)]
+    public void Ada_imlecin_yakin_oldugu_kenarin_bicimini_alir(double x, double y, KutuBicimi beklenen) => Assert.Equal(beklenen, Kutu.AdaSec(x, y, 1920, 1040));
 }

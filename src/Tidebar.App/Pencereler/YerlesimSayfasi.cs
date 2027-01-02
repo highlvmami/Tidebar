@@ -628,7 +628,13 @@ internal sealed class YerlesimSayfasi : AyarSayfasi
         var ada = Simgeler(AdaOgeleri()).ToList();
         const double AdaEn = 176;
         var adaSol = Math.Clamp((A.AdaYatay ?? 0.5) * En - AdaEn / 2, 34, En - AdaEn - 34);
-        Bolge("ada", Dil.C("Dinamik ada"), Acik("ada"), adaSol, 6, AdaEn, 40, Dizi(ada, 9, yatay: true));
+        var adaUst = 6.0;
+        if (A.AdaBicimi != KutuBicimi.Serbest)
+        {
+            adaSol = Core.Kutu.Solda(A.AdaBicimi) ? 34 : En - AdaEn - 34;
+            if (Core.Kutu.Altta(A.AdaBicimi) || Core.Kutu.Kenarli(A.AdaBicimi) && A.AdaDikey > 0.5) adaUst = Boy - 84;
+        }
+        Bolge("ada", Dil.C("Dinamik ada"), Acik("ada"), adaSol, adaUst, AdaEn, 40, Dizi(ada, 9, yatay: true));
 
         const double PanelEn = 74, PanelUst = 54, PanelBoy = 140;
         var solPay = A.DockKenar == DockKenar.Sol ? 44 : 8;

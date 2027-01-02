@@ -138,8 +138,8 @@ internal sealed class TemaHizmeti : IDisposable
     private void Dalgalan(Tema t)
     {
         if (Ekran.Hepsi().FirstOrDefault(e => e.Ana) is not { } e || Tema.Renk(t.Vurgu) is not { } v) return;
-        var (orta, ust) = Ada.AdaPenceresi.Konum(e, _baglam.Ayarlar.Simdiki);
-        Tidebar.Render.DalgaKatmani.Yay(e.Alan.Sol, e.Alan.Ust, e.Alan.Genislik, e.Alan.Yukseklik, orta - e.Alan.Sol, ust - e.Alan.Ust + 25 * e.Olcek, Windows.UI.Color.FromArgb(255, v.R, v.G, v.B));
+        var hap = Ada.AdaPenceresi.HapYeri(e, _baglam.Ayarlar.Simdiki, _baglam.HapEni);
+        Tidebar.Render.DalgaKatmani.Yay(e.Alan.Sol, e.Alan.Ust, e.Alan.Genislik, e.Alan.Yukseklik, (hap.Sol + hap.Sag) / 2 - e.Alan.Sol, (hap.Ust + hap.Alt) / 2 - e.Alan.Ust, Windows.UI.Color.FromArgb(255, v.R, v.G, v.B));
     }
 
     public static Tema Bul(string ad, IEnumerable<Tema> ozel) => ozel.FirstOrDefault(t => t.Ad == ad && t.Gecerli) ?? Tema.Hazir.FirstOrDefault(t => t.Ad == ad) ?? Tema.Hazir[0];

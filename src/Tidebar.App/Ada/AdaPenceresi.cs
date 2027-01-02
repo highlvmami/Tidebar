@@ -162,7 +162,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
 
         Govde.ClipToBounds = true;
         _pikapKutusu = new Viewbox { Child = _pikap, Height = Math.Min(PikapBoyu, Hap.Height - 8), Margin = new Thickness(9, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
-        var ic = new Grid { Children = { _halka, _yuz, _hapIcerik, _cizgi } };
+        var ic = new Grid { Children = { _halka, _yuz, _hapIcerik, _dikSaat, _cizgi } };
         Govde.Child = ic;
         if (_adacik) AdaciklariKur(cubuk, serit);
         else { ic.Children.Insert(1, _dalga); ic.Children.Insert(2, _pikapKutusu); ic.Children.Add(_kartIcerik); }
@@ -208,6 +208,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         CanliYaz();
         baglam.AdaCanliDegisti += CanliYaz;
         baglam.Ayarlar.Degisti += Tasi;
+        baglam.Ayarlar.Degisti += BicimeBak;
         baglam.Ayarlar.Degisti += OlcuDegisti;
         baglam.Ayarlar.Degisti += SaatiYaz;
         baglam.CizgiDegisti += CizgiyiYaz;
@@ -218,6 +219,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         baglam.PilDegisti += PiliYaz;
         baglam.Dalga += DalgayiYaz;
         PiliYaz();
+        BicimeBak();
         Yerles();
     }
 
@@ -225,6 +227,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
     {
         get
         {
+            if (Bicim != KutuBicimi.Serbest) return Yapisik(Ekran, _baglam.Ayarlar.Simdiki).Pencere;
             var o = Ekran.Olcek;
             var en = (int)Math.Ceiling((Panel.Width + 2 * Pay) * o);
             var boy = (int)Math.Ceiling((Panel.Height + UstBosluk + Pay) * o);
@@ -249,6 +252,13 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
     {
         _basildi = Pencere.Imlec();
         _basilanYer = Konum(Ekran, _baglam.Ayarlar.Simdiki);
+        if (Bicim != KutuBicimi.Serbest)
+        {
+            // Yapışık ada tutulunca kart elin altında kalır, hap üstüne geçer.
+            var d = Yapisik(Ekran, _baglam.Ayarlar.Simdiki);
+            var k = Piksel(d, _adacik ? KartYeri(d, Bicim, _kartEn.Deger, _kartYuk.Deger, ParcaArasi + SekmeBoyu).Kart : GovdeYeri(d, Bicim, _en.Deger, _boy.Deger), Ekran.Olcek);
+            _basilanYer = ((k.Sol + k.Sag) / 2, k.Ust - (int)((UstBosluk + (_adacik ? Hap.Height + ParcaArasi : 0)) * Ekran.Olcek));
+        }
         if (_buyuk) _basiliTut.Start();
         _alan.CaptureMouse();
         e.Handled = true;
@@ -271,6 +281,8 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         // Üst ortaya yaklaşınca kendi yerine yapışır.
         var ev = (Orta: Ekran.Alan.Sol + Ekran.Alan.Genislik / 2, Ekran.Alan.Ust);
         if (Math.Abs(_suruklenen.Value.Orta - ev.Orta) < 40 * Ekran.Olcek && _suruklenen.Value.Ust - ev.Ust < 40 * Ekran.Olcek) _suruklenen = ev;
+        IzGoster(n);
+        BicimeBak();
         Tasi();
     }
 
@@ -279,13 +291,26 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         _basildi = null;
         _basiliTut.Stop();
         if (_suruklenen is not { } s) return;
-        _suruklenen = null;
+        var yeni = _birakilinca;
+        (_suruklenen, _birakilinca) = (null, KutuBicimi.Serbest);
+        _iz?.Hide();
+        if (yeni != KutuBicimi.Serbest)
+        {
+            var orta = BirakmaOrtasi(Pencere.Imlec());
+            _baglam.Ayarlar.Degistir(a => (a.AdaBicimi, a.AdaYatay, a.AdaDikey) = (yeni, null, Kutu.Kenarli(yeni) ? orta : 0));
+            BicimeBak();
+            _baglam.Gorunum.SesCal(SesTuru.Ac);
+            if (!AnimasyonMotoru.HareketAzalt) { _x.Durt(Kutu.Solda(yeni) ? -260 : 260); AnimasyonMotoru.Baslat(_kare, "ada"); }
+            return;
+        }
         var evde = s == (Ekran.Alan.Sol + Ekran.Alan.Genislik / 2, Ekran.Alan.Ust);
         _baglam.Ayarlar.Degistir(a =>
         {
+            a.AdaBicimi = KutuBicimi.Serbest;
             a.AdaYatay = evde ? null : (double)(s.Orta - Ekran.Alan.Sol) / Ekran.Alan.Genislik;
             a.AdaDikey = evde ? 0 : (double)(s.Ust - Ekran.Alan.Ust) / Ekran.Alan.Yukseklik;
         });
+        BicimeBak();
         Tasi();
     }
 
@@ -305,8 +330,8 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         var (hx, hy) = (0.0, 0.0);
         if (_baglam.AdaCanli && !_buyuk && !Gizli && !AnimasyonMotoru.HareketAzalt)
         {
-            var (orta, ust) = Konum(Ekran, _baglam.Ayarlar.Simdiki);
-            var (dx, dy) = ((n.X - orta) / Ekran.Olcek, (n.Y - ust) / Ekran.Olcek - UstBosluk - Hap.Height / 2);
+            var h = HapYeri(Ekran, _baglam.Ayarlar.Simdiki, _hapEni);
+            var (dx, dy) = ((n.X - (h.Sol + h.Sag) / 2.0) / Ekran.Olcek, (n.Y - (h.Ust + h.Alt) / 2.0) / Ekran.Olcek);
             var uzak = Math.Sqrt(dx * dx + dy * dy);
             if (uzak is > 1 and < Yakinlik) (hx, hy) = (dx / uzak * Egilme * (1 - uzak / Yakinlik), dy / uzak * Egilme * (1 - uzak / Yakinlik));
         }
@@ -358,6 +383,8 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         Saat.Dakika -= SaatiYaz;
         Saat.Dakika -= NefesAl;
         _baglam.Ayarlar.Degisti -= Tasi;
+        _baglam.Ayarlar.Degisti -= BicimeBak;
+        _iz?.Close();
         _baglam.Ayarlar.Degisti -= OlcuDegisti;
         _baglam.Ayarlar.Degisti -= SaatiYaz;
         _baglam.CizgiDegisti -= CizgiyiYaz;
@@ -412,6 +439,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         // Süren işin yazısı uzundur; ek bilgi o sırada çekilir.
         var ek = _adacik || _baglam.HapYazisi is null ? HapEkleri.Al(_baglam, SaatiYaz) : _baglam.YandakiHap is { } y ? (HapSimgesi(y.Kimlik), y.Yazi) : null;
         (_ekSimge.Text, _ek.Text) = ek ?? ("", "");
+        DikSaatiYaz();
         _ekSimge.Visibility = _ek.Visibility = ek is null ? Visibility.Collapsed : Visibility.Visible;
         HapEniniOlc();
         NoktayaBak();
@@ -486,8 +514,13 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
 
     private bool ImlecYakin()
     {
-        var (orta, ust) = Konum(Ekran, _baglam.Ayarlar.Simdiki);
         var n = Pencere.Imlec();
+        if (Bicim != KutuBicimi.Serbest)
+        {
+            var (h, p) = (HapYeri(Ekran, _baglam.Ayarlar.Simdiki, _hapEni), 24 * Ekran.Olcek);
+            return n.X >= h.Sol - p && n.X <= h.Sag + p && n.Y >= h.Ust - p && n.Y <= h.Alt + p;
+        }
+        var (orta, ust) = Konum(Ekran, _baglam.Ayarlar.Simdiki);
         return Math.Abs(n.X - orta) < (_hapEni / 2 + 24) * Ekran.Olcek && n.Y - ust < 70 * Ekran.Olcek && n.Y >= ust;
     }
 
@@ -648,6 +681,7 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
     /// <summary>Açık kartın ekranda kapladığı yer, fiziksel piksel.</summary>
     internal static Dikdortgen AcikYer(Ekran e, Tidebar.Core.Ayar.Ayarlar a)
     {
+        if (a.AdaBicimi != KutuBicimi.Serbest) return Yapisik(e, a).Pencere;
         var ((orta, ust), yarim) = (Konum(e, a), (int)(Panel.Width / 2 * e.Olcek));
         return new(orta - yarim, ust, orta + yarim, ust + (int)((Panel.Height + UstBosluk) * e.Olcek));
     }
@@ -682,11 +716,11 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         _baglam.AdaSade = !_buyuk && _iletiSatiri.Visibility != Visibility.Visible;
         if (_buyuk || _iletiSatiri.Visibility == Visibility.Visible) _nokta = false;
         if (_adacik) AdaciklariHedefle();
-        var b = !_buyuk || _adacik ? _nokta ? Nokta : new Size(hapEni, Hap.Height) : _panel ? Panel : Kart;
+        var b = !_buyuk || _adacik ? _nokta ? Nokta : Kenarda && _iletiSatiri.Visibility != Visibility.Visible ? new Size(DikEn, DikBoy) : new Size(hapEni, Hap.Height) : _panel ? Panel : Kart;
         // Kapanırken içerik eski boyunda kalır, yalnızca solar.
         if (_buyuk && !_adacik) KartBoyunuYaz(b);
         (_en.Hedef, _boy.Hedef) = (b.Width, b.Height);
-        _kose.Hedef = _buyuk && !_adacik ? (_panel ? PanelKosesi : KartKosesi) * _olcu.Kose / 100 : _nokta ? b.Height / 2 : HapKosesi;
+        _kose.Hedef = _buyuk && !_adacik ? (_panel ? PanelKosesi : KartKosesi) * _olcu.Kose / 100 : _nokta ? b.Height / 2 : Math.Min(b.Width, b.Height) / 2 * _olcu.Kose / 100;
         _acik.Hedef = _buyuk ? 1 : 0;
         foreach (var y in (Yay[])[_en, _boy, _kose, _kartEn, _kartYuk]) Hareket.Ayarla(y, _buyuk || _iletiSatiri.Visibility == Visibility.Visible);
         (_acik.Sertlik, _acik.Sonum) = _buyuk ? (260, 30) : (520, 44);
@@ -718,13 +752,17 @@ internal sealed partial class AdaPenceresi : KatmanPenceresi
         _halka.Opacity = _adacik ? 1 : 1 - Math.Min(1, a * 2.5);
         if (!_adacik) _dalga.Opacity = _pikapKutusu.Opacity = _halka.Opacity * Math.Clamp((_en.Deger - 70) / 50, 0, 1);
         _hapIcerik.Opacity = _yuz.Opacity = _cizgi.Opacity = _halka.Opacity * Math.Clamp((_en.Deger - 70) / 50, 0, 1);
+        _dikSaat.Opacity = (_adacik ? 1 : 1 - Math.Min(1, a * 2.5)) * Math.Clamp((_boy.Deger - 50) / 20, 0, 1);
         _kartIcerik.Opacity = Math.Max(0, a * 1.6 - 0.6);
         _kartIcerik.Visibility = a > 0.02 ? Visibility.Visible : Visibility.Collapsed;
         var kose = Math.Min(_kose.Deger, Math.Min(_en.Deger, _boy.Deger) / 2);
         _halka.Kose = kose * Palet.Tek.Tema.Kose;
         var n = 1 + 0.01 * Math.Sin(Math.PI * _nefes / NefesSuresi);
         var (en, boy) = (_en.Deger * n, _boy.Deger * n);
-        SekilAyarla(Pay + (Panel.Width - en) / 2 + _x.Deger, Math.Max(0, UstBosluk + _y.Deger), en, boy, kose);
-        if (_adacik) AdaciklariYerlestir(en, a);
+        var g = new Rect(Pay + (Panel.Width - en) / 2, UstBosluk, en, boy);
+        if (Bicim is var b and not KutuBicimi.Serbest) g = GovdeYeri(Yapisik(Ekran, _baglam.Ayarlar.Simdiki), b, en, boy);
+        g.Offset(_x.Deger, Math.Max(-g.Y, _y.Deger));
+        SekilAyarla(g.X, g.Y, g.Width, g.Height, kose);
+        if (_adacik) AdaciklariYerlestir(g, a);
     }
 }

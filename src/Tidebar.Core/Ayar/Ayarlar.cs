@@ -144,8 +144,11 @@ public sealed class Ayarlar
     /// <summary>Adanın ortasının ekran enine oranı, 0-1. null: üst ortada.</summary>
     public double? AdaYatay { get; set; }
 
-    /// <summary>Adanın ekranın üstünden uzaklığı, ekran boyuna oranı.</summary>
+    /// <summary>Adanın ekranın üstünden uzaklığı, ekran boyuna oranı. Yan kenardayken ortasının yeri.</summary>
     public double AdaDikey { get; set; }
+
+    /// <summary>Ada köşeye veya yan kenara yapışıksa oradaki biçimi. Saklı biçimler adada kullanılmaz.</summary>
+    public KutuBicimi AdaBicimi { get; set; }
 
     /// <summary>Ekranda yüzen kutular: muzik, sayac, is, not, indirme, limit. Hiç dokunulmayan kutu listede yoktur.</summary>
     public Dictionary<string, KutuAyari> Kutular { get; set; } = [];

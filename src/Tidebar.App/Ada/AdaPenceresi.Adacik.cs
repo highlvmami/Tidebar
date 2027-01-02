@@ -93,8 +93,15 @@ internal sealed partial class AdaPenceresi
         if (yazi.Length > 1)
         {
             _isler.Children.Clear();
+            _isler.Orientation = Kenarda ? Orientation.Vertical : Orientation.Horizontal;
             foreach (var i in isler.OfType<HapIsi>())
             {
+                if (Kenarda)
+                {
+                    _isler.Children.Add(new TextBlock { Text = HapSimgesi(i.Kimlik), Style = (Style)FindResource("Simge"), FontSize = 13, HorizontalAlignment = HorizontalAlignment.Center });
+                    _isler.Children.Add(new TextBlock { Text = i.Yazi.TrimStart('\u2193', ' '), Boy = 11, LineHeight = 13, LineStackingStrategy = LineStackingStrategy.BlockLineHeight, FontWeight = FontWeights.SemiBold, MaxWidth = DikEn - 4, MaxHeight = 26, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis });
+                    break;
+                }
                 _isler.Children.Add(new TextBlock { Text = HapSimgesi(i.Kimlik), Style = (Style)FindResource("Simge"), FontSize = 14, Margin = new Thickness(_isler.Children.Count > 0 ? 12 : 0, 0, 7, 0) });
                 _isler.Children.Add(new TextBlock { Text = i.Yazi.TrimStart('\u2193', ' '), Boy = 13, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
             }
@@ -122,32 +129,47 @@ internal sealed partial class AdaPenceresi
         _sekmeEn.Hedef = _buyuk ? Math.Min(Panel.Width, _sekmeCubugu.DesiredSize.Width + 8) : _hapEni;
     }
 
-    private void AdaciklariYerlestir(double hapEni, double acik)
+    private void AdaciklariYerlestir(Rect hap, double acik)
     {
-        var orta = Pay + Panel.Width / 2 + _x.Deger;
-        var ust = Math.Max(0, UstBosluk + _y.Deger);
+        var (hapEni, orta, ust) = (hap.Width, hap.X + hap.Width / 2, hap.Y);
         var sekiller = new List<Rect>(4);
         // Yan kapsüller saatin arkasından çıkar gibi açılır.
-        var enCok = Panel.Width / 2 + Pay - 4 - hapEni / 2 - Ara;
+        var yapisik = Bicim != KutuBicimi.Serbest;
+        var enCok = yapisik ? (Panel.Width - hapEni) / 2 - Ara : Panel.Width / 2 + Pay - 4 - hapEni / 2 - Ara;
         var (sol, sag) = (Math.Min(enCok, _solEn) * Math.Max(0, _solAcik.Deger), Math.Min(enCok, _sagEn) * Math.Max(0, _sagAcik.Deger));
-        Yan(_solKap, orta - hapEni / 2 - Ara - sol, sol, _solAcik.Deger, Math.Min(enCok, _solEn));
-        Yan(_sagKap, orta + hapEni / 2 + Ara, sag, _sagAcik.Deger, Math.Min(enCok, _sagEn));
+        var (solYer, sagYer) = yapisik ? KapsulYerleri(hap, sol, sag)
+            : (new Rect(orta - hapEni / 2 - Ara - sol, ust, sol, Hap.Height), new Rect(orta + hapEni / 2 + Ara, ust, sag, Hap.Height));
+        Yan(_solKap, solYer, _solAcik.Deger, Math.Min(enCok, _solEn));
+        Yan(_sagKap, sagYer, _sagAcik.Deger, Math.Min(enCok, _sagEn));
 
         var kartUst = ust + Hap.Height + ParcaArasi;
         var (en, boy) = (Math.Max(0, _kartEn.Deger), Math.Max(0, _kartYuk.Deger));
         var kart = acik > 0.02 && boy > 4;
-        Yerlestir(_kartKap, new Rect(orta - en / 2, kartUst, en, boy), kart, 1);
+        var (kartYer, sekmeUst) = (new Rect(orta - en / 2, kartUst, en, boy), kartUst + boy + ParcaArasi * acik);
+        if (yapisik)
+        {
+            (kartYer, sekmeUst) = KartYeri(Yapisik(Ekran, _baglam.Ayarlar.Simdiki), Bicim, en, boy, (Kenarda ? ParcaArasi + SekmeBoyu : SekmeBoyu) * acik);
+            if (!Kutu.Altta(Bicim)) sekmeUst += ParcaArasi * acik;
+        }
+        Yerlestir(_kartKap, kartYer, kart, 1);
         var sekmeEn = Math.Max(SekmeBoyu, _sekmeEn.Deger);
-        Yerlestir(_sekmeKap, new Rect(orta - sekmeEn / 2, kartUst + boy + ParcaArasi * acik, sekmeEn, SekmeBoyu * acik), kart && acik > 0.15, Math.Max(0, acik * 1.6 - 0.6));
+        Yerlestir(_sekmeKap, new Rect(!yapisik || Kenarda ? kartYer.X + (en - sekmeEn) / 2 : Kutu.Solda(Bicim) ? kartYer.X : kartYer.Right - sekmeEn, sekmeUst, sekmeEn, SekmeBoyu * acik), kart && acik > 0.15, Math.Max(0, acik * 1.6 - 0.6));
         EkSekiller(sekiller, (_panel ? PanelKosesi : KartKosesi) * _olcu.Kose / 100);
 
-        void Yan(Border k, double x, double en, double oran, double tam)
+        void Yan(Border k, Rect r, double oran, double tam)
         {
+            if (Kenarda)
+            {
+                var dikIc = (FrameworkElement)k.Child;
+                (dikIc.Width, dikIc.HorizontalAlignment, k.Padding) = (double.NaN, HorizontalAlignment.Center, default);
+                Yerlestir(k, r, r.Height > 20, Math.Clamp(oran * 2 - 1, 0, 1));
+                return;
+            }
             // Yazı daralan kapsülde sıkışmasın, kendi eninde kalıp kesilsin.
             var ic = (FrameworkElement)k.Child;
             (ic.Width, ic.HorizontalAlignment) = (Math.Max(0, tam - 2 * KapsulPayi), HorizontalAlignment.Left);
             k.Padding = new Thickness(KapsulPayi, 0, 0, 0);
-            Yerlestir(k, new Rect(x, ust, en, Hap.Height), en > Hap.Height / 2, Math.Clamp(oran * 2 - 1, 0, 1));
+            Yerlestir(k, r, r.Width > Hap.Height / 2, Math.Clamp(oran * 2 - 1, 0, 1));
         }
         void Yerlestir(Border k, Rect r, bool gorunur, double opaklik)
         {

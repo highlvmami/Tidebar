@@ -38,6 +38,7 @@ internal sealed class AdaBalonu : KatmanPenceresi
         Govde.MouseLeftButtonUp += (_, _) => _eylem?.Invoke();
         baglam.HapDegisti += Yenile;
         baglam.Ayarlar.Degisti += Tasi;
+        baglam.Ayarlar.Degisti += Yenile;
         baglam.HapEniDegisti += Tasi;
         Yerles();
         Yenile();
@@ -58,13 +59,14 @@ internal sealed class AdaBalonu : KatmanPenceresi
     {
         _baglam.HapDegisti -= Yenile;
         _baglam.Ayarlar.Degisti -= Tasi;
+        _baglam.Ayarlar.Degisti -= Yenile;
         _baglam.HapEniDegisti -= Tasi;
         base.OnClosed(e);
     }
 
     private void Yenile()
     {
-        var i = _baglam.AdaSade ? _baglam.IkinciHap : null;
+        var i = _baglam.AdaSade && _baglam.Ayarlar.Simdiki.AdaBicimi == KutuBicimi.Serbest ? _baglam.IkinciHap : null;
         if (i is not null)
         {
             _yazi.Text = i.Yazi;

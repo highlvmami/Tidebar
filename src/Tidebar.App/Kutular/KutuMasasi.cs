@@ -59,7 +59,17 @@ internal sealed class KutuMasasi(Baglam baglam)
     private IEnumerable<KutuPenceresi> Komsular(KutuPenceresi p) => _acik.Where(k => k != p && k.Masada && k.Ekran.Tutamac == p.Ekran.Tutamac);
 
     /// <summary>Kutudan önce yerleşen yapışık kutuların yerleri.</summary>
-    public IReadOnlyList<Cerceve> Dolu(KutuPenceresi p) => [.. Komsular(p).Where(k => Sira(k) < Sira(p) && k.YapisikYer is not null).Select(k => k.YapisikYer!.Value)];
+    public IReadOnlyList<Cerceve> Dolu(KutuPenceresi p) => [.. Ada(p.Ekran), .. Komsular(p).Where(k => Sira(k) < Sira(p) && k.YapisikYer is not null).Select(k => k.YapisikYer!.Value)];
+
+    /// <summary>Köşeye veya kenara yapışan ada kutulardan önce gelir.</summary>
+    private IEnumerable<Cerceve> Ada(Ekran e)
+    {
+        var a = baglam.Ayarlar.Simdiki;
+        if (a.AdaBicimi == KutuBicimi.Serbest || !a.Moduller.GetValueOrDefault("ada", true)) return [];
+        var (y, c, o) = (Tidebar.App.Ada.AdaPenceresi.HapYeri(e, a, baglam.HapEni, kapsullerle: true), e.CalismaAlani, e.Olcek);
+        return [new((y.Sol - c.Sol) / o, (y.Ust - c.Ust) / o, y.Genislik / o, y.Yukseklik / o)];
+    }
+
     public IEnumerable<KutuPenceresi> Serbestler(KutuPenceresi p) => Komsular(p).Where(k => k.SerbestMi);
     public IReadOnlyList<KutuPenceresi> Grubu(KutuPenceresi p) => p.Grup.Length == 0 ? [] : [.. Serbestler(p).Where(k => k.Grup == p.Grup)];
 
